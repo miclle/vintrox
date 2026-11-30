@@ -1,0 +1,128 @@
+{
+  "fcstd_sha256": "ef021a1487688d6370d9dc35c166602b8bb4f1e963ff651cf0e985bc65e76ee1",
+  "baseline_fcstd_sha256": "7c7e4339687f2e4498e73befe9845c6ee4a0e23a293654511b8945bbcad27066",
+  "script_sha256": "7b30ffdc571abd9604f95f8d92cb8401614e3f285ef2c787e6d5a7e29eada0ce",
+  "selected_leaf_indices": [
+    5,
+    11
+  ],
+  "factor": 1.03,
+  "fixed_station_mm": 116.0,
+  "tip_radial_shift_per_17mm_span_mm": 4.0,
+  "changed_objects": [
+    "NozzlePetal5",
+    "NozzlePetalInset5",
+    "NozzlePetalEdgeRail5_114",
+    "NozzlePetalEdgeRail5_133",
+    "NozzlePetalEndHem5",
+    "NozzlePetal11",
+    "NozzlePetalInset11",
+    "NozzlePetalEdgeRail11_249",
+    "NozzlePetalEdgeRail11_268",
+    "NozzlePetalEndHem11"
+  ],
+  "contact_regressions": [],
+  "advanced_check_failures": {
+    "NozzlePetal5": [
+      "Error in Edge: BOPAlgo_InvalidCurveOnSurface",
+      "Error in Edge: BOPAlgo_InvalidCurveOnSurface",
+      "Error in Face: BOPAlgo_InvalidCurveOnSurface",
+      "Error in Face: BOPAlgo_InvalidCurveOnSurface"
+    ],
+    "NozzlePetal11": [
+      "Error in Edge: BOPAlgo_InvalidCurveOnSurface",
+      "Error in Face: BOPAlgo_InvalidCurveOnSurface"
+    ]
+  },
+  "mean_silhouette_iou": {
+    "video": 0.8621738749299995,
+    "stills": 0.8266951740985345,
+    "sheet": 0.9007360438124256
+  },
+  "petal_edges": [
+    {
+      "view": "video-04",
+      "baseline_percent": 2.8606254694210245,
+      "candidate_percent": 2.860625469421024
+    },
+    {
+      "view": "video-02",
+      "baseline_percent": 8.420614933135221,
+      "candidate_percent": 7.635516378563732
+    },
+    {
+      "view": "video-06",
+      "baseline_percent": 5.014763275190068,
+      "candidate_percent": 5.014763275190068
+    },
+    {
+      "view": "video-03",
+      "baseline_percent": 5.365193206163973,
+      "candidate_percent": 5.365193206163973
+    },
+    {
+      "view": "video-05",
+      "baseline_percent": 4.664321546099689,
+      "candidate_percent": 4.664321546099688
+    },
+    {
+      "view": "still-04",
+      "baseline_percent": 4.276345515598363,
+      "candidate_percent": 4.409852910103638
+    },
+    {
+      "view": "still-05",
+      "baseline_percent": 5.732625617992912,
+      "candidate_percent": 5.7326256179929125
+    }
+  ],
+  "correspondence": [
+    {
+      "view": "video-02",
+      "ref": [
+        291,
+        648
+      ],
+      "edge": [
+        291,
+        633
+      ],
+      "obj": "NozzlePetalEndHem5",
+      "world": [
+        -39.094482421875,
+        245.06668090820312,
+        65.80963134765625
+      ],
+      "local": [
+        -39.0944938659668,
+        8.236665725708008,
+        125.12238311767578
+      ],
+      "angle_deg": 168.10257682946494
+    },
+    {
+      "view": "still-05",
+      "ref": [
+        205,
+        582
+      ],
+      "edge": [
+        200,
+        592
+      ],
+      "obj": "NozzlePetal5",
+      "world": [
+        -38.5321044921875,
+        245.622802734375,
+        65.81446838378906
+      ],
+      "local": [
+        -38.5321159362793,
+        7.778480529785156,
+        125.43760681152344
+      ],
+      "angle_deg": 168.58707918730252
+    }
+  ],
+  "correspondence_note": "Nearby CAD hits; identity of the reference corners is unverified."
+}
