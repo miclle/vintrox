@@ -13,3 +13,5 @@
 翼根与叶片 −3° 的组合使视频均值升至 86.22335%，第 60 帧和静态图 05 的喷口局部偏差却增至 9.26% 和 8.85%。该组合留作比较，下一轮以相邻视频帧中可见折边的轨迹复核叶片对应关系。[组合测量](../cad/drone-concept/comparison/v407-wing-station-study/combined-measurement.json)
 
 正式检查命令为 `python3 tools/verify_drone_current_delivery.py`。历史大 CAD 和重复比较目录已从发布快照清理，当前交付使用普通 Git，不依赖 GitHub LFS。
+
+相邻七帧的 47 个折边观测已复核。单独旋转第 7、9 号镜像叶片使跟踪均值从 4.51 px 降至 4.23 px，静态图 05 的既有喷口最大误差升至屏宽的 11.02%。下一轮需确定静态图 05 的哪个角点换到了相邻叶片边界，再决定调整部位。[逐点结果](../cad/drone-concept/comparison/v407-tracked-folds/measurement.json)
