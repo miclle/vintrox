@@ -833,3 +833,5 @@ v154 通过正式保存读回和交付校验。独立读回确认 43 件变更�
 ## v407 右翼轮廓跨视角试作
 
 用第 180、210 帧已有标注约束翼板轮廓。将参考点对 CAD 可见边的法向偏差按投影屏宽归一化，用相邻站位的平滑约束拟合 24 个局部 Y 偏移，单站相对 v407 最大位移 3 mm。用正式版的翼板重建脚本、安装姿态、以下站位文件及 `--scale 1` 重建五件形体。高级检查与九组接合复测通过。第 180 帧最大采样偏差由 5.29% 降到 4.50%，第 210 帧由 7.65% 降到 5.68%。这两个方位均参与拟合。视频、静态及拼图平均 IoU 分别为 86.09353%、82.62602%、89.97402%。本轮保留为局部研究，正式模型仍用 v407。[站位输入](../cad/drone-concept/comparison/v407-wing-station-study/stations.json) · [可见边界](../cad/drone-concept/comparison/v407-wing-station-study/visible-wing-edges.png) · [测量](../cad/drone-concept/comparison/v407-wing-station-study/measurement.json)
+
+进一步只调整第 7 至 16 号翼根站位。第 180 帧偏差仍为 4.50%，第 210 帧为 7.65%。视频、静态、拼图 IoU 分别为 86.21868%、82.67641%、90.07526%。全翼试作在第 60、210 帧损失最多的区域位于翼板上部。翼根试作单独接近正式版的整圈表现，保留为后续翼根与外缘联合优化的候选。[参数与两视角测量](../cad/drone-concept/comparison/v407-wing-station-study/root-measurement.json)
