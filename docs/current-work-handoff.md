@@ -14,4 +14,4 @@
 
 正式检查命令为 `python3 tools/verify_drone_current_delivery.py`。历史大 CAD 和重复比较目录已从发布快照清理，当前交付使用普通 Git，不依赖 GitHub LFS。
 
-相邻七帧的 47 个折边观测已复核。单独旋转第 7、9 号镜像叶片使跟踪均值从 4.51 px 降至 4.23 px，静态图 05 的既有喷口最大误差升至屏宽的 11.02%。下一轮需确定静态图 05 的哪个角点换到了相邻叶片边界，再决定调整部位。[逐点结果](../cad/drone-concept/comparison/v407-tracked-folds/measurement.json)
+相邻七帧的 47 个折边观测已复核。单独旋转第 7、9 号镜像叶片使跟踪均值从 4.51 px 降至 4.23 px，静态图 05 的既有喷口最大误差升至屏宽的 11.02%。静态图 05 的 (139, 543) 在 v407 中距第 6 号边轨的可见轮廓 7.81 px。转动后该窄缝被遮挡，最近的家族轮廓移到第 6 号叶片本体，距离增至 23.77 px。[同尺度近景](../cad/drone-concept/comparison/v407-tracked-folds/still05-detail.png)[逐点结果](../cad/drone-concept/comparison/v407-tracked-folds/measurement.json)
