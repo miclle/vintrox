@@ -829,3 +829,7 @@ v154 通过正式保存读回和交付校验。独立读回确认 43 件变更�
 在 v407 原始 FCStd 和绑定网格上运行 `tools/experiment_drone_petal_axial.py`，使用 `--construction tip-splice --factor 1.25 --station 116 --leaf-indices 5 6 10 11`。该站位超过四根脊条的末端。保存读回核对了 20 件变更形体、13 件支撑几何及 76 项接合。全组固定相机比较得到视频 86.19203%、静态 82.65712%、拼图 90.04712%，均低于正式版。第 60 帧喷口最大采样偏差由 8.42% 降到 6.18%，静态图 05 从 5.73% 升至 7.47%。保留 v407。下一轮需用两个方向共同约束端缘的角点和宽度。[同尺度对照](../cad/drone-concept/comparison/v407-paired-petal-tips/comparison.png) · [参数、逐图评分和采样位置](../cad/drone-concept/comparison/v407-paired-petal-tips/screening.json)
 
 对第 5 号叶片再核对两个方向。视频点 (291, 648) 和静态点 (205, 582) 所对应的最近 CAD 边界在三维空间相距 0.79 mm；参考图上的两点是否属于同一角点仍待核对。在 Z=116 mm 后对第 5、11 号镜像叶片施加每 17 mm 径向外移 4 mm、轴向因子 1.03 的试作，第 60 帧最大偏差降到 7.64%，静态图 05 为 5.73%。两个叶片本体均出现曲面上的边线无效错误，三组整机 IoU 均低于 v407。该方向仅用于诊断。[射线位置、几何错误与轮廓结果](../cad/drone-concept/comparison/v407-paired-petal-tips/radial-screening.json)
+
+## v407 右翼轮廓跨视角试作
+
+用第 180、210 帧已有标注约束翼板轮廓。将参考点对 CAD 可见边的法向偏差按投影屏宽归一化，用相邻站位的平滑约束拟合 24 个局部 Y 偏移，单站相对 v407 最大位移 3 mm。用正式版的翼板重建脚本、安装姿态、以下站位文件及 `--scale 1` 重建五件形体。高级检查与九组接合复测通过。第 180 帧最大采样偏差由 5.29% 降到 4.50%，第 210 帧由 7.65% 降到 5.68%。这两个方位均参与拟合。视频、静态及拼图平均 IoU 分别为 86.09353%、82.62602%、89.97402%。本轮保留为局部研究，正式模型仍用 v407。[站位输入](../cad/drone-concept/comparison/v407-wing-station-study/stations.json) · [可见边界](../cad/drone-concept/comparison/v407-wing-station-study/visible-wing-edges.png) · [测量](../cad/drone-concept/comparison/v407-wing-station-study/measurement.json)

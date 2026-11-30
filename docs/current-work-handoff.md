@@ -8,4 +8,6 @@
 
 十个视频方位共发现 407,204 个 CAD 多出的像素，其中 229,305 个落在参考掩膜的封闭暗区。其余区域按首个可见 CAD 零件归类，喷口叶片本体占 27,986 个像素、前罩内衬 12,032 个、下喷口肋 11,814 个。前罩内衬在第 0、240 帧最突出，需核对内衬与黑色背景的边界。[逐方位归因](../cad/drone-concept/comparison/v407-wing-leading-edge/boundary-regions.json)
 
+重建脚本与输入已在当前交付包恢复。右翼两方位试作将第 180、210 帧的偏差分别降到 4.50%、5.68%，整圈 IoU 下降。下一轮需用其余方位核对翼根与翼尖，定位拟合样本以外的退步。[右翼测量](../cad/drone-concept/comparison/v407-wing-station-study/measurement.json)
+
 正式检查命令为 `python3 tools/verify_drone_current_delivery.py`。历史大 CAD 和重复比较目录已从发布快照清理，当前交付使用普通 Git，不依赖 GitHub LFS。
