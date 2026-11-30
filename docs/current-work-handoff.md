@@ -10,4 +10,6 @@
 
 重建脚本与输入已在当前交付包恢复。右翼两方位试作将第 180、210 帧的偏差分别降到 4.50%、5.68%，整圈 IoU 下降。下一轮需用其余方位核对翼根与翼尖，定位拟合样本以外的退步。[右翼测量](../cad/drone-concept/comparison/v407-wing-station-study/measurement.json)
 
+翼根与叶片 −3° 的组合使视频均值升至 86.22335%，第 60 帧和静态图 05 的喷口局部偏差却增至 9.26% 和 8.85%。该组合留作比较，下一轮以相邻视频帧中可见折边的轨迹复核叶片对应关系。[组合测量](../cad/drone-concept/comparison/v407-wing-station-study/combined-measurement.json)
+
 正式检查命令为 `python3 tools/verify_drone_current_delivery.py`。历史大 CAD 和重复比较目录已从发布快照清理，当前交付使用普通 Git，不依赖 GitHub LFS。

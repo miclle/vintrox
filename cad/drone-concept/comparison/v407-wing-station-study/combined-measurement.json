@@ -1,0 +1,748 @@
+{
+  "candidate_fcstd_sha256": "254a70dfe2d4edfea6d269fc6cf81e881101f67ca0762d88f7d1c6c130de6ed1",
+  "v407_fcstd_sha256": "7c7e4339687f2e4498e73befe9845c6ee4a0e23a293654511b8945bbcad27066",
+  "wing_root_stations": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "petal_rotation_deg": -3,
+  "geometry_issues": {},
+  "petal_parts": 108,
+  "mean_silhouette_iou": {
+    "video": 0.8622335017425312,
+    "stills": 0.8269640373280971,
+    "sheet": 0.9007335583601531
+  },
+  "wing_max_percent": {
+    "video-07": 7.651601204544392,
+    "video-06": 4.500887784277356
+  },
+  "petal_samples": [
+    {
+      "view": "video-04",
+      "baseline_percent": 2.8606254694210245,
+      "candidate_percent": 3.138276707621606
+    },
+    {
+      "view": "video-02",
+      "baseline_percent": 8.420614933135221,
+      "candidate_percent": 9.258422613858642
+    },
+    {
+      "view": "video-06",
+      "baseline_percent": 5.014763275190068,
+      "candidate_percent": 5.820630834584232
+    },
+    {
+      "view": "video-03",
+      "baseline_percent": 5.365193206163973,
+      "candidate_percent": 5.655410206113165
+    },
+    {
+      "view": "video-05",
+      "baseline_percent": 4.664321546099689,
+      "candidate_percent": 4.353366776359709
+    },
+    {
+      "view": "still-04",
+      "baseline_percent": 4.276345515598363,
+      "candidate_percent": 4.898600213501187
+    },
+    {
+      "view": "still-05",
+      "baseline_percent": 5.732625617992912,
+      "candidate_percent": 8.854301312015226
+    }
+  ],
+  "reference_frame60_patch": {
+    "center": [
+      291,
+      648
+    ],
+    "radius_px": 2,
+    "max_channel_8bit": 1,
+    "frame_sha256": "465dccf34ad81f07df9a1e4f0d48fbe1b55ec606a538f01dcf4da7f21c31004b"
+  },
+  "petal_contacts": [
+    {
+      "parts": [
+        "NozzlePetal0",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        6.554716587303418,
+        1.6547390472964223
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal0",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        149.01806622088029,
+        152.65407952839513
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal0",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.6508453542011898,
+        0.9043951862081266
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal0",
+        "NozzlePetal1"
+      ],
+      "gap_mm": [
+        0.8680022563089613,
+        0.7804833357067107
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal1",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        4.07483445608599,
+        0.36350870525737045
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal1",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        28.246399196754922,
+        24.230766425451208
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal1",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.8064151778201761,
+        1.0861872676791784
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal1",
+        "NozzlePetal2"
+      ],
+      "gap_mm": [
+        0.3082861922733709,
+        0.06963608007261274
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal2",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        2.5418144046204403,
+        0.154694026377014
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal2",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        8.881784197001252e-16,
+        0.0
+      ],
+      "overlap_mm3": [
+        55.34916840850522,
+        48.48814819336202
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal2",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.8967980404447938,
+        1.1594837666782725
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal2",
+        "NozzlePetal3"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        38.46059480258855,
+        39.0852717573012
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal3",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        4.074847064369785,
+        0.4367465201008834
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal3",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        27.60659523472463,
+        24.159835608957987
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal3",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.8064151778201138,
+        1.0716976140826662
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal3",
+        "NozzlePetal4"
+      ],
+      "gap_mm": [
+        0.40244742645536374,
+        0.16037244338988907
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal4",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        6.55472626368209,
+        1.4544895218388758
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal4",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        149.03570046021272,
+        151.77947816449517
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal4",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.6508453542007059,
+        0.926350072959955
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal4",
+        "NozzlePetal5"
+      ],
+      "gap_mm": [
+        0.9163402831334528,
+        0.8101733297740997
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal5",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        10.416798423682708,
+        4.194093728144837
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal5",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        35.57434155441159,
+        35.373252797115676
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal5",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.4769318734370594,
+        0.7132574868744813
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal5",
+        "NozzlePetal6"
+      ],
+      "gap_mm": [
+        2.555690870069795,
+        2.4234293232063866
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal6",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        14.590750922502737,
+        7.814318334592416
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal6",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        1.4136362581954784,
+        1.5288102882939234
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal6",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.3303967287075555,
+        0.5248039632257516
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal6",
+        "NozzlePetal7"
+      ],
+      "gap_mm": [
+        1.037624209148321,
+        0.9761056394918888
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal7",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        14.934433491162194,
+        8.602796899180008
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal7",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        1.9404726896420181,
+        2.1275962205586763
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal7",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.2729842078755476,
+        0.4591156485379756
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal7",
+        "NozzlePetal8"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        2.7830846046137854,
+        15.950171605417802
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal8",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        15.143830182773504,
+        8.657604454745883
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal8",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        3.6790045362918784,
+        3.908422740800281
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal8",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.2937162976137149,
+        0.48550787480943963
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal8",
+        "NozzlePetal9"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        86.88782457119616,
+        95.34362183017151
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal9",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        14.934431024884226,
+        8.594504332495426
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal9",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        1.9404726896418756,
+        2.127968956284615
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal9",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.27298420787549693,
+        0.4594909409812923
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal9",
+        "NozzlePetal10"
+      ],
+      "gap_mm": [
+        0.7047691074500164,
+        0.1843304964013445
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal10",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        14.590752215424995,
+        7.9183069212583685
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal10",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        1.4136358492369223,
+        1.5300052733121148
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal10",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.33039672871116704,
+        0.5187198077663138
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal10",
+        "NozzlePetal11"
+      ],
+      "gap_mm": [
+        1.0603912895342915,
+        0.9447966338827184
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal11",
+        "BassNozzleMouthRing"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        10.416798766482257,
+        4.560736938332762
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal11",
+        "BassNozzleShell"
+      ],
+      "gap_mm": [
+        0.0,
+        0.0
+      ],
+      "overlap_mm3": [
+        35.57433842511063,
+        35.003631161743606
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal11",
+        "BassNozzleRolledLip"
+      ],
+      "gap_mm": [
+        0.47693187343731375,
+        0.686291678670782
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "parts": [
+        "NozzlePetal11",
+        "NozzlePetal0"
+      ],
+      "gap_mm": [
+        2.5467798200182887,
+        2.4111793667820427
+      ],
+      "overlap_mm3": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
