@@ -6,4 +6,6 @@
 
 第 60 帧定位到第 5、6 号叶片端缘。将两片及其镜像对的末段沿轴向延长后，该帧最大误差降至 6.18%，静态图 05 的误差升至 7.47%。第 5 号叶片两视角的对应 CAD 边界相距 0.79 mm。径向外移试作在第 5、11 号本体出现曲面错误，仍需复核参考角点对应关系与端缘宽度。[逐图结果](../cad/drone-concept/comparison/v407-paired-petal-tips/screening.json)
 
+十个视频方位共发现 407,204 个 CAD 多出的像素，其中 229,305 个落在参考掩膜的封闭暗区。其余区域按首个可见 CAD 零件归类，喷口叶片本体占 27,986 个像素、前罩内衬 12,032 个、下喷口肋 11,814 个。前罩内衬在第 0、240 帧最突出，需核对内衬与黑色背景的边界。[逐方位归因](../cad/drone-concept/comparison/v407-wing-leading-edge/boundary-regions.json)
+
 正式检查命令为 `python3 tools/verify_drone_current_delivery.py`。历史大 CAD 和重复比较目录已从发布快照清理，当前交付使用普通 Git，不依赖 GitHub LFS。
