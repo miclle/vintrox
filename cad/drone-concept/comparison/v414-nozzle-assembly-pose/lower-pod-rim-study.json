@@ -1,0 +1,661 @@
+{
+  "baseline_fcstd_sha256": "c21203e6d8384cb4e2b30adef37fddcb6c835e202cd60601ed2352c02b67a6a0",
+  "candidate_fcstd_sha256": "33f3efeb1a397352a16e53bd840cf16d15f207c0d5de1d07826703a0a7238d9b",
+  "datums": {
+    "-1": {
+      "center": [
+        -109.21342513574706,
+        64.63613931428954,
+        33.1866312049919
+      ],
+      "axis": [
+        -0.7084161684854675,
+        -0.15711995966409126,
+        -0.6880841885289358
+      ],
+      "major": 27.50000000000001,
+      "minor": 0.8000000000000004,
+      "pivot": [
+        -83.71044307027022,
+        70.29245786219683,
+        57.95766199203359
+      ]
+    },
+    "1": {
+      "center": [
+        109.21342513574706,
+        64.63613931428954,
+        33.1866312049919
+      ],
+      "axis": [
+        0.7084161684854675,
+        -0.15711995966409126,
+        -0.6880841885289358
+      ],
+      "major": 27.50000000000001,
+      "minor": 0.8000000000000004,
+      "pivot": [
+        83.71044307027022,
+        70.29245786219683,
+        57.95766199203359
+      ]
+    }
+  },
+  "observations": "../v407-lower-pod-rim/joint-projection.json",
+  "fit": {
+    "offset_and_rotation_and_radius": [
+      4.284164755577898,
+      -5.619927249973126,
+      1.2889739581891066,
+      4.600893112777742,
+      3.1602724916519915,
+      4.095608169102635,
+      -4.069081347126731
+    ],
+    "views": [
+      {
+        "view": "video-00",
+        "side": -1,
+        "points": 6,
+        "baseline_rms": 9.089860706650096,
+        "fitted_rms": 4.849297372197728,
+        "excluded_view_rms": 7.444414082616995
+      },
+      {
+        "view": "video-02",
+        "side": -1,
+        "points": 6,
+        "baseline_rms": 10.726847825250342,
+        "fitted_rms": 4.125893483426089,
+        "excluded_view_rms": 4.680299181300833
+      },
+      {
+        "view": "video-06",
+        "side": 1,
+        "points": 6,
+        "baseline_rms": 12.083420642201213,
+        "fitted_rms": 5.75526608817171,
+        "excluded_view_rms": 6.639261739889258
+      },
+      {
+        "view": "video-08",
+        "side": 1,
+        "points": 5,
+        "baseline_rms": 11.63118175141495,
+        "fitted_rms": 5.442350477308415,
+        "excluded_view_rms": 6.515123898877613
+      },
+      {
+        "view": "video-01",
+        "side": -1,
+        "points": 11,
+        "baseline_rms": 12.492226979352012,
+        "fitted_rms": 2.3866438655030477,
+        "excluded_view_rms": 2.638473847134751
+      },
+      {
+        "view": "video-07",
+        "side": 1,
+        "points": 10,
+        "baseline_rms": 13.138633541756919,
+        "fitted_rms": 3.0296076372446996,
+        "excluded_view_rms": 3.3376454937425453
+      },
+      {
+        "view": "still-01",
+        "side": -1,
+        "points": 9,
+        "baseline_rms": 7.329894893684209,
+        "fitted_rms": 7.072729370810716,
+        "excluded_view_rms": 9.237005548991252
+      },
+      {
+        "view": "still-02",
+        "side": -1,
+        "points": 9,
+        "baseline_rms": 14.524375928545014,
+        "fitted_rms": 2.5488058049917197,
+        "excluded_view_rms": 2.874631183312355
+      },
+      {
+        "view": "still-03",
+        "side": 1,
+        "points": 9,
+        "baseline_rms": 8.747524720468261,
+        "fitted_rms": 6.944945279279122,
+        "excluded_view_rms": 11.993897440311786
+      },
+      {
+        "view": "still-04",
+        "side": 1,
+        "points": 8,
+        "baseline_rms": 9.724556273677022,
+        "fitted_rms": 6.002463137720661,
+        "excluded_view_rms": 10.143536538712059
+      },
+      {
+        "view": "still-05",
+        "side": -1,
+        "points": 10,
+        "baseline_rms": 9.900192211010022,
+        "fitted_rms": 11.09156072748158,
+        "excluded_view_rms": 14.360305612145954
+      }
+    ]
+  },
+  "parameter_order": [
+    "right translation X/Y/Z mm",
+    "right rotation vector X/Y/Z degrees",
+    "change in rim major radius mm"
+  ],
+  "first_trial_gaps": [
+    {
+      "side": -1,
+      "mount_gap_before": 0.0,
+      "mount_gap_after": 0.0,
+      "part_gaps": [
+        [
+          "LowerPodClamp_1",
+          0.0
+        ],
+        [
+          "LowerPodRim_1",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_0",
+          0.1466028500973198
+        ],
+        [
+          "LowerPodRib_1_1",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_2",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_3",
+          1.4210854715202004e-14
+        ],
+        [
+          "LowerPodRib_1_4",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_5",
+          1.5888218580782548e-14
+        ],
+        [
+          "LowerPodRib_1_6",
+          0.17479948046378177
+        ],
+        [
+          "LowerPodRib_1_7",
+          0.46297477558005157
+        ],
+        [
+          "LowerPodRib_1_8",
+          0.7749860923339129
+        ],
+        [
+          "LowerPodRib_1_9",
+          1.0623255777294354
+        ],
+        [
+          "LowerPodRib_1_10",
+          1.2846058502096496
+        ],
+        [
+          "LowerPodRib_1_11",
+          1.4166844318420013
+        ],
+        [
+          "LowerPodRib_1_12",
+          1.4070513014735015
+        ],
+        [
+          "LowerPodRib_1_13",
+          1.2839916380848133
+        ],
+        [
+          "LowerPodRib_1_14",
+          1.1013574059332645
+        ],
+        [
+          "LowerPodRib_1_15",
+          0.8779239007937873
+        ],
+        [
+          "LowerPodRib_1_16",
+          0.631363317154599
+        ],
+        [
+          "LowerPodRib_1_17",
+          0.38016131570016704
+        ]
+      ]
+    },
+    {
+      "side": 1,
+      "mount_gap_before": 0.0,
+      "mount_gap_after": 0.0,
+      "part_gaps": [
+        [
+          "LowerPodClamp_001",
+          1.4210854715202004e-14
+        ],
+        [
+          "LowerPodRim_001",
+          1.4210854715202004e-14
+        ],
+        [
+          "LowerPodRib_1_001",
+          0.7749860704153442
+        ],
+        [
+          "LowerPodRib_1_002",
+          0.46297479895804555
+        ],
+        [
+          "LowerPodRib_1_003",
+          0.17479947479161223
+        ],
+        [
+          "LowerPodRib_1_004",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_005",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_006",
+          1.4210854715202004e-14
+        ],
+        [
+          "LowerPodRib_1_007",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_008",
+          1.4210854715202004e-14
+        ],
+        [
+          "LowerPodRib_1_009",
+          0.14660287102818875
+        ],
+        [
+          "LowerPodRib_1_010",
+          0.38016132227582244
+        ],
+        [
+          "LowerPodRib_1_011",
+          0.6313633198594809
+        ],
+        [
+          "LowerPodRib_1_012",
+          0.8779238845744469
+        ],
+        [
+          "LowerPodRib_1_013",
+          1.1013574132005532
+        ],
+        [
+          "LowerPodRib_1_014",
+          1.2839916362097978
+        ],
+        [
+          "LowerPodRib_1_015",
+          1.4070513026926088
+        ],
+        [
+          "LowerPodRib_1_016",
+          1.4166844498445539
+        ],
+        [
+          "LowerPodRib_1_017",
+          1.2846058456471496
+        ],
+        [
+          "LowerPodRib_1_018",
+          1.0623255711382922
+        ]
+      ]
+    }
+  ],
+  "mounted_trial_gaps": [
+    {
+      "side": -1,
+      "mount_gap_before": 0.0,
+      "mount_gap_after": 0.0,
+      "part_gaps": [
+        [
+          "LowerPodClamp_1",
+          0.0
+        ],
+        [
+          "LowerPodRim_1",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_0",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_1",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_2",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_3",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_4",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_5",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_6",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_7",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_8",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_9",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_10",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_11",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_12",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_13",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_14",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_15",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_16",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_17",
+          0.0
+        ]
+      ]
+    },
+    {
+      "side": 1,
+      "mount_gap_before": 0.0,
+      "mount_gap_after": 0.0,
+      "part_gaps": [
+        [
+          "LowerPodClamp_001",
+          1.4210854715202004e-14
+        ],
+        [
+          "LowerPodRim_001",
+          1.4210854715202004e-14
+        ],
+        [
+          "LowerPodRib_1_001",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_002",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_003",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_004",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_005",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_006",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_007",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_008",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_009",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_010",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_011",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_012",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_013",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_014",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_015",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_016",
+          7.105427357601002e-15
+        ],
+        [
+          "LowerPodRib_1_017",
+          0.0
+        ],
+        [
+          "LowerPodRib_1_018",
+          7.105427357601002e-15
+        ]
+      ]
+    }
+  ],
+  "groups": {
+    "video": {
+      "baseline": 0.8626140801525322,
+      "candidate": 0.8617988211319018,
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "views": [
+        {
+          "view": "video-00",
+          "baseline": 0.8792816223420126,
+          "candidate": 0.8798388984921018
+        },
+        {
+          "view": "video-01",
+          "baseline": 0.8662459323538113,
+          "candidate": 0.8641624039117708
+        },
+        {
+          "view": "video-02",
+          "baseline": 0.8507643192907877,
+          "candidate": 0.8490581859142962
+        },
+        {
+          "view": "video-03",
+          "baseline": 0.8382869327116448,
+          "candidate": 0.8386681112314915
+        },
+        {
+          "view": "video-04",
+          "baseline": 0.8383009596675791,
+          "candidate": 0.8379356665938763
+        },
+        {
+          "view": "video-05",
+          "baseline": 0.8214557558819854,
+          "candidate": 0.8206210833987285
+        },
+        {
+          "view": "video-06",
+          "baseline": 0.842659661221645,
+          "candidate": 0.8410769065630173
+        },
+        {
+          "view": "video-07",
+          "baseline": 0.895799024462641,
+          "candidate": 0.8944680680817988
+        },
+        {
+          "view": "video-08",
+          "baseline": 0.9014590452041169,
+          "candidate": 0.9003932997201769
+        },
+        {
+          "view": "video-09",
+          "baseline": 0.8918875483890977,
+          "candidate": 0.89176558741176
+        }
+      ]
+    },
+    "stills": {
+      "baseline": 0.8272416856090757,
+      "candidate": 0.8271878796949339,
+      "camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb",
+      "views": [
+        {
+          "view": "still-01",
+          "baseline": 0.8664437877249233,
+          "candidate": 0.8673396362306083
+        },
+        {
+          "view": "still-02",
+          "baseline": 0.8785754092199225,
+          "candidate": 0.878008185597936
+        },
+        {
+          "view": "still-03",
+          "baseline": 0.8471802736524728,
+          "candidate": 0.8453519200860098
+        },
+        {
+          "view": "still-04",
+          "baseline": 0.7922592611537495,
+          "candidate": 0.7939464104074094
+        },
+        {
+          "view": "still-05",
+          "baseline": 0.7807734537025741,
+          "candidate": 0.7810815764552885
+        },
+        {
+          "view": "still-06",
+          "baseline": 0.7472526461325402,
+          "candidate": 0.746849504494123
+        },
+        {
+          "view": "still-closeup",
+          "baseline": 0.8782069676773474,
+          "candidate": 0.8777379245931624
+        }
+      ]
+    },
+    "sheet": {
+      "baseline": 0.9016787426399805,
+      "candidate": 0.9006777710707459,
+      "camera_sha256": "fcaae951889ac59207fc04bbae5443623c50557ac082654668189a279f8c57cf",
+      "views": [
+        {
+          "view": "sheet-01",
+          "baseline": 0.9152313579018949,
+          "candidate": 0.9148304438456454
+        },
+        {
+          "view": "sheet-02",
+          "baseline": 0.8948355367904612,
+          "candidate": 0.8927711412247982
+        },
+        {
+          "view": "sheet-03",
+          "baseline": 0.902226577385813,
+          "candidate": 0.9006668700693022
+        },
+        {
+          "view": "sheet-04",
+          "baseline": 0.8855468605125543,
+          "candidate": 0.8864112448405369
+        },
+        {
+          "view": "sheet-05",
+          "baseline": 0.879991132349681,
+          "candidate": 0.8798262607815797
+        },
+        {
+          "view": "sheet-06",
+          "baseline": 0.878897577514081,
+          "candidate": 0.8760723039215687
+        },
+        {
+          "view": "sheet-07",
+          "baseline": 0.9036527010417537,
+          "candidate": 0.9004417910447762
+        },
+        {
+          "view": "sheet-08",
+          "baseline": 0.9342196677824797,
+          "candidate": 0.9332939725247499
+        },
+        {
+          "view": "sheet-09",
+          "baseline": 0.9165973066991058,
+          "candidate": 0.9160500154830167
+        },
+        {
+          "view": "sheet-10",
+          "baseline": 0.9055887084219812,
+          "candidate": 0.9064136669714856
+        }
+      ]
+    }
+  }
+}
