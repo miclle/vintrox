@@ -1,8 +1,8 @@
 # Drone 外形评审草模
 
-当前外观评审模型为 **v410**。它以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，保留四根新增支柱、单侧外挂筒、屏幕侧控件和格栅，并修订了右翼安装角和喷口安装高度。模型、固定相机、透明叠加和轮廓差异证据见 [v410 正式比较包](../cad/drone-concept/comparison/v410-wing-and-nozzle/README.md)。
+当前外观评审模型为 **v411**。它以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，保留四根新增支柱、单侧外挂筒、屏幕侧控件和格栅，并调整了喷口叶片并重建三处叶根接合面。模型、固定相机、透明叠加和轮廓差异证据见 [v411 正式比较包](../cad/drone-concept/comparison/v411-nozzle-leaf-roots/README.md)。
 
-视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 **86.23077%**、**82.67023%** 和 **90.07519%**。主要部件投影偏差 5% 与视频整圈 90% 目标仍未达成。17 组部件采样中有 15 组达标。
+视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 **86.20072%**、**82.64520%** 和 **90.06087%**。既有 17 组部件采样全部在投影屏宽的 5% 以内，视频整圈 IoU 距 90% 还差 3.80 个百分点。
 
 ## 当前交付
 
@@ -24,4 +24,4 @@ v408 喷口试作对 12 组叶片分别施加镜像约束的铰链转角，检�
 
 以 v409 为基线，右翼绕安装座中心旋转后，第 180、210 帧的最大偏差分别为 4.26%、4.49%。增加 1051 个外缘对应点后，这两处偏差相同，视频十方位平均 IoU 从双视角试作的 86.18539% 提高到 86.25483%，仍低于 v409 的 86.28611%。另用 53 个喷口采样点筛查 159 个刚性姿态，零位复现了原有逐点距离。[右翼近景](../cad/drone-concept/comparison/v409-wing-and-nozzle-study/wing-frame-210.png) · [安装角及测量](../cad/drone-concept/comparison/v409-wing-and-nozzle-study/mount-study.json) · [喷口姿态筛查](../cad/drone-concept/comparison/v409-wing-and-nozzle-study/nozzle-pose-screening.json)
 
-第 60 帧参考像点 (291, 648) 的 RGB 为 (1, 0, 0)，距按既定阈值提取的参考外边界 9.22 px，接近该视角 5% 屏宽的 8.91 px。静态图 05 的 (199, 648) 距参考外边界 1.41 px，距可见 CAD 叶片边界 14.14 px。两点仍计入正式评分。近景首行为视频、次行为静态图，从左至右为参考、同尺度 CAD 和带标记的参考；青圈为原采样点，橙圈为最近的可见 CAD 叶片边缘。[两视角近景](../cad/drone-concept/comparison/v410-petal-reference/fold-comparison.jpg) · [逐点像素与距离](../cad/drone-concept/comparison/v410-petal-reference/reference-pixels.json)
+v410 的第 60 帧参考像点 (291, 648) 的 RGB 为 (1, 0, 0)，距按既定阈值提取的参考外边界 9.22 px，接近该视角 5% 屏宽的 8.91 px。静态图 05 的 (199, 648) 距参考外边界 1.41 px，距可见 CAD 叶片边界 14.14 px。两点仍计入正式评分。近景首行为视频、次行为静态图，从左至右为参考、同尺度 CAD 和带标记的参考；青圈为原采样点，橙圈为最近的可见 CAD 叶片边缘。[两视角近景](../cad/drone-concept/comparison/v410-petal-reference/fold-comparison.jpg) · [逐点像素与距离](../cad/drone-concept/comparison/v410-petal-reference/reference-pixels.json)

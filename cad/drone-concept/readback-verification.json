@@ -129,12 +129,12 @@
     {
       "name": "UnderbodyLoop0",
       "end_centre_mm": [
-        -44.500000005293955,
-        72.79999999995225,
+        -44.50000000529396,
+        72.79999999995223,
         57.00000000021898
       ],
       "probe_radius_mm": 12,
-      "body_overlap_mm3": 16.790756740978857
+      "body_overlap_mm3": 16.790756740978743
     },
     {
       "name": "UnderbodyLoop0",
@@ -149,12 +149,12 @@
     {
       "name": "UnderbodyLoop1",
       "end_centre_mm": [
-        44.49999999470599,
-        72.80000000004775,
+        44.49999999470597,
+        72.80000000004776,
         56.99999999978102
       ],
       "probe_radius_mm": 12,
-      "body_overlap_mm3": 16.790776858960005
+      "body_overlap_mm3": 16.790776858959727
     },
     {
       "name": "UnderbodyLoop1",
@@ -186,12 +186,12 @@
       "petal": 0,
       "detail_gaps_mm": [
         0.0,
-        3.552713678800501e-15,
-        7.105427357601002e-15,
+        0.0,
+        0.0,
         0.0,
         0.0
       ],
-      "root_roll_overlap_mm3": 6.5547165873038935
+      "root_roll_overlap_mm3": 6.554716594078637
     },
     {
       "petal": 1,
@@ -199,10 +199,10 @@
         0.0,
         0.0,
         0.0,
-        0.0,
+        1.464821375527116e-14,
         0.0
       ],
-      "root_roll_overlap_mm3": 13.89142664229523
+      "root_roll_overlap_mm3": 14.46776913016073
     },
     {
       "petal": 2,
@@ -222,9 +222,9 @@
         0.0,
         0.0,
         0.0,
-        3.552713678800501e-15
+        1.5888218580782548e-14
       ],
-      "root_roll_overlap_mm3": 13.479539245174928
+      "root_roll_overlap_mm3": 14.043249946189533
     },
     {
       "petal": 4,
@@ -235,7 +235,7 @@
         0.0,
         0.0
       ],
-      "root_roll_overlap_mm3": 6.554726263681942
+      "root_roll_overlap_mm3": 6.554726262854648
     },
     {
       "petal": 5,
@@ -246,10 +246,54 @@
         0.0,
         0.0
       ],
-      "root_roll_overlap_mm3": 22.22613681145055
+      "root_roll_overlap_mm3": 53.96877898862524
     },
     {
       "petal": 6,
+      "detail_gaps_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_roll_overlap_mm3": 8.662816350932559
+    },
+    {
+      "petal": 7,
+      "detail_gaps_mm": [
+        0.0,
+        0.0,
+        0.0,
+        1.4210854715202004e-14,
+        0.0
+      ],
+      "root_roll_overlap_mm3": 21.815200863328915
+    },
+    {
+      "petal": 8,
+      "detail_gaps_mm": [
+        0.0,
+        8.881784197001252e-16,
+        1.7763568394002505e-15,
+        0.0,
+        0.0
+      ],
+      "root_roll_overlap_mm3": 15.14383015471027
+    },
+    {
+      "petal": 9,
+      "detail_gaps_mm": [
+        0.0,
+        1.7763568394002505e-15,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_roll_overlap_mm3": 21.81519818173723
+    },
+    {
+      "petal": 10,
       "detail_gaps_mm": [
         0.0,
         3.552713678800501e-15,
@@ -257,62 +301,18 @@
         0.0,
         0.0
       ],
-      "root_roll_overlap_mm3": 14.590750827693746
-    },
-    {
-      "petal": 7,
-      "detail_gaps_mm": [
-        1.7763568394002505e-15,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 14.934433491237735
-    },
-    {
-      "petal": 8,
-      "detail_gaps_mm": [
-        0.0,
-        8.881784197001252e-16,
-        8.881784197001252e-16,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 15.143830183019192
-    },
-    {
-      "petal": 9,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        1.7763568394002505e-15,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 14.934431025064109
-    },
-    {
-      "petal": 10,
-      "detail_gaps_mm": [
-        0.0,
-        1.4210854715202004e-14,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 14.590752215326038
+      "root_roll_overlap_mm3": 8.662810101050416
     },
     {
       "petal": 11,
       "detail_gaps_mm": [
         0.0,
+        7.105427357601002e-15,
         0.0,
         0.0,
-        0.0,
-        0.0
+        7.105427357601002e-15
       ],
-      "root_roll_overlap_mm3": 21.26021323380377
+      "root_roll_overlap_mm3": 54.72752490998526
     }
   ],
   "handle_connections": {
@@ -352,7 +352,7 @@
       "mark_paint_gap_mm": 0.0
     },
     "Right": {
-      "paint_raised_overlap_mm3": 8001.486344541277,
+      "paint_raised_overlap_mm3": 8001.486344541271,
       "raised_blade_gap_mm": 0.0,
       "fold_blade_overlap_mm3": 2360.4318651906374,
       "inner_blade_gap_mm": 0.0,
@@ -538,7 +538,7 @@
       ]
     }
   },
-  "step_relative_volume_error": 6.770634517032192e-07,
+  "step_relative_volume_error": 6.769925219084016e-07,
   "step_volume_basis": "sum of individually integrated solid volumes",
   "step_bbox_max_delta_mm": 5.8903992794512305e-12,
   "bbox_mm": [
@@ -546,6 +546,6 @@
     378.9074930138823,
     496.3425161547856
   ],
-  "fcstd_sha256": "a1affdfbb794f37e8b52847ab5cb9971990045d50a4b347370ddbc10f76d061e",
-  "step_sha256": "da7ada1831db5cefa4cf8607ef63127be0ca30f5ea8c8fe6661d083dc0e47701"
+  "fcstd_sha256": "a2c93f2d76e6445045b1299fe2b75482c20b5b6d94a1a1cee29baaef7ec8de4d",
+  "step_sha256": "4db0c1154dd29f9f523eb74286aa2e2aa8ba6b6f64df8bced2d40146dd0b9bbb"
 }
