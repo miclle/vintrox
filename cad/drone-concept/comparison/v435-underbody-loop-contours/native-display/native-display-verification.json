@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v435",
+      "model": "/private/tmp/vintrox-loop-lower.mnuDWP/candidate.FCStd",
+      "fcstd_sha256": "2da0c7485cccbc7064c8da939daa8df1718959dd08257462f3759433b3382752",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "2da0c7485cccbc7064c8da939daa8df1718959dd08257462f3759433b3382752",
+      "palette_contract_sha256": "3406356429140d0b8d13141c4bc02bff172a8644f372ff07550755117165bbb6",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v435-isometric.png",
+          "sha256": "b1765f5849fa6bcdf8a01bab1561a484bfe8fd70cc84c806b660ca9a7455856d"
+        },
+        {
+          "view": "front",
+          "path": "v435-front.png",
+          "sha256": "f4a236c611da9a5c8db966b031b1925760c885304b6168cfc318314ee18d14d7"
+        },
+        {
+          "view": "rear",
+          "path": "v435-rear.png",
+          "sha256": "0d9f77ad31e1b4fa14f7bda175efa558299f69075d79a73a80efb55b04932db7"
+        },
+        {
+          "view": "right",
+          "path": "v435-right.png",
+          "sha256": "bbe6fcb84a126a09abadb89e81d0efd10e3b6f924ff4eedaf8529b2c9cebfe1e"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
