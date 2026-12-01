@@ -204,6 +204,29 @@ def verify(root: Path) -> dict:
                 f'Inconsistent {group} IoU')
         scores[group] = {'views': len(names), 'mean_silhouette_iou': mean}
 
+    loop_report = read(package / 'visible-loop-edges.json')
+    loop_outliers = read(package / 'loop-outlier-rays.json')
+    require(loop_outliers['fcstd_sha256'] == model_hash,
+            'Loop ray attribution differs from the current FCStd')
+    require(loop_outliers['camera_config_sha256'] == digest(package / 'video-comparison/cameras.json'),
+            'Loop ray attribution differs from the fixed video cameras')
+    require(loop_outliers['fit_sha256'] == digest(package / 'path-fit.json'),
+            'Loop ray attribution differs from the saved loop fit')
+    require(len(loop_outliers['records']) == sum(
+        1
+        for view in loop_report['views']
+        for measurement in view['measurements']
+        if measurement['model'] == 'candidate'
+        for error in measurement['distance_px']
+        if error > 0.05 * view['projected_screen_horizontal_span_px']),
+            'Loop ray attribution record count differs from the saved outliers')
+    orbit_report = read(package / 'orbit-mask-check.json')
+    require(orbit_report['camera_sha256'] == digest(package / 'video-comparison/cameras.json')
+            and orbit_report['video_sha256'] == source_video_hash
+            and orbit_report['frame_stride'] == 5
+            and len(orbit_report['records']) == len(loop_outliers['records']),
+            'Loop orbit check differs from the saved cameras, video, or outliers')
+
     return {
         'passed': not errors, 'errors': errors, 'revision': geometry['revision'],
         'fcstd_sha256': model_hash, 'step_sha256': step_hash,

@@ -55,4 +55,14 @@ jq -e -s '
 "$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/trace_drone_loop_outliers.py -- \
   --candidate "$pkg" --work-dir "$work"
 cmp "$pkg/loop-outlier-rays.json" "$work/loop-outlier-rays.json"
+
+使用与比较脚本相同的 Blender Python 环境运行相邻轨道检查，确认超差点在每 5 帧采样的整圈中是否持续落在参考掩膜外。
+
+```sh
+PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" \
+  "$bl/Resources/5.1/python/bin/python3.13" tools/check_drone_loop_orbit_masks.py \
+  --package "$pkg" --output "$work/orbit-mask-check.json"
+```
+
+`loop-outlier-rays.json` 的 10 个超差采样中，只有 1 个射线确实穿过目标回环并被主壳遮挡。其余采样首个命中属于支柱座、主壳或下部喷口，或没有 CAD 命中，不能直接用来拉伸回环。`orbit-mask-check.json` 保存了相同固定相机、参考视频哈希、深度范围和每 5 帧的轨道复核结果。
 ```
