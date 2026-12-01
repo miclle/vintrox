@@ -1,16 +1,16 @@
 # Drone 参考逐图评审
 
-当前评审入口为 v411。模型以参考目录中的六张编号图片、补充近景、十视角接触表和 `video-cam.mp4` 进行固定相机比较。此前取消的外挂筒、屏幕侧控件和格栅已按最新要求保留，四根支柱继续保留。
+当前评审入口为 v412。模型以参考目录中的六张编号图片、补充近景、十视角接触表和 `video-cam.mp4` 进行固定相机比较。此前取消的外挂筒、屏幕侧控件和格栅已按最新要求保留，四根支柱继续保留。
 
 ## 当前证据
 
-- [v411 正式比较包](../cad/drone-concept/comparison/v411-nozzle-leaf-roots/README.md)
-- [视频十方位报告](../cad/drone-concept/comparison/v411-nozzle-leaf-roots/video-comparison/comparison-report.json)
-- [静态七图报告](../cad/drone-concept/comparison/v411-nozzle-leaf-roots/stills-comparison/comparison-report.json)
-- [接触表十格报告](../cad/drone-concept/comparison/v411-nozzle-leaf-roots/sheet-comparison/comparison-report.json)
+- [v412 正式比较包](../cad/drone-concept/comparison/v412-underbody-loop-path/README.md)
+- [视频十方位报告](../cad/drone-concept/comparison/v412-underbody-loop-path/video-comparison/comparison-report.json)
+- [静态七图报告](../cad/drone-concept/comparison/v412-underbody-loop-path/stills-comparison/comparison-report.json)
+- [接触表十格报告](../cad/drone-concept/comparison/v412-underbody-loop-path/sheet-comparison/comparison-report.json)
 - [参考输入索引](../cad/drone-concept/comparison/review-index.json)
 - [复现方法](drone-overlay-comparison.md)
 
-当前平均 IoU 为视频 86.20072%、静态图 82.64520%、接触表 90.06087%。这些数值用于外观轮廓迭代，不代表完全一致、可打印、可装配或实物验收。既有 17 组部件采样全部在投影屏宽的 5% 以内，视频整圈 IoU 距 90% 还差 3.80 个百分点。
+当前平均 IoU 为视频 86.23660%、静态图 82.70168%、接触表 90.14928%。这些数值用于外观轮廓迭代，不代表完全一致、可打印、可装配或实物验收。原有 17 组部件采样均在投影屏宽的 5% 以内。加上六组回环观测，共 18/23 组达标，视频整圈 IoU 距 90% 还差 3.76 个百分点。
 
 参考曲面屏由实测平面屏替代，平面尺寸为 `210 × 160 × 2 mm`。原作内部和遮挡细节无法从参考资料确认，继续按外观假设记录，不把不可观察内容写成已验证结构。
