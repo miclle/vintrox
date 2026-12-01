@@ -13,3 +13,7 @@
 第 60 帧左回环与第 180 帧右回环的最大偏差分别为投影屏宽的 9.59% 和 6.92%。其余 21 组采样在 5% 以内。实测屏幕使用 210 × 160 × 2 mm 平面屏，保留 200 × 150 mm 可视区、四支柱、单侧外挂筒、屏幕侧控件和格栅。参考曲面屏、暗部与遮挡细节仍限制外观复原。[部件采样](visible-components.json) · [回环采样](visible-loop-edges.json) · [视频叠加](video-comparison/comparison-board.png) · [静态图](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png)
 
 保存模型与 STEP 独立读回得到 872 个闭合实体。FreeCAD 原生四视图验证 697 个可见对象、72 种颜色。四根支柱及其支座参与读回检查。[FCStd](candidate.FCStd) · [STEP](candidate.step) · [读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json) · [复现方法](../../../../docs/drone-overlay-comparison.md)
+
+## 第 180 帧右回环试作
+
+沿原图 22 条竖线测量右回环的可见下缘。保持 Z = 57 mm 平面上的点固定，对下方几何施加横向剪切，拟合用的下缘平均偏差从 3.59 降至 2.53 px。保存后右回环仍与腹板连接。按原有内外缘标注独立复测，第 180 帧最大偏差从投影屏宽的 6.92% 升至 9.00%，视频十方位平均 IoU 降至 86.67900%。因此正式版保留 v433 的回环。[扫描线、变换、接合与三组复测](right-loop-shear.json)
