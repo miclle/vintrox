@@ -1,0 +1,228 @@
+{
+  "revision": "v411-cheek-screen",
+  "baseline_fcstd_sha256": "a2c93f2d76e6445045b1299fe2b75482c20b5b6d94a1a1cee29baaef7ec8de4d",
+  "fcstd_sha256": "95d47125dc91b0e3a8bbcfd8858da2abc149c782d6437ecdcc8b0c035106070f",
+  "source_script_sha256": "1a1fd3777e4c6bfeac0349954e2e5bd520c14bb5cfb0c8dc3d49c3781054a780",
+  "changed_objects": [
+    "FrontCheekLeft",
+    "FrontCheekRight",
+    "FrontCheekBridgeLeft",
+    "FrontCheekBridgeRight"
+  ],
+  "x_scale_about_model_center": 0.985,
+  "preserved_shape_count": 695,
+  "screen_geometry_preserved": true,
+  "protected_supports": [
+    {
+      "name": "CentralSupportSeat",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportShaftFrontLeft",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportSocketFrontLeft",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportFootFrontLeft",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportShaftRearLeft",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportSocketRearLeft",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportFootRearLeft",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportShaftFrontRight",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportSocketFrontRight",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportFootFrontRight",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportShaftRearRight",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportSocketRearRight",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "name": "SupportFootRearRight",
+      "symmetric_difference_mm3": 0.0
+    }
+  ],
+  "decision": "Keep v411. Frame 150 was unchanged and the video mean decreased.",
+  "groups": {
+    "video": {
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "baseline_mean": 0.8620072147974847,
+      "candidate_mean": 0.8619705435908621,
+      "views": [
+        {
+          "view": "video-00",
+          "baseline": 0.8789217940273653,
+          "candidate": 0.8789217940273653
+        },
+        {
+          "view": "video-01",
+          "baseline": 0.8651060593256148,
+          "candidate": 0.8651060593256148
+        },
+        {
+          "view": "video-02",
+          "baseline": 0.8503667782178992,
+          "candidate": 0.8503667782178992
+        },
+        {
+          "view": "video-03",
+          "baseline": 0.8363948176223898,
+          "candidate": 0.8363948176223898
+        },
+        {
+          "view": "video-04",
+          "baseline": 0.8393823948869639,
+          "candidate": 0.8393823948869639
+        },
+        {
+          "view": "video-05",
+          "baseline": 0.8190727702859866,
+          "candidate": 0.8190727702859866
+        },
+        {
+          "view": "video-06",
+          "baseline": 0.8411322999878751,
+          "candidate": 0.8411322999878751
+        },
+        {
+          "view": "video-07",
+          "baseline": 0.8963509028487864,
+          "candidate": 0.8963509028487864
+        },
+        {
+          "view": "video-08",
+          "baseline": 0.9015014287665197,
+          "candidate": 0.9015014287665197
+        },
+        {
+          "view": "video-09",
+          "baseline": 0.8918429020054464,
+          "candidate": 0.8914761899392204
+        }
+      ]
+    },
+    "stills": {
+      "camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb",
+      "baseline_mean": 0.8264519566659311,
+      "candidate_mean": 0.8264519566659311,
+      "views": [
+        {
+          "view": "still-01",
+          "baseline": 0.8660247680702211,
+          "candidate": 0.8660247680702211
+        },
+        {
+          "view": "still-02",
+          "baseline": 0.8775416365343724,
+          "candidate": 0.8775416365343724
+        },
+        {
+          "view": "still-03",
+          "baseline": 0.8471439896524388,
+          "candidate": 0.8471439896524388
+        },
+        {
+          "view": "still-04",
+          "baseline": 0.7910318744222428,
+          "candidate": 0.7910318744222428
+        },
+        {
+          "view": "still-05",
+          "baseline": 0.7806651583118632,
+          "candidate": 0.7806651583118632
+        },
+        {
+          "view": "still-06",
+          "baseline": 0.7456888331299818,
+          "candidate": 0.7456888331299818
+        },
+        {
+          "view": "still-closeup",
+          "baseline": 0.8770674365403979,
+          "candidate": 0.8770674365403979
+        }
+      ]
+    },
+    "sheet": {
+      "camera_sha256": "fcaae951889ac59207fc04bbae5443623c50557ac082654668189a279f8c57cf",
+      "baseline_mean": 0.9006087233885133,
+      "candidate_mean": 0.900624371678737,
+      "views": [
+        {
+          "view": "sheet-01",
+          "baseline": 0.9152506242767525,
+          "candidate": 0.9152506242767525
+        },
+        {
+          "view": "sheet-02",
+          "baseline": 0.8918766054721561,
+          "candidate": 0.8918766054721561
+        },
+        {
+          "view": "sheet-03",
+          "baseline": 0.9006278768621392,
+          "candidate": 0.9006278768621392
+        },
+        {
+          "view": "sheet-04",
+          "baseline": 0.8838143005386174,
+          "candidate": 0.8837249524374274
+        },
+        {
+          "view": "sheet-05",
+          "baseline": 0.8786065977351059,
+          "candidate": 0.8788524287385335
+        },
+        {
+          "view": "sheet-06",
+          "baseline": 0.8761098673073773,
+          "candidate": 0.8761098673073773
+        },
+        {
+          "view": "sheet-07",
+          "baseline": 0.9031326106680674,
+          "candidate": 0.9031326106680674
+        },
+        {
+          "view": "sheet-08",
+          "baseline": 0.9343504538084108,
+          "candidate": 0.9343504538084108
+        },
+        {
+          "view": "sheet-09",
+          "baseline": 0.9166737803576764,
+          "candidate": 0.9166737803576764
+        },
+        {
+          "view": "sheet-10",
+          "baseline": 0.90564451685883,
+          "candidate": 0.90564451685883
+        }
+      ]
+    }
+  }
+}
