@@ -1,5 +1,5 @@
 {
-  "revision": "v419-antenna-profile",
+  "revision": "v420-wing-spine",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v419 appearance model with reshaped antenna",
+  "status": "v420 appearance model with adjusted right wing spine",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "c88c9677fc99b1b57fe28cf88f5d39b7f8e24670aec3eed2705b2010bafb94b6",
+  "fcstd_sha256": "3c6b78a29ec29bd37549d799cbc8c98c9b3fdc329cb52c158006344ca59a0c9c",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "fa84a6f74c13b65ebe07e4f9faf82c89969f516f5686b07d514b573644585490",
+  "step_sha256": "b5896e830c1a0ba713bda11fa1d1452deb1851d663ed04e58e6cbfb947bc78af",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4600,9 +4600,9 @@
     ]
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "2f8c8c7117d5b8e4dcbf5856d5dd917d03cb84943e61595f7325b8789ad87fc2",
+    "baseline_fcstd_sha256": "c88c9677fc99b1b57fe28cf88f5d39b7f8e24670aec3eed2705b2010bafb94b6",
     "changed_objects": [
-      "Antenna"
+      "WingSpineRight"
     ]
   },
   "rear_belly_relief": {
@@ -4854,5 +4854,23 @@
         "VisibleWireRight230": 0.0
       }
     ]
-  }
+  },
+  "wing_spine_v420": [
+    1.0,
+    0.0,
+    0.008294523721855575,
+    -2.762024254981154,
+    0.0,
+    1.0,
+    0.0008358069918552682,
+    -1.866062366278006,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ]
 }
