@@ -851,3 +851,5 @@ v154 通过正式保存读回和交付校验。独立读回确认 43 件变更�
 | 仅第 7、9 号镜像叶片 −3° | 4.23 px |
 
 第 7、9 号候选共旋转 18 件真实形体，视频、静态和拼图 IoU 分别为 86.22007%、82.67798%、90.07189%。静态图 05 的喷口最大轮廓偏差由投影屏宽的 5.73% 升到 11.02%，正式版继续采用 v407。[相邻帧参考近景](../cad/drone-concept/comparison/v407-tracked-folds/reference-folds.png) · [源轨迹](../cad/drone-concept/comparison/v407-tracked-folds/tracks.json) · [测量脚本](../cad/drone-concept/comparison/v407-tracked-folds/measure.py) · [五组逐点结果](../cad/drone-concept/comparison/v407-tracked-folds/measurement.json)
+
+将第 7、9 号端部折边分别绕自身的体积加权中心沿切向收窄 12%，保留叶片本体、内衬和边轨。两个折边均通过有效性与闭合检查，依旧与本体接触。从保存的 FCStd 重新导出 697 件可见对象后，七帧的 47 个折边距离逐点等于 v407，均值 4.51 px。静态图 05 的 (139, 543) 仍距第 6 号边轨 7.81 px。此调整保住了窄缝，也未改善视频折边，故结束该试作。此前在局部轴向 123 mm 处拼接第 7、9 号叶片末端的方案，在第 7 号本体的有效性与闭合联合检查中失败。[参数与复测结果](../cad/drone-concept/comparison/v407-tracked-folds/hem-width.json)

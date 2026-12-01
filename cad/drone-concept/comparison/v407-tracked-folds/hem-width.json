@@ -1,0 +1,68 @@
+{
+  "baseline_fcstd_sha256": "7c7e4339687f2e4498e73befe9845c6ee4a0e23a293654511b8945bbcad27066",
+  "candidate_fcstd_sha256": "4d8d96076285eee9999de15526133aad91ab6e742a2b49853d129ba4b0083006",
+  "construction": {
+    "parts": [
+      "NozzlePetalEndHem7",
+      "NozzlePetalEndHem9"
+    ],
+    "width_factor": 0.88,
+    "axis": "world tangent from saved leaf Placement.Rotation and local (-sin(theta),cos(theta),0), theta=(30+30*index) degrees",
+    "origin": "volume-weighted center of each saved hem",
+    "other_parts": "v407"
+  },
+  "geometry": {
+    "NozzlePetalEndHem7": {
+      "baseline_gap_mm": 8.881784197001252e-16,
+      "gap_mm": 1.7763568394002505e-15,
+      "valid": true,
+      "closed": true,
+      "original_solids": 1,
+      "solids": 1,
+      "baseline_errors": [],
+      "errors": []
+    },
+    "NozzlePetalEndHem9": {
+      "baseline_gap_mm": 1.7763568394002505e-15,
+      "gap_mm": 0.0,
+      "valid": true,
+      "closed": true,
+      "original_solids": 1,
+      "solids": 1,
+      "baseline_errors": [],
+      "errors": []
+    }
+  },
+  "visible_mesh_objects": 697,
+  "frames": [
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72
+  ],
+  "track_distance_count": 47,
+  "unchanged_track_distances": 47,
+  "mean_distance_px": 4.508488808133431,
+  "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "still05": {
+    "reference": [
+      139,
+      543
+    ],
+    "baseline_edge": [
+      145,
+      538
+    ],
+    "candidate_edge": [
+      145,
+      538
+    ],
+    "part": "NozzlePetalEdgeRail6_155",
+    "distance_px": 7.810249675906654,
+    "id_image_sha256": "248d41f0a79a834adb6b7cfe6456d50e91faa7de4d36981dfffc29fb3b23e04f"
+  },
+  "decision": "Local measurements unchanged. Candidate retired before whole-model scoring."
+}
