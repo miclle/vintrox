@@ -1,5 +1,5 @@
 {
-  "revision": "v425-wing-inner-panel",
+  "revision": "v426-wing-spine",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v425 appearance model with tapered gold wing inner panel",
+  "status": "v426 appearance model with root-anchored gold wing spine",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "9ca24446e060c75bffdf12ea18e513495dd6a12efb3f26c6e312f67b5804aaf7",
+  "fcstd_sha256": "d704f8aa952e7a27d94a091f6ff2e265b64a64f18c313aca0d935750dcbc3878",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "1cc62dd3f7484352bc8fd44649bc07fc737924c72021381cf96280417b258672",
+  "step_sha256": "71b21b6fadadc6f8228ac87481945206af26c4e2fdd1ca797b2d6e28bce81ade",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4600,9 +4600,9 @@
     ]
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "77472848a9ccbcb026de5db7986f98ce9760baba50f3117db40de10209b973cc",
+    "baseline_fcstd_sha256": "9ca24446e060c75bffdf12ea18e513495dd6a12efb3f26c6e312f67b5804aaf7",
     "changed_objects": [
-      "WingInnerPaintRight"
+      "WingSpineRight"
     ]
   },
   "rear_belly_relief": {
@@ -4878,5 +4878,19 @@
     1.104101719200525,
     0.7047953691412562,
     11.986038541069716
-  ]
+  ],
+  "wing_spine_v426": {
+    "z_range_mm": [
+      170.97376562099768,
+      344.71124179201865
+    ],
+    "offset_xy_at_tip_mm": [
+      -1.0352218112524914,
+      -1.361402010500864
+    ],
+    "offset_xy_at_root_mm": [
+      0,
+      0
+    ]
+  }
 }
