@@ -34,26 +34,36 @@ def boundary(folder, frame, side):
 
 def main():
     parser = argparse.ArgumentParser()
-    for name in ['candidate', 'baseline-ids']:
-        parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--candidate', type=Path, required=True)
+    parser.add_argument('--work-dir', type=Path,
+                        help='Directory containing rebuilt meshes.json and video-ids, also used for output')
+    parser.add_argument('--baseline-ids', type=Path, help='Include baseline ID renders in the comparison')
     parser.add_argument('--baseline', type=Path, help='Baseline FCStd; defaults to v69')
     parser.add_argument('--previous-ids', type=Path, help='Include the previous v81 ID renders')
     args = parser.parse_args()
+    if args.baseline and not args.baseline_ids:
+        parser.error('--baseline requires --baseline-ids')
     candidate = args.candidate
+    work_dir = args.work_dir or candidate
     root = Path(__file__).resolve().parents[1]
     baseline = args.baseline or root/'cad/drone-concept/comparison/v69-underbody-loop-radius2p2/candidate.FCStd'
     fit = json.loads((candidate/'path-fit.json').read_text())
     camera_path = candidate/'video-comparison/cameras.json'
     cameras = json.loads(camera_path.read_text())
     assert digest(camera_path) == fit['camera_config_sha256']
-    mesh = json.loads((candidate/'meshes.json').read_text())
+    model_hash = digest(candidate/'candidate.FCStd')
+    mesh = json.loads((work_dir/'meshes.json').read_text())
+    if mesh['fcstd_sha256'] != model_hash:
+        raise ValueError('Mesh does not match candidate FCStd')
     screen = np.asarray(next(o['vertices'] for o in mesh['objects'] if o['name'] == 'ScreenPanel210x160x2'))
-    sources = [('baseline' if args.baseline else 'v69', args.baseline_ids, digest(baseline))]
+    sources = []
+    if args.baseline_ids:
+        sources.append(('baseline' if args.baseline else 'v69', args.baseline_ids, digest(baseline)))
     if args.previous_ids:
         sources.append(('v81', args.previous_ids,
                         digest(root/'cad/drone-concept/comparison/v81-smooth-loop-radius5/candidate.FCStd')))
-    sources.append(('candidate' if args.baseline else 'v82',
-                    candidate/'video-ids', digest(candidate/'candidate.FCStd')))
+    label = 'v82' if args.baseline_ids and not args.baseline else 'candidate'
+    sources.append((label, work_dir/'video-ids', model_hash))
     records, rows = [], []
     for obs in fit['fitted']:
         frame, side = obs['source_frame'], obs['side']
@@ -102,8 +112,8 @@ def main():
     board = Image.new('RGB', (480*len(sources), len(rows)*360))
     for i, row in enumerate(rows):
         board.paste(row, (0, i*360))
-    board.save(candidate/'visible-loop-edges.png')
-    report = {'fcstd_sha256': digest(candidate/'candidate.FCStd'),
+    board.save(work_dir/'visible-loop-edges.png')
+    report = {'fcstd_sha256': model_hash,
               'fit_sha256': digest(candidate/'path-fit.json'), 'camera_config_sha256': digest(camera_path),
               'script_sha256': digest(Path(__file__)), 'views': records,
               'method': 'nearest observed pixels to per-loop opaque visible mask boundary; fixed cameras',
@@ -112,7 +122,7 @@ def main():
                              'observation-to-CAD distances only; no complete contour or held-out acceptance',
                              'mask attribution is approximate at antialiasing and transparency',
                              'original whole-model IoU and segmentation remain unchanged']}
-    (candidate/'visible-loop-edges.json').write_text(json.dumps(report, indent=2)+'\n')
+    (work_dir/'visible-loop-edges.json').write_text(json.dumps(report, indent=2)+'\n')
     print([(r['source_frame'], r['side'], [(m['model'], m['rms_px'], m['max_fraction_projected_screen_width']) for m in r['measurements']]) for r in records])
 
 

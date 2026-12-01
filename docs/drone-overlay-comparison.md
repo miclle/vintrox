@@ -20,3 +20,31 @@
 4. 用 `python3 tools/verify_drone_current_delivery.py` 校验 FCStd、STEP、颜色、可见性、参考输入哈希、媒体、相机和比较报告的一致性。
 
 完整证据位于 [v423 正式比较包](../cad/drone-concept/comparison/v423-utility-barrel/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
+
+### 从 v423 模型复测底部回环
+
+在仓库根目录运行以下命令。示例使用 macOS 上 FreeCAD 1.1.4 的 Python、Blender 5.1，以及安装了 NumPy、SciPy、Pillow 的 Python 3.13。中间网格、十张对象 ID 图和六组测量输出均写入新建的临时目录。
+
+```sh
+pkg=cad/drone-concept/comparison/v423-utility-barrel
+work=$(mktemp -d)
+fc=/Applications/FreeCAD.app/Contents/Resources
+bl=/Applications/Blender.app/Contents
+PYTHONPATH="$fc/lib" "$fc/bin/python" tools/export_saved_drone_meshes.py \
+  --model "$pkg/candidate.FCStd" --manifest "$pkg/concept-manifest.json" --output "$work/meshes.json"
+"$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/render_drone_object_ids.py -- \
+  --model "$pkg/candidate.FCStd" --meshes "$work/meshes.json" \
+  --cameras "$pkg/video-comparison/cameras.json" --output "$work/video-ids"
+PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" "$bl/Resources/5.1/python/bin/python3.13" \
+  tools/compare_drone_visible_loop_edges.py --candidate "$pkg" --work-dir "$work"
+```
+
+用 `jq` 对照正式报告，核对每帧的参考标注、投影屏宽、最近可见边界坐标、遮挡对象和逐点偏差。以下命令在两个文件的测量值一致时返回成功。
+
+```sh
+jq -e -s '
+  def candidate_views: [.views[] | .measurements |=
+    [ .[] | select(.model == "candidate") | del(.id_manifest_sha256) ]];
+  (.[0] | candidate_views) == (.[1] | candidate_views)
+' "$pkg/visible-loop-edges.json" "$work/visible-loop-edges.json"
+```
