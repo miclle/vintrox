@@ -1,5 +1,5 @@
 {
-  "revision": "v422-roof-ribs",
+  "revision": "v423-utility-barrel",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v422 appearance model with reprofiled roof ribs",
+  "status": "v423 appearance model with adjusted utility barrel pose",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -154,12 +154,12 @@
   },
   "visible_features": 697,
   "bbox_mm": [
-    296.86446229643764,
+    298.0551999273958,
     380.2360275881396,
     497.1118046708023
   ],
   "bbox_min_mm": [
-    -154.49739481687752,
+    -155.6881324478357,
     -62.68552454842416,
     -100.0
   ],
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "a6fa722c2d03522f3a15cc68d4808ced18e62304c579bdf34c77ec8c6f0054bd",
+  "fcstd_sha256": "a79e2cb8c4b15edd5eabd893f4053fecff27c54fa436fac4664c831a8183cc97",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "a3a93b95256b87156c029d974569d4c3745c745363bd0220cf0fa75c1e206153",
+  "step_sha256": "c6932e459a8d3600858b44517f720314f871d02314ae4dd7c61a0ef69e95fde4",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4600,10 +4600,30 @@
     ]
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "b0e3a6ba3921682a752cc313482f4900a106a29b6d90a3a2f7613eb3e75eb0c6",
+    "baseline_fcstd_sha256": "a6fa722c2d03522f3a15cc68d4808ced18e62304c579bdf34c77ec8c6f0054bd",
     "changed_objects": [
-      "RoofRaisedRib0",
-      "RoofRaisedRib1"
+      "UtilityMountLeft",
+      "UtilityLinerLeft",
+      "UtilityBarrelLeft",
+      "UtilityCollarLeft0",
+      "UtilityCollarLeft1",
+      "UtilityCollarLeft2",
+      "UtilityCollarLeft3",
+      "UtilityCapLeft",
+      "UtilityCapRibLeft0",
+      "UtilityCapRibLeft1",
+      "UtilityCapRibLeft2",
+      "UtilityCapRibLeft3",
+      "UtilityIndicatorLeft",
+      "UtilityFrontLensLeft",
+      "UtilityControlLeft",
+      "UtilityControlInsetLeft",
+      "UtilitySwitchLeft",
+      "UtilitySwitchRedLeft",
+      "UtilityLEDLeft0",
+      "UtilityLEDLeft1",
+      "UtilityLEDLeft2",
+      "UtilityCableBootLeft"
     ]
   },
   "rear_belly_relief": {
