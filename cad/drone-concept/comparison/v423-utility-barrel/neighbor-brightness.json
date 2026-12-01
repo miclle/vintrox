@@ -1,0 +1,479 @@
+{
+  "model_sha256": "a79e2cb8c4b15edd5eabd893f4053fecff27c54fa436fac4664c831a8183cc97",
+  "video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
+  "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "sample_grid": {
+    "stride_px": 5,
+    "x_remainder": 2,
+    "y_remainder": 2
+  },
+  "sampling": {
+    "center_foreground": "official reference mask",
+    "far_exterior_min_distance_px": 5,
+    "neighbors_frames": [
+      -4,
+      -2,
+      2,
+      4
+    ],
+    "frame_wrap": 300,
+    "orbit_degrees_per_frame": -1.2,
+    "visibility_tolerance_mm": 1,
+    "brightness": "median of per-pixel maximum RGB channel over 3 x 3 patch exceeds 24",
+    "both_sides": "one or more visible brighter frames before and after"
+  },
+  "views": [
+    {
+      "frame": 0,
+      "interior_pixels": 16434,
+      "exterior_gt5px": 6001,
+      "groups": {
+        "enclosed": {
+          "samples": 651,
+          "visible_both_sides": 626,
+          "brighter_on_both_sides": 18,
+          "eligible_on_grid": 651,
+          "leading_objects": [
+            [
+              "VisibleWireLeft230",
+              4
+            ],
+            [
+              "SpeakerOuterLipLeft",
+              2
+            ],
+            [
+              "CheekPerforatedPanelLeft",
+              2
+            ],
+            [
+              "CheekUtilityLabelLeft",
+              2
+            ],
+            [
+              "Antenna",
+              1
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 234,
+          "visible_both_sides": 228,
+          "brighter_on_both_sides": 0,
+          "eligible_on_grid": 236,
+          "leading_objects": []
+        }
+      }
+    },
+    {
+      "frame": 30,
+      "interior_pixels": 24542,
+      "exterior_gt5px": 4217,
+      "groups": {
+        "enclosed": {
+          "samples": 951,
+          "visible_both_sides": 915,
+          "brighter_on_both_sides": 29,
+          "eligible_on_grid": 951,
+          "leading_objects": [
+            [
+              "VentBackingLeft",
+              5
+            ],
+            [
+              "GripBand6",
+              3
+            ],
+            [
+              "GripBand5",
+              3
+            ],
+            [
+              "GripBand7",
+              2
+            ],
+            [
+              "PerforatedSpeakerFlangeLeft",
+              2
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 170,
+          "visible_both_sides": 124,
+          "brighter_on_both_sides": 5,
+          "eligible_on_grid": 170,
+          "leading_objects": [
+            [
+              "HoodEdge",
+              4
+            ],
+            [
+              "HandleArmLeft",
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "interior_pixels": 29999,
+      "exterior_gt5px": 2386,
+      "groups": {
+        "enclosed": {
+          "samples": 1196,
+          "visible_both_sides": 1140,
+          "brighter_on_both_sides": 17,
+          "eligible_on_grid": 1196,
+          "leading_objects": [
+            [
+              "VentBackingLeft",
+              4
+            ],
+            [
+              "SpeakerOuterLipLeft",
+              3
+            ],
+            [
+              "RearBeaconBand_1_1",
+              1
+            ],
+            [
+              "SideStatusMarkLeft0",
+              1
+            ],
+            [
+              "SideStatusPlateLeft",
+              1
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 96,
+          "visible_both_sides": 92,
+          "brighter_on_both_sides": 1,
+          "eligible_on_grid": 96,
+          "leading_objects": [
+            [
+              "WingEdgeLeft",
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "interior_pixels": 30119,
+      "exterior_gt5px": 4031,
+      "groups": {
+        "enclosed": {
+          "samples": 1214,
+          "visible_both_sides": 1129,
+          "brighter_on_both_sides": 21,
+          "eligible_on_grid": 1214,
+          "leading_objects": [
+            [
+              "SideCableLeft",
+              3
+            ],
+            [
+              "WingPaintLeft",
+              3
+            ],
+            [
+              "FrontCheekLeft",
+              3
+            ],
+            [
+              "PerforatedSpeakerFlangeLeft",
+              2
+            ],
+            [
+              "NozzlePetal3",
+              2
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 165,
+          "visible_both_sides": 153,
+          "brighter_on_both_sides": 0,
+          "eligible_on_grid": 167,
+          "leading_objects": []
+        }
+      }
+    },
+    {
+      "frame": 120,
+      "interior_pixels": 14594,
+      "exterior_gt5px": 7280,
+      "groups": {
+        "enclosed": {
+          "samples": 591,
+          "visible_both_sides": 541,
+          "brighter_on_both_sides": 20,
+          "eligible_on_grid": 592,
+          "leading_objects": [
+            [
+              "RearArmourCheekLeft",
+              6
+            ],
+            [
+              "RearArmourCheekRight",
+              5
+            ],
+            [
+              "SideGuardLeft",
+              2
+            ],
+            [
+              "UtilityCollarLeft3",
+              2
+            ],
+            [
+              "NozzlePetal4",
+              2
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 289,
+          "visible_both_sides": 249,
+          "brighter_on_both_sides": 0,
+          "eligible_on_grid": 289,
+          "leading_objects": []
+        }
+      }
+    },
+    {
+      "frame": 150,
+      "interior_pixels": 29739,
+      "exterior_gt5px": 4977,
+      "groups": {
+        "enclosed": {
+          "samples": 1184,
+          "visible_both_sides": 1141,
+          "brighter_on_both_sides": 13,
+          "eligible_on_grid": 1184,
+          "leading_objects": [
+            [
+              "UnderbodyHarness2",
+              2
+            ],
+            [
+              "UnderbodyHarness1",
+              2
+            ],
+            [
+              "Antenna",
+              1
+            ],
+            [
+              "HandleArmLeft",
+              1
+            ],
+            [
+              "VisibleWireRight230",
+              1
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 202,
+          "visible_both_sides": 194,
+          "brighter_on_both_sides": 2,
+          "eligible_on_grid": 204,
+          "leading_objects": [
+            [
+              "VisibleWireRight218",
+              1
+            ],
+            [
+              "VisibleWireRight105",
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "frame": 180,
+      "interior_pixels": 29687,
+      "exterior_gt5px": 5903,
+      "groups": {
+        "enclosed": {
+          "samples": 1189,
+          "visible_both_sides": 1146,
+          "brighter_on_both_sides": 25,
+          "eligible_on_grid": 1189,
+          "leading_objects": [
+            [
+              "VentBackingRight",
+              10
+            ],
+            [
+              "BottomChassis",
+              4
+            ],
+            [
+              "SpeakerOuterLipRight",
+              3
+            ],
+            [
+              "HoodShoulderSlotLinerRight",
+              2
+            ],
+            [
+              "SideStatusPlateRight",
+              2
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 239,
+          "visible_both_sides": 227,
+          "brighter_on_both_sides": 0,
+          "eligible_on_grid": 239,
+          "leading_objects": []
+        }
+      }
+    },
+    {
+      "frame": 210,
+      "interior_pixels": 16267,
+      "exterior_gt5px": 4732,
+      "groups": {
+        "enclosed": {
+          "samples": 652,
+          "visible_both_sides": 636,
+          "brighter_on_both_sides": 20,
+          "eligible_on_grid": 652,
+          "leading_objects": [
+            [
+              "VentBackingRight",
+              4
+            ],
+            [
+              "SpeakerOuterLipRight",
+              3
+            ],
+            [
+              "PerforatedSpeakerFlangeRight",
+              2
+            ],
+            [
+              "VisibleWireRight105",
+              2
+            ],
+            [
+              "BottomChassis",
+              2
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 189,
+          "visible_both_sides": 150,
+          "brighter_on_both_sides": 3,
+          "eligible_on_grid": 191,
+          "leading_objects": [
+            [
+              "HoodEdge",
+              2
+            ],
+            [
+              "ProjectingBrow",
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "frame": 240,
+      "interior_pixels": 16454,
+      "exterior_gt5px": 4618,
+      "groups": {
+        "enclosed": {
+          "samples": 662,
+          "visible_both_sides": 643,
+          "brighter_on_both_sides": 10,
+          "eligible_on_grid": 662,
+          "leading_objects": [
+            [
+              "CheekUtilityLabelRight",
+              4
+            ],
+            [
+              "HoodShoulderCrownRight",
+              2
+            ],
+            [
+              "VentBackingRight",
+              2
+            ],
+            [
+              "CyanSideTubeRight",
+              1
+            ],
+            [
+              "SpeakerVisualConeRight",
+              1
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 183,
+          "visible_both_sides": 178,
+          "brighter_on_both_sides": 0,
+          "eligible_on_grid": 183,
+          "leading_objects": []
+        }
+      }
+    },
+    {
+      "frame": 270,
+      "interior_pixels": 22156,
+      "exterior_gt5px": 1679,
+      "groups": {
+        "enclosed": {
+          "samples": 808,
+          "visible_both_sides": 780,
+          "brighter_on_both_sides": 10,
+          "eligible_on_grid": 808,
+          "leading_objects": [
+            [
+              "InstrumentRim",
+              5
+            ],
+            [
+              "ProjectingBrow",
+              2
+            ],
+            [
+              "HandleArmRight",
+              1
+            ],
+            [
+              "UtilityCapLeft",
+              1
+            ],
+            [
+              "BezelLip",
+              1
+            ]
+          ]
+        },
+        "exterior": {
+          "samples": 60,
+          "visible_both_sides": 33,
+          "brighter_on_both_sides": 0,
+          "eligible_on_grid": 60,
+          "leading_objects": []
+        }
+      }
+    }
+  ]
+}
