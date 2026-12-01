@@ -861,3 +861,5 @@ v154 通过正式保存读回和交付校验。独立读回确认 43 件变更�
 独立导出的全部 697 件可见形体参与对照，按既定规则排除四支柱。第 30、210 帧的参考像点未参与拟合，这两个方向的可见口环边缘均方根距离分别从 11.42、12.10 px 降至 1.62、1.92 px。四个拟合方向的可见边也都改善。视频、静态和拼图的整机平均 IoU 分别为 86.22213%、82.66836%、90.07429%。静态图 01、05 可见部分壳口越过参考接缝，正式版继续使用 v407。后续可用视频和静态图共同约束轴向位置、主半径及倾角。[视频壳口叠加](../cad/drone-concept/comparison/v407-lower-pod-rim/video-rims.png) · [静态壳口叠加](../cad/drone-concept/comparison/v407-lower-pod-rim/still-rims.jpg) · [参数、可见边与逐图评分](../cad/drone-concept/comparison/v407-lower-pod-rim/measurement.json)
 
 从 v407 再次运行[重建脚本](../cad/drone-concept/comparison/v407-lower-pod-rim/rebuild.py)，重开后与受测候选比较，699 个 BRep 成员和 GUI 描述逐字节相同。
+
+在五张彩色静态原图上补标壳口接缝后，采用四个视频方位和四张静态图等权拟合，预留第 30、210 帧及静态图 03 复核。固定小喷口轴线时，联合拟合得到轴向 40.89 mm、主半径 25.95 mm。两帧视频到投影圆中心线的均方根距离为 3.3、3.6 px，静态图 03 却从 v407 的 8.7 px 升至 10.4 px，参与拟合的静态图 05 也从 9.9 px 升至 11.9 px。这组测量尚未引入实体遮挡；仅调整这两个参数仍无法兼顾上述方位。[原图采样与投影距离](../cad/drone-concept/comparison/v407-lower-pod-rim/joint-projection.json)
