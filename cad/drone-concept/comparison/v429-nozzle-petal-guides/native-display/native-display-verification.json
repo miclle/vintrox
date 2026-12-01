@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v429",
+      "model": "/private/tmp/vintrox-v428-orbit-error.JTK4fSgS/combined/candidate.FCStd",
+      "fcstd_sha256": "a1d6c49ed78df246f2cf6a63bbf5e459d1659f8568851d98e9d47435cced2e88",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "a1d6c49ed78df246f2cf6a63bbf5e459d1659f8568851d98e9d47435cced2e88",
+      "palette_contract_sha256": "ad5f60a1e23754bd265b09687083546612e826e181b36596bede3aaab1bf92e1",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v429-isometric.png",
+          "sha256": "c1daaecca2ea181d44e050af99a3a63b5dd5da6ba4f6eb599964fc24d67ae563"
+        },
+        {
+          "view": "front",
+          "path": "v429-front.png",
+          "sha256": "4dee444d6917c81b0fbeac2be4de9b0e32fbccc4a23e7be27d5e40d1d36c88c1"
+        },
+        {
+          "view": "rear",
+          "path": "v429-rear.png",
+          "sha256": "c6be650051a727d41e661781a9a3ca7ebda84911771cb298338563a31a25da5d"
+        },
+        {
+          "view": "right",
+          "path": "v429-right.png",
+          "sha256": "38bb68d9670660016108027b5f8623593c8cd6fce0074e6062245956d199006e"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
