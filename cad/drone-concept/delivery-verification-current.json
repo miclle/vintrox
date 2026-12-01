@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "errors": [],
+  "revision": "v432-lower-pod-pose",
+  "fcstd_sha256": "816d7c5e9b3fdad54ce72e7e75aac35b21424625da8096afebdc0421bf512c5e",
+  "step_sha256": "157b9b04254504f45c9352c0c7e00237f83c20065706ac825ad0ebf249711219",
+  "visible_features": 697,
+  "step_solids": 872,
+  "screen_panel_mm": [
+    210.0,
+    160.0,
+    2.0
+  ],
+  "active_area_mm": [
+    200,
+    150
+  ],
+  "support_shafts": 4,
+  "native_display_views": 4,
+  "native_max_color_channel_difference": 2.9685450542160652e-08,
+  "presentation_images": 9,
+  "turntable": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "nb_frames": "360"
+      }
+    ],
+    "format": {
+      "duration": "12.000000"
+    }
+  },
+  "reference_video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
+  "reference_contact_sheet_sha256": "3454322208bda002a9fd3d8c12ebe41d0e6c1615f9be37b4a02b7cdbc48772d3",
+  "reference_contact_sheet_use": "Direct cropped cells at their matched video poses",
+  "comparisons": {
+    "video": {
+      "views": 10,
+      "mean_silhouette_iou": 0.8671684530906418
+    },
+    "stills": {
+      "views": 7,
+      "mean_silhouette_iou": 0.8283792632288965
+    },
+    "sheet": {
+      "views": 10,
+      "mean_silhouette_iou": 0.907872350955184
+    }
+  },
+  "physical_validation": false,
+  "visual_target_status": "Artifact integrity check; component contour target requires visual evidence"
+}
