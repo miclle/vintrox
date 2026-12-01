@@ -1,5 +1,5 @@
 {
-  "revision": "v408-multiview-wing",
+  "revision": "v409-paired-petal-hinges",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v407 appearance review; measured right wing leading edge",
+  "status": "v409 appearance review; two mirrored nozzle petal pairs rotated about their hinges",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     316.22196846545813,
     396.3425161547856
   ],
-  "fcstd_sha256": "01c100aba898dc0ae807015b09d0aad97c063fec24f6898581e756e9c174e0ad",
+  "fcstd_sha256": "5be39de7c847a0484bf18cb535749331720f92d6bd39091f63941ab4f16b1a6a",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "e3fbd0592d2ddd726640e86a8d954bc4ffdce5f8ad0929bda363353a4a87b82a",
+  "step_sha256": "922541bde5ab6ca4538cb047b2a807f00fe87ebcd370a7c9dfb4552184e1cf3f",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4525,18 +4525,46 @@
     ]
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "7c7e4339687f2e4498e73befe9845c6ee4a0e23a293654511b8945bbcad27066",
+    "baseline_fcstd_sha256": "01c100aba898dc0ae807015b09d0aad97c063fec24f6898581e756e9c174e0ad",
     "changed_objects": [
-      "WingEdgeRight",
-      "WingRaisedFaceRight",
-      "WingPaintRight",
-      "WingFoldFacetRight",
-      "WingInnerPaintRight",
-      "WingSpineRight",
-      "WingHubSeatRight",
-      "WingHubMarkRight"
+      "NozzlePetal1",
+      "NozzlePetal11",
+      "NozzlePetal3",
+      "NozzlePetal5",
+      "NozzlePetalEdgeRail11_249",
+      "NozzlePetalEdgeRail11_268",
+      "NozzlePetalEdgeRail1_24",
+      "NozzlePetalEdgeRail1_43",
+      "NozzlePetalEdgeRail3_69",
+      "NozzlePetalEdgeRail3_88",
+      "NozzlePetalEdgeRail5_114",
+      "NozzlePetalEdgeRail5_133",
+      "NozzlePetalEndHem1",
+      "NozzlePetalEndHem11",
+      "NozzlePetalEndHem3",
+      "NozzlePetalEndHem5",
+      "NozzlePetalGuide11_0",
+      "NozzlePetalGuide11_1",
+      "NozzlePetalGuide1_0",
+      "NozzlePetalGuide1_1",
+      "NozzlePetalGuide3_0",
+      "NozzlePetalGuide3_1",
+      "NozzlePetalGuide5_0",
+      "NozzlePetalGuide5_1",
+      "NozzlePetalHinge1",
+      "NozzlePetalHinge11",
+      "NozzlePetalHinge3",
+      "NozzlePetalHinge5",
+      "NozzlePetalInset1",
+      "NozzlePetalInset11",
+      "NozzlePetalInset3",
+      "NozzlePetalInset5",
+      "NozzlePetalRidge1",
+      "NozzlePetalRidge11",
+      "NozzlePetalRidge3",
+      "NozzlePetalRidge5"
     ],
-    "description": "Right wing perimeter rebuilt; eight objects rigidly rotated around the saved hub."
+    "description": "Rotate petal assemblies 1, 3, 5 and 11 by four degrees about their saved hinge axes."
   },
   "rear_belly_relief": {
     "baseline_fcstd_sha256": "73240674f4251aa47b574bbfed4cc076a28ea09abdb5279805e2ca78b4d701b3",
@@ -4659,5 +4687,15 @@
       1665.3107826980217,
       1664.9126471675381
     ]
+  },
+  "petal_hinges_v409": {
+    "changed_indices": [
+      1,
+      3,
+      5,
+      11
+    ],
+    "angle_degrees": 4,
+    "axis_basis": "tangential axis through the volume-weighted centre of the saved hinge"
   }
 }

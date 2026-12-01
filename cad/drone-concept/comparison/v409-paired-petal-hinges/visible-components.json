@@ -1,0 +1,1595 @@
+{
+  "fcstd_sha256": "5be39de7c847a0484bf18cb535749331720f92d6bd39091f63941ab4f16b1a6a",
+  "mesh_sha256": "7300e4bc017a443c1cdfb5f9c70fbfd3734b6abc31b98d8d2a0c4a7dfa07ccd0",
+  "method": "One-way distance from archived reference annotations to opaque visible CAD family edges.",
+  "limits": [
+    "Measurements cover the annotated portions only.",
+    "ID edges include occlusion boundaries and approximate the antialiased edge.",
+    "Near-edge-on screen projection makes the normalized percentage sensitive to pixel uncertainty."
+  ],
+  "views": [
+    {
+      "component": "liner",
+      "view": "video-00",
+      "reference_sha256": "3b6f1297cc533fcadc218477331fcde56d424140156c7b78b96a9728c6792079",
+      "observations": "cad/drone-concept/comparison/v250-brow-tip-profile/brow-tip-samples.json",
+      "observations_sha256": "0a4e8d3e85f6f63efcb81ee142304bb08a24fcb5df186aa0a2cbe3c8f62a90aa",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "e4a2a01646fb618a53877c9bf0b4d8725b5913130c612095687067a1f07a9e9e",
+      "reference_px": [
+        [
+          874,
+          375
+        ],
+        [
+          878,
+          373
+        ],
+        [
+          882,
+          368
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          872,
+          372
+        ],
+        [
+          874,
+          370
+        ],
+        [
+          878,
+          365
+        ]
+      ],
+      "distance_px": [
+        3.605551275463989,
+        5.0,
+        5.0
+      ],
+      "rms_px": 4.58257569495584,
+      "projected_screen_width_px": 351.4814762097764,
+      "max_screen_fraction": 0.01422550074023197
+    },
+    {
+      "component": "brow",
+      "view": "video-00",
+      "reference_sha256": "3b6f1297cc533fcadc218477331fcde56d424140156c7b78b96a9728c6792079",
+      "observations": "cad/drone-concept/comparison/v250-brow-tip-profile/brow-tip-samples.json",
+      "observations_sha256": "0a4e8d3e85f6f63efcb81ee142304bb08a24fcb5df186aa0a2cbe3c8f62a90aa",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "e4a2a01646fb618a53877c9bf0b4d8725b5913130c612095687067a1f07a9e9e",
+      "reference_px": [
+        [
+          884,
+          376
+        ],
+        [
+          889,
+          374
+        ],
+        [
+          894,
+          368
+        ],
+        [
+          898,
+          359
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          883,
+          372
+        ],
+        [
+          889,
+          372
+        ],
+        [
+          894,
+          368
+        ],
+        [
+          899,
+          360
+        ]
+      ],
+      "distance_px": [
+        4.123105625617661,
+        2.0,
+        0.0,
+        1.4142135623730951
+      ],
+      "rms_px": 2.3979157616563596,
+      "projected_screen_width_px": 351.4814762097764,
+      "max_screen_fraction": 0.011730648425855725
+    },
+    {
+      "component": "liner",
+      "view": "video-01",
+      "reference_sha256": "cd0f688ee3fc7b921a5573cb352e327bf4a11c1490edc03d4213b69ba2d4c3df",
+      "observations": "cad/drone-concept/comparison/v250-brow-tip-profile/brow-tip-samples.json",
+      "observations_sha256": "0a4e8d3e85f6f63efcb81ee142304bb08a24fcb5df186aa0a2cbe3c8f62a90aa",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "7305513a1db4df7722e7052ef1e374505f26344efac9ecfaefba35bc69e770d2",
+      "reference_px": [
+        [
+          830,
+          346
+        ],
+        [
+          835,
+          345
+        ],
+        [
+          839,
+          342
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          830,
+          348
+        ],
+        [
+          835,
+          347
+        ],
+        [
+          840,
+          345
+        ]
+      ],
+      "distance_px": [
+        2.0,
+        2.0,
+        3.1622776601683795
+      ],
+      "rms_px": 2.449489742783178,
+      "projected_screen_width_px": 87.87711092500786,
+      "max_screen_fraction": 0.03598522558242713
+    },
+    {
+      "component": "brow",
+      "view": "video-01",
+      "reference_sha256": "cd0f688ee3fc7b921a5573cb352e327bf4a11c1490edc03d4213b69ba2d4c3df",
+      "observations": "cad/drone-concept/comparison/v250-brow-tip-profile/brow-tip-samples.json",
+      "observations_sha256": "0a4e8d3e85f6f63efcb81ee142304bb08a24fcb5df186aa0a2cbe3c8f62a90aa",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "7305513a1db4df7722e7052ef1e374505f26344efac9ecfaefba35bc69e770d2",
+      "reference_px": [
+        [
+          836,
+          350
+        ],
+        [
+          843,
+          348
+        ],
+        [
+          848,
+          343
+        ],
+        [
+          853,
+          336
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          836,
+          348
+        ],
+        [
+          843,
+          347
+        ],
+        [
+          849,
+          344
+        ],
+        [
+          857,
+          337
+        ]
+      ],
+      "distance_px": [
+        2.0,
+        1.0,
+        1.4142135623730951,
+        4.123105625617661
+      ],
+      "rms_px": 2.449489742783178,
+      "projected_screen_width_px": 87.87711092500786,
+      "max_screen_fraction": 0.04691899383374377
+    },
+    {
+      "component": "liner",
+      "view": "video-07",
+      "reference_sha256": "22b11545e68835cb3a3b05f29332f96210cc0f875e91fdc7436910599374ba60",
+      "observations": "cad/drone-concept/comparison/v250-brow-tip-profile/brow-tip-samples.json",
+      "observations_sha256": "0a4e8d3e85f6f63efcb81ee142304bb08a24fcb5df186aa0a2cbe3c8f62a90aa",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "db2213bd925e0a6b39294c7f970d9225f0ae46f828402e84f8cf53c99cc2e5df",
+      "reference_px": [
+        [
+          95,
+          345
+        ],
+        [
+          100,
+          347
+        ],
+        [
+          107,
+          347
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          95,
+          346
+        ],
+        [
+          100,
+          348
+        ],
+        [
+          107,
+          349
+        ]
+      ],
+      "distance_px": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "rms_px": 1.4142135623730951,
+      "projected_screen_width_px": 99.53175684771435,
+      "max_screen_fraction": 0.020094089196677614
+    },
+    {
+      "component": "brow",
+      "view": "video-07",
+      "reference_sha256": "22b11545e68835cb3a3b05f29332f96210cc0f875e91fdc7436910599374ba60",
+      "observations": "cad/drone-concept/comparison/v250-brow-tip-profile/brow-tip-samples.json",
+      "observations_sha256": "0a4e8d3e85f6f63efcb81ee142304bb08a24fcb5df186aa0a2cbe3c8f62a90aa",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "db2213bd925e0a6b39294c7f970d9225f0ae46f828402e84f8cf53c99cc2e5df",
+      "reference_px": [
+        [
+          84,
+          339
+        ],
+        [
+          90,
+          347
+        ],
+        [
+          97,
+          351
+        ],
+        [
+          108,
+          352
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          81,
+          342
+        ],
+        [
+          90,
+          347
+        ],
+        [
+          97,
+          349
+        ],
+        [
+          108,
+          349
+        ]
+      ],
+      "distance_px": [
+        4.242640687119285,
+        0.0,
+        2.0,
+        3.0
+      ],
+      "rms_px": 2.7838821814150108,
+      "projected_screen_width_px": 99.53175684771435,
+      "max_screen_fraction": 0.042626000198214255
+    },
+    {
+      "component": "wing Left",
+      "view": "video-01",
+      "reference_sha256": "cd0f688ee3fc7b921a5573cb352e327bf4a11c1490edc03d4213b69ba2d4c3df",
+      "observations": "cad/drone-concept/comparison/v150-gold-wing-front-edge/visible-wing-edges.json",
+      "observations_sha256": "154c988dfdccb2d006d958e9f648a0c8bcdc0e7703c659febbd6a7ddf3c4e22d",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "7305513a1db4df7722e7052ef1e374505f26344efac9ecfaefba35bc69e770d2",
+      "reference_px": [
+        [
+          117,
+          11
+        ],
+        [
+          135,
+          31
+        ],
+        [
+          225,
+          133
+        ],
+        [
+          290,
+          226
+        ],
+        [
+          378,
+          351
+        ],
+        [
+          464,
+          450
+        ],
+        [
+          479,
+          478
+        ],
+        [
+          474,
+          510
+        ],
+        [
+          456,
+          534
+        ],
+        [
+          421,
+          551
+        ],
+        [
+          389,
+          549
+        ],
+        [
+          360,
+          532
+        ],
+        [
+          339,
+          510
+        ],
+        [
+          328,
+          478
+        ],
+        [
+          318,
+          442
+        ],
+        [
+          303,
+          408
+        ],
+        [
+          278,
+          377
+        ],
+        [
+          244,
+          341
+        ],
+        [
+          211,
+          294
+        ],
+        [
+          180,
+          251
+        ],
+        [
+          148,
+          207
+        ],
+        [
+          121,
+          159
+        ],
+        [
+          105,
+          118
+        ],
+        [
+          108,
+          76
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          117,
+          12
+        ],
+        [
+          136,
+          30
+        ],
+        [
+          227,
+          133
+        ],
+        [
+          292,
+          225
+        ],
+        [
+          380,
+          349
+        ],
+        [
+          466,
+          447
+        ],
+        [
+          482,
+          478
+        ],
+        [
+          475,
+          511
+        ],
+        [
+          456,
+          534
+        ],
+        [
+          420,
+          550
+        ],
+        [
+          389,
+          547
+        ],
+        [
+          361,
+          531
+        ],
+        [
+          340,
+          509
+        ],
+        [
+          328,
+          477
+        ],
+        [
+          321,
+          441
+        ],
+        [
+          304,
+          408
+        ],
+        [
+          279,
+          375
+        ],
+        [
+          246,
+          339
+        ],
+        [
+          213,
+          293
+        ],
+        [
+          182,
+          250
+        ],
+        [
+          150,
+          206
+        ],
+        [
+          123,
+          158
+        ],
+        [
+          107,
+          118
+        ],
+        [
+          109,
+          76
+        ]
+      ],
+      "distance_px": [
+        1.0,
+        1.4142135623730951,
+        2.0,
+        2.23606797749979,
+        2.8284271247461903,
+        3.605551275463989,
+        3.0,
+        1.4142135623730951,
+        0.0,
+        1.4142135623730951,
+        2.0,
+        1.4142135623730951,
+        1.4142135623730951,
+        1.0,
+        3.1622776601683795,
+        1.0,
+        2.23606797749979,
+        2.8284271247461903,
+        2.23606797749979,
+        2.23606797749979,
+        2.23606797749979,
+        2.23606797749979,
+        2.0,
+        1.0
+      ],
+      "rms_px": 2.0816659994661326,
+      "projected_screen_width_px": 87.87711092500786,
+      "max_screen_fraction": 0.04102946987573223
+    },
+    {
+      "component": "wing Right",
+      "view": "video-07",
+      "reference_sha256": "22b11545e68835cb3a3b05f29332f96210cc0f875e91fdc7436910599374ba60",
+      "observations": "cad/drone-concept/comparison/v150-gold-wing-front-edge/visible-wing-edges.json",
+      "observations_sha256": "154c988dfdccb2d006d958e9f648a0c8bcdc0e7703c659febbd6a7ddf3c4e22d",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "db2213bd925e0a6b39294c7f970d9225f0ae46f828402e84f8cf53c99cc2e5df",
+      "reference_px": [
+        [
+          826,
+          12
+        ],
+        [
+          838,
+          75
+        ],
+        [
+          840,
+          113
+        ],
+        [
+          779,
+          200
+        ],
+        [
+          719,
+          287
+        ],
+        [
+          698,
+          319
+        ],
+        [
+          672,
+          369
+        ],
+        [
+          643,
+          419
+        ],
+        [
+          620,
+          469
+        ],
+        [
+          601,
+          505
+        ],
+        [
+          579,
+          531
+        ],
+        [
+          548,
+          548
+        ],
+        [
+          515,
+          545
+        ],
+        [
+          487,
+          526
+        ],
+        [
+          472,
+          505
+        ],
+        [
+          468,
+          476
+        ],
+        [
+          480,
+          443
+        ],
+        [
+          522,
+          397
+        ],
+        [
+          580,
+          326
+        ],
+        [
+          648,
+          242
+        ],
+        [
+          715,
+          155
+        ],
+        [
+          783,
+          64
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          826,
+          12
+        ],
+        [
+          835,
+          75
+        ],
+        [
+          838,
+          113
+        ],
+        [
+          782,
+          202
+        ],
+        [
+          723,
+          288
+        ],
+        [
+          701,
+          322
+        ],
+        [
+          671,
+          369
+        ],
+        [
+          642,
+          419
+        ],
+        [
+          621,
+          469
+        ],
+        [
+          604,
+          508
+        ],
+        [
+          580,
+          534
+        ],
+        [
+          548,
+          548
+        ],
+        [
+          514,
+          545
+        ],
+        [
+          485,
+          527
+        ],
+        [
+          471,
+          506
+        ],
+        [
+          466,
+          476
+        ],
+        [
+          481,
+          443
+        ],
+        [
+          520,
+          394
+        ],
+        [
+          581,
+          326
+        ],
+        [
+          644,
+          238
+        ],
+        [
+          711,
+          150
+        ],
+        [
+          779,
+          62
+        ]
+      ],
+      "distance_px": [
+        0.0,
+        3.0,
+        2.0,
+        3.605551275463989,
+        4.123105625617661,
+        4.242640687119285,
+        1.0,
+        1.0,
+        1.0,
+        4.242640687119285,
+        3.1622776601683795,
+        0.0,
+        1.0,
+        2.23606797749979,
+        1.4142135623730951,
+        2.0,
+        1.0,
+        3.605551275463989,
+        1.0,
+        5.656854249492381,
+        6.4031242374328485,
+        4.47213595499958
+      ],
+      "rms_px": 3.1042492870843406,
+      "projected_screen_width_px": 99.53175684771435,
+      "max_screen_fraction": 0.06433247478219199
+    },
+    {
+      "component": "wing Right",
+      "view": "video-06",
+      "reference_sha256": "ed7cdc03298e1c8106e1213c9b147088086735663711979ebff9799bbbb2f920",
+      "observations": "cad/drone-concept/comparison/v150-gold-wing-front-edge/visible-wing-edges.json",
+      "observations_sha256": "154c988dfdccb2d006d958e9f648a0c8bcdc0e7703c659febbd6a7ddf3c4e22d",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "645a8cd720a92a9cb3f4776d39a9ce605072894236182664830b3727c4dd0cd7",
+      "reference_px": [
+        [
+          280,
+          466
+        ],
+        [
+          279,
+          487
+        ],
+        [
+          287,
+          512
+        ],
+        [
+          304,
+          533
+        ],
+        [
+          327,
+          546
+        ],
+        [
+          351,
+          552
+        ],
+        [
+          377,
+          548
+        ],
+        [
+          403,
+          536
+        ],
+        [
+          423,
+          515
+        ],
+        [
+          435,
+          493
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          280,
+          466
+        ],
+        [
+          280,
+          486
+        ],
+        [
+          290,
+          510
+        ],
+        [
+          307,
+          529
+        ],
+        [
+          328,
+          542
+        ],
+        [
+          351,
+          546
+        ],
+        [
+          375,
+          543
+        ],
+        [
+          400,
+          529
+        ],
+        [
+          416,
+          512
+        ],
+        [
+          429,
+          491
+        ]
+      ],
+      "distance_px": [
+        0.0,
+        1.4142135623730951,
+        3.605551275463989,
+        5.0,
+        4.123105625617661,
+        6.0,
+        5.385164807134504,
+        7.615773105863909,
+        7.615773105863909,
+        6.324555320336759
+      ],
+      "rms_px": 5.272570530585627,
+      "projected_screen_width_px": 169.20602047595082,
+      "max_screen_fraction": 0.04500887784277354
+    },
+    {
+      "component": "wing Left",
+      "view": "video-02",
+      "reference_sha256": "465dccf34ad81f07df9a1e4f0d48fbe1b55ec606a538f01dcf4da7f21c31004b",
+      "observations": "cad/drone-concept/comparison/v150-gold-wing-front-edge/visible-wing-edges.json",
+      "observations_sha256": "154c988dfdccb2d006d958e9f648a0c8bcdc0e7703c659febbd6a7ddf3c4e22d",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "3c97ca5c00b8105e6cc1a643d0c92d2c05a3a0dbfcaade3b47d2a742806270c0",
+      "reference_px": [
+        [
+          642,
+          419
+        ],
+        [
+          661,
+          451
+        ],
+        [
+          661,
+          486
+        ],
+        [
+          650,
+          513
+        ],
+        [
+          631,
+          533
+        ],
+        [
+          605,
+          543
+        ],
+        [
+          577,
+          541
+        ],
+        [
+          550,
+          526
+        ],
+        [
+          527,
+          505
+        ],
+        [
+          510,
+          476
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          638,
+          423
+        ],
+        [
+          660,
+          451
+        ],
+        [
+          666,
+          488
+        ],
+        [
+          653,
+          515
+        ],
+        [
+          632,
+          535
+        ],
+        [
+          605,
+          545
+        ],
+        [
+          576,
+          543
+        ],
+        [
+          548,
+          528
+        ],
+        [
+          526,
+          505
+        ],
+        [
+          516,
+          474
+        ]
+      ],
+      "distance_px": [
+        5.656854249492381,
+        1.0,
+        5.385164807134504,
+        3.605551275463989,
+        2.23606797749979,
+        2.0,
+        2.23606797749979,
+        2.8284271247461903,
+        1.0,
+        6.324555320336759
+      ],
+      "rms_px": 3.714835124201342,
+      "projected_screen_width_px": 178.13425882918386,
+      "max_screen_fraction": 0.03550442998391168
+    },
+    {
+      "component": "petal",
+      "view": "video-04",
+      "reference_sha256": "a7e012576252bdf18dad76b4527f6433dcc7eb21e56784552e129aee35b05acb",
+      "observations": "cad/drone-concept/comparison/v300-rear-shoulder-nozzle/visible-petal-edges.json",
+      "observations_sha256": "f90e2241a25a4be993079f746ad16103eaea716d75c807e54f89d056a5c8e0cc",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "f7e7d9234129aeb313027099c3ec89733104bbc29f8d861d1dde0041d9c073ac",
+      "reference_px": [
+        [
+          390,
+          640
+        ],
+        [
+          409,
+          667
+        ],
+        [
+          448,
+          680
+        ],
+        [
+          490,
+          680
+        ],
+        [
+          529,
+          668
+        ],
+        [
+          555,
+          641
+        ],
+        [
+          530,
+          628
+        ],
+        [
+          480,
+          623
+        ],
+        [
+          430,
+          627
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          386,
+          640
+        ],
+        [
+          409,
+          664
+        ],
+        [
+          448,
+          675
+        ],
+        [
+          498,
+          673
+        ],
+        [
+          531,
+          668
+        ],
+        [
+          562,
+          641
+        ],
+        [
+          527,
+          625
+        ],
+        [
+          480,
+          627
+        ],
+        [
+          423,
+          626
+        ]
+      ],
+      "distance_px": [
+        4.0,
+        3.0,
+        5.0,
+        10.63014581273465,
+        2.0,
+        7.0,
+        4.242640687119285,
+        4.0,
+        7.0710678118654755
+      ],
+      "rms_px": 5.773502691896258,
+      "projected_screen_width_px": 371.60215226938243,
+      "max_screen_fraction": 0.028606254694210242
+    },
+    {
+      "component": "petal",
+      "view": "video-02",
+      "reference_sha256": "465dccf34ad81f07df9a1e4f0d48fbe1b55ec606a538f01dcf4da7f21c31004b",
+      "observations": "cad/drone-concept/comparison/v300-rear-shoulder-nozzle/visible-petal-edges.json",
+      "observations_sha256": "f90e2241a25a4be993079f746ad16103eaea716d75c807e54f89d056a5c8e0cc",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "3c97ca5c00b8105e6cc1a643d0c92d2c05a3a0dbfcaade3b47d2a742806270c0",
+      "reference_px": [
+        [
+          207,
+          579
+        ],
+        [
+          224,
+          597
+        ],
+        [
+          254,
+          624
+        ],
+        [
+          291,
+          648
+        ],
+        [
+          329,
+          659
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          207,
+          579
+        ],
+        [
+          224,
+          597
+        ],
+        [
+          258,
+          614
+        ],
+        [
+          291,
+          635
+        ],
+        [
+          329,
+          651
+        ]
+      ],
+      "distance_px": [
+        0.0,
+        0.0,
+        10.770329614269007,
+        13.0,
+        8.0
+      ],
+      "rms_px": 8.35463942968217,
+      "projected_screen_width_px": 178.13425882918386,
+      "max_screen_fraction": 0.07297866275383857
+    },
+    {
+      "component": "petal",
+      "view": "video-06",
+      "reference_sha256": "ed7cdc03298e1c8106e1213c9b147088086735663711979ebff9799bbbb2f920",
+      "observations": "cad/drone-concept/comparison/v300-rear-shoulder-nozzle/visible-petal-edges.json",
+      "observations_sha256": "f90e2241a25a4be993079f746ad16103eaea716d75c807e54f89d056a5c8e0cc",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "645a8cd720a92a9cb3f4776d39a9ce605072894236182664830b3727c4dd0cd7",
+      "reference_px": [
+        [
+          736,
+          578
+        ],
+        [
+          716,
+          601
+        ],
+        [
+          681,
+          626
+        ],
+        [
+          641,
+          650
+        ],
+        [
+          601,
+          661
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          733,
+          578
+        ],
+        [
+          712,
+          601
+        ],
+        [
+          676,
+          626
+        ],
+        [
+          635,
+          644
+        ],
+        [
+          601,
+          659
+        ]
+      ],
+      "distance_px": [
+        3.0,
+        4.0,
+        5.0,
+        8.48528137423857,
+        2.0
+      ],
+      "rms_px": 5.0199601592044525,
+      "projected_screen_width_px": 169.20602047595082,
+      "max_screen_fraction": 0.050147632751900685
+    },
+    {
+      "component": "petal",
+      "view": "video-03",
+      "reference_sha256": "0d8806db3363c684e6e42e641883d59705af1a938511637a2cbb9c88a116a82f",
+      "observations": "cad/drone-concept/comparison/v300-rear-shoulder-nozzle/visible-petal-edges.json",
+      "observations_sha256": "f90e2241a25a4be993079f746ad16103eaea716d75c807e54f89d056a5c8e0cc",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "584402769da44de8b8aacbe082b637acd411819ea31be5dd48f6a13783b1f92c",
+      "reference_px": [
+        [
+          250,
+          600
+        ],
+        [
+          285,
+          607
+        ],
+        [
+          325,
+          617
+        ],
+        [
+          365,
+          630
+        ],
+        [
+          400,
+          650
+        ],
+        [
+          425,
+          669
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          264,
+          605
+        ],
+        [
+          292,
+          610
+        ],
+        [
+          335,
+          625
+        ],
+        [
+          359,
+          617
+        ],
+        [
+          399,
+          650
+        ],
+        [
+          426,
+          669
+        ]
+      ],
+      "distance_px": [
+        14.866068747318506,
+        7.615773105863909,
+        12.806248474865697,
+        14.317821063276353,
+        1.0,
+        1.0
+      ],
+      "rms_px": 10.408329997330663,
+      "projected_screen_width_px": 326.0433503948875,
+      "max_screen_fraction": 0.04559537475404256
+    },
+    {
+      "component": "petal",
+      "view": "video-05",
+      "reference_sha256": "6163748cf00f271a738409696656ddd46ca93481e0bfab683b656e6e8a38a204",
+      "observations": "cad/drone-concept/comparison/v300-rear-shoulder-nozzle/visible-petal-edges.json",
+      "observations_sha256": "f90e2241a25a4be993079f746ad16103eaea716d75c807e54f89d056a5c8e0cc",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "id_manifest_sha256": "baca28946421d475f0011b9bcd5504a0390974f793f4c6b0ca37451eede97814",
+      "id_image_sha256": "698ff4209b2f9f3becedebae3fbf443580800218ea32b32976888478215b4cc6",
+      "reference_px": [
+        [
+          655,
+          605
+        ],
+        [
+          620,
+          607
+        ],
+        [
+          585,
+          614
+        ],
+        [
+          550,
+          623
+        ],
+        [
+          510,
+          641
+        ],
+        [
+          495,
+          653
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          645,
+          609
+        ],
+        [
+          635,
+          607
+        ],
+        [
+          590,
+          611
+        ],
+        [
+          548,
+          621
+        ],
+        [
+          511,
+          642
+        ],
+        [
+          495,
+          646
+        ]
+      ],
+      "distance_px": [
+        10.770329614269007,
+        15.0,
+        5.830951894845301,
+        2.8284271247461903,
+        1.4142135623730951,
+        7.0
+      ],
+      "rms_px": 8.504900548115382,
+      "projected_screen_width_px": 321.59017880195285,
+      "max_screen_fraction": 0.04664321546099689
+    },
+    {
+      "component": "petal",
+      "view": "still-04",
+      "reference_sha256": "c2635b57d04092802341979a23e74876884bc00075d0ec9c8a3594b930e686ce",
+      "observations": "cad/drone-concept/comparison/v300-rear-shoulder-nozzle/visible-petal-edges.json",
+      "observations_sha256": "f90e2241a25a4be993079f746ad16103eaea716d75c807e54f89d056a5c8e0cc",
+      "camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb",
+      "id_manifest_sha256": "2b9b87abff48297fed079d91369d1b9cd68a043bf491d3b6e525340b9966b44b",
+      "id_image_sha256": "0a58cdf800dc9ff48634a92c3afe34936ca19273efbacc0f2682222db2f974b3",
+      "reference_px": [
+        [
+          600,
+          657
+        ],
+        [
+          636,
+          662
+        ],
+        [
+          675,
+          652
+        ],
+        [
+          713,
+          629
+        ],
+        [
+          745,
+          606
+        ],
+        [
+          753,
+          577
+        ],
+        [
+          627,
+          579
+        ],
+        [
+          658,
+          560
+        ],
+        [
+          686,
+          556
+        ],
+        [
+          725,
+          555
+        ],
+        [
+          605,
+          609
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          595,
+          660
+        ],
+        [
+          640,
+          660
+        ],
+        [
+          677,
+          651
+        ],
+        [
+          718,
+          627
+        ],
+        [
+          759,
+          598
+        ],
+        [
+          753,
+          579
+        ],
+        [
+          637,
+          573
+        ],
+        [
+          661,
+          572
+        ],
+        [
+          689,
+          563
+        ],
+        [
+          727,
+          555
+        ],
+        [
+          604,
+          610
+        ]
+      ],
+      "distance_px": [
+        5.830951894845301,
+        4.47213595499958,
+        2.23606797749979,
+        5.385164807134504,
+        16.1245154965971,
+        2.0,
+        11.661903789690601,
+        12.36931687685298,
+        7.615773105863909,
+        2.0,
+        1.4142135623730951
+      ],
+      "rms_px": 8.00567980192245,
+      "projected_screen_width_px": 334.81441130167775,
+      "max_screen_fraction": 0.04815956228977381
+    },
+    {
+      "component": "petal",
+      "view": "still-05",
+      "reference_sha256": "3860ef57bfcf146ea337493b1860771edc072454c5b1330dc12f8dbdf4c8b58d",
+      "observations": "cad/drone-concept/comparison/v300-rear-shoulder-nozzle/visible-petal-edges.json",
+      "observations_sha256": "f90e2241a25a4be993079f746ad16103eaea716d75c807e54f89d056a5c8e0cc",
+      "camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb",
+      "id_manifest_sha256": "2b9b87abff48297fed079d91369d1b9cd68a043bf491d3b6e525340b9966b44b",
+      "id_image_sha256": "ae19e74666128d51185ae471754997e3acf05bbf332f10cd497f7c4bb5055d21",
+      "reference_px": [
+        [
+          118,
+          570
+        ],
+        [
+          132,
+          600
+        ],
+        [
+          166,
+          626
+        ],
+        [
+          199,
+          648
+        ],
+        [
+          229,
+          659
+        ],
+        [
+          253,
+          653
+        ],
+        [
+          139,
+          543
+        ],
+        [
+          176,
+          557
+        ],
+        [
+          205,
+          582
+        ],
+        [
+          238,
+          616
+        ],
+        [
+          255,
+          636
+        ]
+      ],
+      "nearest_visible_edge_px": [
+        [
+          106,
+          567
+        ],
+        [
+          133,
+          601
+        ],
+        [
+          170,
+          630
+        ],
+        [
+          198,
+          660
+        ],
+        [
+          230,
+          660
+        ],
+        [
+          258,
+          660
+        ],
+        [
+          145,
+          538
+        ],
+        [
+          178,
+          557
+        ],
+        [
+          201,
+          592
+        ],
+        [
+          229,
+          618
+        ],
+        [
+          255,
+          632
+        ]
+      ],
+      "distance_px": [
+        12.36931687685298,
+        1.4142135623730951,
+        5.656854249492381,
+        12.041594578792296,
+        1.4142135623730951,
+        8.602325267042627,
+        7.810249675906654,
+        2.0,
+        10.770329614269007,
+        9.219544457292887,
+        4.0
+      ],
+      "rms_px": 7.920055096227092,
+      "projected_screen_width_px": 215.7705334538083,
+      "max_screen_fraction": 0.05732625617992912
+    }
+  ]
+}
