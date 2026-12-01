@@ -1,0 +1,710 @@
+{
+  "fcstd_sha256": "816d7c5e9b3fdad54ce72e7e75aac35b21424625da8096afebdc0421bf512c5e",
+  "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "source_video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
+  "observations_sha256": "d7271e252096ecb57936a153a1776a94b3121fe684a5adc86ebecbaccf863919",
+  "method": {
+    "image": "original decoded 940 x 800 grayscale frames; pixel centers at x+0.5 and y+0.5",
+    "camera": "fixed source camera rotated about its target by -1.2 degrees per frame offset",
+    "offsets": [
+      -8,
+      -6,
+      -4,
+      4,
+      6,
+      8
+    ],
+    "depth": "860 to 1350 mm axial depth, step 1 mm, using orbit-mask-check bounds on central point",
+    "score": "frontoparallel 9 x 9 patch projected from each search depth into six source images, bilinear sampling, mean of zero-mean normalized cross-correlations",
+    "sensitivity": "repeat joint depth with 7 x 7 and 13 x 13 windows; prior and later fields use three earlier or later frames at 9 x 9",
+    "cad_distance": "OpenCASCADE distToShape from point at joint 9 x 9 depth to each saved shape; distance in mm",
+    "std": "population standard deviation of the 9 x 9 source luminance patch in 8-bit levels"
+  },
+  "limitations": [
+    "Photometric depth from sparse views is approximate and assumes locally stable appearance.",
+    "Dark texture, silhouette motion, self occlusion and specular highlights can give ambiguous or biased depths.",
+    "The distances measure proximity to the saved CAD and do not prove feature identity or mechanical dimensions."
+  ],
+  "observations": [
+    {
+      "frame": 180,
+      "pixel": [
+        377,
+        727
+      ],
+      "std": 1.59,
+      "prior": {
+        "depth_mm": 1123.0,
+        "correlation": 0.558,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1156.0,
+        "correlation": 0.819,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1126.0,
+        "correlation": 0.624,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        66.641,
+        113.442,
+        14.815
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "UnderbodyLoop1",
+          "distance": 17.627
+        },
+        {
+          "name": "CentralSupportSeat",
+          "distance": 26.458
+        },
+        {
+          "name": "SupportShaftRearRight",
+          "distance": 32.762
+        },
+        {
+          "name": "SupportSocketRearRight",
+          "distance": 33.888
+        },
+        {
+          "name": "ClosedBellyPan",
+          "distance": 34.89
+        }
+      ],
+      "distance_to_loop_face_mm": 17.627,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1153.0,
+          "correlation": 0.554,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1126.0,
+          "correlation": 0.624,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1130.0,
+          "correlation": 0.723,
+          "at_search_bound": false
+        }
+      }
+    },
+    {
+      "frame": 180,
+      "pixel": [
+        395,
+        721
+      ],
+      "std": 0.42,
+      "prior": {
+        "depth_mm": 1108.0,
+        "correlation": 0.786,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1154.0,
+        "correlation": 0.893,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1102.0,
+        "correlation": 0.67,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        85.756,
+        129.474,
+        24.125
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "ClosedBellyPan",
+          "distance": 28.375
+        },
+        {
+          "name": "BottomChassis",
+          "distance": 29.275
+        },
+        {
+          "name": "MainEnclosureShell",
+          "distance": 31.795
+        },
+        {
+          "name": "RearLowerSlope",
+          "distance": 39.608
+        },
+        {
+          "name": "UnderbodyLoop1",
+          "distance": 40.495
+        }
+      ],
+      "distance_to_loop_face_mm": 40.495,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1106.0,
+          "correlation": 0.559,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1102.0,
+          "correlation": 0.67,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1156.0,
+          "correlation": 0.76,
+          "at_search_bound": false
+        }
+      }
+    },
+    {
+      "frame": 180,
+      "pixel": [
+        407,
+        704
+      ],
+      "std": 0.46,
+      "prior": {
+        "depth_mm": 1126.0,
+        "correlation": 0.457,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1094.0,
+        "correlation": 0.395,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1185.0,
+        "correlation": 0.395,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        6.424,
+        108.536,
+        10.804
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "CentralSupportSeat",
+          "distance": 11.196
+        },
+        {
+          "name": "UnderbodyHarness4",
+          "distance": 11.514
+        },
+        {
+          "name": "UnderbodyHarness3",
+          "distance": 12.076
+        },
+        {
+          "name": "UnderbodyHarness2",
+          "distance": 13.728
+        },
+        {
+          "name": "SupportSocketRearRight",
+          "distance": 13.764
+        }
+      ],
+      "distance_to_loop_face_mm": 38.369,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1188.0,
+          "correlation": 0.472,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1185.0,
+          "correlation": 0.395,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1192.0,
+          "correlation": 0.423,
+          "at_search_bound": false
+        }
+      }
+    },
+    {
+      "frame": 180,
+      "pixel": [
+        411,
+        657
+      ],
+      "std": 2.07,
+      "prior": {
+        "depth_mm": 1150.0,
+        "correlation": 0.79,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1139.0,
+        "correlation": 0.664,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1141.0,
+        "correlation": 0.666,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        43.626,
+        123.43,
+        45.442
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "UnderbodyLoop1",
+          "distance": 0.632
+        },
+        {
+          "name": "ClosedBellyPan",
+          "distance": 3.036
+        },
+        {
+          "name": "BottomChassis",
+          "distance": 7.958
+        },
+        {
+          "name": "CentralSupportSeat",
+          "distance": 8.51
+        },
+        {
+          "name": "MainEnclosureShell",
+          "distance": 10.478
+        }
+      ],
+      "distance_to_loop_face_mm": 0.632,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1144.0,
+          "correlation": 0.437,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1141.0,
+          "correlation": 0.666,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1139.0,
+          "correlation": 0.859,
+          "at_search_bound": false
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "pixel": [
+        644,
+        717
+      ],
+      "std": 20.55,
+      "prior": {
+        "depth_mm": 1098.0,
+        "correlation": 0.932,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1103.0,
+        "correlation": 0.892,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1100.0,
+        "correlation": 0.88,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        -102.085,
+        86.794,
+        26.566
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "LowerPodRib_1_6",
+          "distance": 0.324
+        },
+        {
+          "name": "LowerPod_1",
+          "distance": 1.28
+        },
+        {
+          "name": "LowerPodRim_1",
+          "distance": 1.441
+        },
+        {
+          "name": "LowerPodEdgeRail_1_6_17",
+          "distance": 2.081
+        },
+        {
+          "name": "LowerPodPetalRidge_1_6",
+          "distance": 2.19
+        }
+      ],
+      "distance_to_loop_face_mm": 39.989,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1100.0,
+          "correlation": 0.862,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1100.0,
+          "correlation": 0.88,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1098.0,
+          "correlation": 0.922,
+          "at_search_bound": false
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "pixel": [
+        651,
+        693
+      ],
+      "std": 11.95,
+      "prior": {
+        "depth_mm": 1088.0,
+        "correlation": 0.986,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1083.0,
+        "correlation": 0.983,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1087.0,
+        "correlation": 0.981,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        -113.467,
+        88.193,
+        41.318
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "LowerPodRib_1_4",
+          "distance": 0.42
+        },
+        {
+          "name": "LowerPod_1",
+          "distance": 1.905
+        },
+        {
+          "name": "LowerPodEdgeRail_1_4_17",
+          "distance": 1.984
+        },
+        {
+          "name": "LowerPodPetalRidge_1_4",
+          "distance": 2.617
+        },
+        {
+          "name": "LowerPodRib_1_5",
+          "distance": 3.879
+        }
+      ],
+      "distance_to_loop_face_mm": 56.053,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1086.0,
+          "correlation": 0.981,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1087.0,
+          "correlation": 0.981,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1088.0,
+          "correlation": 0.983,
+          "at_search_bound": false
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "pixel": [
+        532,
+        713
+      ],
+      "std": 1.24,
+      "prior": {
+        "depth_mm": 1160.0,
+        "correlation": 0.723,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1150.0,
+        "correlation": 0.873,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1150.0,
+        "correlation": 0.759,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        -38.821,
+        120.771,
+        15.358
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "SupportSocketRearLeft",
+          "distance": 5.302
+        },
+        {
+          "name": "CentralSupportSeat",
+          "distance": 6.642
+        },
+        {
+          "name": "UnderbodyLoop0",
+          "distance": 6.787
+        },
+        {
+          "name": "SupportShaftRearLeft",
+          "distance": 7.197
+        },
+        {
+          "name": "ClosedBellyPan",
+          "distance": 21.633
+        }
+      ],
+      "distance_to_loop_face_mm": 6.787,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1150.0,
+          "correlation": 0.587,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1150.0,
+          "correlation": 0.759,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1150.0,
+          "correlation": 0.913,
+          "at_search_bound": false
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "pixel": [
+        550,
+        730
+      ],
+      "std": 0.8,
+      "prior": {
+        "depth_mm": 1158.0,
+        "correlation": 0.678,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1158.0,
+        "correlation": 0.698,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1158.0,
+        "correlation": 0.688,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        -35.47,
+        109.773,
+        4.719
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "SupportSocketRearLeft",
+          "distance": 11.376
+        },
+        {
+          "name": "UnderbodyLoop0",
+          "distance": 13.189
+        },
+        {
+          "name": "SupportShaftRearLeft",
+          "distance": 13.838
+        },
+        {
+          "name": "CentralSupportSeat",
+          "distance": 17.281
+        },
+        {
+          "name": "UnderbodyHarness0",
+          "distance": 30.916
+        }
+      ],
+      "distance_to_loop_face_mm": 13.189,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1158.0,
+          "correlation": 0.64,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1158.0,
+          "correlation": 0.688,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1159.0,
+          "correlation": 0.749,
+          "at_search_bound": false
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "pixel": [
+        571,
+        737
+      ],
+      "std": 0.7,
+      "prior": {
+        "depth_mm": 1130.0,
+        "correlation": 0.814,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1150.0,
+        "correlation": 0.773,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1150.0,
+        "correlation": 0.759,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        -46.573,
+        102.687,
+        3.384
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "UnderbodyLoop0",
+          "distance": 9.631
+        },
+        {
+          "name": "CentralSupportSeat",
+          "distance": 19.904
+        },
+        {
+          "name": "SupportSocketRearLeft",
+          "distance": 23.14
+        },
+        {
+          "name": "SupportShaftRearLeft",
+          "distance": 24.901
+        },
+        {
+          "name": "ClosedBellyPan",
+          "distance": 35.704
+        }
+      ],
+      "distance_to_loop_face_mm": 9.631,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1146.0,
+          "correlation": 0.404,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1150.0,
+          "correlation": 0.759,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1134.0,
+          "correlation": 0.95,
+          "at_search_bound": false
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "pixel": [
+        592,
+        736
+      ],
+      "std": 3.54,
+      "prior": {
+        "depth_mm": 1135.0,
+        "correlation": 0.916,
+        "at_search_bound": false
+      },
+      "later": {
+        "depth_mm": 1142.0,
+        "correlation": 0.904,
+        "at_search_bound": false
+      },
+      "joint": {
+        "depth_mm": 1138.0,
+        "correlation": 0.901,
+        "at_search_bound": false
+      },
+      "joint_point_mm": [
+        -60.763,
+        97.03,
+        7.15
+      ],
+      "nearest_cad_faces_mm": [
+        {
+          "name": "UnderbodyLoop0",
+          "distance": 5.025
+        },
+        {
+          "name": "CentralSupportSeat",
+          "distance": 25.147
+        },
+        {
+          "name": "SupportSocketRearLeft",
+          "distance": 36.044
+        },
+        {
+          "name": "LowerPod_1",
+          "distance": 36.954
+        },
+        {
+          "name": "LowerPodPetalRidge_1_8",
+          "distance": 37.157
+        }
+      ],
+      "distance_to_loop_face_mm": 5.025,
+      "window_sensitivity": {
+        "7px": {
+          "depth_mm": 1138.0,
+          "correlation": 0.893,
+          "at_search_bound": false
+        },
+        "9px": {
+          "depth_mm": 1138.0,
+          "correlation": 0.901,
+          "at_search_bound": false
+        },
+        "13px": {
+          "depth_mm": 1145.0,
+          "correlation": 0.946,
+          "at_search_bound": false
+        }
+      }
+    }
+  ]
+}
