@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v421",
+      "model": "/private/tmp/vintrox-v419-loop.0r79zo3b/beacons/candidate.FCStd",
+      "fcstd_sha256": "b0e3a6ba3921682a752cc313482f4900a106a29b6d90a3a2f7613eb3e75eb0c6",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "b0e3a6ba3921682a752cc313482f4900a106a29b6d90a3a2f7613eb3e75eb0c6",
+      "palette_contract_sha256": "22ac6725a4602184ef4189fad6b72ffea026a0c1072ca81be1bed7a12ec1743b",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v421-isometric.png",
+          "sha256": "5abbaea479374bd1f4dfb70ac43a1989e121769b988a6d489db1b3beb0c9dcd6"
+        },
+        {
+          "view": "front",
+          "path": "v421-front.png",
+          "sha256": "6aacd1e4462454ce5af866cc5db4fdc53eab21987c10453b7850bd8af5c173d1"
+        },
+        {
+          "view": "rear",
+          "path": "v421-rear.png",
+          "sha256": "8c81f75cf908a1bb9ecb9feb4225878bfae4f56a876214c5b50ca9941e85150c"
+        },
+        {
+          "view": "right",
+          "path": "v421-right.png",
+          "sha256": "1361cbfddc0d0c6f25bc389b21ff1927e97f702e64ece3eb7f1e1da5d610e12e"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
