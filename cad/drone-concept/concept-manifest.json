@@ -1,5 +1,5 @@
 {
-  "revision": "v415-handle-mount",
+  "revision": "v416-loop-front-stations",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v415 appearance model with a revised handle mounting position",
+  "status": "v416 appearance model with mirrored front loop stations",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     316.22196846545813,
     396.3425161547856
   ],
-  "fcstd_sha256": "036e7979ee9ee29d03a33b29b09b75c0cb61026f7f7a5e7008a5d5977b05ef7a",
+  "fcstd_sha256": "44015f4bba4ab1feaeac595346d98df22676943f1992fbe5bc5d465b7311838a",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "0f2deccf14504a2aa113d0b3fb4fc3f4242eade600a382ce6f47fc51a7113748",
+  "step_sha256": "7df98ac5f0deac92bf0b5f82fbeb64b523fd35d437973a6dfc00bc1b47a1af9c",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4459,24 +4459,24 @@
         57.0
       ],
       [
-        50.24553471629791,
-        75.39198017462857,
-        37.289126165998695
+        49.936709023826616,
+        74.7691551634746,
+        33.151297587774835
       ],
       [
-        53.88202279384026,
-        80.09250125840244,
-        19.621911770862724
+        55.17181359282747,
+        78.76046794851362,
+        22.166135706025845
       ],
       [
-        53.603300564713095,
-        92.62116171397813,
-        6.673543513432779
+        60.390014579360205,
+        96.6651637193443,
+        10.24805773229754
       ],
       [
-        49.96096038518617,
-        108.59792460930831,
-        1.3688271812996493
+        56.65425697360026,
+        104.94491371255303,
+        1.154829497142345
       ],
       [
         45.660666510558876,
@@ -4529,31 +4529,10 @@
     "sections": 40
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "c21203e6d8384cb4e2b30adef37fddcb6c835e202cd60601ed2352c02b67a6a0",
+    "baseline_fcstd_sha256": "036e7979ee9ee29d03a33b29b09b75c0cb61026f7f7a5e7008a5d5977b05ef7a",
     "changed_objects": [
-      "HandleArmLeft",
-      "HandleInsetLeft",
-      "HandleMarkLeft0",
-      "HandleMarkLeft1",
-      "HandleMarkLeft2",
-      "HandleGripCuffLeft",
-      "HandleArmRight",
-      "HandleInsetRight",
-      "HandleMarkRight0",
-      "HandleMarkRight1",
-      "HandleMarkRight2",
-      "HandleGripCuffRight",
-      "HandleGrip",
-      "GripBand0",
-      "GripBand1",
-      "GripBand2",
-      "GripBand3",
-      "GripBand4",
-      "GripBand5",
-      "GripBand6",
-      "GripBand7",
-      "GripBand8",
-      "GripBand9"
+      "UnderbodyLoop0",
+      "UnderbodyLoop1"
     ]
   },
   "rear_belly_relief": {

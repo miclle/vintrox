@@ -1,0 +1,144 @@
+{
+  "fcstd_sha256": "44015f4bba4ab1feaeac595346d98df22676943f1992fbe5bc5d465b7311838a",
+  "reference_video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
+  "render_manifest_sha256": "7a73d096bc280479e2b798bdbb6b352e6c103f1ef6bb3d18d468a0077da8d020",
+  "comparison_script_sha256": "ed57fa2f00c3e600fb773d14b16c33179904e1210d307ca9a8de058ba6cfcfa4",
+  "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "camera_status": "joint 32-landmark perspective fit; 1.95 px coordinate RMS; source curved screen approximated",
+  "registration": "camera projection only; no image warp, stretch or per-part alignment",
+  "excluded_from_cad": [
+    "SupportShaft",
+    "SupportFoot",
+    "SupportSocket",
+    "CentralSupportSeat"
+  ],
+  "mask_method": "reference max(RGB)>18; one-pixel closing; fill holes smaller than 100 pixels; CAD alpha>127",
+  "limitations": [
+    "black-material/background ambiguity",
+    "camera fit uncertainty",
+    "visible surfaces only"
+  ],
+  "mean_silhouette_iou": 0.863426127237045,
+  "views": [
+    {
+      "view": "video-00",
+      "source_frame": 0,
+      "time_seconds": 0,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.8804244256197833,
+      "symmetric_edge_mean_px": 35.09261753489138,
+      "symmetric_edge_p95_px": 137.43907740046598,
+      "reference_foreground_px": 361385,
+      "cad_foreground_px": 394461
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "time_seconds": 1,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.8678698324967571,
+      "symmetric_edge_mean_px": 43.063095733653974,
+      "symmetric_edge_p95_px": 155.05160431288675,
+      "reference_foreground_px": 314446,
+      "cad_foreground_px": 347938
+    },
+    {
+      "view": "video-02",
+      "source_frame": 60,
+      "time_seconds": 2,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.8517972350230415,
+      "symmetric_edge_mean_px": 43.427368182655556,
+      "symmetric_edge_p95_px": 166.0,
+      "reference_foreground_px": 310982,
+      "cad_foreground_px": 352054
+    },
+    {
+      "view": "video-03",
+      "source_frame": 90,
+      "time_seconds": 3,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.8399185630125909,
+      "symmetric_edge_mean_px": 40.48372780574504,
+      "symmetric_edge_p95_px": 177.5308401583961,
+      "reference_foreground_px": 300403,
+      "cad_foreground_px": 336724
+    },
+    {
+      "view": "video-04",
+      "source_frame": 120,
+      "time_seconds": 4,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.8382368942538817,
+      "symmetric_edge_mean_px": 18.111460964974636,
+      "symmetric_edge_p95_px": 86.9485441919378,
+      "reference_foreground_px": 265993,
+      "cad_foreground_px": 291513
+    },
+    {
+      "view": "video-05",
+      "source_frame": 150,
+      "time_seconds": 5,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.8219662211110953,
+      "symmetric_edge_mean_px": 36.15915996375608,
+      "symmetric_edge_p95_px": 164.11200379444375,
+      "reference_foreground_px": 297264,
+      "cad_foreground_px": 344059
+    },
+    {
+      "view": "video-06",
+      "source_frame": 180,
+      "time_seconds": 6,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.8427296774448261,
+      "symmetric_edge_mean_px": 43.61560464210307,
+      "symmetric_edge_p95_px": 167.3617339763664,
+      "reference_foreground_px": 303371,
+      "cad_foreground_px": 350072
+    },
+    {
+      "view": "video-07",
+      "source_frame": 210,
+      "time_seconds": 7,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.8969551222549403,
+      "symmetric_edge_mean_px": 43.94258299455669,
+      "symmetric_edge_p95_px": 173.0,
+      "reference_foreground_px": 319018,
+      "cad_foreground_px": 345161
+    },
+    {
+      "view": "video-08",
+      "source_frame": 240,
+      "time_seconds": 8,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.9023713641918335,
+      "symmetric_edge_mean_px": 37.2183073380001,
+      "symmetric_edge_p95_px": 138.8560396733192,
+      "reference_foreground_px": 355925,
+      "cad_foreground_px": 381963
+    },
+    {
+      "view": "video-09",
+      "source_frame": 270,
+      "time_seconds": 9,
+      "source_image": null,
+      "score_interpretation": "silhouette diagnostic only",
+      "silhouette_iou": 0.8919919369617005,
+      "symmetric_edge_mean_px": 22.084262396252022,
+      "symmetric_edge_p95_px": 94.0,
+      "reference_foreground_px": 325484,
+      "cad_foreground_px": 345615
+    }
+  ]
+}

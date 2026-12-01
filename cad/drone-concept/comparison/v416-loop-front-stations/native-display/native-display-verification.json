@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v416",
+      "model": "/private/tmp/vintrox-v415-loop-rays.Wg1aLcBK/selected/candidate.FCStd",
+      "fcstd_sha256": "44015f4bba4ab1feaeac595346d98df22676943f1992fbe5bc5d465b7311838a",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "44015f4bba4ab1feaeac595346d98df22676943f1992fbe5bc5d465b7311838a",
+      "palette_contract_sha256": "28a7209505e2b52e0791cfb05482038a46104b04b4d26c5bb29f6d11ac07e0c5",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v416-isometric.png",
+          "sha256": "c70aa0a91bb2a3be6510aaf357238d2272c2d1779195db9e19e5b45a3a5e2400"
+        },
+        {
+          "view": "front",
+          "path": "v416-front.png",
+          "sha256": "9375ff18ec5b99db70f1524d092b8ab9aac941d1e5febfef8efffbc4ffc029e3"
+        },
+        {
+          "view": "rear",
+          "path": "v416-rear.png",
+          "sha256": "03ba7fe0de235efa1cf0fb4c06cfa86c4d88b94ce8a6fa2f8d1a5d0f2c2dfd03"
+        },
+        {
+          "view": "right",
+          "path": "v416-right.png",
+          "sha256": "68421a785e4bc146536595591df06117904e12fae37993e1a8a44bd4a11a1d3c"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
