@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v437",
+      "model": "/private/tmp/vintrox-loop-surfaces.yM2wCP/formal/cad/drone-concept/comparison/v437-underbody-side-relief/candidate.FCStd",
+      "fcstd_sha256": "67136f77920d3dd73fd09d9dabdc67305eeb345af0003124c52fd6dee2c7a9c2",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "67136f77920d3dd73fd09d9dabdc67305eeb345af0003124c52fd6dee2c7a9c2",
+      "palette_contract_sha256": "8dca9546afcd0ac852cc0d033fd41798c3342c3707f7e178a4f151038418edb4",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v437-isometric.png",
+          "sha256": "b99264792fd637f0950777d09ce9f71340a9373aab47e70c005c1a9360a536d0"
+        },
+        {
+          "view": "front",
+          "path": "v437-front.png",
+          "sha256": "2e516af5f64348185cbedb682ddad5e273451b9ef12c2f9064ac76d0fa4cf9e7"
+        },
+        {
+          "view": "rear",
+          "path": "v437-rear.png",
+          "sha256": "4106c35bade2b69939535332bfaf65c87d77e9288f52413bba9d4695d7189e0e"
+        },
+        {
+          "view": "right",
+          "path": "v437-right.png",
+          "sha256": "cfdfafc71540cd2d20daff8912fbc2407f8bd426bed6cd0f7d343b534ec8aaf3"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}

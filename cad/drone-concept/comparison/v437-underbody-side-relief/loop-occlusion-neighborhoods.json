@@ -1,0 +1,53 @@
+{
+  "fcstd_sha256": "67136f77920d3dd73fd09d9dabdc67305eeb345af0003124c52fd6dee2c7a9c2",
+  "mesh_sha256": "8dca9546afcd0ac852cc0d033fd41798c3342c3707f7e178a4f151038418edb4",
+  "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "outliers_sha256": "67de4c460293be109558255b18fafc4803f9b37f3a79f2b86ce04e30c264ac47",
+  "method": "All pixel centers in each tolerance disk. Each opaque visible object including supports is tested once per ray. Distances in mm from the camera.",
+  "records": [
+    {
+      "view": "video-02",
+      "reference_px": [
+        651,
+        693
+      ],
+      "tolerance_px": 8.9067129414592,
+      "loop": "UnderbodyLoop0",
+      "tested_pixel_centers": 241,
+      "hit_target": 18,
+      "unobstructed": 0,
+      "center_hits": [
+        {
+          "name": "LowerPodPetalRidge_1_4",
+          "depth_mm": 1096.0867919921875
+        },
+        {
+          "name": "LowerPod_1",
+          "depth_mm": 1096.3138427734375
+        }
+      ],
+      "objects_before_loop": [
+        {
+          "names": [
+            "LowerPod_1"
+          ],
+          "pixels": 16
+        },
+        {
+          "names": [
+            "LowerPod_1",
+            "LowerPodEdgeRail_1_5_2"
+          ],
+          "pixels": 1
+        },
+        {
+          "names": [
+            "LowerPod_1",
+            "LowerPodRib_1_5"
+          ],
+          "pixels": 1
+        }
+      ]
+    }
+  ]
+}
