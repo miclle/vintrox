@@ -260,5 +260,51 @@
         }
       ]
     }
+  },
+  "right_fixed_endpoint_trial": {
+    "deformation": "t is the normalized longitudinal parameter of the right loop wall. The two weights are 2*(1-t)*sin(pi*t)^2 and 2*t*sin(pi*t)^2. Apply weighted XYZ offsets to the centre and weighted fractional dilations around the centre. Both endpoint centres remain fixed in the screening model.",
+    "parameter_order": [
+      "shift0_x",
+      "shift0_y",
+      "shift0_z",
+      "shift1_x",
+      "shift1_y",
+      "shift1_z",
+      "dilation0",
+      "dilation1"
+    ],
+    "parameters": [
+      4.374885019225379,
+      5.977683001421392,
+      -4.360076091326773,
+      -2.845216755618652,
+      -8.258949108570814,
+      2.5432192002485197,
+      0.9099768487215044,
+      0.7043225953181584
+    ],
+    "screening_views": [
+      120,
+      180,
+      150
+    ],
+    "screening_max_fraction": [
+      0.021695939323984448,
+      0.058206308345842346,
+      0.012820993604275523
+    ],
+    "geometry_check": {
+      "cross_section_loft": "BOPAlgo SelfIntersect in Face",
+      "modified_surface_control_points": {
+        "amplitude_factors": [
+          1,
+          0.75,
+          0.5,
+          0.25
+        ],
+        "result": "BOPAlgo SelfIntersect in Face at every tested amplitude"
+      }
+    },
+    "status": "Rejected at solid check. No saved-model render score."
   }
 }
