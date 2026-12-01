@@ -32,7 +32,7 @@ def main():
     parser.add_argument('--cameras', type=Path,
                         default=Path('cad/drone-concept/comparison/cameras.json'))
     parser.add_argument('--seed', type=Path,
-                        default=Path('cad/drone-concept/comparison/v435-underbody-loop-contours/path-fit.json'))
+                        default=Path('cad/drone-concept/comparison/v436-rear-beacon-lenses/path-fit.json'))
     args = parser.parse_args()
     base = args.base.resolve()
     previous = args.seed.resolve()

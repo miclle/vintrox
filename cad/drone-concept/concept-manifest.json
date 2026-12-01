@@ -1,5 +1,5 @@
 {
-  "revision": "v435-underbody-loop-contours",
+  "revision": "v436-rear-beacon-lenses",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "2da0c7485cccbc7064c8da939daa8df1718959dd08257462f3759433b3382752",
+  "fcstd_sha256": "cbcfce406f31f80160e0b59f6a010919edf521eb035ea3044e5802ca75fe2971",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "8f6f7667a6a8096f4b6507423dba810e55c9ac3aac002aa86bd261ea9c5e5e14",
+  "step_sha256": "056de944f4a39b5eb22e279a12aa5d147c8a330a97c34e827556bf69200811d2",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -5117,5 +5117,22 @@
     "width_mm": 192,
     "added_volume_mm3": 1693.5397429846198,
     "contacts": {}
+  },
+  "rear_beacon_lens_fit": {
+    "parameter_order": [
+      "outward_offset_mm",
+      "rear_offset_mm",
+      "vertical_offset_mm",
+      "base_radius_scale",
+      "cap_height_scale"
+    ],
+    "parameters": [
+      -0.22739366242286815,
+      2.2058156303695267,
+      -1.3399816154269386,
+      0.9143247242497876,
+      0.40240112725306204
+    ],
+    "profile": "Spherical cap, housing extension anchored at base, bands follow the same housing transformation."
   }
 }
