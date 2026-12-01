@@ -23,9 +23,9 @@
 
 完整证据位于 [v436 正式比较包](../cad/drone-concept/comparison/v436-rear-beacon-lenses/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
-### 从 v436 模型复测底部回环
+### 从 v436 模型重建 27 个视角
 
-在仓库根目录运行以下命令。示例使用 macOS 上 FreeCAD 1.1.4 的 Python、Blender 5.1，以及安装了 NumPy、SciPy、Pillow 的 Python 3.13。中间网格、十张对象 ID 图和六组测量输出均写入新建的临时目录。
+在仓库根目录运行以下命令。示例使用 macOS 上 FreeCAD 1.1.4 的 Python、Blender 5.1，以及安装了 NumPy、SciPy、Pillow 的 Python 3.13。视频取帧需要 ffmpeg。网格和图像写入临时目录。
 
 ```sh
 pkg=cad/drone-concept/comparison/v436-rear-beacon-lenses
@@ -34,6 +34,26 @@ fc=/Applications/FreeCAD.app/Contents/Resources
 bl=/Applications/Blender.app/Contents
 PYTHONPATH="$fc/lib" "$fc/bin/python" tools/export_saved_drone_meshes.py \
   --model "$pkg/candidate.FCStd" --manifest "$pkg/concept-manifest.json" --output "$work/meshes.json"
+for group in video stills sheet; do
+  cameras="$pkg/$group-comparison/cameras.json"
+  "$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/render_drone_concept.py -- \
+    --model "$pkg/candidate.FCStd" --meshes "$work/meshes.json" --device METAL \
+    --comparison "$cameras" --output "$work/$group-render" || break
+  PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" "$bl/Resources/5.1/python/bin/python3.13" \
+    tools/compare_drone_reference.py --renders "$work/$group-render" --cameras "$cameras" \
+    --output "$work/$group-comparison" || break
+  jq -e -s '.[0].views == .[1].views' "$pkg/$group-comparison/comparison-report.json" \
+    "$work/$group-comparison/comparison-report.json" || break
+done
+```
+
+从正式 FCStd 独立导出的网格 SHA-256 与包内 `mesh-archive.json` 一致。27 个视角逐图核对后，前景掩膜、边缘图、轮廓差异图和各项轮廓测量均与归档一致。解码后的原始渲染共 1,077 个像素有差异，50% 叠加图共 563 个像素有差异。复查成绩时使用逐图测量值。
+
+### 复测底部回环
+
+沿用上一步的网格和临时目录，生成十张对象 ID 图并复测六组回环观测。
+
+```sh
 "$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/render_drone_object_ids.py -- \
   --model "$pkg/candidate.FCStd" --meshes "$work/meshes.json" \
   --cameras "$pkg/video-comparison/cameras.json" --output "$work/video-ids"
