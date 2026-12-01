@@ -853,3 +853,11 @@ v154 通过正式保存读回和交付校验。独立读回确认 43 件变更�
 第 7、9 号候选共旋转 18 件真实形体，视频、静态和拼图 IoU 分别为 86.22007%、82.67798%、90.07189%。静态图 05 的喷口最大轮廓偏差由投影屏宽的 5.73% 升到 11.02%，正式版继续采用 v407。[相邻帧参考近景](../cad/drone-concept/comparison/v407-tracked-folds/reference-folds.png) · [源轨迹](../cad/drone-concept/comparison/v407-tracked-folds/tracks.json) · [测量脚本](../cad/drone-concept/comparison/v407-tracked-folds/measure.py) · [五组逐点结果](../cad/drone-concept/comparison/v407-tracked-folds/measurement.json)
 
 将第 7、9 号端部折边分别绕自身的体积加权中心沿切向收窄 12%，保留叶片本体、内衬和边轨。两个折边均通过有效性与闭合检查，依旧与本体接触。从保存的 FCStd 重新导出 697 件可见对象后，七帧的 47 个折边距离逐点等于 v407，均值 4.51 px。静态图 05 的 (139, 543) 仍距第 6 号边轨 7.81 px。此调整保住了窄缝，也未改善视频折边，故结束该试作。此前在局部轴向 123 mm 处拼接第 7、9 号叶片末端的方案，在第 7 号本体的有效性与闭合联合检查中失败。[参数与复测结果](../cad/drone-concept/comparison/v407-tracked-folds/hem-width.json)
+
+## v407 底部小喷口的金色壳口
+
+在固定视频相机下，用第 0、60、180、240 帧原有壳口采样拟合一个左右镜像的圆。以保存形体的局部坐标计，口环中心由轴向 36.00 mm 移至 42.69 mm，主半径从 27.50 mm 缩至 26.40 mm。壳体沿轴向以 3 mm 为固定站位缩放，径向与口环同比例缩放。两个口环用 0.8 mm 截面圆生成。保存读回后四件形体均为有效闭合实体，高级检查通过。复测的十组接合间隙都小于 0.001 mm。
+
+独立导出的全部 697 件可见形体参与对照，按既定规则排除四支柱。第 30、210 帧的参考像点未参与拟合，这两个方向的可见口环边缘均方根距离分别从 11.42、12.10 px 降至 1.62、1.92 px。四个拟合方向的可见边也都改善。视频、静态和拼图的整机平均 IoU 分别为 86.22213%、82.66836%、90.07429%。静态图 01、05 可见部分壳口越过参考接缝，正式版继续使用 v407。后续可用视频和静态图共同约束轴向位置、主半径及倾角。[视频壳口叠加](../cad/drone-concept/comparison/v407-lower-pod-rim/video-rims.png) · [静态壳口叠加](../cad/drone-concept/comparison/v407-lower-pod-rim/still-rims.jpg) · [参数、可见边与逐图评分](../cad/drone-concept/comparison/v407-lower-pod-rim/measurement.json)
+
+从 v407 再次运行[重建脚本](../cad/drone-concept/comparison/v407-lower-pod-rim/rebuild.py)，重开后与受测候选比较，699 个 BRep 成员和 GUI 描述逐字节相同。
