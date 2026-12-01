@@ -8,7 +8,7 @@
 - 无 LFS 发布根快照：`8f55a0b`
 - 发布核对记录：当前提交及 [Git 历史清理记录](history-cleanup.md)
 
-发布根快照保留 v432 正式 FCStd、STEP、比较包、固定相机、叠加/差异证据、参考素材、验证脚本和项目文档。已退役的历史 CAD、STEP、网格和重复比较目录已清理，历史 CAD/STEP/STL/3MF 大对象也已从可达提交图移除。清理前恢复 bundle 只保存在本机 `/private/tmp/vintrox-cad-retire.yie4jy/`。
+发布根快照保留 v432 正式 FCStd、STEP、比较包、固定相机、叠加/差异证据、参考素材、验证脚本和项目文档。已退役的历史 CAD、STEP、网格和重复比较目录已清理，历史 CAD/STEP/STL/3MF 大对象也已从可达提交图移除。此前记录的本机临时恢复目录已不存在。
 
 ## 推送核对
 
