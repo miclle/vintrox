@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v425",
+      "model": "/private/tmp/vintrox-v424-wing.bc2nWebk/candidate.FCStd",
+      "fcstd_sha256": "9ca24446e060c75bffdf12ea18e513495dd6a12efb3f26c6e312f67b5804aaf7",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "9ca24446e060c75bffdf12ea18e513495dd6a12efb3f26c6e312f67b5804aaf7",
+      "palette_contract_sha256": "2b9524402f3d58c8ee956c0281a5446bc77093d4b0717ca409d56fa9d5a55235",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v425-isometric.png",
+          "sha256": "cf751c28abd941e0b458d6cfdc7fb235df4ebbd2ad468c610ce33879e8800226"
+        },
+        {
+          "view": "front",
+          "path": "v425-front.png",
+          "sha256": "9802ebe3ab083ceba650603e59f562084a78b576f1e67e7840145c69fc29764e"
+        },
+        {
+          "view": "rear",
+          "path": "v425-rear.png",
+          "sha256": "b60112f0426db47e63948f8a6444ae21b05f21c32355a9d09b084f6bcc0f26d1"
+        },
+        {
+          "view": "right",
+          "path": "v425-right.png",
+          "sha256": "d4e48bdb5a8d431984fc5d07927ee779516d7f05b54b1cc1a84995622d1e383a"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
