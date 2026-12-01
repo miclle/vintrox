@@ -48,3 +48,11 @@ jq -e -s '
   (.[0] | candidate_views) == (.[1] | candidate_views)
 ' "$pkg/visible-loop-edges.json" "$work/visible-loop-edges.json"
 ```
+
+以下命令复查超差点的遮挡。射线穿过全模型，记录遇到的第一个对象、是否穿过目标回环，以及被遮挡的回环相对于首个命中点的深度。
+
+```sh
+"$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/trace_drone_loop_outliers.py -- \
+  --candidate "$pkg" --work-dir "$work"
+cmp "$pkg/loop-outlier-rays.json" "$work/loop-outlier-rays.json"
+```
