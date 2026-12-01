@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v410",
+      "model": "/private/tmp/vintrox-v409-combined.breo5fe5/candidate.FCStd",
+      "fcstd_sha256": "a1affdfbb794f37e8b52847ab5cb9971990045d50a4b347370ddbc10f76d061e",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "a1affdfbb794f37e8b52847ab5cb9971990045d50a4b347370ddbc10f76d061e",
+      "palette_contract_sha256": "40ba87b92877020629a4ef8c8625594dd593e19f7d982c9464cc42c52fb9a72b",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v410-isometric.png",
+          "sha256": "33f6f484a5aaae1c4f0fe10b8af4d054952bfa4a627b42ca9547cf45e7428dda"
+        },
+        {
+          "view": "front",
+          "path": "v410-front.png",
+          "sha256": "fef18996dc8c24bf6d9ab8da0c784e145847a4e8d4cb0344abc6981732336308"
+        },
+        {
+          "view": "rear",
+          "path": "v410-rear.png",
+          "sha256": "82b1abeed3d1b9ee66350f663cb9d622b461d28389afc76514240eec6a73af00"
+        },
+        {
+          "view": "right",
+          "path": "v410-right.png",
+          "sha256": "07de0a07fcd3819f775ed36693f775f3dc0a6a7dec2ac66c14a14b3a3565c4e4"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
