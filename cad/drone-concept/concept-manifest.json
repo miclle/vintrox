@@ -1,5 +1,5 @@
 {
-  "revision": "v430-underbody-harness",
+  "revision": "v431-left-loop-profile",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v430 underbody harness",
+  "status": "v431 left loop profile",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "30ce39fee1e00b2deb4007dac119d04f55eeef03fc36c1c44ff02125848c42cb",
+  "fcstd_sha256": "c21210388e203ddf5be16c3129b10f530e32633e7ed799688cefa6cf2abb5e4c",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "145798bb18e8a4eb5c38f151eb561bca5a2551a249071409edcd42c0fa02ca44",
+  "step_sha256": "746864fb09ee5dc677c11d5c9adec6817d15c5f5653ffeee2b7461d79ea5d7e1",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4597,16 +4597,37 @@
       -1.4430006770862351,
       1.1943040918917462,
       0.0
-    ]
+    ],
+    "left_root_axis_adjustment_v431": {
+      "root_axis_x_mm": -44.5,
+      "root_axis_z_mm": 57,
+      "method": "Affine transform of the v430 left loop about the line between its nominal cap centers. The right loop retains the baseline geometry.",
+      "left_matrix_3x4": [
+        [
+          1.2005034145154578,
+          0,
+          -0.014447539515310312,
+          9.745911698310564
+        ],
+        [
+          0.221440256118694,
+          1,
+          -0.0073392810785174395,
+          10.272430418757377
+        ],
+        [
+          -0.04397399716047579,
+          0,
+          1.1437102709582883,
+          -10.148328318263605
+        ]
+      ]
+    }
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "a1d6c49ed78df246f2cf6a63bbf5e459d1659f8568851d98e9d47435cced2e88",
+    "baseline_fcstd_sha256": "30ce39fee1e00b2deb4007dac119d04f55eeef03fc36c1c44ff02125848c42cb",
     "changed_objects": [
-      "UnderbodyHarness0",
-      "UnderbodyHarness1",
-      "UnderbodyHarness2",
-      "UnderbodyHarness3",
-      "UnderbodyHarness4"
+      "UnderbodyLoop0"
     ]
   },
   "rear_belly_relief": {
