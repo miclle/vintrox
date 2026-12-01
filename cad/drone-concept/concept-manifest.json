@@ -1,5 +1,5 @@
 {
-  "revision": "v412-underbody-loop-path",
+  "revision": "v413-visible-loop-arcs",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v412 appearance model with mirrored variable-section underbody loops",
+  "status": "v413 appearance model with mirrored variable-section underbody loops",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     316.22196846545813,
     396.3425161547856
   ],
-  "fcstd_sha256": "6fadc983c81039b2cb3eecb7387129df06494d41e57528359678c532638ea51a",
+  "fcstd_sha256": "7d489bcf98f5aeb34dffe258bf19115273ecb7e99d7dde6c895807c57dced4c4",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "b4b15d06415cda20296d1ad0fecd85ba85d72155f22ffc09290200f05102df33",
+  "step_sha256": "78b2d75b92418d8996e906e1271a614d49dd85c2ee1716ecaa64b2d9f2fc52c4",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4459,49 +4459,49 @@
         57.0
       ],
       [
-        49.03119105708681,
-        76.06810276155697,
-        40.013928271184895
+        50.24553471629791,
+        75.39198017462857,
+        37.289126165998695
       ],
       [
-        51.87744653312181,
-        78.49901676818597,
-        24.070020393838295
+        53.88202279384026,
+        80.09250125840244,
+        19.621911770862724
       ],
       [
-        51.64027920328457,
-        85.18594253363824,
-        10.815172454407497
+        53.603300564713095,
+        92.62116171397813,
+        6.673543513432779
       ],
       [
-        48.83846845599088,
-        96.55188285686498,
-        3.1698206563026434
+        49.96096038518617,
+        108.59792460930831,
+        1.3688271812996493
       ],
       [
-        45.627335283223,
-        111.34726012353987,
-        4.818335253543676
+        45.660666510558876,
+        122.69685058660886,
+        6.056513555904704
       ],
       [
-        43.474037905298395,
-        124.10276135840532,
-        8.782974531600356
+        42.67260936974656,
+        130.49855797792588,
+        12.37755682109746
       ],
       [
-        42.55208547839693,
-        131.3136533278608,
-        17.44006418731873
+        41.34103254815699,
+        131.91507371458007,
+        22.13489725382093
       ],
       [
-        42.70169243833183,
-        132.00491173477025,
-        30.86109855464461
+        41.57719755950942,
+        128.61736994716168,
+        35.04086280397675
       ],
       [
-        43.630368735842296,
-        128.90984817225743,
-        45.669640965128494
+        43.069739565197985,
+        126.33463386864858,
+        47.73214236069085
       ],
       [
         44.5,
@@ -4523,13 +4523,13 @@
       1.0
     ],
     "radius_formula": "2.2 + (middle_radius_mm - 2.2) * sin(pi*t) + skew_mm * sin(pi*t) * cos(pi*t)",
-    "middle_radius_mm": 2.4076959953959456,
-    "skew_mm": -1.3956946137414294,
+    "middle_radius_mm": 2.4069000930582107,
+    "skew_mm": -1.9483177253564616,
     "end_radius_mm": 2.2,
     "sections": 40
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "a2c93f2d76e6445045b1299fe2b75482c20b5b6d94a1a1cee29baaef7ec8de4d",
+    "baseline_fcstd_sha256": "6fadc983c81039b2cb3eecb7387129df06494d41e57528359678c532638ea51a",
     "changed_objects": [
       "UnderbodyLoop0",
       "UnderbodyLoop1"
