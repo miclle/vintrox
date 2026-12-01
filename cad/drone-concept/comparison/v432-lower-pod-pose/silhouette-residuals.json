@@ -1,0 +1,423 @@
+{
+  "fcstd_sha256": "816d7c5e9b3fdad54ce72e7e75aac35b21424625da8096afebdc0421bf512c5e",
+  "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
+  "areas": [
+    {
+      "frame": 0,
+      "intersection": 355858,
+      "union": 402266,
+      "cad_only_enclosed": 16435,
+      "cad_only_exterior": 24446,
+      "source_only_enclosed": 904,
+      "source_only_exterior": 4623
+    },
+    {
+      "frame": 30,
+      "intersection": 309042,
+      "union": 354904,
+      "cad_only_enclosed": 24204,
+      "cad_only_exterior": 16254,
+      "source_only_enclosed": 782,
+      "source_only_exterior": 4622
+    },
+    {
+      "frame": 60,
+      "intersection": 305819,
+      "union": 357806,
+      "cad_only_enclosed": 29893,
+      "cad_only_exterior": 16931,
+      "source_only_enclosed": 1837,
+      "source_only_exterior": 3326
+    },
+    {
+      "frame": 90,
+      "intersection": 292609,
+      "union": 346318,
+      "cad_only_enclosed": 29588,
+      "cad_only_exterior": 16327,
+      "source_only_enclosed": 1754,
+      "source_only_exterior": 6040
+    },
+    {
+      "frame": 120,
+      "intersection": 256149,
+      "union": 303398,
+      "cad_only_enclosed": 14638,
+      "cad_only_exterior": 22767,
+      "source_only_enclosed": 2919,
+      "source_only_exterior": 6925
+    },
+    {
+      "frame": 150,
+      "intersection": 290209,
+      "union": 352311,
+      "cad_only_enclosed": 29962,
+      "cad_only_exterior": 25085,
+      "source_only_enclosed": 1762,
+      "source_only_exterior": 5293
+    },
+    {
+      "frame": 180,
+      "intersection": 299245,
+      "union": 353978,
+      "cad_only_enclosed": 29458,
+      "cad_only_exterior": 21149,
+      "source_only_enclosed": 932,
+      "source_only_exterior": 3194
+    },
+    {
+      "frame": 210,
+      "intersection": 314725,
+      "union": 349804,
+      "cad_only_enclosed": 15844,
+      "cad_only_exterior": 14942,
+      "source_only_enclosed": 377,
+      "source_only_exterior": 3916
+    },
+    {
+      "frame": 240,
+      "intersection": 351686,
+      "union": 388182,
+      "cad_only_enclosed": 16454,
+      "cad_only_exterior": 15803,
+      "source_only_enclosed": 467,
+      "source_only_exterior": 3772
+    },
+    {
+      "frame": 270,
+      "intersection": 318814,
+      "union": 355193,
+      "cad_only_enclosed": 22188,
+      "cad_only_exterior": 7521,
+      "source_only_enclosed": 1468,
+      "source_only_exterior": 5202
+    }
+  ],
+  "method": "CAD alpha >127 and original reference mask. Enclosed pixels use binary_fill_holes on the opposite mask. For each held-out view carve grid centers using nine reference masks, count out-of-image projections as unknown. Square dilation of reference masks by 0 or 3 px and of grid-center projections by ceil(2*spacing_mm) px in each direction. No modification to measured IoU.",
+  "grid_ranges_mm": {
+    "x": [
+      -240,
+      241
+    ],
+    "y": [
+      -90,
+      341
+    ],
+    "z": [
+      -65,
+      425
+    ],
+    "upper": "exclusive"
+  },
+  "coarse_hull_sensitivity": [
+    {
+      "spacing_mm": 3,
+      "mask_dilation_px": 0,
+      "views": [
+        {
+          "frame": 0,
+          "source_only": 5527,
+          "source_only_unsupported": 423,
+          "cad_only": 40881,
+          "cad_only_unsupported": 1643
+        },
+        {
+          "frame": 30,
+          "source_only": 5404,
+          "source_only_unsupported": 783,
+          "cad_only": 40458,
+          "cad_only_unsupported": 2355
+        },
+        {
+          "frame": 60,
+          "source_only": 5163,
+          "source_only_unsupported": 1229,
+          "cad_only": 46824,
+          "cad_only_unsupported": 4225
+        },
+        {
+          "frame": 90,
+          "source_only": 7794,
+          "source_only_unsupported": 2350,
+          "cad_only": 45915,
+          "cad_only_unsupported": 4510
+        },
+        {
+          "frame": 120,
+          "source_only": 9844,
+          "source_only_unsupported": 1564,
+          "cad_only": 37405,
+          "cad_only_unsupported": 2496
+        },
+        {
+          "frame": 150,
+          "source_only": 7055,
+          "source_only_unsupported": 2310,
+          "cad_only": 55047,
+          "cad_only_unsupported": 5711
+        },
+        {
+          "frame": 180,
+          "source_only": 4126,
+          "source_only_unsupported": 1488,
+          "cad_only": 50607,
+          "cad_only_unsupported": 4832
+        },
+        {
+          "frame": 210,
+          "source_only": 4293,
+          "source_only_unsupported": 727,
+          "cad_only": 30786,
+          "cad_only_unsupported": 3870
+        },
+        {
+          "frame": 240,
+          "source_only": 4239,
+          "source_only_unsupported": 360,
+          "cad_only": 32257,
+          "cad_only_unsupported": 1691
+        },
+        {
+          "frame": 270,
+          "source_only": 6670,
+          "source_only_unsupported": 378,
+          "cad_only": 29709,
+          "cad_only_unsupported": 1604
+        }
+      ]
+    },
+    {
+      "spacing_mm": 3,
+      "mask_dilation_px": 3,
+      "views": [
+        {
+          "frame": 0,
+          "source_only": 5527,
+          "source_only_unsupported": 2,
+          "cad_only": 40881,
+          "cad_only_unsupported": 1
+        },
+        {
+          "frame": 30,
+          "source_only": 5404,
+          "source_only_unsupported": 10,
+          "cad_only": 40458,
+          "cad_only_unsupported": 50
+        },
+        {
+          "frame": 60,
+          "source_only": 5163,
+          "source_only_unsupported": 36,
+          "cad_only": 46824,
+          "cad_only_unsupported": 81
+        },
+        {
+          "frame": 90,
+          "source_only": 7794,
+          "source_only_unsupported": 86,
+          "cad_only": 45915,
+          "cad_only_unsupported": 154
+        },
+        {
+          "frame": 120,
+          "source_only": 9844,
+          "source_only_unsupported": 176,
+          "cad_only": 37405,
+          "cad_only_unsupported": 306
+        },
+        {
+          "frame": 150,
+          "source_only": 7055,
+          "source_only_unsupported": 139,
+          "cad_only": 55047,
+          "cad_only_unsupported": 730
+        },
+        {
+          "frame": 180,
+          "source_only": 4126,
+          "source_only_unsupported": 66,
+          "cad_only": 50607,
+          "cad_only_unsupported": 255
+        },
+        {
+          "frame": 210,
+          "source_only": 4293,
+          "source_only_unsupported": 51,
+          "cad_only": 30786,
+          "cad_only_unsupported": 206
+        },
+        {
+          "frame": 240,
+          "source_only": 4239,
+          "source_only_unsupported": 39,
+          "cad_only": 32257,
+          "cad_only_unsupported": 148
+        },
+        {
+          "frame": 270,
+          "source_only": 6670,
+          "source_only_unsupported": 0,
+          "cad_only": 29709,
+          "cad_only_unsupported": 91
+        }
+      ]
+    },
+    {
+      "spacing_mm": 2,
+      "mask_dilation_px": 0,
+      "views": [
+        {
+          "frame": 0,
+          "source_only": 5527,
+          "source_only_unsupported": 314,
+          "cad_only": 40881,
+          "cad_only_unsupported": 1872
+        },
+        {
+          "frame": 30,
+          "source_only": 5404,
+          "source_only_unsupported": 719,
+          "cad_only": 40458,
+          "cad_only_unsupported": 2791
+        },
+        {
+          "frame": 60,
+          "source_only": 5163,
+          "source_only_unsupported": 1244,
+          "cad_only": 46824,
+          "cad_only_unsupported": 4002
+        },
+        {
+          "frame": 90,
+          "source_only": 7794,
+          "source_only_unsupported": 2406,
+          "cad_only": 45915,
+          "cad_only_unsupported": 4190
+        },
+        {
+          "frame": 120,
+          "source_only": 9844,
+          "source_only_unsupported": 1651,
+          "cad_only": 37405,
+          "cad_only_unsupported": 2485
+        },
+        {
+          "frame": 150,
+          "source_only": 7055,
+          "source_only_unsupported": 2238,
+          "cad_only": 55047,
+          "cad_only_unsupported": 5622
+        },
+        {
+          "frame": 180,
+          "source_only": 4126,
+          "source_only_unsupported": 1412,
+          "cad_only": 50607,
+          "cad_only_unsupported": 4820
+        },
+        {
+          "frame": 210,
+          "source_only": 4293,
+          "source_only_unsupported": 693,
+          "cad_only": 30786,
+          "cad_only_unsupported": 3654
+        },
+        {
+          "frame": 240,
+          "source_only": 4239,
+          "source_only_unsupported": 341,
+          "cad_only": 32257,
+          "cad_only_unsupported": 2248
+        },
+        {
+          "frame": 270,
+          "source_only": 6670,
+          "source_only_unsupported": 306,
+          "cad_only": 29709,
+          "cad_only_unsupported": 1790
+        }
+      ]
+    },
+    {
+      "spacing_mm": 2,
+      "mask_dilation_px": 3,
+      "views": [
+        {
+          "frame": 0,
+          "source_only": 5527,
+          "source_only_unsupported": 2,
+          "cad_only": 40881,
+          "cad_only_unsupported": 4
+        },
+        {
+          "frame": 30,
+          "source_only": 5404,
+          "source_only_unsupported": 6,
+          "cad_only": 40458,
+          "cad_only_unsupported": 77
+        },
+        {
+          "frame": 60,
+          "source_only": 5163,
+          "source_only_unsupported": 58,
+          "cad_only": 46824,
+          "cad_only_unsupported": 125
+        },
+        {
+          "frame": 90,
+          "source_only": 7794,
+          "source_only_unsupported": 152,
+          "cad_only": 45915,
+          "cad_only_unsupported": 254
+        },
+        {
+          "frame": 120,
+          "source_only": 9844,
+          "source_only_unsupported": 252,
+          "cad_only": 37405,
+          "cad_only_unsupported": 395
+        },
+        {
+          "frame": 150,
+          "source_only": 7055,
+          "source_only_unsupported": 210,
+          "cad_only": 55047,
+          "cad_only_unsupported": 816
+        },
+        {
+          "frame": 180,
+          "source_only": 4126,
+          "source_only_unsupported": 105,
+          "cad_only": 50607,
+          "cad_only_unsupported": 394
+        },
+        {
+          "frame": 210,
+          "source_only": 4293,
+          "source_only_unsupported": 65,
+          "cad_only": 30786,
+          "cad_only_unsupported": 265
+        },
+        {
+          "frame": 240,
+          "source_only": 4239,
+          "source_only_unsupported": 33,
+          "cad_only": 32257,
+          "cad_only_unsupported": 146
+        },
+        {
+          "frame": 270,
+          "source_only": 6670,
+          "source_only_unsupported": 0,
+          "cad_only": 29709,
+          "cad_only_unsupported": 131
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Coarse sampled grids with pixel dilation are diagnostic. They supply neither a strict bound on achievable IoU nor a measurement of material thickness.",
+    "Black reference pixels may be openings, shadows or dark material."
+  ]
+}
