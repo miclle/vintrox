@@ -1,5 +1,5 @@
 {
-  "revision": "v421-rear-beacons",
+  "revision": "v422-roof-ribs",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v421 appearance model with reprofiled rear beacons",
+  "status": "v422 appearance model with reprofiled roof ribs",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "b0e3a6ba3921682a752cc313482f4900a106a29b6d90a3a2f7613eb3e75eb0c6",
+  "fcstd_sha256": "a6fa722c2d03522f3a15cc68d4808ced18e62304c579bdf34c77ec8c6f0054bd",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "2c093cdb5d4a0d7719071ab47f60245f12b1cfda41ad3a74906b046feba88699",
+  "step_sha256": "a3a93b95256b87156c029d974569d4c3745c745363bd0220cf0fa75c1e206153",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4600,18 +4600,10 @@
     ]
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "3c6b78a29ec29bd37549d799cbc8c98c9b3fdc329cb52c158006344ca59a0c9c",
+    "baseline_fcstd_sha256": "b0e3a6ba3921682a752cc313482f4900a106a29b6d90a3a2f7613eb3e75eb0c6",
     "changed_objects": [
-      "RearBeacon_1",
-      "RearBeaconBand_1_0",
-      "RearBeaconBand_1_1",
-      "RearBeaconBand_1_2",
-      "RearBeaconLens_1",
-      "RearBeacon_001",
-      "RearBeaconBand_1_001",
-      "RearBeaconBand_1_002",
-      "RearBeaconBand_1_003",
-      "RearBeaconLens_001"
+      "RoofRaisedRib0",
+      "RoofRaisedRib1"
     ]
   },
   "rear_belly_relief": {

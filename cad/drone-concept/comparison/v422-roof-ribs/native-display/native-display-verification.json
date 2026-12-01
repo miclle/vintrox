@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v422",
+      "model": "/private/tmp/vintrox-v419-loop.0r79zo3b/beacons/roof/seated/candidate.FCStd",
+      "fcstd_sha256": "a6fa722c2d03522f3a15cc68d4808ced18e62304c579bdf34c77ec8c6f0054bd",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "a6fa722c2d03522f3a15cc68d4808ced18e62304c579bdf34c77ec8c6f0054bd",
+      "palette_contract_sha256": "2816a952f341d6a5108ce5c1df87afcad0d40693a5a810f7f5ffcd1ef64a8304",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v422-isometric.png",
+          "sha256": "a485b3f27f2f817cd57df467afd370f92c04bce94b78f176850f5126b5bacea3"
+        },
+        {
+          "view": "front",
+          "path": "v422-front.png",
+          "sha256": "cddef047f566b5cb01985ea7a844067ec91e98c4359e797471a3695487c55c01"
+        },
+        {
+          "view": "rear",
+          "path": "v422-rear.png",
+          "sha256": "656e609558fd67ceb4e32fa775bb10fc0235860bbbe26e5486e10e3faa9b031f"
+        },
+        {
+          "view": "right",
+          "path": "v422-right.png",
+          "sha256": "b0a89506ca523d7678eb320341c1a2975cbe8ef36d4ad402a63120e086f2ac4a"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
