@@ -23,3 +23,5 @@ v408 喷口试作对 12 组叶片分别施加镜像约束的铰链转角，检�
 只将第 5、11 号镜像叶片各转动 4° 后，第 60 帧最大偏差降至 7.30%，静态图 04 从 4.28% 增至 4.82%，静态图 05 为 5.73%。七帧跟踪均值由 4.51 px 增至 4.55 px。两片叶片与喷口壳和口环的间隙均为 0 mm。[双叶试作复测](../cad/drone-concept/comparison/v408-petal-hinges/pair-5-11.json)
 
 以 v409 为基线，右翼绕安装座中心旋转后，第 180、210 帧的最大偏差分别为 4.26%、4.49%。增加 1051 个外缘对应点后，这两处偏差相同，视频十方位平均 IoU 从双视角试作的 86.18539% 提高到 86.25483%，仍低于 v409 的 86.28611%。另用 53 个喷口采样点筛查 159 个刚性姿态，零位复现了原有逐点距离。[右翼近景](../cad/drone-concept/comparison/v409-wing-and-nozzle-study/wing-frame-210.png) · [安装角及测量](../cad/drone-concept/comparison/v409-wing-and-nozzle-study/mount-study.json) · [喷口姿态筛查](../cad/drone-concept/comparison/v409-wing-and-nozzle-study/nozzle-pose-screening.json)
+
+第 60 帧参考像点 (291, 648) 的 RGB 为 (1, 0, 0)，距按既定阈值提取的参考外边界 9.22 px，接近该视角 5% 屏宽的 8.91 px。静态图 05 的 (199, 648) 距参考外边界 1.41 px，距可见 CAD 叶片边界 14.14 px。两点仍计入正式评分。近景首行为视频、次行为静态图，从左至右为参考、同尺度 CAD 和带标记的参考；青圈为原采样点，橙圈为最近的可见 CAD 叶片边缘。[两视角近景](../cad/drone-concept/comparison/v410-petal-reference/fold-comparison.jpg) · [逐点像素与距离](../cad/drone-concept/comparison/v410-petal-reference/reference-pixels.json)
