@@ -1,5 +1,5 @@
 {
-  "revision": "v418-loop-sections",
+  "revision": "v419-antenna-profile",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v418 appearance model with variable circular loop sections",
+  "status": "v419 appearance model with reshaped antenna",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -155,8 +155,8 @@
   "visible_features": 697,
   "bbox_mm": [
     296.86446229643764,
-    378.9074930138823,
-    496.3425161547856
+    380.2360275881396,
+    497.1118046708023
   ],
   "bbox_min_mm": [
     -154.49739481687752,
@@ -165,10 +165,10 @@
   ],
   "bbox_max_mm": [
     142.3670674795601,
-    316.22196846545813,
-    396.3425161547856
+    317.55050303971547,
+    397.1118046708023
   ],
-  "fcstd_sha256": "2f8c8c7117d5b8e4dcbf5856d5dd917d03cb84943e61595f7325b8789ad87fc2",
+  "fcstd_sha256": "c88c9677fc99b1b57fe28cf88f5d39b7f8e24670aec3eed2705b2010bafb94b6",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "4c31de9062cd29d4aa3f14ec0a832cfb2d3a979ef584da42cb511ed3e2036b15",
+  "step_sha256": "fa84a6f74c13b65ebe07e4f9faf82c89969f516f5686b07d514b573644585490",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4431,7 +4431,23 @@
       380,
       385
     ],
-    "radius_mm": 1.1
+    "radius_mm": 1.1,
+    "v419_saved_profile_adjustment": {
+      "baseline_revision": "v418-loop-sections",
+      "section_count": 36,
+      "vertical_range_mm": [
+        236,
+        396
+      ],
+      "parameters": [
+        -0.35274643492247293,
+        0.7908836102331822,
+        0.21282665553854319,
+        -0.28467769370190954,
+        0.5730199749008709
+      ],
+      "method": "Loft through the baseline mast section curves, scaled about their centers and translated using t = clamp((z - 236) / 160, 0, 1.1). Center offset XY = t*p[:2]+4*t*(1-t)*p[2:4]. Section scale = 1+clamp(t*10,0,1)*p[4]."
+    }
   },
   "barrel_panel": {
     "frame_angle_deg": [
@@ -4584,10 +4600,9 @@
     ]
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "f58a14952d70918c8db8dcbf6e07f4d205ffc63c6808ca355008e938702fa2c3",
+    "baseline_fcstd_sha256": "2f8c8c7117d5b8e4dcbf5856d5dd917d03cb84943e61595f7325b8789ad87fc2",
     "changed_objects": [
-      "UnderbodyLoop0",
-      "UnderbodyLoop1"
+      "Antenna"
     ]
   },
   "rear_belly_relief": {
