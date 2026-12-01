@@ -13,3 +13,7 @@
 原有 23 组部件观测中 21 组达标。第 60 帧左回环偏差为 9.56%，第 180 帧右回环为 5.82%。四根支柱、单侧外挂筒、屏幕侧控件和格栅保留，平面屏使用 210 × 160 × 2 mm 本体和 200 × 150 mm 可视区。参考曲面和遮挡处仍有限制。[部件](visible-components.json) · [回环](visible-loop-edges.json) · [视频](video-comparison/comparison-board.png) · [静态图](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png)
 
 FCStd 与 STEP 独立读回得到 872 个闭合实体。FreeCAD 原生四视图核对了 697 个可见对象及 72 种颜色。[FCStd](candidate.FCStd) · [STEP](candidate.step) · [实体读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json)
+
+## 后喷口叶片折边试作
+
+对五个视频方位的 111 条竖向扫描线，比较参考与 CAD 中末端折边的局部亮度峰。让第 6、7、9、10 号叶片总成围绕各自铰链旋转 3° 后，固定扫描线的平均绝对误差从 3.85 增至 4.14 px。视频、静态图、接触表平均 IoU 分别降至 86.61447%、82.77003%、90.70118%。第 7、9 号叶片与口环的交叠也有所增加，因此保留 v436 的喷口姿态。金属反光会影响峰值位置。[逐列测量、转轴与接合](petal-hem-trial.json)
