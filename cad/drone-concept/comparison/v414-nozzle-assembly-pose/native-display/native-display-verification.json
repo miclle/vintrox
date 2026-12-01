@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v414",
+      "model": "/private/tmp/vintrox-v413-nozzle-fine.qEv6oZBF/final/candidate.FCStd",
+      "fcstd_sha256": "c21203e6d8384cb4e2b30adef37fddcb6c835e202cd60601ed2352c02b67a6a0",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "c21203e6d8384cb4e2b30adef37fddcb6c835e202cd60601ed2352c02b67a6a0",
+      "palette_contract_sha256": "03d05fb44ab58f7cd8389a51ec6db073506a4312f2f1a82e45011ffa629f44b7",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v414-isometric.png",
+          "sha256": "a2df9e337381225c540e803afc29cc169002e42970e8fa0a68da0fd2fe1f33a1"
+        },
+        {
+          "view": "front",
+          "path": "v414-front.png",
+          "sha256": "8a734721bf90b284f5b7a57ab296f6bd43519094654ed74b6ef75096892c4209"
+        },
+        {
+          "view": "rear",
+          "path": "v414-rear.png",
+          "sha256": "19c58202957b83a4899ff3412b2067327c8d830cafbef5897b8661a068d3e713"
+        },
+        {
+          "view": "right",
+          "path": "v414-right.png",
+          "sha256": "8fcc6527adee49f64108e30eaa6d89001b9e5380e52757da9114130520ffd0c9"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
