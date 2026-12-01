@@ -1,9 +1,9 @@
 {
   "passed": true,
   "errors": [],
-  "revision": "v432-lower-pod-pose",
-  "fcstd_sha256": "816d7c5e9b3fdad54ce72e7e75aac35b21424625da8096afebdc0421bf512c5e",
-  "step_sha256": "157b9b04254504f45c9352c0c7e00237f83c20065706ac825ad0ebf249711219",
+  "revision": "v433-control-rail-returns",
+  "fcstd_sha256": "a012ea2e9af2bbf7ca1b8c4a01bb0716043d7386b3b4237b1d58ac2ba55340b9",
+  "step_sha256": "e8d7a8e0cd4bd64f6a3e52f4d30c9847edd5255bca96492661fc758778a3a3e7",
   "visible_features": 697,
   "step_solids": 872,
   "screen_panel_mm": [
@@ -37,15 +37,15 @@
   "comparisons": {
     "video": {
       "views": 10,
-      "mean_silhouette_iou": 0.8671684530906418
+      "mean_silhouette_iou": 0.867176788071319
     },
     "stills": {
       "views": 7,
-      "mean_silhouette_iou": 0.8283792632288965
+      "mean_silhouette_iou": 0.8283974705462673
     },
     "sheet": {
       "views": 10,
-      "mean_silhouette_iou": 0.907872350955184
+      "mean_silhouette_iou": 0.9079108844735497
     }
   },
   "physical_validation": false,

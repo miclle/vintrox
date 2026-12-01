@@ -1,0 +1,639 @@
+{
+  "input": "816d7c5e9b3fdad54ce72e7e75aac35b21424625da8096afebdc0421bf512c5e",
+  "fcstd_sha256": "a012ea2e9af2bbf7ca1b8c4a01bb0716043d7386b3b4237b1d58ac2ba55340b9",
+  "changed_object": "ControlRail",
+  "initial_backing_mm": [
+    8,
+    16,
+    19
+  ],
+  "final_backing_mm": [
+    8,
+    14.5,
+    17.5
+  ],
+  "initial_frame_changes": [
+    {
+      "frame": 30,
+      "covered": 759,
+      "excess": 167,
+      "lost": 0,
+      "crop": [
+        553,
+        667,
+        730,
+        746
+      ]
+    },
+    {
+      "frame": 180,
+      "covered": 0,
+      "excess": 1,
+      "lost": 0,
+      "crop": [
+        102,
+        647,
+        279,
+        726
+      ]
+    },
+    {
+      "frame": 210,
+      "covered": 0,
+      "excess": 928,
+      "lost": 0,
+      "crop": [
+        217,
+        667,
+        394,
+        746
+      ]
+    }
+  ],
+  "final_frame_changes": [
+    {
+      "frame": 30,
+      "covered": 719,
+      "excess": 28,
+      "lost": 0,
+      "crop": [
+        555,
+        665,
+        732,
+        744
+      ]
+    },
+    {
+      "frame": 210,
+      "covered": 0,
+      "excess": 730,
+      "lost": 0,
+      "crop": [
+        216,
+        666,
+        393,
+        745
+      ]
+    }
+  ],
+  "reference_scans": [
+    {
+      "frame": 22,
+      "points": [
+        {
+          "x": 601,
+          "predicted_y": 733,
+          "observed_y": 728,
+          "gradient": -24.6
+        },
+        {
+          "x": 597,
+          "predicted_y": 732,
+          "observed_y": 727,
+          "gradient": -26.49
+        },
+        {
+          "x": 593,
+          "predicted_y": 731,
+          "observed_y": 726,
+          "gradient": -28.64
+        },
+        {
+          "x": 589,
+          "predicted_y": 731,
+          "observed_y": 726,
+          "gradient": -21.38
+        }
+      ]
+    },
+    {
+      "frame": 25,
+      "points": [
+        {
+          "x": 620,
+          "predicted_y": 730,
+          "observed_y": 725,
+          "gradient": -20.61
+        },
+        {
+          "x": 616,
+          "predicted_y": 730,
+          "observed_y": 724,
+          "gradient": -20.24
+        },
+        {
+          "x": 612,
+          "predicted_y": 729,
+          "observed_y": 724,
+          "gradient": -26.47
+        },
+        {
+          "x": 608,
+          "predicted_y": 729,
+          "observed_y": 724,
+          "gradient": -24.95
+        }
+      ]
+    },
+    {
+      "frame": 28,
+      "points": [
+        {
+          "x": 639,
+          "predicted_y": 727,
+          "observed_y": 725,
+          "gradient": -16.88
+        },
+        {
+          "x": 635,
+          "predicted_y": 727,
+          "observed_y": 724,
+          "gradient": -17.66
+        },
+        {
+          "x": 630,
+          "predicted_y": 727,
+          "observed_y": 722,
+          "gradient": -16.35
+        },
+        {
+          "x": 626,
+          "predicted_y": 726,
+          "observed_y": 721,
+          "gradient": -20.81
+        }
+      ]
+    },
+    {
+      "frame": 30,
+      "points": [
+        {
+          "x": 651,
+          "predicted_y": 725,
+          "observed_y": 723,
+          "gradient": -16.42
+        },
+        {
+          "x": 646,
+          "predicted_y": 725,
+          "observed_y": 722,
+          "gradient": -16.44
+        },
+        {
+          "x": 642,
+          "predicted_y": 725,
+          "observed_y": 722,
+          "gradient": -15.96
+        },
+        {
+          "x": 638,
+          "predicted_y": 724,
+          "observed_y": 722,
+          "gradient": -13.34
+        }
+      ]
+    },
+    {
+      "frame": 32,
+      "points": [
+        {
+          "x": 662,
+          "predicted_y": 723,
+          "observed_y": 721,
+          "gradient": -18.13
+        },
+        {
+          "x": 658,
+          "predicted_y": 723,
+          "observed_y": 720,
+          "gradient": -17.17
+        },
+        {
+          "x": 654,
+          "predicted_y": 723,
+          "observed_y": 720,
+          "gradient": -16.16
+        },
+        {
+          "x": 649,
+          "predicted_y": 723,
+          "observed_y": 720,
+          "gradient": -13.37
+        }
+      ]
+    },
+    {
+      "frame": 35,
+      "points": [
+        {
+          "x": 679,
+          "predicted_y": 720,
+          "observed_y": 718,
+          "gradient": -16.95
+        },
+        {
+          "x": 674,
+          "predicted_y": 720,
+          "observed_y": 717,
+          "gradient": -17.67
+        },
+        {
+          "x": 670,
+          "predicted_y": 720,
+          "observed_y": 717,
+          "gradient": -17.0
+        },
+        {
+          "x": 666,
+          "predicted_y": 719,
+          "observed_y": 717,
+          "gradient": -13.74
+        }
+      ]
+    },
+    {
+      "frame": 38,
+      "points": [
+        {
+          "x": 694,
+          "predicted_y": 716,
+          "observed_y": 714,
+          "gradient": -14.38
+        },
+        {
+          "x": 689,
+          "predicted_y": 716,
+          "observed_y": 714,
+          "gradient": -17.12
+        },
+        {
+          "x": 685,
+          "predicted_y": 716,
+          "observed_y": 714,
+          "gradient": -15.51
+        },
+        {
+          "x": 681,
+          "predicted_y": 716,
+          "observed_y": 714,
+          "gradient": -14.18
+        }
+      ]
+    },
+    {
+      "frame": 202,
+      "points": [
+        {
+          "x": 252,
+          "predicted_y": 717,
+          "observed_y": 723,
+          "gradient": -0.36
+        },
+        {
+          "x": 257,
+          "predicted_y": 717,
+          "observed_y": 716,
+          "gradient": -2.38
+        },
+        {
+          "x": 261,
+          "predicted_y": 717,
+          "observed_y": 716,
+          "gradient": -3.21
+        },
+        {
+          "x": 265,
+          "predicted_y": 717,
+          "observed_y": 715,
+          "gradient": -3.17
+        }
+      ]
+    },
+    {
+      "frame": 205,
+      "points": [
+        {
+          "x": 268,
+          "predicted_y": 721,
+          "observed_y": 721,
+          "gradient": -0.86
+        },
+        {
+          "x": 272,
+          "predicted_y": 721,
+          "observed_y": 719,
+          "gradient": -2.65
+        },
+        {
+          "x": 277,
+          "predicted_y": 720,
+          "observed_y": 719,
+          "gradient": -3.64
+        },
+        {
+          "x": 281,
+          "predicted_y": 720,
+          "observed_y": 719,
+          "gradient": -3.44
+        }
+      ]
+    },
+    {
+      "frame": 208,
+      "points": [
+        {
+          "x": 285,
+          "predicted_y": 724,
+          "observed_y": 722,
+          "gradient": -0.73
+        },
+        {
+          "x": 289,
+          "predicted_y": 724,
+          "observed_y": 722,
+          "gradient": -2.95
+        },
+        {
+          "x": 293,
+          "predicted_y": 724,
+          "observed_y": 722,
+          "gradient": -3.3
+        },
+        {
+          "x": 297,
+          "predicted_y": 723,
+          "observed_y": 722,
+          "gradient": -4.27
+        }
+      ]
+    },
+    {
+      "frame": 210,
+      "points": [
+        {
+          "x": 296,
+          "predicted_y": 726,
+          "observed_y": 725,
+          "gradient": -0.61
+        },
+        {
+          "x": 300,
+          "predicted_y": 726,
+          "observed_y": 725,
+          "gradient": -3.09
+        },
+        {
+          "x": 305,
+          "predicted_y": 725,
+          "observed_y": 724,
+          "gradient": -2.76
+        },
+        {
+          "x": 309,
+          "predicted_y": 725,
+          "observed_y": 724,
+          "gradient": -3.06
+        }
+      ]
+    },
+    {
+      "frame": 212,
+      "points": [
+        {
+          "x": 308,
+          "predicted_y": 728,
+          "observed_y": 726,
+          "gradient": -0.73
+        },
+        {
+          "x": 312,
+          "predicted_y": 728,
+          "observed_y": 726,
+          "gradient": -2.9
+        },
+        {
+          "x": 317,
+          "predicted_y": 727,
+          "observed_y": 726,
+          "gradient": -3.34
+        },
+        {
+          "x": 321,
+          "predicted_y": 727,
+          "observed_y": 725,
+          "gradient": -3.21
+        }
+      ]
+    },
+    {
+      "frame": 215,
+      "points": [
+        {
+          "x": 327,
+          "predicted_y": 731,
+          "observed_y": 724,
+          "gradient": -1.38
+        },
+        {
+          "x": 331,
+          "predicted_y": 730,
+          "observed_y": 729,
+          "gradient": -2.97
+        },
+        {
+          "x": 335,
+          "predicted_y": 730,
+          "observed_y": 728,
+          "gradient": -3.02
+        },
+        {
+          "x": 339,
+          "predicted_y": 729,
+          "observed_y": 728,
+          "gradient": -3.46
+        }
+      ]
+    },
+    {
+      "frame": 218,
+      "points": [
+        {
+          "x": 347,
+          "predicted_y": 733,
+          "observed_y": 727,
+          "gradient": -1.86
+        },
+        {
+          "x": 351,
+          "predicted_y": 732,
+          "observed_y": 731,
+          "gradient": -2.85
+        },
+        {
+          "x": 355,
+          "predicted_y": 732,
+          "observed_y": 730,
+          "gradient": -3.51
+        },
+        {
+          "x": 359,
+          "predicted_y": 731,
+          "observed_y": 729,
+          "gradient": -1.51
+        }
+      ]
+    }
+  ],
+  "scans_method": "Project four points on the first trial lower edge at x = +/-103, y = 22,24,26,28, z = 37.5 mm. Mean three image columns and find the strongest falling Gaussian-derivative edge (sigma 1) within -10 to +11 px of projected y. Fixed camera interpolated at -1.2 degrees per frame. Secondary right-side readings are dark.",
+  "contacts_mm3": {
+    "MainEnclosureShell": [
+      3924.155493549949,
+      3924.155493549949
+    ],
+    "BottomChassis": [
+      6179.396816772762,
+      6179.39682550547
+    ],
+    "ClosedBellyPan": [
+      0.0,
+      0.0
+    ],
+    "ControlRailEndLeft": [
+      101.40878906206143,
+      101.52517848640701
+    ],
+    "ControlRailEndRight": [
+      101.40878906206143,
+      101.52517841832318
+    ],
+    "NozzlePetal0": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalInset0": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetal1": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalInset1": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalEdgeRail1_24": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalEdgeRail1_43": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalRidge1": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetal3": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalInset3": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalEdgeRail3_69": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalEdgeRail3_88": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalRidge3": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetal4": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalInset4": [
+      0.0,
+      0.0
+    ],
+    "NozzlePetalEdgeRail4_91": [
+      0.0,
+      0.0
+    ],
+    "LowerPod_1": [
+      0.0,
+      0.0
+    ],
+    "LowerPodClamp_1": [
+      0.0,
+      0.0
+    ],
+    "LowerPodRim_1": [
+      0.0,
+      0.0
+    ],
+    "LowerPodDiaphragm_1": [
+      0.0,
+      0.0
+    ],
+    "LowerPodRib_1_14": [
+      0.0,
+      0.0
+    ],
+    "LowerPod_001": [
+      0.0,
+      0.0
+    ],
+    "LowerPodClamp_001": [
+      0.0,
+      0.0
+    ],
+    "LowerPodRim_001": [
+      0.0,
+      0.0
+    ],
+    "LowerPodDiaphragm_001": [
+      0.0,
+      0.0
+    ],
+    "LowerPodRib_1_013": [
+      0.0,
+      0.0
+    ],
+    "UnderbodyLoop0": [
+      0.0,
+      0.0
+    ],
+    "UnderbodyLoop1": [
+      0.0,
+      0.0
+    ],
+    "UnderbodyHarness0": [
+      0.0,
+      0.0
+    ],
+    "UnderbodyHarness1": [
+      0.0,
+      0.0
+    ],
+    "UnderbodyHarness2": [
+      0.0,
+      0.0
+    ],
+    "UnderbodyHarness3": [
+      0.0,
+      0.0
+    ],
+    "UnderbodyHarness4": [
+      0.0,
+      0.0
+    ]
+  },
+  "baseline_and_final_contact_mm3": true
+}

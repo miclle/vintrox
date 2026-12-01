@@ -1,14 +1,14 @@
 # Drone 参考叠加与迭代
 
-## 当前正式版本 v432
+## 当前正式版本 v433
 
-`v432-lower-pod-pose` 是当前外观评审入口。模型依据六个方位的可见口环和第 60 帧外缘调整了左右小喷口的位置与角度，并保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
+`v433-control-rail-returns` 是当前外观评审入口。模型依据相邻视频帧补齐了下部控制条两端露出的短支承面，并保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
 
 | 参考组 | 方位数 | 平均轮廓 IoU |
 | --- | ---: | ---: |
-| 原始旋转视频 | 10 | 86.71685% |
-| 独立静态图 | 7 | 82.83793% |
-| 十格接触表 | 10 | 90.78724% |
+| 原始旋转视频 | 10 | 86.71768% |
+| 独立静态图 | 7 | 82.83975% |
+| 十格接触表 | 10 | 90.79109% |
 
 原有 17 组部件采样均在投影屏宽的 5% 以内。加上六组回环观测，共 21/23 组达标，视频整圈 IoU 距 90% 还差 3.28 个百分点。接触表达到 90% 只表示该参考组的平均分，不替代视频整圈目标。
 
@@ -21,14 +21,14 @@
 
 回环候选脚本 `tools/experiment_drone_loop_path.py` 使用 `--cameras` 指定复测相机，默认读取当前仓库的 `cad/drone-concept/comparison/cameras.json`。候选报告会记录相机文件 SHA-256，避免依赖已清理的历史候选目录。候选必须再经过完整视频、静态图和接触表比较后才可进入正式模型。
 
-完整证据位于 [v432 正式比较包](../cad/drone-concept/comparison/v432-lower-pod-pose/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
+完整证据位于 [v433 正式比较包](../cad/drone-concept/comparison/v433-control-rail-returns/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
-### 从 v432 模型复测底部回环
+### 从 v433 模型复测底部回环
 
 在仓库根目录运行以下命令。示例使用 macOS 上 FreeCAD 1.1.4 的 Python、Blender 5.1，以及安装了 NumPy、SciPy、Pillow 的 Python 3.13。中间网格、十张对象 ID 图和六组测量输出均写入新建的临时目录。
 
 ```sh
-pkg=cad/drone-concept/comparison/v432-lower-pod-pose
+pkg=cad/drone-concept/comparison/v433-control-rail-returns
 work=$(mktemp -d)
 fc=/Applications/FreeCAD.app/Contents/Resources
 bl=/Applications/Blender.app/Contents
@@ -69,7 +69,7 @@ PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" \
 
 `loop-outlier-rays.json` 的 10 个超差采样中，只有 1 个射线确实穿过目标回环并被主壳遮挡。其余采样首个命中属于支柱座、主壳或下部喷口，或没有 CAD 命中，不能直接用来拉伸回环。`orbit-mask-check.json` 保存了相同固定相机、参考视频哈希、深度范围和每 5 帧的轨道复核结果。
 
-在每个超差标注周围，按该帧投影屏宽的 5% 画圆，对圆内所有像素中心逐一投射射线。九个标注的容差圆完全错开了目标回环。第 180 帧右环 (411, 657) 的容差圆内有 221 个像素，其中 178 条射线命中目标回环，且全部先遇到底盘。中心射线依次穿过主壳、底盘和封闭腹板，再碰到回环。这些是 v432 的几何遮挡关系，参考暗部的零件身份仍有不确定性。[十个容差圆的逐项结果](../cad/drone-concept/comparison/v432-lower-pod-pose/loop-occlusion-neighborhoods.json)
+在每个超差标注周围，按该帧投影屏宽的 5% 画圆，对圆内所有像素中心逐一投射射线。九个标注的容差圆完全错开了目标回环。第 180 帧右环 (411, 657) 的容差圆内有 221 个像素，其中 178 条射线命中目标回环，且全部先遇到底盘。中心射线依次穿过主壳、底盘和封闭腹板，再碰到回环。这些是 v433 的几何遮挡关系，参考暗部的零件身份仍有不确定性。[十个容差圆的逐项结果](../cad/drone-concept/comparison/v433-control-rail-returns/loop-occlusion-neighborhoods.json)
 
 ```sh
 "$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/measure_drone_loop_occlusion.py -- \
