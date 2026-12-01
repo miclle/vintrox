@@ -1,5 +1,5 @@
 {
-  "revision": "v423-utility-barrel",
+  "revision": "v424-handle-finish",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v423 appearance model with adjusted utility barrel pose",
+  "status": "v424 appearance model with adjusted handle arm finish",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "a79e2cb8c4b15edd5eabd893f4053fecff27c54fa436fac4664c831a8183cc97",
+  "fcstd_sha256": "77472848a9ccbcb026de5db7986f98ce9760baba50f3117db40de10209b973cc",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4600,31 +4600,14 @@
     ]
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "a6fa722c2d03522f3a15cc68d4808ced18e62304c579bdf34c77ec8c6f0054bd",
+    "baseline_fcstd_sha256": "a79e2cb8c4b15edd5eabd893f4053fecff27c54fa436fac4664c831a8183cc97",
     "changed_objects": [
-      "UtilityMountLeft",
-      "UtilityLinerLeft",
-      "UtilityBarrelLeft",
-      "UtilityCollarLeft0",
-      "UtilityCollarLeft1",
-      "UtilityCollarLeft2",
-      "UtilityCollarLeft3",
-      "UtilityCapLeft",
-      "UtilityCapRibLeft0",
-      "UtilityCapRibLeft1",
-      "UtilityCapRibLeft2",
-      "UtilityCapRibLeft3",
-      "UtilityIndicatorLeft",
-      "UtilityFrontLensLeft",
-      "UtilityControlLeft",
-      "UtilityControlInsetLeft",
-      "UtilitySwitchLeft",
-      "UtilitySwitchRedLeft",
-      "UtilityLEDLeft0",
-      "UtilityLEDLeft1",
-      "UtilityLEDLeft2",
-      "UtilityCableBootLeft"
-    ]
+      "HandleArmLeft",
+      "HandleArmRight",
+      "HandleInsetLeft",
+      "HandleInsetRight"
+    ],
+    "render_material": "cast_metal"
   },
   "rear_belly_relief": {
     "baseline_fcstd_sha256": "73240674f4251aa47b574bbfed4cc076a28ea09abdb5279805e2ca78b4d701b3",

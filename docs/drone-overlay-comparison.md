@@ -1,8 +1,8 @@
 # Drone 参考叠加与迭代
 
-## 当前正式版本 v423
+## 当前正式版本 v424
 
-`v423-utility-barrel` 是当前外观评审入口。模型调整了左侧外挂筒的位置和俯仰角，并保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
+`v424-handle-finish` 是当前外观评审入口。模型调整了左右提手臂及嵌面的金属反光，并保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
 
 | 参考组 | 方位数 | 平均轮廓 IoU |
 | --- | ---: | ---: |
@@ -19,14 +19,14 @@
 3. 将 CAD 渲染与对应参考帧生成 50% 透明叠加、边缘图、差异图和逐视角轮廓 IoU。
 4. 用 `python3 tools/verify_drone_current_delivery.py` 校验 FCStd、STEP、颜色、可见性、参考输入哈希、媒体、相机和比较报告的一致性。
 
-完整证据位于 [v423 正式比较包](../cad/drone-concept/comparison/v423-utility-barrel/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
+完整证据位于 [v424 正式比较包](../cad/drone-concept/comparison/v424-handle-finish/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
-### 从 v423 模型复测底部回环
+### 从 v424 模型复测底部回环
 
 在仓库根目录运行以下命令。示例使用 macOS 上 FreeCAD 1.1.4 的 Python、Blender 5.1，以及安装了 NumPy、SciPy、Pillow 的 Python 3.13。中间网格、十张对象 ID 图和六组测量输出均写入新建的临时目录。
 
 ```sh
-pkg=cad/drone-concept/comparison/v423-utility-barrel
+pkg=cad/drone-concept/comparison/v424-handle-finish
 work=$(mktemp -d)
 fc=/Applications/FreeCAD.app/Contents/Resources
 bl=/Applications/Blender.app/Contents

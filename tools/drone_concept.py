@@ -1877,9 +1877,9 @@ def build(root, frame_view=True):
             transfer=str(Path(folder)/'arm.step')
             arm.exportStep(transfer)
             arm=Part.read(transfer)
-        b.add('HandleArm'+suffix,arm,(.28,.29,.27),'Wings','metal')
+        b.add('HandleArm'+suffix,arm,(.28,.29,.27),'Wings','cast_metal')
         inset_arm=Part.Face(handle_arm_wire(side*121.38,.94)).extrude(App.Vector(side*.5,0,0))
-        b.add('HandleInset'+suffix,inset_arm,(.30,.31,.29),'Wings','metal')
+        b.add('HandleInset'+suffix,inset_arm,(.30,.31,.29),'Wings','cast_metal')
         marks=[[(153.299,295.1532),(157.0917,298.2991),(172.1302,282.8133),(168.3688,279.6522)],
                [(147.5865,289.745),(151.3963,292.9061),(165.5414,277.834),(161.7608,274.6576)],
                [(142.3188,282.9682),(147.5763,287.056),(159.3937,273.2841),(146.0828,270.4156)]]
