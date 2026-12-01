@@ -57,6 +57,7 @@ jq -e -s '
 "$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/trace_drone_loop_outliers.py -- \
   --candidate "$pkg" --work-dir "$work"
 cmp "$pkg/loop-outlier-rays.json" "$work/loop-outlier-rays.json"
+```
 
 使用与比较脚本相同的 Blender Python 环境运行相邻轨道检查，确认超差点在每 5 帧采样的整圈中是否持续落在参考掩膜外。
 
@@ -67,4 +68,11 @@ PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" \
 ```
 
 `loop-outlier-rays.json` 的 10 个超差采样中，只有 1 个射线确实穿过目标回环并被主壳遮挡。其余采样首个命中属于支柱座、主壳或下部喷口，或没有 CAD 命中，不能直接用来拉伸回环。`orbit-mask-check.json` 保存了相同固定相机、参考视频哈希、深度范围和每 5 帧的轨道复核结果。
+
+在每个超差标注周围，按该帧投影屏宽的 5% 画圆，对圆内所有像素中心逐一投射射线。九个标注的容差圆完全错开了目标回环。第 180 帧右环 (411, 657) 的容差圆内有 221 个像素，其中 178 条射线命中目标回环，且全部先遇到底盘。中心射线依次穿过主壳、底盘和封闭腹板，再碰到回环。这些是 v432 的几何遮挡关系，参考暗部的零件身份仍有不确定性。[十个容差圆的逐项结果](../cad/drone-concept/comparison/v432-lower-pod-pose/loop-occlusion-neighborhoods.json)
+
+```sh
+"$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/measure_drone_loop_occlusion.py -- \
+  --package "$pkg" --meshes "$work/meshes.json" --output "$work/loop-occlusion-neighborhoods.json"
+cmp "$pkg/loop-occlusion-neighborhoods.json" "$work/loop-occlusion-neighborhoods.json"
 ```
