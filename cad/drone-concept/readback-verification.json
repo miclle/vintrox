@@ -134,7 +134,7 @@
         57.00000000021898
       ],
       "probe_radius_mm": 12,
-      "body_overlap_mm3": 16.790756740978733
+      "body_overlap_mm3": 16.79075674097874
     },
     {
       "name": "UnderbodyLoop0",
@@ -154,7 +154,7 @@
         56.99999999978102
       ],
       "probe_radius_mm": 12,
-      "body_overlap_mm3": 16.79077685895953
+      "body_overlap_mm3": 16.79077685895954
     },
     {
       "name": "UnderbodyLoop1",
@@ -172,9 +172,9 @@
   "non_volumetric_components": [],
   "armour_relief_depths_mm": {
     "WingPaintLeft": 11.160303502803686,
-    "WingPaintRight": 10.369586535109676,
+    "WingPaintRight": 8.534875039180946,
     "WingSpineLeft": 8.938936766995525,
-    "WingSpineRight": 8.93893676700553,
+    "WingSpineRight": 7.588645497324464,
     "HoodShoulderPlateLeft": 43.698549925199984,
     "HoodShoulderPlateRight": 43.69854992526999,
     "RearArmourCheekLeft": 92.16086408395219,
@@ -352,9 +352,9 @@
       "mark_paint_gap_mm": 0.0
     },
     "Right": {
-      "paint_raised_overlap_mm3": 7868.978988948048,
+      "paint_raised_overlap_mm3": 8001.4863445706305,
       "raised_blade_gap_mm": 0.0,
-      "fold_blade_overlap_mm3": 2401.0425563372874,
+      "fold_blade_overlap_mm3": 2360.4318035829815,
       "inner_blade_gap_mm": 0.0,
       "mark_paint_gap_mm": 0.0
     }
@@ -520,7 +520,7 @@
       ]
     },
     "Right": {
-      "hub_wing_overlap_mm3": 1537.497426514251,
+      "hub_wing_overlap_mm3": 1628.3916887503183,
       "hub_cone_overlap_mm3": 69.35002562259073,
       "hub_paint_overlap_mm3": 0.0,
       "seal_body_overlap_mm3": 4639.235803730461,
@@ -538,14 +538,14 @@
       ]
     }
   },
-  "step_relative_volume_error": 5.591573658811035e-07,
+  "step_relative_volume_error": 6.770634515129041e-07,
   "step_volume_basis": "sum of individually integrated solid volumes",
-  "step_bbox_max_delta_mm": 5.8903992794512305e-12,
+  "step_bbox_max_delta_mm": 1.1681322575896047e-11,
   "bbox_mm": [
-    296.99118250059973,
+    296.80644526061127,
     378.9074930138823,
     496.3425161547856
   ],
-  "fcstd_sha256": "7c7e4339687f2e4498e73befe9845c6ee4a0e23a293654511b8945bbcad27066",
-  "step_sha256": "0cf309d5165664bfaf00c95c9a97762122fb2641cde22c61affed8ea20090b68"
+  "fcstd_sha256": "01c100aba898dc0ae807015b09d0aad97c063fec24f6898581e756e9c174e0ad",
+  "step_sha256": "e3fbd0592d2ddd726640e86a8d954bc4ffdce5f8ad0929bda363353a4a87b82a"
 }

@@ -1,5 +1,5 @@
 {
-  "revision": "v407-wing-leading-edge",
+  "revision": "v408-multiview-wing",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -154,7 +154,7 @@
   },
   "visible_features": 697,
   "bbox_mm": [
-    296.99118250059973,
+    296.80644526061127,
     378.9074930138823,
     496.3425161547856
   ],
@@ -164,11 +164,11 @@
     -100.0
   ],
   "bbox_max_mm": [
-    142.49378768372222,
+    142.30905044373375,
     316.22196846545813,
     396.3425161547856
   ],
-  "fcstd_sha256": "7c7e4339687f2e4498e73befe9845c6ee4a0e23a293654511b8945bbcad27066",
+  "fcstd_sha256": "01c100aba898dc0ae807015b09d0aad97c063fec24f6898581e756e9c174e0ad",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "0cf309d5165664bfaf00c95c9a97762122fb2641cde22c61affed8ea20090b68",
+  "step_sha256": "e3fbd0592d2ddd726640e86a8d954bc4ffdce5f8ad0929bda363353a4a87b82a",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4376,10 +4376,30 @@
     "21": 0.25
   },
   "gold_wing_front_offsets_local_mm": {
-    "1": 0.5,
-    "2": 5.5,
-    "3": 2.5,
-    "4": 2.0
+    "0": 0.24979456387005392,
+    "1": 0.10895878444219352,
+    "2": 3.9725032395522653,
+    "3": 0.610352946441759,
+    "4": -1.0349514596274656,
+    "5": -0.9146803885638398,
+    "6": 0.3978195585407856,
+    "7": 0.48408636028260005,
+    "8": 0.5985929454634998,
+    "9": 0.42173119320254693,
+    "10": -0.2137145410795358,
+    "11": 0.42005916259500947,
+    "12": -0.6354174349971189,
+    "13": 1.4384849374332236,
+    "14": 3.4890480775408625,
+    "15": 4.249243284121743,
+    "16": 0.860868470473976,
+    "17": -1.444331571158871,
+    "18": -1.158461633236872,
+    "19": 0.8691550061314443,
+    "20": -0.6112136201533971,
+    "21": -2.440747935419609,
+    "22": 1.2306596853883656,
+    "23": 1.6770696134786902
   },
   "handle_arm_inward_tilt_degrees": 4.0,
   "antenna_curve": {
@@ -4505,512 +4525,18 @@
     ]
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "62bd42e4dd4320df1d42bfa9466fa7320e7f8bcb243553304c498ebcf6ba9a3f",
+    "baseline_fcstd_sha256": "7c7e4339687f2e4498e73befe9845c6ee4a0e23a293654511b8945bbcad27066",
     "changed_objects": [
-      "LowerPodDiaphragm_001",
-      "LowerPodDiaphragm_1",
-      "NozzlePetal0",
-      "NozzlePetal1",
-      "NozzlePetal10",
-      "NozzlePetal11",
-      "NozzlePetal3",
-      "NozzlePetal4",
-      "NozzlePetal5",
-      "NozzlePetal6",
-      "NozzlePetal7",
-      "NozzlePetal8",
-      "NozzlePetal9",
-      "NozzlePetalEdgeRail0_1",
-      "NozzlePetalEdgeRail10_226",
-      "NozzlePetalEdgeRail10_245",
-      "NozzlePetalEdgeRail11_249",
-      "NozzlePetalEdgeRail11_268",
-      "NozzlePetalEdgeRail4_110",
-      "NozzlePetalEdgeRail5_114",
-      "NozzlePetalEdgeRail5_133",
-      "NozzlePetalEdgeRail6_136",
-      "NozzlePetalEdgeRail6_155",
-      "NozzlePetalEdgeRail7_159",
-      "NozzlePetalEdgeRail7_178",
-      "NozzlePetalEdgeRail8_181",
-      "NozzlePetalEdgeRail8_200",
-      "NozzlePetalEdgeRail9_204",
-      "NozzlePetalEdgeRail9_223",
-      "NozzlePetalEndHem0",
-      "NozzlePetalEndHem1",
-      "NozzlePetalEndHem10",
-      "NozzlePetalEndHem11",
-      "NozzlePetalEndHem3",
-      "NozzlePetalEndHem4",
-      "NozzlePetalEndHem5",
-      "NozzlePetalEndHem6",
-      "NozzlePetalEndHem7",
-      "NozzlePetalEndHem8",
-      "NozzlePetalEndHem9",
-      "NozzlePetalInset10",
-      "NozzlePetalInset11",
-      "NozzlePetalInset5",
-      "NozzlePetalInset6",
-      "NozzlePetalInset7",
-      "NozzlePetalInset8",
-      "NozzlePetalInset9",
-      "NozzlePetalRidge8",
-      "RearArmourCheekLeft",
-      "RearArmourCheekRight"
+      "WingEdgeRight",
+      "WingRaisedFaceRight",
+      "WingPaintRight",
+      "WingFoldFacetRight",
+      "WingInnerPaintRight",
+      "WingSpineRight",
+      "WingHubSeatRight",
+      "WingHubMarkRight"
     ],
-    "petal_terminal": {
-      "station_mm": 110,
-      "axial_factor": 1.45,
-      "local_y_shift_per_17_mm": 4,
-      "radial_shift_mm": 0
-    },
-    "lower_pod_diaphragms": {
-      "start_z_mm": 42,
-      "length_mm": 2,
-      "root_radius_mm": 22.8,
-      "outlet_radius_mm": 19
-    },
-    "handle_arm_increment": {
-      "angle_degrees": 1.5,
-      "changed_objects": [
-        "HandleArmLeft",
-        "HandleArmRight",
-        "HandleGripCuffLeft",
-        "HandleGripCuffRight",
-        "HandleInsetLeft",
-        "HandleInsetRight",
-        "HandleMarkLeft0",
-        "HandleMarkLeft1",
-        "HandleMarkLeft2",
-        "HandleMarkRight0",
-        "HandleMarkRight1",
-        "HandleMarkRight2"
-      ]
-    },
-    "petal_terminal_refinement": {
-      "station_mm": 113,
-      "axial_factor": 1.95,
-      "local_y_shift_per_17_mm": 9,
-      "changed_objects": [
-        "NozzlePetal10",
-        "NozzlePetal11",
-        "NozzlePetal5",
-        "NozzlePetal6",
-        "NozzlePetal7",
-        "NozzlePetal8",
-        "NozzlePetal9",
-        "NozzlePetalEdgeRail10_226",
-        "NozzlePetalEdgeRail10_245",
-        "NozzlePetalEdgeRail11_249",
-        "NozzlePetalEdgeRail5_133",
-        "NozzlePetalEdgeRail6_136",
-        "NozzlePetalEdgeRail6_155",
-        "NozzlePetalEdgeRail7_159",
-        "NozzlePetalEdgeRail7_178",
-        "NozzlePetalEdgeRail8_181",
-        "NozzlePetalEdgeRail8_200",
-        "NozzlePetalEdgeRail9_204",
-        "NozzlePetalEdgeRail9_223",
-        "NozzlePetalEndHem10",
-        "NozzlePetalEndHem11",
-        "NozzlePetalEndHem5",
-        "NozzlePetalEndHem6",
-        "NozzlePetalEndHem7",
-        "NozzlePetalEndHem8",
-        "NozzlePetalEndHem9",
-        "NozzlePetalInset10",
-        "NozzlePetalInset6",
-        "NozzlePetalInset7",
-        "NozzlePetalInset8",
-        "NozzlePetalInset9"
-      ]
-    },
-    "rear_shoulder_nozzle_v300": {
-      "baseline_fcstd_sha256": "17f9f587f9148cb7e7b2abf2056c3522148db12937fab3eed2068b3372c52c58",
-      "changed_objects": [
-        "NozzlePetal7",
-        "NozzlePetal9",
-        "NozzlePetalEdgeRail7_159",
-        "NozzlePetalEdgeRail7_178",
-        "NozzlePetalEdgeRail9_204",
-        "NozzlePetalEdgeRail9_223",
-        "NozzlePetalEndHem7",
-        "NozzlePetalEndHem9",
-        "NozzlePetalInset7",
-        "NozzlePetalInset9",
-        "NozzlePetalRidge7",
-        "NozzlePetalRidge9",
-        "RearArmourCheekLeft",
-        "RearArmourCheekRight"
-      ],
-      "rear_shoulder_x_scale": 0.88,
-      "fixed_inner_x_mm": [
-        -89,
-        89
-      ],
-      "petal_indices": [
-        7,
-        9
-      ],
-      "petal_station_mm": 105,
-      "petal_axial_factor": 1.5,
-      "petal_radial_shift_per_17_mm": -3.6
-    },
-    "upper_rear_shoulder_v302": {
-      "baseline_fcstd_sha256": "abdfdd0c2b1a78ec9e9c59000c56dd9394a26ac4a46cea7b8d4245766a7b6651",
-      "wide_donor_fcstd_sha256": "17f9f587f9148cb7e7b2abf2056c3522148db12937fab3eed2068b3372c52c58",
-      "changed_objects": [
-        "RearArmourCheekLeft",
-        "RearArmourCheekRight"
-      ],
-      "transition_z_mm": 137
-    },
-    "front_cheek_thickness_v304": {
-      "baseline_fcstd_sha256": "94e35335cfab56f16acac7562f82757a02d87f2c88e1405a0c7c1a9932a804a8",
-      "changed_objects": [
-        "FrontCheekLeft",
-        "FrontCheekRight"
-      ],
-      "thickness_scale": 0.75,
-      "anchor": "inner X face of each cheek"
-    },
-    "wing_pose_v306": {
-      "baseline_fcstd_sha256": "cbd3841eb55228d5b2a5c6edfce1fc18eacd9775aa39ff966513b49d3e4f7695",
-      "changed_objects": [
-        "WingEdgeLeft",
-        "WingRaisedFaceLeft",
-        "WingPaintLeft",
-        "WingFoldFacetLeft",
-        "WingInnerPaintLeft",
-        "WingSpineLeft",
-        "WingHubSeatLeft",
-        "WingStripeLeft0",
-        "WingStripeLeft1",
-        "WingHubMarkLeft",
-        "WingEdgeRight",
-        "WingRaisedFaceRight",
-        "WingPaintRight",
-        "WingFoldFacetRight",
-        "WingInnerPaintRight",
-        "WingSpineRight",
-        "WingHubSeatRight",
-        "WingHubMarkRight"
-      ],
-      "angles_deg": [
-        -0.1401062831291276,
-        0.4704694486496271
-      ]
-    },
-    "right_wing_fold_v310": {
-      "baseline_fcstd_sha256": "a4184749e09e60d2620f84e857b3b73853c173b7e98b5d48e78d3791e02c861d",
-      "changed_objects": [
-        "WingEdgeRight",
-        "WingFoldFacetRight",
-        "WingInnerPaintRight",
-        "WingPaintRight",
-        "WingRaisedFaceRight"
-      ],
-      "local_y_offsets_added_mm": {
-        "14": 2.8,
-        "15": 3.8,
-        "16": 1.0
-      }
-    },
-    "antenna_multiview_v315": {
-      "baseline_fcstd_sha256": "92d27fc7d9b33ab40c30d237a30c456d3e8054660a97013603ef8b7b79af933b",
-      "changed_objects": [
-        "Antenna"
-      ],
-      "radius_mm": 1.65,
-      "control_points_mm": [
-        [
-          0,
-          243.86087860378348,
-          236
-        ],
-        [
-          0,
-          243.04198740054693,
-          244
-        ],
-        [
-          0,
-          242.40843053507615,
-          252
-        ],
-        [
-          0,
-          242.00755391179652,
-          260
-        ],
-        [
-          0,
-          241.88670343513337,
-          268
-        ],
-        [
-          0,
-          242.0932250095121,
-          276
-        ],
-        [
-          0,
-          242.6744645393581,
-          284
-        ],
-        [
-          0,
-          243.6777679290967,
-          292
-        ],
-        [
-          0,
-          245.15048108315324,
-          300
-        ],
-        [
-          0,
-          247.13994990595313,
-          308
-        ],
-        [
-          0,
-          249.69352030192172,
-          316
-        ],
-        [
-          0,
-          252.8585381754844,
-          324
-        ],
-        [
-          0,
-          256.6823494310665,
-          332
-        ],
-        [
-          0,
-          261.2122999730934,
-          340
-        ],
-        [
-          0,
-          266.49573570599046,
-          348
-        ],
-        [
-          0,
-          272.5800025341831,
-          356
-        ],
-        [
-          0,
-          279.5124463620966,
-          364
-        ],
-        [
-          0,
-          287.3404130941564,
-          372
-        ],
-        [
-          0,
-          296.1112486347878,
-          380
-        ],
-        [
-          0,
-          302.0928589013649,
-          385
-        ],
-        [
-          0,
-          308.472830848904,
-          390
-        ],
-        [
-          0,
-          315.2627235361028,
-          395
-        ]
-      ]
-    },
-    "nozzle_exit_ring_v329": {
-      "base_fcstd_sha256": "be041c71d0190ffaf7cc275b1747405977c2529bd67025fe36224304852f31eb",
-      "changed_objects": [
-        "NozzlePetal0",
-        "NozzlePetalInset0",
-        "NozzlePetalEdgeRail0_1",
-        "NozzlePetalEdgeRail0_20",
-        "NozzlePetalEndHem0",
-        "NozzlePetalRidge0",
-        "NozzlePetal1",
-        "NozzlePetalInset1",
-        "NozzlePetalEdgeRail1_24",
-        "NozzlePetalEdgeRail1_43",
-        "NozzlePetalEndHem1",
-        "NozzlePetalRidge1",
-        "NozzlePetal2",
-        "NozzlePetalInset2",
-        "NozzlePetalEdgeRail2_46",
-        "NozzlePetalEdgeRail2_65",
-        "NozzlePetalEndHem2",
-        "NozzlePetalRidge2",
-        "NozzlePetal3",
-        "NozzlePetalInset3",
-        "NozzlePetalEdgeRail3_69",
-        "NozzlePetalEdgeRail3_88",
-        "NozzlePetalEndHem3",
-        "NozzlePetalRidge3",
-        "NozzlePetal4",
-        "NozzlePetalInset4",
-        "NozzlePetalEdgeRail4_91",
-        "NozzlePetalEdgeRail4_110",
-        "NozzlePetalEndHem4",
-        "NozzlePetalRidge4",
-        "NozzlePetal5",
-        "NozzlePetalInset5",
-        "NozzlePetalEdgeRail5_114",
-        "NozzlePetalEdgeRail5_133",
-        "NozzlePetalEndHem5",
-        "NozzlePetalRidge5",
-        "NozzlePetal6",
-        "NozzlePetalInset6",
-        "NozzlePetalEdgeRail6_136",
-        "NozzlePetalEdgeRail6_155",
-        "NozzlePetalEndHem6",
-        "NozzlePetalRidge6",
-        "NozzlePetal7",
-        "NozzlePetalInset7",
-        "NozzlePetalEdgeRail7_159",
-        "NozzlePetalEdgeRail7_178",
-        "NozzlePetalEndHem7",
-        "NozzlePetalRidge7",
-        "NozzlePetal8",
-        "NozzlePetalInset8",
-        "NozzlePetalEdgeRail8_181",
-        "NozzlePetalEdgeRail8_200",
-        "NozzlePetalEndHem8",
-        "NozzlePetalRidge8",
-        "NozzlePetal9",
-        "NozzlePetalInset9",
-        "NozzlePetalEdgeRail9_204",
-        "NozzlePetalEdgeRail9_223",
-        "NozzlePetalEndHem9",
-        "NozzlePetalRidge9",
-        "NozzlePetal10",
-        "NozzlePetalInset10",
-        "NozzlePetalEdgeRail10_226",
-        "NozzlePetalEdgeRail10_245",
-        "NozzlePetalEndHem10",
-        "NozzlePetalRidge10",
-        "NozzlePetal11",
-        "NozzlePetalInset11",
-        "NozzlePetalEdgeRail11_249",
-        "NozzlePetalEdgeRail11_268",
-        "NozzlePetalEndHem11",
-        "NozzlePetalRidge11"
-      ],
-      "fit_parameters": {
-        "parameter_names": [
-          "center_y_mm",
-          "center_z_mm",
-          "radius_mm",
-          "axis_angle_from_down_deg"
-        ],
-        "parameters": [
-          244.11221451761065,
-          65.91059323177183,
-          38.97500907239486,
-          31.533015054047205
-        ]
-      },
-      "station_mm": 99,
-      "ring_fraction": 1
-    },
-    "tracked_nozzle_corner_v335": {
-      "baseline_fcstd_sha256": "80bc4e79909333999eb85aedde9c097437587673d03c7d0bca2009ab9ed1e92f",
-      "station_mm": 103,
-      "axial_factor": 1.0001,
-      "radial_shift_per_17_mm": 1.7,
-      "leaf_indices": [
-        6,
-        10
-      ],
-      "changed_objects": [
-        "NozzlePetal6",
-        "NozzlePetalInset6",
-        "NozzlePetalEdgeRail6_136",
-        "NozzlePetalEdgeRail6_155",
-        "NozzlePetalEndHem6",
-        "NozzlePetalRidge6",
-        "NozzlePetal10",
-        "NozzlePetalInset10",
-        "NozzlePetalEdgeRail10_226",
-        "NozzlePetalEdgeRail10_245",
-        "NozzlePetalEndHem10",
-        "NozzlePetalRidge10"
-      ]
-    },
-    "v371": "Saved v363 combination, inner red-wing stripes and arm-profile trimmed grip end cuffs; see v371 comparison.",
-    "v375": "Symmetric stepped eye artwork on the measured flat screen.",
-    "screen_ink_v381": {
-      "object_names": [
-        "PixelEye_39",
-        "PixelEyeTop_39",
-        "PixelEye27",
-        "PixelEyeTop27",
-        "PixelMouth"
-      ],
-      "diffuse_rgb8": [
-        13,
-        70,
-        8
-      ]
-    },
-    "v382": {
-      "object": "CheekDialLeft",
-      "groove_angles_deg": [
-        45,
-        135,
-        225,
-        315
-      ],
-      "groove_width_mm": 1.5,
-      "groove_depth_mm": 1.3,
-      "annular_recess_radii_mm": [
-        8,
-        10.3
-      ]
-    },
-    "v384": {
-      "object": "CheekKnobRight",
-      "groove_count": 36,
-      "depth_mm": 0.55,
-      "axial_interval_mm": [
-        0.4,
-        11.5
-      ]
-    },
-    "v388": {
-      "donor_revision": "v339-small-pod-y-minus0p5",
-      "transferred_families": [
-        0,
-        1,
-        3,
-        4,
-        5,
-        6,
-        10,
-        11
-      ],
-      "root_plate_axial_scale": 0.45,
-      "fixed_root": "each plate minimum local Z",
-      "root_plate_station_range_mm": [
-        93,
-        102
-      ]
-    }
+    "description": "Right wing perimeter rebuilt; eight objects rigidly rotated around the saved hub."
   },
   "rear_belly_relief": {
     "baseline_fcstd_sha256": "73240674f4251aa47b574bbfed4cc076a28ea09abdb5279805e2ca78b4d701b3",
@@ -5103,5 +4629,35 @@
     "base": "v402-six-hub-marks",
     "fit": "comparison/v396-wing-front-fit/front-fit.json",
     "fraction": 0.5
+  },
+  "wing_world_mount_adjustment": {
+    "axis_angle_vector_deg": [
+      0.2329526496818995,
+      0.4057056984518405,
+      -0.058127909200003845
+    ],
+    "hub": [
+      134.88761102221918,
+      125.9599999999886,
+      150.92869668896557
+    ],
+    "objects": {
+      "WingEdgeRight": 1,
+      "WingRaisedFaceRight": 1,
+      "WingPaintRight": 1,
+      "WingFoldFacetRight": 1,
+      "WingInnerPaintRight": 1,
+      "WingSpineRight": 1,
+      "WingHubSeatRight": 1,
+      "WingHubMarkRight": 6
+    },
+    "gap_mm": [
+      0.0,
+      0.0
+    ],
+    "overlap_mm3": [
+      1665.3107826980217,
+      1664.9126471675381
+    ]
   }
 }

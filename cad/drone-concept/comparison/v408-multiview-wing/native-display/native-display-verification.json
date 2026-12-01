@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v408",
+      "model": "/private/tmp/vintrox-wing-side.s59nDb/all/candidate.FCStd",
+      "fcstd_sha256": "01c100aba898dc0ae807015b09d0aad97c063fec24f6898581e756e9c174e0ad",
+      "visible_objects": 697,
+      "mesh_fcstd_sha256": "01c100aba898dc0ae807015b09d0aad97c063fec24f6898581e756e9c174e0ad",
+      "palette_contract_sha256": "c4180132a3359ecb2cc617c18f847be21f47669a5941648be4d5669690922e9d",
+      "native_color_triples": 72,
+      "mesh_color_triples": 72,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v408-isometric.png",
+          "sha256": "a4b547a7dcc1529a2f33b204de3f54c78038c72a57971f11d2a88d788d38a2c8"
+        },
+        {
+          "view": "front",
+          "path": "v408-front.png",
+          "sha256": "989ed820fa2fffc720c2e0021f381b4836622b89c27e5cbff02539d80722061d"
+        },
+        {
+          "view": "rear",
+          "path": "v408-rear.png",
+          "sha256": "4545ca05d62982d33a43c81ba09e9b37159e8bcf893fe46eae7ff4329d434751"
+        },
+        {
+          "view": "right",
+          "path": "v408-right.png",
+          "sha256": "807a4b9281de94c95a10607ad871a038bb209cce1c6ae2579cc5abb713a53fde"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
