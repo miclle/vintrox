@@ -1,5 +1,5 @@
 {
-  "revision": "v427-side-wire-routing",
+  "revision": "v428-nozzle-side-stripes",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v427 side wires with circular bends",
+  "status": "v428 nozzle side stripes",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "0fea8cfbc2c70fbff8e60b3a977b6eb858ad82ef7ab59daef21c99cde82732b0",
+  "fcstd_sha256": "373de61d48cadfb06298dc21eb3cc4eac27aca432be6026c49c7a26a5fdb2dae",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "10f5a9ad41fc4293d0b11c9e463ad83fd3b6686e2078825152c3707f0c98706b",
+  "step_sha256": "47db85d7c4ed1747e7716d411e14952dd4e9f435d5213ddb346f2f803551b83a",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4600,12 +4600,14 @@
     ]
   },
   "appearance_changes": {
-    "baseline_fcstd_sha256": "d704f8aa952e7a27d94a091f6ff2e265b64a64f18c313aca0d935750dcbc3878",
+    "baseline_fcstd_sha256": "0fea8cfbc2c70fbff8e60b3a977b6eb858ad82ef7ab59daef21c99cde82732b0",
     "changed_objects": [
-      "VisibleWireLeft105",
-      "VisibleWireLeft218",
-      "VisibleWireRight105",
-      "VisibleWireRight218"
+      "BassSideStripe0_0",
+      "BassSideStripe0_1",
+      "BassSideStripe0_2",
+      "BassSideStripe1_0",
+      "BassSideStripe1_1",
+      "BassSideStripe1_2"
     ]
   },
   "rear_belly_relief": {

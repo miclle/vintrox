@@ -17,6 +17,6 @@
 ```bash
 git rev-parse HEAD
 git ls-remote origin refs/heads/main refs/heads/migration/no-github-lfs
-git ls-tree -r --name-only HEAD | rg 'cad/drone-concept/(vintrox-drone-concept|comparison/v427-side-wire-routing)'
+git ls-tree -r --name-only HEAD | rg 'cad/drone-concept/(vintrox-drone-concept|comparison/v428-nozzle-side-stripes)'
 python3 tools/verify_drone_current_delivery.py
 ```
