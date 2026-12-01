@@ -22,6 +22,12 @@ def main():
     parser = argparse.ArgumentParser()
     for name in ['base', 'mesh', 'fit', 'output']:
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument(
+        '--cameras',
+        type=Path,
+        default=Path('cad/drone-concept/comparison/cameras.json'),
+        help='Fixed camera JSON used to remeasure the saved candidate path',
+    )
     parser.add_argument('--radius', type=float, default=2.2)
     parser.add_argument('--end-radius', type=float,
                         help='End radius in mm for a smooth taper to --radius in the middle')
@@ -92,8 +98,7 @@ def main():
             vertices, faces = shape.tessellate(.12)
             item = next(o for o in mesh['objects'] if o['name'] == name)
             item.update(vertices=[list(v) for v in vertices], faces=faces)
-        root = Path(__file__).resolve().parents[1]
-        cameras = json.loads((root/'cad/drone-concept/comparison/v69-underbody-loop-radius2p2/video-comparison/cameras.json').read_text())
+        cameras = json.loads(args.cameras.read_text())
         observations = []
         for obs in ([] if fit.get('observation_kind') else fit['fitted']):
             name = 'UnderbodyLoop1' if obs['side'] == 1 else 'UnderbodyLoop0'
@@ -105,6 +110,7 @@ def main():
         report = {'status': 'saved path candidate; full-view image and export checks pending',
                   'baseline_fcstd_sha256': base_hash, 'fcstd_sha256': digest(model),
                   'script_sha256': digest(Path(__file__)), 'fit_sha256': digest(args.fit),
+                  'camera_config_sha256': digest(args.cameras),
                   'changed_objects': changed, 'preserved_objects': preserved,
                   'new_advanced_check_failures': [], 'contact_regressions': [],
                   'radius_mm': args.radius, 'centreline_paths_mm': fit['centreline_paths_mm'],
