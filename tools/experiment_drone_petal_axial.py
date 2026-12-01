@@ -68,6 +68,21 @@ def extend(shape, frame, factor, station):
                     local_result.optimalBoundingBox(False, False).ZMax]
 
 
+def splice_compound(shape, frame, factor, station, radial_shift, centre_shift, index, slope):
+    """Splice each solid independently so overlapping bodies keep their identities."""
+    pieces = [extend_tip(solid, frame, factor, station, radial_shift, centre_shift, index, slope)
+              for solid in shape.Solids]
+    if all(bounds is None for _, bounds in pieces):
+        return shape.copy(), None
+    result = Part.makeCompound([piece for piece, _ in pieces])
+    boxes = []
+    for original in (shape, result):
+        local = original.copy()
+        local.Placement = frame.inverse().multiply(local.Placement)
+        boxes.append(local.optimalBoundingBox(False, False))
+    return result, [boxes[0].ZMin, boxes[0].ZMax, boxes[1].ZMax]
+
+
 def ring_tip_slopes(doc, frame, path, station, fraction):
     """Displace each saved hem centroid toward the nearest point on the fitted circle."""
     fit = json.loads(path.read_text())
@@ -138,6 +153,8 @@ def main():
     parser.add_argument('--ring-fraction', type=float, default=1.0)
     parser.add_argument('--follow-guides', action='store_true',
                         help='Apply the terminal-ring splice to the two surface guides on each leaf')
+    parser.add_argument('--separate-solids', action='store_true',
+                        help='Splice each solid of a compound separately to preserve overlapping bodies')
     parser.add_argument('--station', type=float, default=98)
     parser.add_argument('--construction', choices=['solid-affine', 'tip-splice'],
                         default='solid-affine')
@@ -148,6 +165,8 @@ def main():
     parser.add_argument('--leaf-indices', type=int, nargs='+', choices=range(12),
                         help='Limit the tip splice to a mirror-symmetric set of leaf families')
     args = parser.parse_args()
+    if args.separate_solids and args.construction != 'tip-splice':
+        parser.error('--separate-solids requires tip-splice construction')
     if args.factor is not None and not 1 < args.factor <= 2:
         raise ValueError('Exploratory factor must be in (1, 2]')
     if args.terminal_ring_fit:
@@ -197,8 +216,9 @@ def main():
             index = int(re.fullmatch(r'NozzlePetal(?:Inset|EdgeRail|EndHem|Ridge|Guide)?(\d+)(?:_\d+)?', name)[1])
             if index not in selected:
                 continue
-            shape, bounds = extend_tip(old, frame, args.factor or 1, args.station,
-                                       args.tip_radial_shift, args.tip_centre_shift, index, ring.get(index))
+            splice = splice_compound if args.separate_solids and len(old.Solids) > 1 else extend_tip
+            shape, bounds = splice(old, frame, args.factor or 1, args.station,
+                                   args.tip_radial_shift, args.tip_centre_shift, index, ring.get(index))
         else:
             shape, bounds = extend(old, frame, args.factor, args.station)
         if bounds is None:
@@ -272,7 +292,7 @@ def main():
                   'contact_regressions': contact_regressions,
                   'baseline_fcstd_sha256': base_hash, 'fcstd_sha256': digest(model),
                   'script_sha256': digest(Path(__file__)), 'factor': args.factor,
-                  'construction': args.construction,
+                  'construction': args.construction, 'separate_solids': args.separate_solids,
                   'tip_radial_shift_per_17mm_span_mm': args.tip_radial_shift,
                   'tip_centre_y_shift_per_17mm_span_mm': args.tip_centre_shift,
                   'fixed_station_mm': args.station, 'changed_objects': changed,
