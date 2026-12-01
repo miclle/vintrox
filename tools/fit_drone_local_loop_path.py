@@ -14,7 +14,7 @@ import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial import cKDTree
 
-from experiment_drone_loop_radius_candidate import PATH
+from drone_underbody_loop import RIGHT_LOOP_POINTS, LOOP_PARAMETERS
 from fit_drone_loop_multiview import OBSERVATIONS
 from fit_drone_lower_pod_outline import project
 
@@ -27,16 +27,22 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--smooth', action='store_true', help='nine low-frequency sine coefficients instead of independent stations')
+    parser.add_argument('--base', type=Path,
+                        default=Path('cad/drone-concept/vintrox-drone-concept.FCStd'))
+    parser.add_argument('--cameras', type=Path,
+                        default=Path('cad/drone-concept/comparison/cameras.json'))
+    parser.add_argument('--seed', type=Path,
+                        default=Path('cad/drone-concept/comparison/v432-lower-pod-pose/path-fit.json'))
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
-    base = root/'cad/drone-concept/comparison/v69-underbody-loop-radius2p2'
-    previous = root/'cad/drone-concept/comparison/v79-loop-multiview-path/path-fit.json'
-    camera_path = base/'video-comparison/cameras.json'
+    base = args.base.resolve()
+    previous = args.seed.resolve()
+    camera_path = args.cameras.resolve()
     cameras = json.loads(camera_path.read_text())
-    source = np.asarray([[44.5, y, z] for y, z in PATH])
-    seed = np.asarray(json.loads(previous.read_text())['centreline_paths_mm']['UnderbodyLoop1'])
-    t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(source, axis=0), axis=1))]
-    t /= t[-1]
+    source = np.asarray(RIGHT_LOOP_POINTS)
+    seed_data = json.loads(previous.read_text())
+    seed = np.asarray(seed_data.get('centreline_paths_mm', {}).get('UnderbodyLoop1',
+                         [[x, y, z] for x, y, z in RIGHT_LOOP_POINTS]))
+    t = np.asarray(LOOP_PARAMETERS)
     samples = np.linspace(0, 1, 1000)
     # OCCT estimates endpoint tangents differently from scipy CubicSpline.
     # With fixed knots its interpolation is linear in station coordinates;
@@ -96,7 +102,7 @@ def main():
     left = right.copy()
     left[:, 0] *= -1
     observations = measure(fit.x)
-    result = {'baseline_fcstd_sha256': digest(base/'candidate.FCStd'),
+    result = {'baseline_fcstd_sha256': digest(base),
               'camera_config_sha256': digest(camera_path),
               'source_video_sha256': cameras['reference_video_sha256'],
               'script_sha256': digest(Path(__file__)), 'seed_fit_sha256': digest(previous),

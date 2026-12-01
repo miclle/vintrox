@@ -19,6 +19,8 @@
 3. 将 CAD 渲染与对应参考帧生成 50% 透明叠加、边缘图、差异图和逐视角轮廓 IoU。
 4. 用 `python3 tools/verify_drone_current_delivery.py` 校验 FCStd、STEP、颜色、可见性、参考输入哈希、媒体、相机和比较报告的一致性。
 
+回环候选脚本 `tools/experiment_drone_loop_path.py` 使用 `--cameras` 指定复测相机，默认读取当前仓库的 `cad/drone-concept/comparison/cameras.json`。候选报告会记录相机文件 SHA-256，避免依赖已清理的历史候选目录。候选必须再经过完整视频、静态图和接触表比较后才可进入正式模型。
+
 完整证据位于 [v432 正式比较包](../cad/drone-concept/comparison/v432-lower-pod-pose/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
 ### 从 v432 模型复测底部回环

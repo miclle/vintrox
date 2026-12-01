@@ -532,7 +532,7 @@ v78 从 v69 保存叶片出发，在 Z=98 mm 保留根部，末段轴向 1.50 �
 
 `tools/experiment_drone_loop_path.py` 以 40 个半径 2.2 mm 的圆截面平滑放样构建两件回环，并检查高级几何、未改对象、端头接合及支撑相交。复跑在保存读回后发现 `UnderbodyLoop0` 与 `CentralSupportSeat` 相交 12.607588 mm³，基线为零，因此断言失败，未生成通过报告或候选网格。失败前写出的临时 FCStd 不是通过验收的候选，不纳入正式 CAD；正式 v61 和研究优选 v69 保持。
 
-复现需在带 FreeCAD、NumPy 和 SciPy 的 Python 环境中先运行拟合脚本的 `--output <fit.json>`，再运行诊断脚本，传入 `--base cad/drone-concept/comparison/v69-underbody-loop-radius2p2/candidate.FCStd`、同目录的 `--mesh meshes.json`（使用完整路径）、`--fit <fit.json>` 和空目录 `--output <diagnostic-dir>`。上述拒绝对应 b709058c 版本的初始拟合；后续有向外约束的 v79 已另行验证，见下节。该初始失败路径未进入固定多视角渲染、STEP 导出或完整轮廓验收。
+上述拒绝对应 b709058c 版本的初始拟合；其历史 v69 候选包已按仓库清理规则移除，不能再用已删除路径复现。后续有向外约束的 v79 已另行验证，见下节。该初始失败路径未进入固定多视角渲染、STEP 导出或完整轮廓验收。当前回环工具入口统一使用 v432 模型和仓库相机配置，复现方式见 [回环复测说明](drone-overlay-comparison.md#从-v432-模型复测底部回环)。
 
 ## 2026-11-04：v79 回环多视角路径候选
 
@@ -564,21 +564,7 @@ v80 保存中心线 RMS 为 4.146482 px，四组最大偏差为屏幕投影宽�
 
 验证工具保留失败门槛，先写出全部端部和接合记录再退出；生成工具将尚未执行的接合检查明确标为待检查。候选留在临时目录，未归档为通过的 v83 CAD 包，未执行本候选的 STEP、原生显示或整圈图像验收。正式 v61 与研究优选 v69 未修改。下一步定位端部差异后再评估几何修订，当前工具交付不代表外观目标或制造验收完成。
 
-复现命令（使用带 NumPy／SciPy 的 FreeCAD Python 环境；输出候选目录必须为空）：
-
-```sh
-export PYTHONPATH=/Applications/FreeCAD.app/Contents/Resources/lib
-/Applications/FreeCAD.app/Contents/Resources/bin/python tools/fit_drone_lower_pod_rim.py \
-  --output /tmp/vintrox-small-pod-fit.json
-/Applications/FreeCAD.app/Contents/Resources/bin/python tools/experiment_drone_lower_pod_lip.py \
-  --base cad/drone-concept/comparison/v69-underbody-loop-radius2p2/candidate.FCStd \
-  --mesh cad/drone-concept/comparison/v69-underbody-loop-radius2p2/meshes.json \
-  --fit /tmp/vintrox-small-pod-fit.json --output /tmp/vintrox-small-pod-review
-/Applications/FreeCAD.app/Contents/Resources/bin/python tools/verify_drone_lower_pod_lip.py \
-  --model /tmp/vintrox-small-pod-review/candidate.FCStd \
-  --baseline cad/drone-concept/comparison/v69-underbody-loop-radius2p2/candidate.FCStd \
-  --output /tmp/vintrox-small-pod-contacts.json
-```
+该历史候选的复现命令依赖已清理的 v69 包，现仅保留上述结果和失败记录。当前模型复测统一从 v432 入口开始，避免引用已删除的候选路径。
 
 ## 2026-11-04：v83／v84 小喷口口环与压条根部研究
 

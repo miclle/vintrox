@@ -14,7 +14,7 @@ import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial import cKDTree
 
-from experiment_drone_loop_radius_candidate import PATH
+from drone_underbody_loop import RIGHT_LOOP_POINTS, LOOP_PARAMETERS
 from fit_drone_lower_pod_outline import project
 
 
@@ -52,23 +52,18 @@ def deform(points, t, parameters, side):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--base', type=Path,
+                        default=Path('cad/drone-concept/vintrox-drone-concept.FCStd'))
+    parser.add_argument('--cameras', type=Path,
+                        default=Path('cad/drone-concept/comparison/cameras.json'))
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
-    base = root/'cad/drone-concept/comparison/v69-underbody-loop-radius2p2'
-    model = base/'candidate.FCStd'
-    cameras_path = base/'video-comparison/cameras.json'
+    model = args.base.resolve()
+    cameras_path = args.cameras.resolve()
     cameras = json.loads(cameras_path.read_text())
     doc = App.openDocument(str(model))
     try:
-        faces = [f for f in doc.getObject('UnderbodyLoop1').Shape.Faces if f.Surface.isUPeriodic()]
-        if len(faces) != 1:
-            raise ValueError('expected a single saved periodic pipe surface')
-        face = faces[0]
-        u0, u1, v0, v1 = face.ParameterRange
-        t = np.linspace(0, 1, 500)
-        points = np.asarray([np.mean([list(face.valueAt(float(u), float(v)))
-                             for u in np.linspace(u0, u1, 16, endpoint=False)], axis=0)
-                             for v in np.linspace(v0, v1, len(t))])
+        t = np.asarray(LOOP_PARAMETERS)
+        points = np.asarray([[x, y, z] for x, y, z in RIGHT_LOOP_POINTS])
     finally:
         App.closeDocument(doc.Name)
     def measure(parameters):
@@ -88,8 +83,8 @@ def main():
                         diff_step=.001, max_nfev=250)
     # Construct from the existing eleven interpolation stations. Their saved
     # curve parameter is recovered numerically; final saved pipe is remeasured.
-    _, indices = cKDTree(points).query([[44.5, y, z] for y, z in PATH])
-    control = np.asarray([[44.5, y, z] for y, z in PATH])
+    _, indices = cKDTree(points).query(RIGHT_LOOP_POINTS)
+    control = np.asarray(RIGHT_LOOP_POINTS)
     right = deform(control, t[indices], fit.x, 1)
     left = right.copy()
     left[:, 0] *= -1

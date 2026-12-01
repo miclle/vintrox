@@ -44,10 +44,13 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--base', type=Path,
+                        default=Path('cad/drone-concept/vintrox-drone-concept.FCStd'))
+    parser.add_argument('--cameras', type=Path,
+                        default=Path('cad/drone-concept/comparison/cameras.json'))
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
-    base = root/'cad/drone-concept/comparison/v69-underbody-loop-radius2p2'
-    camera_path = base/'video-comparison/cameras.json'
+    base = args.base.resolve()
+    camera_path = args.cameras.resolve()
     cameras = json.loads(camera_path.read_text())
     source = np.asarray([[44.5, y, z] for y, z in PATH])
     t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(source, axis=0), axis=1))]
@@ -116,7 +119,7 @@ def main():
     actual = np.asarray([list(curve.value(float(s))) for s in samples])
     error = float(np.max(np.linalg.norm(actual-basis@right, axis=1)))
     assert error < 1e-9
-    result = {'baseline_fcstd_sha256': digest(base/'candidate.FCStd'),
+    result = {'baseline_fcstd_sha256': digest(base),
               'camera_config_sha256': digest(camera_path),
               'source_video_sha256': cameras['reference_video_sha256'],
               'script_sha256': digest(Path(__file__)),
