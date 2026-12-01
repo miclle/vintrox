@@ -1,5 +1,5 @@
 {
-  "revision": "v433-control-rail-returns",
+  "revision": "v434-screen-hood-return",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "a012ea2e9af2bbf7ca1b8c4a01bb0716043d7386b3b4237b1d58ac2ba55340b9",
+  "fcstd_sha256": "b7d7759ba20c26a3049f7ac395f8cbe09c24b19bc34ab7853b6fc81d457b0d44",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4366,7 +4366,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "e8d7a8e0cd4bd64f6a3e52f4d30c9847edd5255bca96492661fc758778a3a3e7",
+  "step_sha256": "6448ad2af0c8e27907ebad71c7d019f6183074dee4fb42fb7f3878fa23a02766",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -5081,5 +5081,32 @@
     "outer_x_mm": 103,
     "radius_mm": 1.2,
     "relief": "cut against saved BottomChassis before fusing with ControlRail"
+  },
+  "screen_hood_return": {
+    "section_yz_mm": [
+      [
+        -15.9,
+        242.5
+      ],
+      [
+        -13.8,
+        242.5
+      ],
+      [
+        -13.8,
+        237.12
+      ],
+      [
+        -14.6,
+        237.12
+      ],
+      [
+        -15.9,
+        238.3
+      ]
+    ],
+    "width_mm": 192,
+    "added_volume_mm3": 1693.5397429846198,
+    "contacts": {}
   }
 }
