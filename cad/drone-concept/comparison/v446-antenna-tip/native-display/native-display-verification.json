@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "antenna",
+      "model": "/private/tmp/vintrox-v445-antenna.N4KsM2Md/curved/candidate.FCStd",
+      "fcstd_sha256": "8434bc2c2c61f5c6568fff8a0718a680157a16a81007fa6a80d641ba0e264e83",
+      "visible_objects": 667,
+      "mesh_fcstd_sha256": "8434bc2c2c61f5c6568fff8a0718a680157a16a81007fa6a80d641ba0e264e83",
+      "palette_contract_sha256": "323f595d6c1a4cde73243184bf88c944957ca3d6f5fecc30ebc9a5bb3aaffa16",
+      "native_color_triples": 74,
+      "mesh_color_triples": 74,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "antenna-isometric.png",
+          "sha256": "5e5bd8d6490237999a77a3309c22bb839822482b98632b9c6f871433de32dd6c"
+        },
+        {
+          "view": "front",
+          "path": "antenna-front.png",
+          "sha256": "34d120df7f366427740871d5a2ef8832ef5813afeafe484638aa4a86f13bea06"
+        },
+        {
+          "view": "rear",
+          "path": "antenna-rear.png",
+          "sha256": "ef85d74a6bf6c31ee372486c7313ef4fa157a452a8b34503441404f0178de8cf"
+        },
+        {
+          "view": "right",
+          "path": "antenna-right.png",
+          "sha256": "389cb9240635690a370800ca4bea4e0bf4d33aeef3d78901b3fb1768757e5029"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
