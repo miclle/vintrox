@@ -12,7 +12,7 @@
 
 原有 23 组部件观测中 21 组达标。第 60 帧左回环偏差为 9.56%，第 180 帧右回环为 5.82%。四根支柱、单侧外挂筒、屏幕侧控件和格栅保留，平面屏使用 210 × 160 × 2 mm 本体和 200 × 150 mm 可视区。参考曲面和遮挡处仍有限制。[部件](visible-components.json) · [回环](visible-loop-edges.json) · [视频](video-comparison/comparison-board.png) · [静态图](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png)
 
-FCStd 与 STEP 独立读回得到 872 个闭合实体。FreeCAD 原生四视图核对了 697 个可见对象及 72 种颜色。[当前 FCStd](../v437-underbody-side-relief/candidate.FCStd) · [当前 STEP](../v437-underbody-side-relief/candidate.step) · [实体读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json)
+FCStd 与 STEP 独立读回得到 872 个闭合实体。FreeCAD 原生四视图核对了 697 个可见对象及 72 种颜色。[当前 FCStd](../../vintrox-drone-concept.FCStd) · [当前 STEP](../../vintrox-drone-concept.step) · [实体读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json)
 
 v437 接替正式模型交付。本目录保留 v436 的参数、局部观测、逐方位评分和三组比较总图。
 
