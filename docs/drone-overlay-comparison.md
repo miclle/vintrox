@@ -71,6 +71,20 @@ jq -e -s '
 ' "$pkg/visible-loop-edges.json" "$work/visible-loop-edges.json"
 ```
 
+### 复测前罩、翼板和喷口
+
+复用视频对象 ID 图，再由同一网格和固定静态相机生成静态对象 ID 图。以下命令用当前包中保存的 140 个原始像点复测 17 组观测。前罩轮廓包含眉板与内衬，内衬另有单独观测。工具从可见对象像素求最近边界，再由保存的屏幕几何独立计算各视角的投影屏宽，逐项核对原报告。
+
+```sh
+"$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/render_drone_object_ids.py -- \
+  --model "$pkg/candidate.FCStd" --meshes "$work/meshes.json" \
+  --cameras "$pkg/stills-comparison/cameras.json" --output "$work/stills-ids"
+PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" "$bl/Resources/5.1/python/bin/python3.13" \
+  tools/check_drone_component_edges.py --package "$pkg" --work-dir "$work"
+```
+
+### 复查回环遮挡
+
 以下命令复查超差点的遮挡。射线穿过全模型，记录遇到的第一个对象、是否穿过目标回环，以及被遮挡的回环相对于首个命中点的深度。
 
 ```sh
