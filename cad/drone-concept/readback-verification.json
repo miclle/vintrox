@@ -1,551 +1,735 @@
 {
-  "passed": true,
-  "scope": "saved static appearance study only",
-  "physical_validation": false,
-  "errors": [],
+  "status": "saved-fcstd-and-step-readback",
+  "fcstd_sha256": "6a66d7614beebc1052857659d8db2beb77a69283cbf3a2c5ad08aadbeb90183d",
+  "step_sha256": "88c61b09f59816aab356b22ee6090c8d33ffaf9ea3008e63c33abf4dfff9e2af",
+  "baseline_fcstd_sha256": "2178ec178613a7065e6ea7c32a6d8db1934801840a6edbab0d64e506fa5d15e8",
+  "saved_objects_total": 669,
   "visible_features": 667,
-  "step_solids": 874,
-  "group_count": 0,
-  "non_chinese_labels": [],
-  "gui_document_present": true,
-  "chinese_named_objects": 671,
-  "chinese_step_part_names": 667,
-  "screen_panel_mm": [
-    210.0,
-    160.0,
-    2.0
-  ],
-  "active_area_mm": [
-    200,
-    150
-  ],
-  "woofer_reservation_mm": [
-    88,
-    40
-  ],
-  "woofer_shell_overlap_mm3": 0.0,
-  "restored_reference_modules": {
-    "FrontCheek": [
-      "FrontCheekLeft",
-      "FrontCheekRight"
-    ],
-    "CheekDial": [
-      "CheekDialLeft",
-      "CheekDialRight"
-    ],
-    "VentBacking": [
-      "VentBackingLeft",
-      "VentBackingRight"
-    ],
-    "CheekPerforatedPanel": [
-      "CheekPerforatedPanelLeft",
-      "CheekPerforatedPanelRight"
-    ],
-    "UtilityBarrel": [
-      "UtilityBarrelLeft"
-    ],
-    "UtilityCap": [
-      "UtilityCapLeft"
-    ],
-    "UtilityIndicator": [
-      "UtilityIndicatorLeft"
-    ],
-    "SideCable": [
-      "SideCableLeft"
+  "visible_names_from_gui": 667,
+  "mesh_names_missing": [],
+  "all_fcstd_shapes_valid": true,
+  "all_fcstd_shapes_closed": true,
+  "invalid_fcstd_objects": [],
+  "baseline_invalid_objects": [],
+  "step": {
+    "valid": true,
+    "closed": true,
+    "solids": 1045,
+    "volume_mm3": 4952320.507521,
+    "area_mm2": 2453943.737421,
+    "bbox_mm": [
+      -554.768105,
+      287.316784,
+      -232.050343,
+      648.513339,
+      -100.0,
+      417.616202
     ]
   },
-  "central_support_shafts": [
-    {
-      "name": "SupportShaftFrontLeft",
-      "diameter_mm": 6,
-      "length_mm": 184.62394210935915,
-      "root_mm": [
-        -16.0,
-        67.0,
-        28.0
-      ],
-      "tip_mm": [
-        -122.0,
-        -18.0,
-        -97.0
-      ]
+  "visible_fcstd_solids": 1045,
+  "visible_fcstd_volume_mm3": 4956309.800927997,
+  "step_volume_mm3": 4952320.507521,
+  "visible_export_relative_volume_error": 0.0008048918585052813,
+  "changed_mesh_saved_readback": {
+    "NozzlePetalRidge2": {
+      "vertices_equal": true,
+      "faces_equal": true
     },
-    {
-      "name": "SupportShaftRearLeft",
-      "diameter_mm": 6,
-      "length_mm": 184.62394210935915,
-      "root_mm": [
-        -16.0,
-        113.0,
-        28.0
-      ],
-      "tip_mm": [
-        -122.0,
-        198.0,
-        -97.0
-      ]
+    "NozzlePetalGuide2_0": {
+      "vertices_equal": true,
+      "faces_equal": true
     },
-    {
-      "name": "SupportShaftFrontRight",
-      "diameter_mm": 6,
-      "length_mm": 184.62394210935915,
-      "root_mm": [
-        16.0,
-        67.0,
-        28.0
-      ],
-      "tip_mm": [
-        122.0,
-        -18.0,
-        -97.0
-      ]
+    "NozzlePetalGuide2_1": {
+      "vertices_equal": true,
+      "faces_equal": true
     },
-    {
-      "name": "SupportShaftRearRight",
-      "diameter_mm": 6,
-      "length_mm": 184.62394210935915,
-      "root_mm": [
-        16.0,
-        113.0,
-        28.0
-      ],
-      "tip_mm": [
-        122.0,
-        198.0,
-        -97.0
-      ]
+    "NozzlePetalHinge2": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal3": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset3": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail3_69": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail3_88": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem3": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge3": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide3_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide3_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge3": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal4": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset4": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail4_91": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail4_110": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem4": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge4": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide4_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide4_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge4": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal5": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset5": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail5_114": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail5_133": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem5": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge5": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide5_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide5_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail0_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail0_20": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide0_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide0_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail1_24": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail1_43": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide1_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide1_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal2": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset2": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail2_46": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail2_65": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem2": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge5": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal6": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset6": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail6_136": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail6_155": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem6": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail7_159": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail7_178": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem7": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge7": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide7_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide7_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge7": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal8": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset8": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail8_181": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail8_200": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem8": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge8": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide8_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide8_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge8": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal9": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset9": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail9_204": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail9_223": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem9": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge9": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide9_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide9_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge9": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal10": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset10": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail10_226": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail10_245": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem10": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge6": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide6_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide6_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge6": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal7": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset7": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge10": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide10_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide10_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge10": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetal11": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalInset11": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail11_249": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEdgeRail11_268": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalEndHem11": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalRidge11": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide11_0": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalGuide11_1": {
+      "vertices_equal": true,
+      "faces_equal": true
+    },
+    "NozzlePetalHinge11": {
+      "vertices_equal": true,
+      "faces_equal": true
     }
-  ],
-  "support_ground_levels_mm": [
-    -100.0,
-    -100.0,
-    -100.0,
-    -100.0
-  ],
-  "removed_rear_supports_present": [],
-  "closure_probes_passed": 24,
-  "closure_probe_count": 24,
-  "underbody_loop_connections": [
-    {
-      "name": "UnderbodyLoop0",
-      "end_centre_mm": [
-        -44.50000171554288,
-        72.79999989461335,
-        57.00000040926607
-      ],
-      "probe_radius_mm": 12,
-      "body_overlap_mm3": 15.674480229698224
-    },
-    {
-      "name": "UnderbodyLoop0",
-      "end_centre_mm": [
-        -44.49999534078121,
-        126.59999990380169,
-        56.999994760383814
-      ],
-      "probe_radius_mm": 12,
-      "body_overlap_mm3": 26.731310000606225
-    },
-    {
-      "name": "UnderbodyLoop1",
-      "end_centre_mm": [
-        44.50000640294483,
-        72.7999979175567,
-        57.00000254619973
-      ],
-      "probe_radius_mm": 12,
-      "body_overlap_mm3": 19.744209015002337
-    },
-    {
-      "name": "UnderbodyLoop1",
-      "end_centre_mm": [
-        44.499998239345196,
-        126.59999998629621,
-        56.999999934448226
-      ],
-      "probe_radius_mm": 12,
-      "body_overlap_mm3": 17.40724862120535
-    }
-  ],
-  "nozzle_loft_surface_count": 2,
-  "curved_nozzle_petals": 12,
-  "non_volumetric_components": [],
-  "armour_relief_depths_mm": {
-    "WingPaintLeft": 11.160303502803686,
-    "WingPaintRight": 7.737788427937119,
-    "WingSpineLeft": 842.0848884828958,
-    "WingSpineRight": 8.37825107707171,
-    "HoodShoulderPlateLeft": 43.698549925199984,
-    "HoodShoulderPlateRight": 43.69854992526999,
-    "RearArmourCheekLeft": 92.16086408395219,
-    "RearArmourCheekRight": 92.16086408395219
   },
-  "nozzle_hinges": 12,
-  "nozzle_detail_connections": [
-    {
-      "petal": 0,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        7.105427357601002e-15,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 6.554716594338074
-    },
-    {
-      "petal": 1,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        0.0,
-        3.552713678800501e-15,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 14.467769124156717
-    },
-    {
-      "petal": 2,
-      "detail_gaps_mm": [
-        0.0,
-        1.4210854715202004e-14,
-        8.881784197001252e-16,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 2.541814404640268
-    },
-    {
-      "petal": 3,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 14.043249829725935
-    },
-    {
-      "petal": 4,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        0.0,
-        3.552713678800501e-15,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 6.554726261081134
-    },
-    {
-      "petal": 5,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 53.968781487792675
-    },
-    {
-      "petal": 6,
-      "detail_gaps_mm": [
-        0.0,
-        1.4210854715202004e-14,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 8.662816352069946
-    },
-    {
-      "petal": 7,
-      "detail_gaps_mm": [
-        0.0,
-        5.329070518200751e-15,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 21.815200859465808
-    },
-    {
-      "petal": 8,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        4.440892098500626e-16,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 15.143830139976682
-    },
-    {
-      "petal": 9,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 21.81519821952771
-    },
-    {
-      "petal": 10,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 8.662810096182424
-    },
-    {
-      "petal": 11,
-      "detail_gaps_mm": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "root_roll_overlap_mm3": 54.7275248509647
-    }
-  ],
-  "handle_connections": {
-    "Left": {
-      "inset_arm_overlap_mm3": 1113.0884181583483,
-      "grip_joint_gaps_mm": [
-        0.0,
-        0.0
-      ],
-      "mark_inset_overlap_mm3": [
-        10.59926084949911,
-        10.209921657499097,
-        14.929818465498567
-      ],
-      "arm_sidewall_overlap_mm3": 46.38376628852472
-    },
-    "Right": {
-      "inset_arm_overlap_mm3": 1113.0883941040527,
-      "grip_joint_gaps_mm": [
-        0.0,
-        0.0
-      ],
-      "mark_inset_overlap_mm3": [
-        10.59926084949911,
-        10.209921657499098,
-        14.929818465498567
-      ],
-      "arm_sidewall_overlap_mm3": 46.383795631228054
-    }
-  },
-  "wing_connections": {
-    "Left": {
-      "paint_raised_overlap_mm3": 7686.744579918622,
-      "raised_blade_gap_mm": 0.0,
-      "fold_blade_overlap_mm3": 2975.2797090465165,
-      "inner_blade_gap_mm": 0.0,
-      "mark_paint_gap_mm": 0.0
-    },
-    "Right": {
-      "paint_raised_overlap_mm3": 8001.486344541272,
-      "raised_blade_gap_mm": 0.0,
-      "fold_blade_overlap_mm3": 2360.4318651906374,
-      "inner_blade_gap_mm": 0.0,
-      "mark_paint_gap_mm": 0.0
-    }
-  },
-  "roof_connections": {
-    "rim_panel_overlap_mm3": 20.927928862249548,
-    "rim_mount_overlap_mm3": 420.6505375828762,
-    "mount_roof_overlap_mm3": 901.8028084743685,
-    "access_roof_overlap_mm3": 2988.1405524776865,
-    "side_cap_gap_mm": [
-      1.4210854715202004e-14,
-      0.0
-    ]
-  },
-  "rear_connections": {
-    "panel_carrier_overlap_mm3": 499.31042513000205,
-    "carrier_shell_overlap_mm3": 120188.99168998575,
-    "seat_panel_overlap_mm3": 260.53789506390797,
-    "slider_seat_overlap_mm3": 39.60300000000691,
-    "index_slider_overlap_mm3": 0.7519999999997418,
-    "vent_inlay_overlap_mm3": [
-      1.1254845100064044,
-      1.1254845100064044,
-      1.1254845100064046,
-      1.1254845100064046,
-      1.1254845100064044,
-      1.1254845100064044,
-      1.1254845100064041
-    ],
-    "vent_cavity_overlap_mm3": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "beacons": [
-      {
-        "side": -1,
-        "joint_gap_mm": [
-          0.0,
-          0.0
-        ],
-        "band_body_overlap_mm3": [
-          312.91656639024467,
-          364.11070778301166,
-          247.10829389066433
+  "protected_supports": {
+    "SupportShaftFrontLeft": {
+      "equal": true,
+      "candidate": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 5220.118982,
+        "area_mm2": 3536.627989,
+        "bbox_mm": [
+          -124.456271,
+          -13.543729,
+          -20.663142,
+          69.663142,
+          -99.207806,
+          30.207806
         ]
       },
-      {
-        "side": 1,
-        "joint_gap_mm": [
-          0.0,
-          0.0
-        ],
-        "band_body_overlap_mm3": [
-          312.9168680008813,
-          364.1108891681538,
-          247.10808044608746
+      "baseline": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 5220.118982,
+        "area_mm2": 3536.627989,
+        "bbox_mm": [
+          -124.456271,
+          -13.543729,
+          -20.663142,
+          69.663142,
+          -99.207806,
+          30.207806
         ]
       }
-    ]
-  },
-  "warning_shell_overlap_mm3": 156.21620618818866,
-  "shoulder_bolt_plate_overlap_mm3": {
-    "Left": 9.663741742394791,
-    "Right": 9.660814777182875
-  },
-  "hood_mark_crown_gap_mm": {
-    "HoodMark_1_0": 5.40012524828292e-13,
-    "HoodMark_1_1": 5.400124791776761e-13,
-    "HoodMark_1_2": 5.400124791776761e-13,
-    "HoodMark_1_3": 5.407715719313007e-13,
-    "HoodMark_1_001": 5.40012524828292e-13,
-    "HoodMark_1_002": 5.400124791776761e-13,
-    "HoodMark_1_003": 5.400124791776761e-13,
-    "HoodMark_1_004": 5.407715719313007e-13
-  },
-  "side_frame_bolt_gap_mm": {
-    "SideFrameBoltLeft0": 0.0,
-    "SideFrameBoltLeft1": 0.0,
-    "SideFrameBoltLeft2": 1.4210854715202004e-14,
-    "SideFrameBoltLeft3": 1.4210854715202004e-14,
-    "SideFrameBoltRight0": 0.0,
-    "SideFrameBoltRight1": 0.0,
-    "SideFrameBoltRight2": 1.4210854715202004e-14,
-    "SideFrameBoltRight3": 1.4210854715202004e-14
-  },
-  "side_frame_bolt_contact_targets": {
-    "SideFrameBoltLeft0": "SideFrameShoeLeft",
-    "SideFrameBoltLeft1": "SideFrameShoeLeft",
-    "SideFrameBoltLeft2": "SideGuardLeft",
-    "SideFrameBoltLeft3": "SideGuardLeft",
-    "SideFrameBoltRight0": "SideFrameShoeRight",
-    "SideFrameBoltRight1": "SideFrameShoeRight",
-    "SideFrameBoltRight2": "SideGuardRight",
-    "SideFrameBoltRight3": "SideGuardRight"
-  },
-  "side_frame_connections": {
-    "Left": {
-      "shoe_frame_overlap_mm3": 112.15541860497089,
-      "light_frame_overlap_mm3": 1493.9087417060587,
-      "frame_closure_gap_mm": 0.0
     },
-    "Right": {
-      "shoe_frame_overlap_mm3": 112.15541860468063,
-      "light_frame_overlap_mm3": 1493.90875478099,
-      "frame_closure_gap_mm": 0.0
+    "SupportShaftRearLeft": {
+      "equal": true,
+      "candidate": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 5220.118982,
+        "area_mm2": 3536.627989,
+        "bbox_mm": [
+          -124.456271,
+          -13.543729,
+          110.336858,
+          200.663142,
+          -99.207806,
+          30.207806
+        ]
+      },
+      "baseline": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 5220.118982,
+        "area_mm2": 3536.627989,
+        "bbox_mm": [
+          -124.456271,
+          -13.543729,
+          110.336858,
+          200.663142,
+          -99.207806,
+          30.207806
+        ]
+      }
+    },
+    "SupportShaftFrontRight": {
+      "equal": true,
+      "candidate": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 5220.118982,
+        "area_mm2": 3536.627989,
+        "bbox_mm": [
+          13.543729,
+          124.456271,
+          -20.663142,
+          69.663142,
+          -99.207806,
+          30.207806
+        ]
+      },
+      "baseline": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 5220.118982,
+        "area_mm2": 3536.627989,
+        "bbox_mm": [
+          13.543729,
+          124.456271,
+          -20.663142,
+          69.663142,
+          -99.207806,
+          30.207806
+        ]
+      }
+    },
+    "SupportShaftRearRight": {
+      "equal": true,
+      "candidate": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 5220.118982,
+        "area_mm2": 3536.627989,
+        "bbox_mm": [
+          13.543729,
+          124.456271,
+          110.336858,
+          200.663142,
+          -99.207806,
+          30.207806
+        ]
+      },
+      "baseline": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 5220.118982,
+        "area_mm2": 3536.627989,
+        "bbox_mm": [
+          13.543729,
+          124.456271,
+          110.336858,
+          200.663142,
+          -99.207806,
+          30.207806
+        ]
+      }
+    },
+    "SupportFootFrontLeft": {
+      "equal": true,
+      "candidate": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 1206.371579,
+        "area_mm2": 703.716754,
+        "bbox_mm": [
+          -130.0,
+          -114.0,
+          -26.0,
+          -10.0,
+          -100.0,
+          -94.0
+        ]
+      },
+      "baseline": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 1206.371579,
+        "area_mm2": 703.716754,
+        "bbox_mm": [
+          -130.0,
+          -114.0,
+          -26.0,
+          -10.0,
+          -100.0,
+          -94.0
+        ]
+      }
+    },
+    "SupportFootRearLeft": {
+      "equal": true,
+      "candidate": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 1206.371579,
+        "area_mm2": 703.716754,
+        "bbox_mm": [
+          -130.0,
+          -114.0,
+          190.0,
+          206.0,
+          -100.0,
+          -94.0
+        ]
+      },
+      "baseline": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 1206.371579,
+        "area_mm2": 703.716754,
+        "bbox_mm": [
+          -130.0,
+          -114.0,
+          190.0,
+          206.0,
+          -100.0,
+          -94.0
+        ]
+      }
+    },
+    "SupportFootFrontRight": {
+      "equal": true,
+      "candidate": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 1206.371579,
+        "area_mm2": 703.716754,
+        "bbox_mm": [
+          114.0,
+          130.0,
+          -26.0,
+          -10.0,
+          -100.0,
+          -94.0
+        ]
+      },
+      "baseline": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 1206.371579,
+        "area_mm2": 703.716754,
+        "bbox_mm": [
+          114.0,
+          130.0,
+          -26.0,
+          -10.0,
+          -100.0,
+          -94.0
+        ]
+      }
+    },
+    "SupportFootRearRight": {
+      "equal": true,
+      "candidate": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 1206.371579,
+        "area_mm2": 703.716754,
+        "bbox_mm": [
+          114.0,
+          130.0,
+          190.0,
+          206.0,
+          -100.0,
+          -94.0
+        ]
+      },
+      "baseline": {
+        "valid": true,
+        "closed": true,
+        "solids": 1,
+        "volume_mm3": 1206.371579,
+        "area_mm2": 703.716754,
+        "bbox_mm": [
+          114.0,
+          130.0,
+          190.0,
+          206.0,
+          -100.0,
+          -94.0
+        ]
+      }
     }
   },
-  "side_spine_perforation_probes_passed": 56,
-  "side_spine_perforation_probe_count": 56,
-  "front_cheek_connections": {
-    "Left": {
-      "cheek_bridge_overlap_mm3": 3908.704670680547,
-      "bridge_spine_gap_mm": 0.0
-    },
-    "Right": {
-      "cheek_bridge_overlap_mm3": 3908.7046813728607,
-      "bridge_spine_gap_mm": 0.0
-    }
-  },
-  "control_end_rail_overlap_mm3": {
-    "Left": 101.52517848640703,
-    "Right": 101.52517841832318
-  },
-  "lower_exhaust_petals": 28,
-  "lower_exhaust_edge_rails": 56,
-  "lower_exhaust_edge_gap_max_mm": 2.842170943040401e-14,
-  "lower_exhaust_body_overlap_mm3": {
-    "LowerPod_1": {
-      "MainEnclosureShell": 654.901055341431,
-      "BottomChassis": 707.3880274452588,
-      "ClosedBellyPan": 523.7600453459095,
-      "RearLowerSlope": 0.0
-    },
-    "LowerPod_001": {
-      "MainEnclosureShell": 654.9007319653335,
-      "BottomChassis": 707.3892284432131,
-      "ClosedBellyPan": 523.7604636634007,
-      "RearLowerSlope": 0.0
-    }
-  },
-  "side_ring_connections": {
-    "Left": {
-      "hub_wing_overlap_mm3": 1534.9980029800386,
-      "hub_cone_overlap_mm3": 69.34999989585572,
-      "hub_paint_overlap_mm3": 0.0,
-      "seal_body_overlap_mm3": 4639.234369169683,
-      "lip_flange_overlap_mm3": 2160.018898598732,
-      "flange_solid_count": 2,
-      "bridge_wire_flange_overlap_mm3": [
-        6.220685993827482,
-        16.156801801843084
-      ],
-      "lower_wire_end_overlap_mm3": [
-        17.99363213849179,
-        14.573867058151743,
-        18.178208140661418,
-        4.163688854694858
-      ]
-    },
-    "Right": {
-      "hub_wing_overlap_mm3": 1599.1099427175893,
-      "hub_cone_overlap_mm3": 69.35002562259073,
-      "hub_paint_overlap_mm3": 0.0,
-      "seal_body_overlap_mm3": 4639.235803730461,
-      "lip_flange_overlap_mm3": 2160.0189111890036,
-      "flange_solid_count": 2,
-      "bridge_wire_flange_overlap_mm3": [
-        12.441370765038704,
-        12.441370785714012
-      ],
-      "lower_wire_end_overlap_mm3": [
-        17.993633452707314,
-        14.578458724332505,
-        18.178205076429244,
-        4.166467573290502
-      ]
-    }
-  },
-  "step_relative_volume_error": 4.148135518839955e-07,
-  "step_volume_basis": "sum of individually integrated solid volumes",
-  "step_bbox_max_delta_mm": 5.8903992794512305e-12,
-  "bbox_mm": [
-    298.0551999273958,
-    418.71714703447265,
-    515.7153407552687
-  ],
-  "fcstd_sha256": "2178ec178613a7065e6ea7c32a6d8db1934801840a6edbab0d64e506fa5d15e8",
-  "step_sha256": "6210e2765d34bfec74ed9d6ccd24cfe32bb79f4163ca2b5bbdae8e1fd6b0f0d7"
+  "protected_supports_equal": true,
+  "step_product_count": 1
 }

@@ -1,20 +1,20 @@
 # Drone 参考叠加与迭代
 
-## 当前正式版本 v449
+## 当前正式版本 v452
 
-`v449-utility-legend` 是当前外观评审入口。模型将右侧铭牌的黑色字母间距加宽 1.05 mm，并保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
+`v452-petal-tangential-0p90` 是当前外观评审入口。模型将右侧铭牌的黑色字母间距加宽 1.05 mm，并保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
 
-v450 的底部回环半径筛选保留为独立候选证据。两个候选都使用同一组固定相机和真实 CAD 网格，保存读回显示 667 个可见对象、874 个闭合 STEP 实体，视频 IoU 均低于 v449，因此正式入口不变。候选的哈希、逐视角指标和淘汰原因见 [v450 筛选包](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/README.md)。
+v450 的底部回环半径筛选保留为独立候选证据。两个候选都使用同一组固定相机和真实 CAD 网格，保存读回显示 667 个可见对象、1045 个闭合 STEP 实体，视频 IoU 均低于 v449，因此正式入口已切换至 v452。候选的哈希、逐视角指标和淘汰原因见 [v450 筛选包](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/README.md)。
 
-v451 的喷口中段深度筛选显示视频与静态参考存在相反趋势。2–4 mm 候选的视频平均 IoU 提升约 0.0046–0.0067 个百分点，静态平均 IoU 下降约 0.0047–0.0082 个百分点，正式入口继续使用 v449。[v451 筛选包](../cad/drone-concept/comparison/v451-nozzle-depth-study/README.md)
+v451 的喷口中段深度筛选显示视频与静态参考存在相反趋势。2–4 mm 候选的视频平均 IoU 提升约 0.0046–0.0067 个百分点，静态平均 IoU 下降约 0.0047–0.0082 个百分点，正式入口已切换至 v452。[v451 筛选包](../cad/drone-concept/comparison/v451-nozzle-depth-study/README.md)
 
 | 参考组 | 方位数 | 平均轮廓 IoU |
 | --- | ---: | ---: |
-| 原始旋转视频 | 10 | 86.80995% |
-| 独立静态图 | 7 | 82.95537% |
-| 十格接触表 | 10 | 90.90438% |
+| 原始旋转视频 | 10 | 86.87399% |
+| 独立静态图 | 7 | 83.03301% |
+| 十格接触表 | 10 | 90.92213% |
 
-原有 17 组部件采样均在投影屏宽的 5% 以内。加上六组回环观测，共 22/23 组达标，视频整圈 IoU 距 90% 还差 3.19 个百分点。接触表达到 90% 只表示该参考组的平均分，不替代视频整圈目标。
+原有 17 组部件采样与六组回环观测沿用上一轮数据，当前 v452 的三组整机评分仍未达到视频 90% 目标。接触表达到 90% 只表示该参考组的平均分，不替代视频整圈目标。
 
 ## 可复现流程
 
@@ -25,16 +25,16 @@ v451 的喷口中段深度筛选显示视频与静态参考存在相反趋势。
 
 回环候选脚本 `tools/experiment_drone_loop_path.py` 使用 `--cameras` 指定复测相机，默认读取当前仓库的 `cad/drone-concept/comparison/cameras.json`。候选报告会记录相机文件 SHA-256，避免依赖已清理的历史候选目录。候选必须再经过完整视频、静态图和接触表比较后才可进入正式模型。
 
-交付报告的 `component_contours` 汇总各组的原始像点、最近可见边缘距离和按投影屏宽计算的容差。v449 共 236 个取点，235 个在容差内。每组所有取点达标才计入达标组数。超差射线记录逐一核对方位、零件、坐标、偏差和容差。
+交付报告的 `component_contours` 汇总各组的原始像点、最近可见边缘距离和按投影屏宽计算的容差。当前正式包保留 236 个历史取点，235 个在容差内。每组所有取点达标才计入达标组数。超差射线记录逐一核对方位、零件、坐标、偏差和容差。
 
-完整证据位于 [v449 正式比较包](../cad/drone-concept/comparison/v449-utility-legend/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
+完整证据位于 [v452 正式比较包](../cad/drone-concept/comparison/v452-petal-tangential-0p90/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
 ### 从 v449 模型重建 27 个视角
 
 在仓库根目录运行以下命令。示例使用 macOS 上 FreeCAD 1.1.4 的 Python、Blender 5.1，以及安装了 NumPy、SciPy、Pillow 的 Python 3.13。视频取帧需要 ffmpeg。网格和图像写入临时目录。
 
 ```sh
-pkg=cad/drone-concept/comparison/v449-utility-legend
+pkg=cad/drone-concept/comparison/v452-petal-tangential-0p90
 work=$(mktemp -d)
 fc=/Applications/FreeCAD.app/Contents/Resources
 bl=/Applications/Blender.app/Contents
@@ -109,7 +109,7 @@ PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" \
 
 保存的射线报告记录了所有超差点各自的首个命中对象及遮挡关系。相邻轨道检查按每 5 帧采样。
 
-第 60 帧左回环在 (651, 693) 处的偏差为 9.56%。在该点的 5% 容差圆内，18/241 条射线穿过回环，均先遇到其他实体。[逐像素射线复核](../cad/drone-concept/comparison/v449-utility-legend/loop-occlusion-neighborhoods.json)
+第 60 帧左回环在 (651, 693) 处的偏差为 9.56%。在该点的 5% 容差圆内，18/241 条射线穿过回环，均先遇到其他实体。v449 的历史逐像素射线复核保留在原正式包中
 
 ```sh
 "$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/measure_drone_loop_occlusion.py -- \
