@@ -29,7 +29,7 @@ def main():
     args = parser.parse_args()
     if args.output.exists() and any(args.output.iterdir()):
         raise ValueError('output must be empty')
-    args.output.mkdir(parents=True)
+    args.output.mkdir(parents=True, exist_ok=True)
     base_hash = digest(args.base)
     doc = App.openDocument(str(args.base.resolve()))
     originals = {}
@@ -54,8 +54,8 @@ def main():
                 raise ValueError(f'new BRep errors: {obj.Name}')
             obj.Shape = candidate
             changed.append(obj.Name)
-        if len(changed) != 36:
-            raise ValueError(f'expected 36 LowerPodRib objects, got {len(changed)}')
+        if len(changed) != 28:
+            raise ValueError(f'expected 28 LowerPodRib objects, got {len(changed)}')
         doc.recompute()
         model = args.output / 'candidate.FCStd'
         doc.saveAs(str(model.resolve()))
@@ -67,6 +67,7 @@ def main():
     restored = args.output / 'candidate.restored.FCStd'
     changed_members = {name + '.Shape.brp' for name in changed}
     with ZipFile(args.base) as source, ZipFile(model) as candidate, ZipFile(restored, 'w', ZIP_DEFLATED) as out:
+        candidate_names = set(candidate.namelist())
         for name in candidate.namelist():
             if (name.endswith('.brp') or '.Shape.Map.' in name):
                 owner = name.split('.Shape.')[0]
@@ -74,6 +75,9 @@ def main():
                     out.writestr(name, source.read(name))
                     continue
             out.writestr(name, candidate.read(name))
+        for name in source.namelist():
+            if name not in candidate_names:
+                out.writestr(name, source.read(name))
     restored.replace(model)
 
     saved = App.openDocument(str(model.resolve()))

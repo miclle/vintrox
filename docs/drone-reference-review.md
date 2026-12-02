@@ -4,7 +4,7 @@
 
 ## 当前证据
 
-- [v452 正式比较包](../cad/drone-concept/comparison/v452-petal-tangential-0p90/README.md)
+- [v455 正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)
 - [视频十方位报告](../cad/drone-concept/comparison/v452-petal-tangential-0p90/video-comparison/comparison-report.json)
 - [静态七图报告](../cad/drone-concept/comparison/v452-petal-tangential-0p90/stills-comparison/comparison-report.json)
 - [接触表十格报告](../cad/drone-concept/comparison/v452-petal-tangential-0p90/sheet-comparison/comparison-report.json)

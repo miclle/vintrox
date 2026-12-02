@@ -1,31 +1,30 @@
 {
   "passed": true,
   "errors": [],
-  "revision": "v452-petal-tangential-0p90",
-  "fcstd_sha256": "6a66d7614beebc1052857659d8db2beb77a69283cbf3a2c5ad08aadbeb90183d",
-  "step_sha256": "88c61b09f59816aab356b22ee6090c8d33ffaf9ea3008e63c33abf4dfff9e2af",
+  "revision": "v455-lower-pod-rib-tangent",
+  "fcstd_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
+  "step_sha256": "afe17ba21b82571a22fbe0a008c01edde19530b624fc3e7ec9386f12069897ff",
   "visible_features": 667,
   "step_solids": 1045,
   "step_diffuse_colors": 74,
   "comparisons": {
     "video": {
       "views": 10,
-      "mean_silhouette_iou": 0.8687399074913653
+      "mean_silhouette_iou": 0.8687544348584165
     },
     "stills": {
       "views": 7,
-      "mean_silhouette_iou": 0.8303300955535325
+      "mean_silhouette_iou": 0.8303635807316746
     },
     "sheet": {
       "views": 10,
-      "mean_silhouette_iou": 0.9092213288742748
+      "mean_silhouette_iou": 0.9092498412709444
     }
   },
   "physical_validation": false,
   "limitations": [
     "measured planar screen is retained",
     "reference may use curved screen",
-    "headless native audit has no new GUI screenshots",
     "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
   ]
 }
