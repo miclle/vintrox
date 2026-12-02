@@ -1,0 +1,141 @@
+{
+  "fcstd_sha256": "97090829e46cdcdd4313aae7deefe5da23871a1ea9b4b096b44197a820eb4a8f",
+  "mesh_sha256": "dc617cf0f7c3c7f7d7476b03d39351556ab2bff525493709efb183d106c326ab",
+  "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "tolerance_px": 8.9067129414592,
+  "center": [
+    651,
+    693
+  ],
+  "samples": 241,
+  "target_hits": 18,
+  "gap_range_mm": [
+    54.09228515625,
+    57.7666015625
+  ],
+  "nearest": {
+    "pixel": [
+      643,
+      696
+    ],
+    "first": "LowerPod_1",
+    "first_depth": 1101.3984375,
+    "loop_depth": 1155.49072265625,
+    "min_distance": 51.57476043701172,
+    "offset_toward_eye": 0.0,
+    "visible_point": [
+      -110.4598388671875,
+      91.01434326171875,
+      39.348785400390625
+    ],
+    "loop_point": [
+      -65.73233795166016,
+      75.97467803955078,
+      18.534963607788086
+    ]
+  },
+  "depth_interval_mm": [
+    0,
+    160
+  ],
+  "step_mm": 0.5,
+  "frame": 60,
+  "cross_view": [
+    {
+      "frame": 30,
+      "loop_xy": [
+        557.6418238599952,
+        735.2114275637488
+      ],
+      "pod_xy": [
+        501.30824859025034,
+        713.891501236986
+      ],
+      "projected_gap_px": 60.23297237602174,
+      "front_object_at_pixels": [
+        "LowerPodRib_1_0",
+        "LowerPod_1"
+      ]
+    },
+    {
+      "frame": 60,
+      "loop_xy": [
+        635.6777321602666,
+        713.1170117825898
+      ],
+      "pod_xy": [
+        643.4999779727266,
+        696.4998365457163
+      ],
+      "projected_gap_px": 18.366220144697913,
+      "front_object_at_pixels": [
+        "UnderbodyLoop0",
+        "LowerPod_1"
+      ]
+    },
+    {
+      "frame": 90,
+      "loop_xy": [
+        644.9114812764158,
+        684.7669400237653
+      ],
+      "pod_xy": [
+        706.207815707204,
+        663.370015685148
+      ],
+      "projected_gap_px": 64.92356263948817,
+      "front_object_at_pixels": [
+        "UnderbodyLoop0",
+        "LowerPod_1"
+      ]
+    },
+    {
+      "frame": 120,
+      "loop_xy": [
+        590.0315703769055,
+        661.3979680196419
+      ],
+      "pod_xy": [
+        675.3138350080931,
+        629.9687373382005
+      ],
+      "projected_gap_px": 90.88927990610972,
+      "front_object_at_pixels": [
+        "UnderbodyLoop0",
+        "LowerPod_1"
+      ]
+    },
+    {
+      "frame": 150,
+      "loop_xy": [
+        495.8673321171821,
+        650.2227891622763
+      ],
+      "pod_xy": [
+        575.531067673703,
+        607.7761660816913
+      ],
+      "projected_gap_px": 90.26641996758562,
+      "front_object_at_pixels": [
+        "UnderbodyLoop0",
+        "NozzlePetalInset10"
+      ]
+    },
+    {
+      "frame": 180,
+      "loop_xy": [
+        393.7139104214049,
+        654.0565691795648
+      ],
+      "pod_xy": [
+        444.46983832456993,
+        602.2320055293808
+      ],
+      "projected_gap_px": 72.53929703852432,
+      "front_object_at_pixels": [
+        "ClosedBellyPan",
+        "CyanSideTubeRight"
+      ]
+    }
+  ]
+}
