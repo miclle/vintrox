@@ -10,6 +10,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
@@ -55,6 +56,38 @@ def compare(reference, render):
     return metrics, Image.fromarray(overlay), Image.fromarray(outlines), Image.fromarray(difference), Image.fromarray(cad)
 
 
+def extract_video_frames(video, views, directory):
+    """Decode the requested frame indices and keep the archived ordinal filenames."""
+    indices = set()
+    for pose in views:
+        if 'source_image' in pose:
+            continue
+        index = pose['source_frame']
+        if type(index) is not int or index < 0:
+            raise ValueError(f"Invalid source frame for {pose['name']}: {index}")
+        indices.add(index)
+    if not indices:
+        return {}
+
+    ordered = sorted(indices)
+    selection = '+'.join(f'eq(n,{index})' for index in ordered)
+    paths = {}
+    with TemporaryDirectory(dir=directory) as temporary:
+        pattern = Path(temporary) / 'frame-%02d.png'
+        subprocess.run([
+            'ffmpeg', '-v', 'error', '-i', str(video), '-vf', f"select='{selection}'",
+            '-fps_mode', 'vfr', str(pattern),
+        ], check=True)
+        for ordinal, index in enumerate(ordered, start=1):
+            decoded = Path(temporary) / f'frame-{ordinal:02d}.png'
+            if not decoded.is_file():
+                raise ValueError(f'Reference video does not contain source frame {index}')
+            paths[index] = directory / decoded.name
+        for path in paths.values():
+            (Path(temporary) / path.name).replace(path)
+    return paths
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--renders',type=Path,required=True)
@@ -71,8 +104,7 @@ def main():
     args.output.mkdir(parents=True,exist_ok=True)
     shutil.copy2(args.cameras, args.output/'cameras.json')
     refs=args.output/'reference-frames';refs.mkdir(exist_ok=True)
-    if any('source_frame' in p for p in config['views']):
-        subprocess.run(['ffmpeg','-v','error','-y','-i',str(video),'-vf',"select='not(mod(n,30))'",'-fps_mode','vfr',str(refs/'frame-%02d.png')],check=True)
+    frames = extract_video_frames(video, config['views'], refs)
     assert len(config['views']) == len(manifest['images']), 'Missing comparison view'
     rows=[];report=[]
     for pose,item in zip(config['views'],manifest['images']):
@@ -92,7 +124,7 @@ def main():
             assert abs(ref.width/ref.height-size[0]/size[1]) < .001, 'Reference aspect ratio changed'
             ref=ref.resize(size,Image.Resampling.LANCZOS)
         else:
-            ref=Image.open(refs/f"frame-{pose['source_frame']//30+1:02d}.png")
+            ref=Image.open(frames[pose['source_frame']])
         cad=Image.open(render)
         metrics,overlay,outline,difference,solid=compare(ref,cad)
         name=pose['name']
