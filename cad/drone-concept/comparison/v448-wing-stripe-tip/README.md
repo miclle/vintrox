@@ -13,3 +13,7 @@
 235/236 个取点、22/23 组达到投影屏宽的 5% 容差。视频第 60 帧的回环标注偏差为 17.03 px，容差为 8.91 px。保留四根支柱、外挂筒、屏幕侧控件和格栅，实测平面屏为 210 × 160 × 2 mm，可视区为 200 × 150 mm。参考曲面屏和遮挡部位仍限制外观还原精度。[视频叠加](video-comparison/comparison-board.png) · [静态图叠加](stills-comparison/comparison-board.png) · [接触表叠加](sheet-comparison/comparison-board.png) · [主要部件](visible-components.json) · [回环](visible-loop-edges.json)
 
 FCStd 和 STEP 各读回 874 个闭合实体。STEP 核对了 11,228 个面和 74 种颜色，FreeCAD 四个原生视角核对了 667 个可见对象。[FCStd](candidate.FCStd) · [STEP](candidate.step) · [几何读回](readback-verification.json) · [颜色](step-colors.json) · [原生显示](native-display/native-display-verification.json) · [预览与转台](../../renders/render-manifest.json)
+
+## 静态图 06 的线框暗面
+
+在参考线框图上，手工沿两块翼板、后护甲、喷口罩和竖框的可辨认表面内侧取五个区域。沿用正式的参考前景掩膜和 CAD 透明度计算，整幅图共有 103,433 个像素落在 CAD 前景、参考掩膜背景。其中 18,068 个落在上述区域内，占 17.47%；红色翼板内占 12,391 个。图中青线为人工选区，橙红色标出区域内的差异像素。选区位置和面积影响这项计数，正式 IoU 继续按完整原图计算。[线框取区与暗面差异](wireframe-regions.jpg) · [取区坐标与逐区计数](wireframe-regions.json)
