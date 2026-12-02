@@ -20,7 +20,7 @@ MARKS = {
 }
 
 
-def terminal_curve(doc, side):
+def terminal_curve(doc, side, count):
     centers = {}
     for obj in doc.Objects:
         if not obj.Name.startswith('LowerPodRib') or f'{side:+}_' not in obj.Label:
@@ -28,21 +28,25 @@ def terminal_curve(doc, side):
         local = obj.Shape.copy()
         placement = local.Placement
         local.Placement = App.Placement()
+        # On the folded leaf the final four corners share a plane. Older
+        # trimmed leaves have a slightly inclined terminal face.
+        highest = max(vertex.Point.z for vertex in local.Vertexes)
+        tolerance = .002 if count == 14 else .12
         ends = [list(placement.multVec(vertex.Point)) for vertex in local.Vertexes
-                if vertex.Point.z >= local.BoundBox.ZMax - .12]
+                if vertex.Point.z >= highest - tolerance]
         if len(ends) != 4:
             raise ValueError(f'expected four terminal corners on {obj.Name}')
         centers[int(obj.Label.split('·')[-1])] = np.mean(ends, axis=0)
-    if sorted(centers) != list(range(1, 19)):
+    if sorted(centers) != list(range(1, count + 1)):
         raise ValueError(f'unexpected leaf numbering on side {side}')
     points = np.array([centers[i] for i in sorted(centers)])
-    angle = np.deg2rad(np.arange(18) * 20)
-    basis = np.column_stack([np.ones(18), np.cos(angle), np.sin(angle)])
+    angle = np.deg2rad(np.arange(count) * (360 / count))
+    basis = np.column_stack([np.ones(count), np.cos(angle), np.sin(angle)])
     coefficients = np.linalg.lstsq(basis, points, rcond=None)[0]
     if np.max(np.linalg.norm(basis @ coefficients - points, axis=1)) > .01:
         raise ValueError('terminal centers depart from their fitted ring')
     samples = np.deg2rad(np.arange(3600) / 10)
-    return np.column_stack([np.ones(len(samples)), np.cos(samples), np.sin(samples)]) @ coefficients
+    return points, np.column_stack([np.ones(len(samples)), np.cos(samples), np.sin(samples)]) @ coefficients
 
 
 def main():
@@ -53,19 +57,28 @@ def main():
     model = args.package / 'candidate.FCStd'
     camera_path = args.package / 'video-comparison/cameras.json'
     cameras = json.loads(camera_path.read_text())
+    manifest = json.loads((args.package / 'concept-manifest.json').read_text())
+    count = manifest.get('lower_pod_petals_per_side', 18)
     doc = App.openDocument(str(model.resolve()))
     try:
-        curves = {side: terminal_curve(doc, side) for side in (-1, 1)}
+        curves = {side: terminal_curve(doc, side, count) for side in (-1, 1)}
     finally:
         App.closeDocument(doc.Name)
     views = []
     for frame, (side, pixels) in MARKS.items():
-        projected = project(curves[side], frame, cameras)
+        centers, curve = curves[side]
+        projected = project(curve, frame, cameras)
+        center_px = project(centers, frame, cameras)
+        indices_in_arc = np.arange(len(pixels))
+        sequences = [center_px[(start - indices_in_arc) % count] for start in range(count)]
+        nearest = min(sequences, key=lambda points: np.sum((points - pixels) ** 2))
+        errors = np.linalg.norm(nearest - pixels, axis=1)
         distances, indices = cKDTree(projected).query(pixels)
         angles = indices / 10
         intervals = np.abs((np.diff(angles) + 180) % 360 - 180)
         views.append(dict(frame=frame, side=side, pixels=pixels, angles_deg=angles.tolist(),
                           intervals_deg=intervals.round(1).tolist(),
+                          terminal_center_errors_px=errors.round(3).tolist(),
                           distances_to_projected_ring_px=distances.round(2).tolist()))
     report = dict(fcstd_sha256=hashlib.sha256(model.read_bytes()).hexdigest(),
                   cameras_sha256=hashlib.sha256(camera_path.read_bytes()).hexdigest(),
