@@ -19,3 +19,9 @@ fc=/Applications/FreeCAD.app/Contents/Resources
 pkg=cad/drone-concept/comparison/v438-small-pod-petal-hems
 PYTHONPATH="$fc/lib" "$fc/bin/python" tools/measure_drone_pod_petal_spacing.py "$pkg" /tmp/vintrox-pod-spacing.json
 ```
+
+## 提手握把端箍试作
+
+视频第 120 帧可见包带与深色端箍的接缝。第 30、210 帧能看到端箍上缘随支臂向下倾斜。试作 A 的矩形端箍在这两帧分别增加 1080、1119 个前景像素，其中只有 55、49 个落在参考前景内。B 调整了端箍颜色与粗糙度。C 将端箍削成斜面，每侧与支臂外侧嵌面新增约 305 mm³ 相交。D 消除了这处相交，握把芯与支臂却出现 9.64 mm 间隙。E 在芯体两端保留半径 5.5 mm 的圆榫，与两臂分别搭接约 692 mm³，外侧嵌面间隙为 1.41 mm。圆榫是外观试作的接合假设，参考图看不到内部结构。
+
+按 v438 可见端箍的相同像素范围比较，E 的十方位平均 RGB 绝对差从 44.91 降至 40.83（通道范围 0–255），六个方位改善。视频平均轮廓 IoU 从 86.68313% 变为 86.67582%，静态图从 82.84966% 变为 82.85173%，接触表从 90.74130% 变为 90.73488%。第 120 帧后缘仍显方直，第 240 帧局部色差仍高于基线，正式模型沿用 v438。五版均以独立保存的 FCStd 复测 27 个固定视角。握把芯在 v438 与 E 的高级布尔检查均报告既有曲面边线问题。[十方位参考与试作对照](handle-cuff-trials.png) · [逐图评分与接合测量](handle-cuff-trials.json)
