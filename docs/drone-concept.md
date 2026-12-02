@@ -1,15 +1,15 @@
 # Drone 外形评审草模
 
-当前外观评审模型为 **v439**。它以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，保留四根新增支柱、单侧外挂筒、屏幕侧控件和格栅，并在后喷口标牌曲面加入粗体标题和可辨的副标文字。模型、固定相机、透明叠加和轮廓差异证据见 [v439 正式比较包](../cad/drone-concept/comparison/v439-rear-warning-lettering/README.md)。
+当前外观评审模型为 **v440**。它以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，保留四根新增支柱、单侧外挂筒、屏幕侧控件和格栅，并将右侧格栅下的三行铭牌文字做成贴合侧壳的实体，左侧对应位置恢复为金色面板。模型、固定相机、透明叠加和轮廓差异证据见 [v440 正式比较包](../cad/drone-concept/comparison/v440-screen-side-plaque/README.md)。
 
-视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 **86.68299%**、**82.84975%** 和 **90.74130%**。原有 17 组部件采样均在投影屏宽的 5% 以内。加上六组回环观测，共 22/23 组达标，视频整圈 IoU 距 90% 还差 3.32 个百分点。
+视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 **86.71671%**、**82.86072%** 和 **90.77090%**。原有 17 组部件采样均在投影屏宽的 5% 以内。加上六组回环观测，共 22/23 组达标，视频整圈 IoU 距 90% 还差 3.28 个百分点。
 
 ## 当前交付
 
 - FreeCAD 模型 [vintrox-drone-concept.FCStd](../cad/drone-concept/vintrox-drone-concept.FCStd)
 - STEP 导出 [vintrox-drone-concept.step](../cad/drone-concept/vintrox-drone-concept.step)
 - 九张展示图和 12 秒转台，见 [渲染清单](../cad/drone-concept/renders/render-manifest.json)
-- 667 个可见对象、856 个 STEP 闭合实体、73 种颜色和 4 个原生显示方位
+- 667 个可见对象、874 个 STEP 闭合实体、73 种颜色和 4 个原生显示方位
 - 实测平面屏 `210 × 160 × 2 mm`，可视区 `200 × 150 mm`
 
 从仓库根目录运行 `python3 tools/verify_drone_current_delivery.py` 可复核保存读回、实体、导出、颜色、媒体、固定相机和参考输入哈希。物理打印、装配、声学、电气和热验证仍未完成，曲面屏效果及不可观察细节不宣称完全一致。

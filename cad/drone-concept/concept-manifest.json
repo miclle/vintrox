@@ -1,5 +1,5 @@
 {
-  "revision": "v439-rear-warning-lettering",
+  "revision": "v440-screen-side-plaque",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v439 curved rear warning lettering",
+  "status": "v440 screen side plaque and solid lettering",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "e96ddc646acb5a72a3bd506f7cf0f6113c24327ce304e7e383c41ca9b4548a74",
+  "fcstd_sha256": "892741577b08fcdeec2bb9a7371c7ca96119a83e2e51cb41ab68883d2ac98411",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -3627,18 +3627,6 @@
       "valid": true
     },
     {
-      "name": "CheekUtilityLabelLeft",
-      "label": "侧面通用系统铭牌底片 — 左侧",
-      "solids": 1,
-      "valid": true
-    },
-    {
-      "name": "CheekUtilityRedBandLeft",
-      "label": "侧面铭牌红色侧条 — 左侧",
-      "solids": 1,
-      "valid": true
-    },
-    {
       "name": "FrontCheekBridgeLeft",
       "label": "屏框侧面后衬连接板 — 左侧",
       "solids": 1,
@@ -4183,10 +4171,22 @@
       "label": "喷口警示副标",
       "solids": 9,
       "valid": true
+    },
+    {
+      "name": "UtilityInitialsRight",
+      "label": "侧面铭牌首字母",
+      "solids": 3,
+      "valid": true
+    },
+    {
+      "name": "UtilityLegendRight",
+      "label": "侧面铭牌文字",
+      "solids": 17,
+      "valid": true
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "cb6ea69f293062910102d281b7c2aa1125b71e73fc3a085e8d26d7dbc1719160",
+  "step_sha256": "43f6ca7a3c37aee3a2cab23cf0ad134acf3b063d1c8672f06ec4be6a2c7157fd",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4846,5 +4846,20 @@
     "caption_legible_prefix": "マテリアル",
     "source_still": "alexander-shevchuk-04.jpg",
     "modeled_ink_depth_mm": 0.1
+  },
+  "screen_side_plaque": {
+    "side": "right",
+    "words": [
+      "GENERAL",
+      "UTILITY",
+      "SYSTEM"
+    ],
+    "reference_stills": [
+      "still-02",
+      "still-03",
+      "still-05"
+    ],
+    "marking_solids": 22,
+    "left_panel": "plain gold surface below grille"
   }
 }

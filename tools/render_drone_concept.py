@@ -195,7 +195,7 @@ def main():
     cream = (.85, .83, .65)
     for side,suffix in ((-1,'Left'),(1,'Right')):
         plaque=bpy.data.objects.get('CheekUtilityLabel'+suffix)
-        if plaque:
+        if plaque and bpy.data.objects.get('UtilityLegend'+suffix) is None:
             corners=[plaque.matrix_world@Vector(corner)*1000 for corner in plaque.bound_box]
             x=(max(p.x for p in corners)+.25) if side>0 else (min(p.x for p in corners)-.25)
             y=(min(p.y for p in corners)+1) if side>0 else (max(p.y for p in corners)-1)
