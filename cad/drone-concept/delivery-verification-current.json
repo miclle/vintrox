@@ -49,5 +49,23 @@
     }
   },
   "physical_validation": false,
+  "component_contours": {
+    "groups": 23,
+    "groups_within_5_percent": 22,
+    "points": 236,
+    "points_within_5_percent": 235,
+    "outliers": [
+      {
+        "view": "video-02",
+        "component": "UnderbodyLoop0",
+        "reference_px": [
+          651,
+          693
+        ],
+        "error_px": 17.029386365926403,
+        "tolerance_px": 8.9067129414592
+      }
+    ]
+  },
   "visual_target_status": "Artifact integrity check; component contour target requires visual evidence"
 }

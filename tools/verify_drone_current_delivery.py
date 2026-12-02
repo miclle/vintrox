@@ -212,14 +212,54 @@ def verify(root: Path) -> dict:
             'Loop ray attribution differs from the fixed video cameras')
     require(loop_outliers['fit_sha256'] == digest(package / 'path-fit.json'),
             'Loop ray attribution differs from the saved loop fit')
-    require(len(loop_outliers['records']) == sum(
-        1
-        for view in loop_report['views']
-        for measurement in view['measurements']
-        if measurement['model'] == 'candidate'
-        for error in measurement['distance_px']
-        if error > 0.05 * view['projected_screen_horizontal_span_px']),
-            'Loop ray attribution record count differs from the saved outliers')
+    fit = read(package / 'path-fit.json')
+    require(loop_report['fcstd_sha256'] == model_hash
+            and loop_report['fit_sha256'] == loop_outliers['fit_sha256']
+            and loop_report['camera_config_sha256'] == fit['camera_config_sha256']
+            == loop_outliers['camera_config_sha256'], 'Stale loop contour measurements')
+    observations = [{key: view[key] for key in ('source_frame', 'side', 'reference_px')}
+                    for view in loop_report['views']]
+    require(observations == fit['fitted'], 'Loop contour annotations differ from the saved fit')
+    components = read(package / 'visible-components.json')
+    require(components['fcstd_sha256'] == model_hash, 'Stale component contour measurements')
+    groups = []
+    for row in components['views']:
+        groups.append((row['view'], row['component'], row['reference_px'],
+                       row['nearest_visible_edge_px'], row['distance_px'], row['projected_screen_width_px']))
+    for view in loop_report['views']:
+        candidates = [item for item in view['measurements'] if item['model'] == 'candidate']
+        if len(candidates) != 1:
+            errors.append(f"Expected one candidate loop measurement in frame {view['source_frame']}")
+            continue
+        measurement = candidates[0]
+        name = 'UnderbodyLoop1' if view['side'] == 1 else 'UnderbodyLoop0'
+        require(measurement['fcstd_sha256'] == model_hash, 'Stale candidate loop distances')
+        groups.append((f"video-{view['source_frame'] // 30:02d}", name, view['reference_px'],
+                       measurement['nearest_visible_boundary_px'], measurement['distance_px'],
+                       view['projected_screen_horizontal_span_px']))
+
+    outliers = []
+    passed_groups = point_count = 0
+    for view, component, points, edges, distances, screen_width in groups:
+        require(len(points) == len(edges) == len(distances) and bool(points) and screen_width > 0,
+                f'Incomplete contour measurements for {component} in {view}')
+        tolerance = 0.05 * screen_width
+        if distances and all(error <= tolerance for error in distances):
+            passed_groups += 1
+        point_count += len(points)
+        for point, edge, error in zip(points, edges, distances):
+            require(math.isclose(math.dist(point, edge), error, abs_tol=1e-9),
+                    f'Contour distance differs from its pixel coordinates for {component} in {view}')
+            if error > tolerance:
+                outliers.append(dict(view=view, component=component, reference_px=point,
+                                     error_px=error, tolerance_px=tolerance))
+
+    expected_rays = [(r['view'], r['component'], r['reference_px'], r['error_px'], r['tolerance_px'])
+                     for r in outliers if r['component'] in ('UnderbodyLoop0', 'UnderbodyLoop1')]
+    recorded_rays = [(r['view'], r['loop'], r['reference_px'], r['error_px'], r['tolerance_px'])
+                     for r in loop_outliers['records']]
+    require(sorted(expected_rays) == sorted(recorded_rays),
+            'Loop ray attribution differs from the individual outlier measurements')
     orbit_report = read(package / 'orbit-mask-check.json')
     require(orbit_report['camera_sha256'] == digest(package / 'video-comparison/cameras.json')
             and orbit_report['video_sha256'] == source_video_hash
@@ -240,6 +280,9 @@ def verify(root: Path) -> dict:
         'reference_contact_sheet_sha256': contact_sheet_hash,
         'reference_contact_sheet_use': 'Direct cropped cells at their matched video poses',
         'comparisons': scores, 'physical_validation': False,
+        'component_contours': {'groups': len(groups), 'groups_within_5_percent': passed_groups,
+                               'points': point_count, 'points_within_5_percent': point_count - len(outliers),
+                               'outliers': outliers},
         'visual_target_status': 'Artifact integrity check; component contour target requires visual evidence',
     }
 
