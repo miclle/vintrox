@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "right-knob",
+      "model": "/private/tmp/vintrox-v443-dial.SrTGTt/candidate.FCStd",
+      "fcstd_sha256": "e084c213b45b5a6b71fa7665a9d4025b20a80717d40b58afdd2aae432a652b46",
+      "visible_objects": 667,
+      "mesh_fcstd_sha256": "e084c213b45b5a6b71fa7665a9d4025b20a80717d40b58afdd2aae432a652b46",
+      "palette_contract_sha256": "f36e4752a93b498e283f45ee775e6fe2d5f8c1cf7abd116ef0e3b28d9ea2d031",
+      "native_color_triples": 74,
+      "mesh_color_triples": 74,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "right-knob-isometric.png",
+          "sha256": "af4b82dbd3e5e5a7dba8c11494dae7bed57c9df5addd5f0eab2813db7899fdbb"
+        },
+        {
+          "view": "front",
+          "path": "right-knob-front.png",
+          "sha256": "0a074a42dd979eb5ddabd03542529d53f7b499d07694b263c4f4bab5939aa268"
+        },
+        {
+          "view": "rear",
+          "path": "right-knob-rear.png",
+          "sha256": "52bc726d78bc1b238902a9ddcb61f49e2b86d59f2a886cb92ab40212a04a7a08"
+        },
+        {
+          "view": "right",
+          "path": "right-knob-right.png",
+          "sha256": "78115f53dd7ada3382dbf0f9732a5a8ac7a54da31d62a4ac89194edc5453aa96"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}

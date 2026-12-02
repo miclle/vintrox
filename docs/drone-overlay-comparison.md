@@ -1,8 +1,8 @@
 # Drone 参考叠加与迭代
 
-## 当前正式版本 v443
+## 当前正式版本 v444
 
-`v443-grip-core-ends` 是当前外观评审入口。模型将提手握把芯的两端收回支臂嵌面以内，并保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
+`v444-right-knob-finish` 是当前外观评审入口。模型将右侧锥形旋钮调整为深色粗糙金属外观，并保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
 
 | 参考组 | 方位数 | 平均轮廓 IoU |
 | --- | ---: | ---: |
@@ -21,16 +21,16 @@
 
 回环候选脚本 `tools/experiment_drone_loop_path.py` 使用 `--cameras` 指定复测相机，默认读取当前仓库的 `cad/drone-concept/comparison/cameras.json`。候选报告会记录相机文件 SHA-256，避免依赖已清理的历史候选目录。候选必须再经过完整视频、静态图和接触表比较后才可进入正式模型。
 
-交付报告的 `component_contours` 汇总各组的原始像点、最近可见边缘距离和按投影屏宽计算的容差。v443 共 236 个取点，235 个在容差内。每组所有取点达标才计入达标组数。超差射线记录逐一核对方位、零件、坐标、偏差和容差。
+交付报告的 `component_contours` 汇总各组的原始像点、最近可见边缘距离和按投影屏宽计算的容差。v444 共 236 个取点，235 个在容差内。每组所有取点达标才计入达标组数。超差射线记录逐一核对方位、零件、坐标、偏差和容差。
 
-完整证据位于 [v443 正式比较包](../cad/drone-concept/comparison/v443-grip-core-ends/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
+完整证据位于 [v444 正式比较包](../cad/drone-concept/comparison/v444-right-knob-finish/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
-### 从 v443 模型重建 27 个视角
+### 从 v444 模型重建 27 个视角
 
 在仓库根目录运行以下命令。示例使用 macOS 上 FreeCAD 1.1.4 的 Python、Blender 5.1，以及安装了 NumPy、SciPy、Pillow 的 Python 3.13。视频取帧需要 ffmpeg。网格和图像写入临时目录。
 
 ```sh
-pkg=cad/drone-concept/comparison/v443-grip-core-ends
+pkg=cad/drone-concept/comparison/v444-right-knob-finish
 work=$(mktemp -d)
 fc=/Applications/FreeCAD.app/Contents/Resources
 bl=/Applications/Blender.app/Contents
@@ -105,7 +105,7 @@ PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" \
 
 保存的射线报告记录了所有超差点各自的首个命中对象及遮挡关系。相邻轨道检查按每 5 帧采样。
 
-第 60 帧左回环在 (651, 693) 处的偏差为 9.56%。在该点的 5% 容差圆内，18/241 条射线穿过回环，均先遇到其他实体。[逐像素射线复核](../cad/drone-concept/comparison/v443-grip-core-ends/loop-occlusion-neighborhoods.json)
+第 60 帧左回环在 (651, 693) 处的偏差为 9.56%。在该点的 5% 容差圆内，18/241 条射线穿过回环，均先遇到其他实体。[逐像素射线复核](../cad/drone-concept/comparison/v444-right-knob-finish/loop-occlusion-neighborhoods.json)
 
 ```sh
 "$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/measure_drone_loop_occlusion.py -- \
