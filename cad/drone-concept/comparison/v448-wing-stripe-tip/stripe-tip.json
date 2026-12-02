@@ -1,0 +1,117 @@
+{
+  "fcstd_sha256": "49abd3df7f42f5411d6600fd67871b1c2f336bb19df86fa3daaeb87e865d522c",
+  "baseline_fcstd_sha256": "99ab1744812a01f56d7dd33f8ffab1737290b56d63e828435f39ebba3da2f511",
+  "geometry": [
+    {
+      "name": "WingStripeLeft0",
+      "extension_mm": 15,
+      "before": 120.60659409837882,
+      "after": 137.45846607223058,
+      "removed_mm3": 0.03329524459188078,
+      "gap_mm": 0.0
+    }
+  ],
+  "method": "Continue both long edges of the original outer paint patch in its plane by up to 15 mm and clip at the saved outer wing face. Rebuild the clipped patch as a solid with extrusion vector (-0.245, 0, -0.002) mm. The second stripe was already at the front edge. All other solids retained.",
+  "pixel_measurement": "All ten video views and seven static views. Compare pixels changing from R > 1.7 G to R <= 1.7 G with a G increase over 45 (8-bit). Count reference RGB maximum <=18 as dark, all others by same red criterion. RGB MAE is mean absolute channel error among changed pixels. Views with no qualifying pixels have no row.",
+  "views": [
+    {
+      "view": "video-00",
+      "count": 146,
+      "ref_red": 13,
+      "ref_dark": 0,
+      "ref_light": 133,
+      "rgb_mae": [
+        158.0296803652968,
+        55.45205479452055
+      ]
+    },
+    {
+      "view": "video-01",
+      "count": 320,
+      "ref_red": 2,
+      "ref_dark": 0,
+      "ref_light": 318,
+      "rgb_mae": [
+        163.39791666666667,
+        47.311458333333334
+      ]
+    },
+    {
+      "view": "video-02",
+      "count": 312,
+      "ref_red": 5,
+      "ref_dark": 0,
+      "ref_light": 307,
+      "rgb_mae": [
+        58.7190170940171,
+        75.43482905982906
+      ]
+    },
+    {
+      "view": "video-09",
+      "count": 49,
+      "ref_red": 1,
+      "ref_dark": 0,
+      "ref_light": 48,
+      "rgb_mae": [
+        138.28571428571428,
+        50.85034013605442
+      ]
+    },
+    {
+      "view": "still-01",
+      "count": 154,
+      "ref_red": 45,
+      "ref_dark": 0,
+      "ref_light": 109,
+      "rgb_mae": [
+        111.03463203463204,
+        55.04545454545455
+      ]
+    },
+    {
+      "view": "still-02",
+      "count": 146,
+      "ref_red": 34,
+      "ref_dark": 0,
+      "ref_light": 112,
+      "rgb_mae": [
+        134.59360730593608,
+        52.13013698630137
+      ]
+    },
+    {
+      "view": "still-05",
+      "count": 178,
+      "ref_red": 11,
+      "ref_dark": 0,
+      "ref_light": 167,
+      "rgb_mae": [
+        86.66666666666667,
+        15.08052434456929
+      ]
+    },
+    {
+      "view": "still-06",
+      "count": 9,
+      "ref_red": 0,
+      "ref_dark": 1,
+      "ref_light": 8,
+      "rgb_mae": [
+        14.851851851851851,
+        180.44444444444446
+      ]
+    },
+    {
+      "view": "still-closeup",
+      "count": 146,
+      "ref_red": 34,
+      "ref_dark": 0,
+      "ref_light": 112,
+      "rgb_mae": [
+        133.04794520547946,
+        51.58675799086758
+      ]
+    }
+  ]
+}
