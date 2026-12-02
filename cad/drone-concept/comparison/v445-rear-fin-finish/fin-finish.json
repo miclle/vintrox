@@ -1,0 +1,122 @@
+{
+  "source_fcstd_sha256": "e084c213b45b5a6b71fa7665a9d4025b20a80717d40b58afdd2aae432a652b46",
+  "fcstd_sha256": "e115ed6c45d567d70157873fb5cec0051a88a76cc3adbb90bc296796dfe7c2bc",
+  "diffuse_rgb8": [
+    34,
+    31,
+    28
+  ],
+  "material": "cast_metal",
+  "selection_trials": [
+    {
+      "view": "video-03",
+      "pixels": 11539,
+      "errors": {
+        "baseline": 64.356,
+        "warm": 65.334,
+        "dark": 50.264,
+        "rough": 79.452
+      }
+    },
+    {
+      "view": "video-04",
+      "pixels": 12666,
+      "errors": {
+        "baseline": 59.024,
+        "warm": 59.965,
+        "dark": 42.45,
+        "rough": 73.092
+      }
+    },
+    {
+      "view": "video-05",
+      "pixels": 11245,
+      "errors": {
+        "baseline": 46.948,
+        "warm": 46.566,
+        "dark": 39.595,
+        "rough": 63.711
+      }
+    },
+    {
+      "view": "still-04",
+      "pixels": 6984,
+      "errors": {
+        "baseline": 37.955,
+        "warm": 37.585,
+        "dark": 36.716,
+        "rough": 48.748
+      }
+    },
+    {
+      "view": "still-05",
+      "pixels": 695,
+      "errors": {
+        "baseline": 69.209,
+        "warm": 69.736,
+        "dark": 56.686,
+        "rough": 89.028
+      }
+    }
+  ],
+  "selection_srgb": {
+    "warm": [
+      0.22,
+      0.19,
+      0.16
+    ],
+    "dark": [
+      0.135,
+      0.12,
+      0.108
+    ],
+    "rough": [
+      0.16,
+      0.14,
+      0.12
+    ]
+  },
+  "full_frame_errors": [
+    {
+      "view": "video-03",
+      "pixels": 11539,
+      "errors": {
+        "v444": 64.362,
+        "v445": 50.424
+      }
+    },
+    {
+      "view": "video-04",
+      "pixels": 12666,
+      "errors": {
+        "v444": 59.024,
+        "v445": 42.621
+      }
+    },
+    {
+      "view": "video-05",
+      "pixels": 11245,
+      "errors": {
+        "v444": 46.951,
+        "v445": 39.636
+      }
+    },
+    {
+      "view": "still-04",
+      "pixels": 6984,
+      "errors": {
+        "v444": 37.977,
+        "v445": 36.721
+      }
+    },
+    {
+      "view": "still-05",
+      "pixels": 695,
+      "errors": {
+        "v444": 69.099,
+        "v445": 56.76
+      }
+    }
+  ],
+  "method": "Erode each visible fin ID mask by one pixel and combine all 15 masks. Test the same locations in the registered reference and the two full-frame renders. Compute mean absolute RGB channel error on 0 to 255. Trials used render borders. Fixed cameras, lights and BRep are shared."
+}

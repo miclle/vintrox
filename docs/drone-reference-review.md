@@ -1,13 +1,13 @@
 # Drone 参考逐图评审
 
-当前评审入口为 v444。模型以参考目录中的六张编号图片、补充近景、十视角接触表和 `video-cam.mp4` 进行固定相机比较。此前取消的外挂筒、屏幕侧控件和格栅已按最新要求保留，四根支柱继续保留。
+当前评审入口为 v445。模型以参考目录中的六张编号图片、补充近景、十视角接触表和 `video-cam.mp4` 进行固定相机比较。此前取消的外挂筒、屏幕侧控件和格栅已按最新要求保留，四根支柱继续保留。
 
 ## 当前证据
 
-- [v444 正式比较包](../cad/drone-concept/comparison/v444-right-knob-finish/README.md)
-- [视频十方位报告](../cad/drone-concept/comparison/v444-right-knob-finish/video-comparison/comparison-report.json)
-- [静态七图报告](../cad/drone-concept/comparison/v444-right-knob-finish/stills-comparison/comparison-report.json)
-- [接触表十格报告](../cad/drone-concept/comparison/v444-right-knob-finish/sheet-comparison/comparison-report.json)
+- [v445 正式比较包](../cad/drone-concept/comparison/v445-rear-fin-finish/README.md)
+- [视频十方位报告](../cad/drone-concept/comparison/v445-rear-fin-finish/video-comparison/comparison-report.json)
+- [静态七图报告](../cad/drone-concept/comparison/v445-rear-fin-finish/stills-comparison/comparison-report.json)
+- [接触表十格报告](../cad/drone-concept/comparison/v445-rear-fin-finish/sheet-comparison/comparison-report.json)
 - [参考输入索引](../cad/drone-concept/comparison/review-index.json)
 - [复现方法](drone-overlay-comparison.md)
 

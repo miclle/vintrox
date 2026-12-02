@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "rear-fins",
+      "model": "/private/tmp/vintrox-v444-fins.rgePY6Mt/candidate.FCStd",
+      "fcstd_sha256": "e115ed6c45d567d70157873fb5cec0051a88a76cc3adbb90bc296796dfe7c2bc",
+      "visible_objects": 667,
+      "mesh_fcstd_sha256": "e115ed6c45d567d70157873fb5cec0051a88a76cc3adbb90bc296796dfe7c2bc",
+      "palette_contract_sha256": "f2b2f1fe139e05a436671fe2566cf7ea17fbbc0e3e4a21fdb9cda5785348e0c5",
+      "native_color_triples": 74,
+      "mesh_color_triples": 74,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "rear-fins-isometric.png",
+          "sha256": "8c9ef5b6584d9ddd2f784770eb06acfed7a77fea136d6fc02c3d419eb903e13b"
+        },
+        {
+          "view": "front",
+          "path": "rear-fins-front.png",
+          "sha256": "5f12740a4b0ae3954ca139860d649ae5b8b36272d8dd39cbcca07fa8436c481a"
+        },
+        {
+          "view": "rear",
+          "path": "rear-fins-rear.png",
+          "sha256": "795bb2cd0eae2cebfa2ef18e5bfe7191d5f6d1d73ba6512f21c46fe58df3e00b"
+        },
+        {
+          "view": "right",
+          "path": "rear-fins-right.png",
+          "sha256": "f5a91aeae04030d8a0817ad9c39a6ff94ba7e90a06ec57952855aeb15338c097"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
