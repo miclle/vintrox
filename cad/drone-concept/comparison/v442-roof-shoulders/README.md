@@ -12,7 +12,7 @@
 
 23 组主要部件观测中 22 组达到投影屏宽 5% 的要求。第 60 帧左回环在 (651, 693) 处偏差为 17.03 px，占投影屏宽 9.56%。实测平面屏为 210 × 160 × 2 mm，可视区为 200 × 150 mm。四根新增支柱、单侧外挂筒、侧控件和格栅均保留。比较沿用固定相机及原有支柱排除规则。[主要部件](visible-components.json) · [回环](visible-loop-edges.json) · [视频叠加](video-comparison/comparison-board.png) · [静态图叠加](stills-comparison/comparison-board.png) · [接触表叠加](sheet-comparison/comparison-board.png)
 
-含肩部的顶壳经 STEP 往返后保存；往返前后各取 341 个裁切面内采样点，双向最大表面距离均小于 0.000001 mm。FCStd 与 STEP 独立读回均为 874 个闭合实体，逐实体体积和的相对差为 0.0000415%。FreeCAD 四视角读回核对 667 个可见对象和 73 种颜色。[v442 FCStd](https://github.com/miclle/vintrox/blob/cca82584/cad/drone-concept/comparison/v442-roof-shoulders/candidate.FCStd) · [v442 STEP](https://github.com/miclle/vintrox/blob/cca82584/cad/drone-concept/comparison/v442-roof-shoulders/candidate.step) · [独立读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json) · [v443 交付包](../v443-grip-core-ends/README.md) · [比较流程](../../../../docs/drone-overlay-comparison.md)
+含肩部的顶壳经 STEP 往返后保存；往返前后各取 341 个裁切面内采样点，双向最大表面距离均小于 0.000001 mm。FCStd 与 STEP 独立读回均为 874 个闭合实体，逐实体体积和的相对差为 0.0000415%。FreeCAD 四视角读回核对 667 个可见对象和 73 种颜色。[独立读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json) · [v443 交付包](../v443-grip-core-ends/README.md) · [比较流程](../../../../docs/drone-overlay-comparison.md)
 
 ## 提手下方后排加强筋
 

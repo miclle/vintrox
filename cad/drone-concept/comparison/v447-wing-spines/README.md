@@ -12,7 +12,7 @@
 
 模型保留四根支柱、外挂筒、侧控件、格栅、210 × 160 × 2 mm 实测平面屏及 200 × 150 mm 可视区。235/236 个点、22/23 组满足 5% 投影屏宽容差。第 60 帧回环原标注误差为 17.03 px，当帧容差 8.91 px。曲面参考屏和受遮挡部件仍有还原限制。[视频](video-comparison/comparison-board.png) · [静态图](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png) · [部件](visible-components.json) · [回环](visible-loop-edges.json)
 
-FCStd 与 STEP 独立读回各有 874 个闭合实体。彩色 STEP 读回核对了 11,227 个面、74 种颜色，FreeCAD 四个原生视角核对了 667 个可见对象。[几何读回](readback-verification.json) · [颜色](step-colors.json) · [原生显示](native-display/native-display-verification.json) · [v447 预览与转台](https://github.com/miclle/vintrox/tree/5655e684/cad/drone-concept/renders)
+FCStd 与 STEP 独立读回各有 874 个闭合实体。彩色 STEP 读回核对了 11,227 个面、74 种颜色，FreeCAD 四个原生视角核对了 667 个可见对象。[几何读回](readback-verification.json) · [颜色](step-colors.json) · [原生显示](native-display/native-display-verification.json)
 
 ## 后壳侧后方竖向圆角
 

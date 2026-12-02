@@ -12,7 +12,7 @@
 
 235/236 个取点、22/23 组达到投影屏宽的 5% 容差。视频第 60 帧的回环标注偏差为 17.03 px，容差为 8.91 px。保留四根支柱、外挂筒、屏幕侧控件和格栅，实测平面屏为 210 × 160 × 2 mm，可视区为 200 × 150 mm。参考曲面屏和遮挡部位仍限制外观还原精度。[视频叠加](video-comparison/comparison-board.png) · [静态图叠加](stills-comparison/comparison-board.png) · [接触表叠加](sheet-comparison/comparison-board.png) · [主要部件](visible-components.json) · [回环](visible-loop-edges.json)
 
-FCStd 和 STEP 各读回 874 个闭合实体。STEP 核对了 11,228 个面和 74 种颜色，FreeCAD 四个原生视角核对了 667 个可见对象。[几何读回](readback-verification.json) · [颜色](step-colors.json) · [原生显示](native-display/native-display-verification.json) · [v448 预览与转台](https://github.com/miclle/vintrox/tree/6478d930/cad/drone-concept/renders)
+FCStd 和 STEP 各读回 874 个闭合实体。STEP 核对了 11,228 个面和 74 种颜色，FreeCAD 四个原生视角核对了 667 个可见对象。[几何读回](readback-verification.json) · [颜色](step-colors.json) · [原生显示](native-display/native-display-verification.json)
 
 ## 静态图 06 的线框暗面
 
@@ -42,7 +42,7 @@ python3 tools/fit_drone_still_texture.py --view still-04 --output "$work/still-0
 - 46、59 号落在右侧文字牌，四视角深度差的逐点中位数为 −2.63、−2.39 mm。60、81 号落在格栅衬底，对应 −2.63、−3.27 mm，原图上靠近格栅条边缘。后续几何试作需要区分孔边、衬底和标签表面。
 - 69、82 号击中提手带，深度差约 −26、−25 mm，第 43 号同属提手区域，差值约 −0.88 mm。重复的缠带纹理会引入匹配歧义，现有点对整体平移提手的支持不足。
 
-在 v448 提交 `6478d930` 的检出目录可复现射线记录。令 `MESH` 指向由本版 FCStd 导出的可见网格 JSON，其 SHA-256 见 [网格记录](mesh-archive.json)。
+复现这组历史射线记录需要本地归档的 v448 FCStd 和匹配网格。令 `MESH` 指向由本版 FCStd 导出的可见网格 JSON，其 SHA-256 见 [网格记录](mesh-archive.json)。
 
 ```sh
 version=cad/drone-concept/comparison/v448-wing-stripe-tip
