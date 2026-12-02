@@ -1,5 +1,5 @@
 {
-  "revision": "v438-small-pod-petal-hems",
+  "revision": "v439-rear-warning-lettering",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v438 mirrored small pod petals with terminal hems",
+  "status": "v439 curved rear warning lettering",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -152,7 +152,7 @@
     ],
     "basis": "appearance assumptions; load and stability untested"
   },
-  "visible_features": 665,
+  "visible_features": 667,
   "bbox_mm": [
     298.0551999273958,
     380.2360275881396,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "d743bad5a078d930c35ad5d3ccf46d672c8a87235056d231a08ffbcb57973662",
+  "fcstd_sha256": "e96ddc646acb5a72a3bd506f7cf0f6113c24327ce304e7e383c41ca9b4548a74",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4171,10 +4171,22 @@
       "label": "侧面旋钮指示线 — 右侧",
       "solids": 1,
       "valid": true
+    },
+    {
+      "name": "BassWarningHeading",
+      "label": "喷口警示标题",
+      "solids": 7,
+      "valid": true
+    },
+    {
+      "name": "BassWarningCaption",
+      "label": "喷口警示副标",
+      "solids": 9,
+      "valid": true
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "02f84e9d4a2ae72793d16cac65568e23d6702b45dd49c483e23b5b66231d9b6d",
+  "step_sha256": "cb6ea69f293062910102d281b7c2aa1125b71e73fc3a085e8d26d7dbc1719160",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4828,5 +4840,11 @@
       38
     ]
   ],
-  "lower_pod_petals_per_side": 14
+  "lower_pod_petals_per_side": 14,
+  "rear_warning_lettering": {
+    "heading": "WARNING",
+    "caption_legible_prefix": "マテリアル",
+    "source_still": "alexander-shevchuk-04.jpg",
+    "modeled_ink_depth_mm": 0.1
+  }
 }

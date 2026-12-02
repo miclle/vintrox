@@ -1,0 +1,42 @@
+{
+  "fcstd_sha256": "e96ddc646acb5a72a3bd506f7cf0f6113c24327ce304e7e383c41ca9b4548a74",
+  "mesh_sha256": "b80785fdddbaf087df61dd1eb401c3a6b6f9e4dbda195c4ff1a14590a0c09bba",
+  "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "outliers_sha256": "d1892a5df6c6784ec995aceda5d7beb0ce1d8013b88bc9c28d1aa99dbbd11027",
+  "method": "All pixel centers in each tolerance disk. Each opaque visible object including supports is tested once per ray. Distances in mm from the camera.",
+  "records": [
+    {
+      "view": "video-02",
+      "reference_px": [
+        651,
+        693
+      ],
+      "tolerance_px": 8.9067129414592,
+      "loop": "UnderbodyLoop0",
+      "tested_pixel_centers": 241,
+      "hit_target": 18,
+      "unobstructed": 0,
+      "center_hits": [
+        {
+          "name": "LowerPod_1",
+          "depth_mm": 1096.3138427734375
+        }
+      ],
+      "objects_before_loop": [
+        {
+          "names": [
+            "LowerPod_1"
+          ],
+          "pixels": 17
+        },
+        {
+          "names": [
+            "LowerPod_1",
+            "LowerPodRib_1_4"
+          ],
+          "pixels": 1
+        }
+      ]
+    }
+  ]
+}
