@@ -1,5 +1,5 @@
 {
-  "revision": "v441-left-direction-pad",
+  "revision": "v442-roof-shoulders",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v441 left direction pad seated on cheek",
+  "status": "v442 mirrored gold roof shoulders",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "dae80016a1f03f9b0287db3b263067c0adc66d0cda9c8a8d12c22727f9541fae",
+  "fcstd_sha256": "a5adba707086c9b0495e2cac6f311fd6f40d75f16f81871bf326125072ba68bb",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4186,7 +4186,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "61aa623a7bf7962d97113f6806ce7d05f962cd751045be0ab05e8812fa36302d",
+  "step_sha256": "cef7bad264f5e80a00f71e1ff9266c8ea7cf86c3fde0cc97e8ed31e637bf9efc",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4879,5 +4879,20 @@
       1.4210854715202004e-14,
       1.4210854715202004e-14
     ]
+  },
+  "roof_shoulders": {
+    "profile": "ellipsoidal upper surface, vertical lower return trimmed to adjacent parts",
+    "ellipsoid_center_mm": [
+      93.79921527196385,
+      198.43743463151844,
+      258.6902784800873
+    ],
+    "ellipsoid_radii_mm": [
+      8,
+      41.07036676201207,
+      8.84149128954519
+    ],
+    "lower_return_mm": 18,
+    "mirrored_about_x_zero": true
   }
 }
