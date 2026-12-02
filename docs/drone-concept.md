@@ -1,6 +1,6 @@
 # Drone 外形评审草模
 
-当前外观评审模型为 **v448**。它以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，保留四根新增支柱、单侧外挂筒、屏幕侧控件和格栅，并将红色翼板外侧的宽白纹延伸至面板边缘。模型、固定相机、透明叠加和轮廓差异证据见 [v448 正式比较包](../cad/drone-concept/comparison/v448-wing-stripe-tip/README.md)。
+当前外观评审模型为 **v449**。它以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，保留四根新增支柱、单侧外挂筒、屏幕侧控件和格栅，并将右侧铭牌的黑色字母间距加宽 1.05 mm。模型、固定相机、透明叠加和轮廓差异证据见 [v449 正式比较包](../cad/drone-concept/comparison/v449-utility-legend/README.md)。
 
 视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 **86.80995%**、**82.95537%** 和 **90.90438%**。原有 17 组部件采样均在投影屏宽的 5% 以内。加上六组回环观测，共 22/23 组达标，视频整圈 IoU 距 90% 还差 3.19 个百分点。
 
@@ -18,7 +18,7 @@
 
 比较过程使用真实 CAD 渲染和固定相机，保存 10 个视频方位、7 张静态图和 10 个接触表方位的原始渲染、叠加、边缘和差异图。不得通过图像变形、逐件省略或更换参考相机来提高分数。模型零件颜色属于保存的 FreeCAD 显示属性，验证脚本会检查原生显示读回。
 
-正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，874 个实体均匹配源模型中对应实体的漫反射颜色，共 74 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[STEP 导入截图](../cad/drone-concept/comparison/v448-wing-stripe-tip/step-isometric.png) · [逐实体核验结果](../cad/drone-concept/comparison/v448-wing-stripe-tip/step-colors.json)
+正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，874 个实体均匹配源模型中对应实体的漫反射颜色，共 74 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[STEP 导入截图](../cad/drone-concept/comparison/v449-utility-legend/step-isometric.png) · [逐实体核验结果](../cad/drone-concept/comparison/v449-utility-legend/step-colors.json)
 
 可用独立 FreeCAD 进程从保存的 FCStd 重建彩色 STEP。运行以下命令后，导出文件、读回报告和截图位于 `$work/export`。
 

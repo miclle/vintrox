@@ -1,0 +1,72 @@
+{
+  "renderer": "Blender 5.1.1",
+  "method": "saved CAD tessellation; Cycles",
+  "renderer_script_sha256": "49f9c38ff7c3166231da73e5443f88f3219f542d3aef546493b6c2f92c4f78e8",
+  "compute_device": "METAL",
+  "mesh_validation_repairs": [],
+  "fcstd_sha256": "2178ec178613a7065e6ea7c32a6d8db1934801840a6edbab0d64e506fa5d15e8",
+  "cad_geometry_features": 667,
+  "render_only": [
+    "studio lighting",
+    "procedural enamel texture",
+    "surface lettering"
+  ],
+  "physical_validation": false,
+  "images": [
+    {
+      "view": "hero",
+      "path": "hero.png",
+      "sha256": "ce0465528c164bfc5b1a35e242141adb176416d183c209a64785c9daea305df0"
+    },
+    {
+      "view": "rear",
+      "path": "rear.png",
+      "sha256": "637b6b9f9a824dbdd9039febf9a9606f28b3584732c59b209e4963e4fb7324c9"
+    },
+    {
+      "view": "front",
+      "path": "front.png",
+      "sha256": "de9147e332878aec017f3995f5c9dda3b97b43db35879a84931c793ec1bade99"
+    },
+    {
+      "view": "right",
+      "path": "right.png",
+      "sha256": "f0ab4164480fc60d37466efb287d82bace46f661f3a1d3f789394e868c2843cb"
+    },
+    {
+      "view": "closeup",
+      "path": "closeup.png",
+      "sha256": "4377ed108e2a9d8bc671384a6cee34ac0b3885010c837c2a984cdf117d4c8e6a"
+    },
+    {
+      "view": "armour-detail",
+      "path": "armour-detail.png",
+      "sha256": "c951d5ec2d5833c1c2d9ed768913fba0d1b332a1a67a68b998b56ee66b771e9b"
+    },
+    {
+      "view": "nozzle-detail",
+      "path": "nozzle-detail.png",
+      "sha256": "05166b630a21c08f5d5e25bf7bbcc00640c5a39e0ac3db8b387dbd777907d409"
+    },
+    {
+      "view": "top",
+      "path": "top.png",
+      "sha256": "c14cad621f62fbec7a4954387d21bd05175cfd36c0673f70d7e5aa781938d4e0"
+    },
+    {
+      "view": "underside",
+      "path": "underside.png",
+      "sha256": "91865e1700ede1e2947c40aeacd744e183c7c06c45d1cd262788df0037140c58"
+    }
+  ],
+  "turntable": {
+    "path": "turntable.mp4",
+    "sha256": "d1fb48dc90d2045fa0c9123c0477ccc0c38a8c62271d0590fb66ae84cde63e4a",
+    "duration_seconds": 12,
+    "unique_angles": 96
+  },
+  "review_board": {
+    "path": "orbit-board.png",
+    "sha256": "ca4499a389886962be2592f988e29c9aeaf7c87f27fb3e7ac6770b00d298cae7"
+  }
+}

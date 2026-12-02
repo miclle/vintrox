@@ -1,13 +1,13 @@
 # Drone 参考逐图评审
 
-当前评审入口为 v448。模型以参考目录中的六张编号图片、补充近景、十视角接触表和 `video-cam.mp4` 进行固定相机比较。此前取消的外挂筒、屏幕侧控件和格栅已按最新要求保留，四根支柱继续保留。
+当前评审入口为 v449。模型以参考目录中的六张编号图片、补充近景、十视角接触表和 `video-cam.mp4` 进行固定相机比较。此前取消的外挂筒、屏幕侧控件和格栅已按最新要求保留，四根支柱继续保留。
 
 ## 当前证据
 
-- [v448 正式比较包](../cad/drone-concept/comparison/v448-wing-stripe-tip/README.md)
-- [视频十方位报告](../cad/drone-concept/comparison/v448-wing-stripe-tip/video-comparison/comparison-report.json)
-- [静态七图报告](../cad/drone-concept/comparison/v448-wing-stripe-tip/stills-comparison/comparison-report.json)
-- [接触表十格报告](../cad/drone-concept/comparison/v448-wing-stripe-tip/sheet-comparison/comparison-report.json)
+- [v449 正式比较包](../cad/drone-concept/comparison/v449-utility-legend/README.md)
+- [视频十方位报告](../cad/drone-concept/comparison/v449-utility-legend/video-comparison/comparison-report.json)
+- [静态七图报告](../cad/drone-concept/comparison/v449-utility-legend/stills-comparison/comparison-report.json)
+- [接触表十格报告](../cad/drone-concept/comparison/v449-utility-legend/sheet-comparison/comparison-report.json)
 - [参考输入索引](../cad/drone-concept/comparison/review-index.json)
 - [复现方法](drone-overlay-comparison.md)
 
