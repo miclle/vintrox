@@ -343,7 +343,10 @@ def verify(root):
         if warning_overlap<=.1:errors.append('Nozzle warning plaque detached after shell reshaping')
         lower_petals=[o for o in objects if o.Name.startswith('LowerPodRib')]
         lower_edges=[o for o in objects if o.Name.startswith('LowerPodEdgeRail')]
-        if len(lower_petals)!=36 or len(lower_edges)!=72:
+        per_side = manifest.get('lower_pod_petals_per_side', 18)
+        if any(sum(f'{side:+}_' in obj.Label for obj in lower_petals) != per_side
+               or sum(f'{side:+}_' in obj.Label for obj in lower_edges) != 2 * per_side
+               for side in (-1, 1)):
             errors.append('Missing small exhaust petals or solid edge rails')
         lower_petal_compound=Part.makeCompound([o.Shape for o in lower_petals])
         lower_edge_gaps={o.Name:o.Shape.distToShape(lower_petal_compound)[0] for o in lower_edges}
