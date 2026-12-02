@@ -127,6 +127,13 @@ def verify(root: Path) -> dict:
     for item in native_model['views']:
         check_media(native_folder, item)
 
+    step_colors = read(package / 'step-colors.json')
+    require(step_colors['fcstd_sha256'] == model_hash and step_colors['step_sha256'] == step_hash
+            and step_colors['checked_solids'] == saved['step_solids']
+            and step_colors['distinct_diffuse_rgb'] == native_model['native_color_triples']
+            and digest(package / 'step-isometric.png') == step_colors['screenshot_sha256'],
+            'STEP color readback differs from current geometry, native palette or screenshot')
+
     references = root / 'references/alexander-shevchuk-drone'
     source_video_hash = digest(references / 'video-cam.mp4')
     contact_sheet = references / 'video-cam.jpeg'
@@ -271,6 +278,7 @@ def verify(root: Path) -> dict:
         'passed': not errors, 'errors': errors, 'revision': geometry['revision'],
         'fcstd_sha256': model_hash, 'step_sha256': step_hash,
         'visible_features': visible_count, 'step_solids': saved['step_solids'],
+        'step_diffuse_colors': step_colors['distinct_diffuse_rgb'],
         'screen_panel_mm': saved['screen_panel_mm'], 'active_area_mm': saved['active_area_mm'],
         'support_shafts': len(saved['central_support_shafts']),
         'native_display_views': len(native_model['views']),

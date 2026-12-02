@@ -14,6 +14,8 @@
 
 两种格式分别读回 874 个闭合实体，逐实体体积和的相对差为 0.0000415%。FreeCAD 四视角复核 667 个可见对象和 73 种颜色。模型保留四根支柱、外挂筒、侧控件、格栅和实测 210 × 160 × 2 mm 平面屏。[FCStd](candidate.FCStd) · [STEP](candidate.step) · [读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json) · [预览与转台](../../renders/render-manifest.json) · [复现流程](../../../../docs/drone-overlay-comparison.md)
 
+彩色 STEP 重新导入 FreeCAD 后，874 个实体的表面配色均与源模型匹配，共 73 种漫反射颜色。最大实体质心差为 0.0038 mm。[STEP 读回截图](step-isometric.png) · [颜色核验](step-colors.json)
+
 ## 后护甲外缘与后框架
 
 在静态图 06、04 和视频第 90、150 帧各选择一段与背景相邻的后护甲外缘。四个方位共用 72 条水平扫描线，按每个方位的行序交替用于拟合及复测。原图按正式比较画幅等比缩放，沿外缘由背景向内取 RGB 最大通道首次超过 12 的像素，另存阈值 8、18 的读数。两侧采用镜像参数。按静态两图单独拟合的整体位移使两段视频外缘的留出误差从 2.27、3.00 px 增至 11.65、11.06 px。四方位联合拟合的整体位移使两侧护甲与后框架各出现 10.62 mm 间隙。

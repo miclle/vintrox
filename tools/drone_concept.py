@@ -24,7 +24,6 @@ from drone_belly_relief import relieved_belly, moved_service_shape
 from drone_underbody_loop import LOOP_PARAMETERS, LOOP_RADIUS, RIGHT_LOOP_POINTS, loop_loft
 from drone_nozzle_root_profile import (root_shifted_leaf_parts,
     root_shifted_rolls, root_shifted_hinge, root_shifted_fairing, ROOT_DELTA, shifted_z)
-import Import
 from drone_wing_fold import (
     GOLD_WING_CREASE_OFFSETS, GOLD_WING_FRONT_OFFSETS_LOCAL_MM, GOLD_WING_REAR_INSET_LOCAL_MM,
     GOLD_WING_REAR_STATION_WEIGHTS, WING_CREASE, WING_OUTLINE,
@@ -2204,7 +2203,8 @@ def save_outputs(doc, items, out):
     path = out/'vintrox-drone-concept.FCStd'
     doc.saveAs(str(path))
     visible = [o for o in items if o.Visibility]
-    Import.export(visible, str(out/'vintrox-drone-concept.step'))
+    import ImportGui
+    ImportGui.export(visible, str(out/'vintrox-drone-concept.step'))
     # Trimmed affine B-splines can have distant control poles; measure surfaces.
     bbox = Part.makeCompound([o.Shape for o in visible]).optimalBoundingBox(False, False)
     nozzle_axis=App.Vector(0,.574,-.819);nozzle_axis.normalize()

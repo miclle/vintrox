@@ -1,0 +1,98 @@
+"""Export the saved visible parts and verify every imported solid's diffuse color.
+
+Set VINTROX_FCSTD and VINTROX_STEP_DIR before launching a separate FreeCAD GUI.
+The output directory must be empty. The source document is opened read-only.
+"""
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import ImportGui
+from PySide import QtCore
+
+source = Path(os.environ['VINTROX_FCSTD']).resolve()
+output = Path(os.environ['VINTROX_STEP_DIR']).resolve()
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def rgb(color):
+    return tuple(round(255 * channel) for channel in color[:3])
+
+
+def run():
+    output.mkdir(parents=True, exist_ok=True)
+    if any(output.iterdir()):
+        raise ValueError('Choose an empty output directory')
+    source_hash = digest(source)
+    doc = App.openDocument(str(source))
+    visible = [o for o in doc.Objects if hasattr(o, 'Shape') and
+               not o.Shape.isNull() and o.ViewObject.Visibility]
+    expected = []
+    for obj in visible:
+        color = rgb(obj.ViewObject.ShapeColor)
+        for solid in obj.Shape.Solids:
+            expected.append((tuple(solid.CenterOfMass), solid.Volume, color))
+    count = len(expected)
+    palette = {color for _, _, color in expected}
+    step = output / 'candidate.step'
+    ImportGui.export(visible, str(step))
+    App.closeDocument(doc.Name)
+    if digest(source) != source_hash:
+        raise ValueError('Source document changed during export')
+
+    imported = App.newDocument('StepColorReadback')
+    ImportGui.insert(str(step), imported.Name)
+    checked_faces = 0
+    max_center_error = 0
+    for obj in imported.Objects:
+        if not obj.isDerivedFrom('Part::Feature') or obj.Shape.isNull():
+            continue
+        colors = {rgb(material.DiffuseColor) for material in obj.ViewObject.ShapeAppearance}
+        for solid in obj.Shape.Solids:
+            center = tuple(solid.CenterOfMass)
+            volume = solid.Volume
+            # STEP import may split compound features and renumber their labels.
+            matches = [(math.dist(center, point), index) for index, (point, vol, color)
+                       in enumerate(expected) if colors == {color}
+                       and math.isclose(volume, vol, rel_tol=.001, abs_tol=.001)]
+            if not matches:
+                raise ValueError(f'Missing source solid or inconsistent color in {obj.Label}')
+            error, index = min(matches)
+            if error > .02:
+                raise ValueError(f'STEP solid center differs by {error} mm in {obj.Label}')
+            expected.pop(index)
+            max_center_error = max(error, max_center_error)
+            checked_faces += len(solid.Faces)
+    if expected:
+        raise ValueError(f'{len(expected)} source solids missing after STEP import')
+    view = Gui.activeDocument().activeView()
+    view.viewAxonometric()
+    view.fitAll()
+    Gui.updateGui()
+    view.saveImage(str(output / 'step-isometric.png'), 1000, 800, 'Current')
+    App.closeDocument(imported.Name)
+    report = dict(fcstd_sha256=source_hash, step_sha256=digest(step),
+                  checked_solids=count, checked_faces=checked_faces,
+                  distinct_diffuse_rgb=len(palette), max_center_delta_mm=max_center_error,
+                  screenshot_sha256=digest(output / 'step-isometric.png'))
+    (output / 'step-colors.json').write_text(json.dumps(report, indent=2) + '\n')
+
+
+def execute():
+    try:
+        run()
+    except Exception:
+        traceback.print_exc()
+        os._exit(1)
+    Gui.getMainWindow().close()
+
+
+QtCore.QTimer.singleShot(100, execute)

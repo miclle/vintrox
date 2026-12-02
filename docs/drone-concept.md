@@ -18,6 +18,19 @@
 
 比较过程使用真实 CAD 渲染和固定相机，保存 10 个视频方位、7 张静态图和 10 个接触表方位的原始渲染、叠加、边缘和差异图。不得通过图像变形、逐件省略或更换参考相机来提高分数。模型零件颜色属于保存的 FreeCAD 显示属性，验证脚本会检查原生显示读回。
 
+正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，874 个实体均匹配源模型中对应实体的漫反射颜色，共 73 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[STEP 导入截图](../cad/drone-concept/comparison/v443-grip-core-ends/step-isometric.png) · [逐实体核验结果](../cad/drone-concept/comparison/v443-grip-core-ends/step-colors.json)
+
+可用独立 FreeCAD 进程从保存的 FCStd 重建彩色 STEP。运行以下命令后，导出文件、读回报告和截图位于 `$work/export`。
+
+```sh
+work=$(mktemp -d)
+env -i HOME="$HOME" PATH=/usr/bin:/bin TMPDIR="$TMPDIR" QT_QPA_PLATFORM=cocoa \
+  VINTROX_FCSTD="$PWD/cad/drone-concept/vintrox-drone-concept.FCStd" \
+  VINTROX_STEP_DIR="$work/export" /Applications/FreeCAD.app/Contents/MacOS/FreeCAD \
+  --safe-mode --user-cfg "$work/user.cfg" --system-cfg "$work/system.cfg" \
+  "$PWD/tools/export_drone_colored_step.FCMacro"
+```
+
 v408 喷口试作对 12 组叶片分别施加镜像约束的铰链转角，检查了 108 个对象。第 48 至 72 帧的 47 个跟踪点平均偏差从 4.51 px 降至 4.23 px，但第 60 帧的最大喷口偏差仍为屏宽的 8.44%，第 180 帧由 5.01% 增至 5.45%。静态图 05 的参考点 (139, 543) 原先距第 6 号边轨 7.81 px，调整后最近的叶片边界落在叶片本体，距离增至 17.03 px。正式交付继续采用 v408。近景中青圈为参考点，橙圈为各模型最近的可见叶片边界。[试作参数与逐组复测](../cad/drone-concept/comparison/v408-petal-hinges/measurement.json) · [固定相机近景](../cad/drone-concept/comparison/v408-petal-hinges/still-05.png)
 
 只将第 5、11 号镜像叶片各转动 4° 后，第 60 帧最大偏差降至 7.30%，静态图 04 从 4.28% 增至 4.82%，静态图 05 为 5.73%。七帧跟踪均值由 4.51 px 增至 4.55 px。两片叶片与喷口壳和口环的间隙均为 0 mm。[双叶试作复测](../cad/drone-concept/comparison/v408-petal-hinges/pair-5-11.json)
