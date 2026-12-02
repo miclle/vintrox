@@ -1,0 +1,73 @@
+{
+  "revision": "v454-petal-tangential-0p86-study",
+  "status": "rejected exploratory candidate, v452 retained as formal model",
+  "baseline_revision": "v452-petal-tangential-0p90",
+  "baseline_fcstd_sha256": "6a66d7614beebc1052857659d8db2beb77a69283cbf3a2c5ad08aadbeb90183d",
+  "candidate_fcstd_sha256": "2bff1d289082f11d49c0faba1fcc127e9bf1f3223f14775aa1eb4590691ea484",
+  "candidate_step_sha256": "780e546917f977dded2424430b55da84365caf18dc0edfe7a519e0b6f3d61138",
+  "parameter": {
+    "name": "nozzle_petal_tangential_scale",
+    "value": 0.86,
+    "changed_families": 12,
+    "preserve_root": true
+  },
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "comparison_groups": {
+    "video": {
+      "views": 10,
+      "candidate_mean_silhouette_iou": 0.8692237001370389,
+      "baseline_mean_silhouette_iou": 0.8687399074913653,
+      "delta": 0.00048379264567355307,
+      "candidate_report_sha256": "56cf118a0f24007819106b43f6abac9659e696c6cde08ecadd63e39490ee5eb1",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e"
+    },
+    "stills": {
+      "views": 7,
+      "candidate_mean_silhouette_iou": 0.8308131281947523,
+      "baseline_mean_silhouette_iou": 0.8303300955535328,
+      "delta": 0.0004830326412195163,
+      "candidate_report_sha256": "d6cd0129750bb2014c761a1abc4987f35e96a561ed830395972fc2ccdc3c0596",
+      "camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb"
+    },
+    "sheet": {
+      "views": 10,
+      "candidate_mean_silhouette_iou": 0.9086129971699979,
+      "baseline_mean_silhouette_iou": 0.9092213288742748,
+      "delta": -0.0006083317042768766,
+      "candidate_report_sha256": "1121408919e82dd5616c06c9a8bf9b9af91528869b544a2f90081017400529a2",
+      "camera_sha256": "fcaae951889ac59207fc04bbae5443623c50557ac082654668189a279f8c57cf"
+    }
+  },
+  "candidate_evidence": {
+    "candidate_check_sha256": "7a2afd82ada55e316de5ba77bd18a2ac9355cb0626679033304221edfac2eea6",
+    "visible_features": 667,
+    "protected_supports_unchanged": true,
+    "render_rebuild": "tools/export_candidate_drone_meshes.py followed by tools/render_drone_concept.py"
+  },
+  "limitations": [
+    "appearance and saved-CAD consistency study only",
+    "measured planar screen remains 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ],
+  "readback": {
+    "status": "v454 saved FCStd and STEP readback",
+    "fcstd_sha256": "2bff1d289082f11d49c0faba1fcc127e9bf1f3223f14775aa1eb4590691ea484",
+    "step_sha256": "780e546917f977dded2424430b55da84365caf18dc0edfe7a519e0b6f3d61138",
+    "visible_objects": 667,
+    "fcstd_solids": 1126,
+    "step_solids": 1126,
+    "fcstd_valid_closed": true,
+    "step_valid": true,
+    "step_closed": true,
+    "relative_volume_error": 0.0008020990214108067,
+    "bbox_delta_mm": 7.256062417582143e-11,
+    "protected_supports_unchanged": true,
+    "limitations": [
+      "appearance candidate only",
+      "no physical manufacturing or assembly acceptance"
+    ],
+    "protected_supports_unchanged_basis": "candidate-check.json geometric difference check against v452 base"
+  }
+}

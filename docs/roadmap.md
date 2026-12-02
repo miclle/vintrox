@@ -54,3 +54,5 @@ v450 回环半径候选已完成保存读回、实体、支柱保护和十方位
 v451 喷口中段深度候选已完成视频十方位和静态七图复测。2–4 mm 候选视频略有改善，但静态平均均回退，暂不采用。[筛选报告](../cad/drone-concept/comparison/v451-nozzle-depth-study/study-report.json)
 
 v453 喷口切向比例 `0.88` 候选已完成保存 CAD、STEP 和视频十方位、静态七图、接触表十格固定相机复测。视频和静态平均略有改善，但接触表回退，暂不采用。[研究报告](../cad/drone-concept/comparison/v453-petal-tangential-0p88-study/study-report.json)
+
+v454 喷口切向比例 `0.86` 候选已完成保存 CAD、STEP、独立读回和视频十方位、静态七图、接触表十格固定相机复测。视频和静态平均略有改善，但接触表回退，暂不采用。[研究报告](../cad/drone-concept/comparison/v454-petal-tangential-0p86-study/study-report.json)

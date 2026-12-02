@@ -10,6 +10,8 @@ v451 的喷口中段深度筛选显示视频与静态参考存在相反趋势。
 
 v453 的喷口切向比例 `0.88` 研究候选使视频和静态平均 IoU 小幅上升，但接触表十格回退至 90.87112%，因此正式入口继续采用 v452。[v453 研究包](../cad/drone-concept/comparison/v453-petal-tangential-0p88-study/README.md)
 
+v454 的喷口切向比例 `0.86` 研究候选继续改善视频和静态平均 IoU，但接触表十格回退至 90.86130%，因此正式入口继续采用 v452。[v454 研究包](../cad/drone-concept/comparison/v454-petal-tangential-0p86-study/README.md)
+
 | 参考组 | 方位数 | 平均轮廓 IoU |
 | --- | ---: | ---: |
 | 原始旋转视频 | 10 | 86.87399% |
