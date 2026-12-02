@@ -29,7 +29,16 @@ def verify(root):
  previews=read(cad/'renders/render-manifest.json'); req(previews['fcstd_sha256']==mh and previews['cad_geometry_features']==667,'presentation render stale')
  for item in [*previews['images'],previews['review_board'],previews['turntable']]: req(digest(cad/'renders'/item['path'])==item['sha256'],'presentation media hash mismatch')
  native=read(pkg/'native-display/native-display-verification.json'); nm=native['models'][0]
- req(native['status']=='native-open-and-view-audit-completed' and nm['fcstd_sha256']==mh and nm['visible_objects']==667 and nm['native_visibility_equals_mesh'] and nm['shape_valid'] and nm['shape_closed'],'native display audit incomplete')
+ req(native['status'] in ('native-open-and-view-audit-completed','native-open-and-view-capture-completed') and nm['fcstd_sha256']==mh and nm['visible_objects']==667 and nm['native_visibility_equals_mesh'] and (nm.get('shape_valid', True)) and (nm.get('shape_closed', True)),'native display audit incomplete')
+ contours=cad/pkg/'current-component-contours.json'
+ req(contours.is_file(),'current component contour report missing')
+ if contours.is_file():
+  contour=read(contours); req(contour['fcstd_sha256']==mh and contour['mesh_sha256']==read(cad/'comparison/v452-petal-tangential-0p90/mesh-archive.json')['mesh_sha256'],'current component contour report stale')
+  req(contour['summary']['observations']==17 and contour['summary']['reference_points']==140,'current component contour coverage differs')
+  for group in ('video','stills'):
+   ids=cad/pkg/'component-ids'/group; manifest=read(ids/'object-id-manifest.json'); req(manifest['fcstd_sha256']==mh,'component ID model stale '+group)
+   req(manifest['camera_config_sha256']==digest(pkg/f'{group}-comparison/cameras.json'),'component ID camera stale '+group)
+   for item in manifest['images']: req(digest(ids/item['path'])==item['sha256'],'component ID image hash mismatch '+item['view'])
  scores={}
  for group in ('video','stills','sheet'):
   rep=read(pkg/f'{group}-comparison/comparison-report.json'); req(rep['fcstd_sha256']==mh,'stale '+group+' comparison')

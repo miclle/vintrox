@@ -16,7 +16,7 @@ v453 的喷口切向比例 `0.88` 研究候选使视频和静态平均 IoU 小�
 | 独立静态图 | 7 | 83.03301% |
 | 十格接触表 | 10 | 90.92213% |
 
-原有 17 组部件采样与六组回环观测沿用上一轮数据，当前 v452 的三组整机评分仍未达到视频 90% 目标。接触表达到 90% 只表示该参考组的平均分，不替代视频整圈目标。
+v452 已用当前保存模型重新生成对象 ID 图并复测 17 组主要部件观测，共 140 个参考取点。13/17 组的最大取点偏差在投影屏幕宽度 5% 内，四组视频喷口叶片观测和静态图 05 的喷口叶片观测超出该阈值。该复测覆盖历史人工标注的可观察片段，不等同于完整部件轮廓验收。当前三组整机评分仍未达到视频 90% 目标，接触表达到 90% 只表示该参考组的平均分，不替代视频整圈目标。
 
 ## 可复现流程
 
@@ -27,7 +27,17 @@ v453 的喷口切向比例 `0.88` 研究候选使视频和静态平均 IoU 小�
 
 回环候选脚本 `tools/experiment_drone_loop_path.py` 使用 `--cameras` 指定复测相机，默认读取当前仓库的 `cad/drone-concept/comparison/cameras.json`。候选报告会记录相机文件 SHA-256，避免依赖已清理的历史候选目录。候选必须再经过完整视频、静态图和接触表比较后才可进入正式模型。
 
-交付报告的 `component_contours` 汇总各组的原始像点、最近可见边缘距离和按投影屏宽计算的容差。当前正式包保留 236 个历史取点，235 个在容差内。每组所有取点达标才计入达标组数。超差射线记录逐一核对方位、零件、坐标、偏差和容差。
+当前部件轮廓报告的可复现入口如下，命令中的 `work` 需要包含由 `tools/render_drone_object_ids.py` 生成的 `meshes.json`、`video-ids/` 和 `stills-ids/`。
+
+```sh
+python3 tools/recompute_drone_component_contours.py \
+  --package cad/drone-concept/comparison/v452-petal-tangential-0p90 \
+  --annotations cad/drone-concept/comparison/v449-utility-legend/visible-components.json \
+  --work-dir "$work" \
+  --output /tmp/v452-current-component-contours.json
+```
+
+交付包的 `current-component-contours.json` 汇总 v452 当前保存模型的原始像点、最近可见边缘距离和按投影屏宽计算的容差。报告绑定当前 FCStd、网格、固定相机和对象 ID 图哈希。每组所有取点达标才计入达标组数，超差组保留方位、零件、坐标、偏差和容差。
 
 完整证据位于 [v452 正式比较包](../cad/drone-concept/comparison/v452-petal-tangential-0p90/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
