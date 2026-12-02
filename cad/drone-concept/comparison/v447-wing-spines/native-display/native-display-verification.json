@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "wings",
+      "model": "/private/tmp/vintrox-v446-hull.TiHoswZE/trim/candidate.FCStd",
+      "fcstd_sha256": "99ab1744812a01f56d7dd33f8ffab1737290b56d63e828435f39ebba3da2f511",
+      "visible_objects": 667,
+      "mesh_fcstd_sha256": "99ab1744812a01f56d7dd33f8ffab1737290b56d63e828435f39ebba3da2f511",
+      "palette_contract_sha256": "d22502546d391b03fabffb19e3635e36f2217a32a2e59aca7f7f9f31ba209b4b",
+      "native_color_triples": 74,
+      "mesh_color_triples": 74,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "wings-isometric.png",
+          "sha256": "14fcda9db908499f8c70603f8970cf265f2f5d376e9950e5085811117e561cdb"
+        },
+        {
+          "view": "front",
+          "path": "wings-front.png",
+          "sha256": "ef94a5df58137a1c8820818d18e16153dab2306014c2f9385be869df60a57254"
+        },
+        {
+          "view": "rear",
+          "path": "wings-rear.png",
+          "sha256": "628a877b5a813b90ffd4e031b1affcddede2dc6efc2e40e894875b9fc7cdcde8"
+        },
+        {
+          "view": "right",
+          "path": "wings-right.png",
+          "sha256": "e7d3bf47714b5a629d264b3b650840f40c19db6ecbbb8b40fec52c04c40fb649"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
