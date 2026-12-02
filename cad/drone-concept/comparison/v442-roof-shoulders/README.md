@@ -13,3 +13,9 @@
 23 组主要部件观测中 22 组达到投影屏宽 5% 的要求。第 60 帧左回环在 (651, 693) 处偏差为 17.03 px，占投影屏宽 9.56%。实测平面屏为 210 × 160 × 2 mm，可视区为 200 × 150 mm。四根新增支柱、单侧外挂筒、侧控件和格栅均保留。比较沿用固定相机及原有支柱排除规则。[主要部件](visible-components.json) · [回环](visible-loop-edges.json) · [视频叠加](video-comparison/comparison-board.png) · [静态图叠加](stills-comparison/comparison-board.png) · [接触表叠加](sheet-comparison/comparison-board.png)
 
 含肩部的顶壳经 STEP 往返后保存；往返前后各取 341 个裁切面内采样点，双向最大表面距离均小于 0.000001 mm。FCStd 与 STEP 独立读回均为 874 个闭合实体，逐实体体积和的相对差为 0.0000415%。FreeCAD 四视角读回核对 667 个可见对象和 73 种颜色。[FCStd](candidate.FCStd) · [STEP](candidate.step) · [独立读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json) · [预览与转台](../../renders/render-manifest.json) · [比较流程](../../../../docs/drone-overlay-comparison.md)
+
+## 提手下方后排加强筋
+
+从视频第 0 帧的 (326, 191) 和第 240 帧的 (611, 191) 追踪横筋两个端角，共取得 29 和 26 帧观测。用每三帧中的一帧估算三维位置，其余帧的重投影均方根误差分别为 2.00 和 2.00 px。两个端角的纵向位置分别估为 193.71 和 192.82 mm，v442 加强筋后沿顶角位于 180.51 mm。
+
+将整个后排加强筋后移 12.75 mm、下移 1.05 mm，并沿顶盖接触面裁切。试作与顶盖间隙和交叠体积均为零。固定相机复测的平均 IoU 为视频 86.78209%、静态图 82.94254%、接触表 90.85320%，三组均略低于 v442。两个顶角的观测没有确定加强筋前沿及底缘的位置，正式版保留 v442。[参考与两版 CAD](roof-rib-trial.jpg) · [逐帧跟踪、接合和 27 个视角的评分](roof-rib-tracks.json)
