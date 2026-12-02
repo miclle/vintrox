@@ -1,0 +1,413 @@
+{
+  "baseline_sha256": "2178ec178613a7065e6ea7c32a6d8db1934801840a6edbab0d64e506fa5d15e8",
+  "trial_sha256": "c8d51d94c01e17b3f6a76900a71af949c734d742f310da42b5fdf47c13dea8a5",
+  "centerline_samples": 33,
+  "rotation_degrees": 6,
+  "vertical_bend_scale": 1.2,
+  "radius_mm": 1.2,
+  "rigid_rotation_contacts": [
+    {
+      "angle": 30,
+      "contacts": [
+        [
+          "UnderbodyHarness0",
+          "SupportSocketRearLeft",
+          8.59
+        ],
+        [
+          "UnderbodyHarness1",
+          "SupportShaftRearLeft",
+          7.578
+        ],
+        [
+          "UnderbodyHarness1",
+          "SupportSocketRearLeft",
+          36.222
+        ],
+        [
+          "UnderbodyHarness2",
+          "SupportShaftRearLeft",
+          4.4
+        ],
+        [
+          "UnderbodyHarness2",
+          "SupportSocketRearLeft",
+          6.763
+        ]
+      ]
+    },
+    {
+      "angle": 21,
+      "contacts": [
+        [
+          "UnderbodyHarness0",
+          "SupportShaftRearLeft",
+          20.756
+        ],
+        [
+          "UnderbodyHarness0",
+          "SupportSocketRearLeft",
+          32.248
+        ],
+        [
+          "UnderbodyHarness1",
+          "SupportShaftRearLeft",
+          21.531
+        ],
+        [
+          "UnderbodyHarness1",
+          "SupportSocketRearLeft",
+          18.633
+        ],
+        [
+          "UnderbodyHarness2",
+          "SupportSocketRearLeft",
+          0.909
+        ]
+      ]
+    },
+    {
+      "angle": 12,
+      "contacts": [
+        [
+          "UnderbodyHarness0",
+          "SupportShaftRearLeft",
+          14.786
+        ],
+        [
+          "UnderbodyHarness0",
+          "SupportSocketRearLeft",
+          34.681
+        ],
+        [
+          "UnderbodyHarness1",
+          "SupportSocketRearLeft",
+          5.866
+        ]
+      ]
+    },
+    {
+      "angle": 6,
+      "contacts": [
+        [
+          "UnderbodyHarness0",
+          "SupportSocketRearLeft",
+          23.849
+        ]
+      ]
+    },
+    {
+      "angle": 3,
+      "contacts": [
+        [
+          "UnderbodyHarness0",
+          "SupportSocketRearLeft",
+          3.613
+        ]
+      ]
+    },
+    {
+      "angle": 0,
+      "contacts": []
+    }
+  ],
+  "closed_solid_contacts": [
+    {
+      "name": "UnderbodyHarness0",
+      "contacts": [
+        [
+          "MainEnclosureShell",
+          18.319496543336783,
+          19.41360951784028
+        ],
+        [
+          "BottomChassis",
+          13.112468505372277,
+          8.613371629086169
+        ],
+        [
+          "ClosedBellyPan",
+          88.9448657239658,
+          97.38746462740495
+        ],
+        [
+          "RearServicePanel",
+          59.09113715955476,
+          38.349108749306126
+        ],
+        [
+          "CentralSupportSeat",
+          138.15792125085244,
+          216.29486904091866
+        ],
+        [
+          "RearLowerSlope",
+          74.30728657268642,
+          68.1539947694199
+        ]
+      ],
+      "wire_contacts": []
+    },
+    {
+      "name": "UnderbodyHarness1",
+      "contacts": [
+        [
+          "MainEnclosureShell",
+          18.319496558387456,
+          19.413609525107244
+        ],
+        [
+          "BottomChassis",
+          13.112468505362852,
+          8.613371629086917
+        ],
+        [
+          "ClosedBellyPan",
+          88.94486572396656,
+          97.38746462740652
+        ],
+        [
+          "RearServicePanel",
+          59.09113715933564,
+          38.34910874930445
+        ],
+        [
+          "CentralSupportSeat",
+          138.15792125102118,
+          216.29488025274028
+        ],
+        [
+          "RearLowerSlope",
+          74.30728622737615,
+          68.15399476942089
+        ]
+      ],
+      "wire_contacts": [
+        0.0
+      ]
+    },
+    {
+      "name": "UnderbodyHarness2",
+      "contacts": [
+        [
+          "MainEnclosureShell",
+          18.319496558386586,
+          19.413609525105517
+        ],
+        [
+          "BottomChassis",
+          13.112468505366962,
+          8.613371629138546
+        ],
+        [
+          "ClosedBellyPan",
+          88.94486572397062,
+          97.38746462740792
+        ],
+        [
+          "RearServicePanel",
+          59.09113715954705,
+          38.349108749304634
+        ],
+        [
+          "CentralSupportSeat",
+          138.1579212510138,
+          216.29486904090422
+        ],
+        [
+          "RearLowerSlope",
+          74.30728103144368,
+          68.15399476942173
+        ]
+      ],
+      "wire_contacts": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "UnderbodyHarness3",
+      "contacts": [
+        [
+          "MainEnclosureShell",
+          18.31949655059778,
+          19.413609517839934
+        ],
+        [
+          "BottomChassis",
+          13.112468505374355,
+          8.613371629141414
+        ],
+        [
+          "ClosedBellyPan",
+          88.94486572396629,
+          97.38746462740505
+        ],
+        [
+          "RearServicePanel",
+          59.09113715918989,
+          38.34910874930812
+        ],
+        [
+          "CentralSupportSeat",
+          138.15792125055205,
+          216.29486904091706
+        ],
+        [
+          "RearLowerSlope",
+          74.30728646963577,
+          68.15399476942123
+        ]
+      ],
+      "wire_contacts": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "UnderbodyHarness4",
+      "contacts": [
+        [
+          "MainEnclosureShell",
+          18.319496558386508,
+          19.413609525106793
+        ],
+        [
+          "BottomChassis",
+          13.112468505375226,
+          8.61337162913679
+        ],
+        [
+          "ClosedBellyPan",
+          88.94486572396606,
+          97.38746462740461
+        ],
+        [
+          "RearServicePanel",
+          59.09113715917884,
+          38.34910874930489
+        ],
+        [
+          "CentralSupportSeat",
+          138.1579212509677,
+          216.29486904090754
+        ],
+        [
+          "RearLowerSlope",
+          74.30728614955088,
+          68.15399476942115
+        ]
+      ],
+      "wire_contacts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "views": [
+    {
+      "frame": 60,
+      "baseline": {
+        "iou": 0.8532615660643342,
+        "red_pixels": 164,
+        "crop_mae": 20.071463178294575
+      },
+      "trial": {
+        "iou": 0.8531860738413897,
+        "red_pixels": 273,
+        "crop_mae": 20.117194229112833
+      }
+    },
+    {
+      "frame": 90,
+      "baseline": {
+        "iou": 0.8498996071079324,
+        "red_pixels": 341,
+        "sample_distances": [
+          17.46424919657298,
+          13.892443989449804,
+          10.0,
+          3.605551275463989,
+          0.0,
+          5.656854249492381,
+          10.63014581273465
+        ],
+        "crop_mae": 20.40133432171979
+      },
+      "trial": {
+        "iou": 0.8489875290391928,
+        "red_pixels": 402,
+        "sample_distances": [
+          17.46424919657298,
+          14.422205101855956,
+          11.40175425099138,
+          10.295630140987,
+          9.219544457292887,
+          2.23606797749979,
+          0.0
+        ],
+        "crop_mae": 23.400691870521374
+      }
+    },
+    {
+      "frame": 120,
+      "baseline": {
+        "iou": 0.8450166764763587,
+        "red_pixels": 121,
+        "crop_mae": 26.104759023996774
+      },
+      "trial": {
+        "iou": 0.8447143258665656,
+        "red_pixels": 172,
+        "crop_mae": 29.386166565839886
+      }
+    },
+    {
+      "frame": 150,
+      "baseline": {
+        "iou": 0.8243270438112407,
+        "red_pixels": 199,
+        "sample_distances": [
+          8.246211251235321,
+          10.295630140987,
+          12.529964086141668,
+          13.416407864998739,
+          12.727922061357855,
+          9.899494936611665,
+          7.810249675906654
+        ],
+        "crop_mae": 20.68002516819128
+      },
+      "trial": {
+        "iou": 0.8245477362734489,
+        "red_pixels": 247,
+        "sample_distances": [
+          6.0,
+          7.280109889280518,
+          8.246211251235321,
+          7.615773105863909,
+          6.324555320336759,
+          2.23606797749979,
+          0.0
+        ],
+        "crop_mae": 20.97957504477034
+      }
+    },
+    {
+      "frame": 180,
+      "baseline": {
+        "iou": 0.8414933489288837,
+        "red_pixels": 29,
+        "crop_mae": 14.843013120469768
+      },
+      "trial": {
+        "iou": 0.841693133590039,
+        "red_pixels": 81,
+        "crop_mae": 14.788214515093127
+      }
+    }
+  ]
+}
