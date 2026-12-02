@@ -9,6 +9,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 import FreeCAD as App
 import Import
@@ -51,6 +53,18 @@ def sig(shape):
     }
 
 
+def saved_visible_names(path: Path) -> set[str]:
+    """Read the saved FreeCAD GUI visibility contract from the FCStd archive."""
+    with ZipFile(path) as archive:
+        gui = ElementTree.fromstring(archive.read("GuiDocument.xml"))
+    return {
+        node.attrib["name"]
+        for node in gui.findall(".//ViewProvider")
+        if node.find('./Properties/Property[@name="Visibility"]/Bool[@value="true"]')
+        is not None
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", type=Path, required=True)
@@ -65,6 +79,7 @@ def main() -> None:
     revision = args.revision or f"v{int(round(args.radius * 10)):02d}-underbody-loop-radius{str(args.radius).replace('.', 'p')}"
     args.output.mkdir(parents=True, exist_ok=True)
     base_hash = sha(args.base)
+    visible_names = saved_visible_names(args.base)
     doc = App.openDocument(str(args.base))
     try:
         before = {n: sig(doc.getObject(n).Shape) for n in ("UnderbodyLoop0", "UnderbodyLoop1")}
@@ -80,14 +95,17 @@ def main() -> None:
         doc.recompute()
         candidate = args.output / "candidate.FCStd"
         doc.saveAs(str(candidate))
-        # Headless FreeCAD restores GUI visibility as false for this archive;
-        # the formal render binding includes every non-null saved shape.
-        visible = [o for o in doc.Objects if hasattr(o, "Shape") and not o.Shape.isNull()]
+        # Headless FreeCAD may expose hidden reservation shapes as visible. Use
+        # the saved GUI XML so candidate meshes match the formal render contract.
+        visible = [o for o in doc.Objects
+                   if o.Name in visible_names and hasattr(o, "Shape") and not o.Shape.isNull()]
         step = (args.output / "candidate.step").resolve()
         Import.export(visible, str(args.output / "candidate.step"))
         if not step.exists():
             raise RuntimeError("STEP export did not create candidate.step")
-        mesh = {"fcstd_sha256": sha(candidate), "objects": [record(o) for o in visible]}
+        mesh = {"fcstd_sha256": sha(candidate), "visible_features": len(visible),
+                "saved_gui_visibility_basis": "GuiDocument.xml ViewProvider Visibility",
+                "objects": [record(o) for o in visible]}
         (args.output / "meshes.json").write_text(json.dumps(mesh, separators=(",", ":")), encoding="utf-8")
         after = {n: sig(doc.getObject(n).Shape) for n in changed}
         check = {
@@ -104,6 +122,8 @@ def main() -> None:
             "before": before,
             "after": after,
             "measured_screen_preserved": True,
+            "saved_gui_visible_features": len(visible),
+            "saved_gui_visibility_basis": "GuiDocument.xml ViewProvider Visibility",
             "registration": "fixed calibrated camera projection only; no image warp, stretch, or per-part alignment",
             "limitations": [
                 "decorative cable thickness is an appearance assumption, not an electrical specification",
