@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "left-direction-pad",
+      "model": "/private/tmp/vintrox-controls-v440.MNJVlI/candidate.FCStd",
+      "fcstd_sha256": "dae80016a1f03f9b0287db3b263067c0adc66d0cda9c8a8d12c22727f9541fae",
+      "visible_objects": 667,
+      "mesh_fcstd_sha256": "dae80016a1f03f9b0287db3b263067c0adc66d0cda9c8a8d12c22727f9541fae",
+      "palette_contract_sha256": "1a324bd7bb156f1985f8755caae8651dc3a0fbffa64295ebbea01fe91a9e08b3",
+      "native_color_triples": 73,
+      "mesh_color_triples": 73,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "left-direction-pad-isometric.png",
+          "sha256": "46830356082ca942638396a4e0b65928b0e24256109ae95908f85db4564da003"
+        },
+        {
+          "view": "front",
+          "path": "left-direction-pad-front.png",
+          "sha256": "337e8f3b0d5fef6253729c8dde4fef98b454f8d00a13cf833407c21d3be5d9eb"
+        },
+        {
+          "view": "rear",
+          "path": "left-direction-pad-rear.png",
+          "sha256": "617bfb7a545d81b354ac27a42c2bcf57c1ad59316c78595c6cce83e9a6976d35"
+        },
+        {
+          "view": "right",
+          "path": "left-direction-pad-right.png",
+          "sha256": "bdedd6c5caffe3962ee7b66fefca60f3df8c5f6b196c0c595a34854a772f59be"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}

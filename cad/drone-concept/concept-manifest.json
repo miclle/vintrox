@@ -1,5 +1,5 @@
 {
-  "revision": "v440-screen-side-plaque",
+  "revision": "v441-left-direction-pad",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v440 screen side plaque and solid lettering",
+  "status": "v441 left direction pad seated on cheek",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "892741577b08fcdeec2bb9a7371c7ca96119a83e2e51cb41ab68883d2ac98411",
+  "fcstd_sha256": "dae80016a1f03f9b0287db3b263067c0adc66d0cda9c8a8d12c22727f9541fae",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4186,7 +4186,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "43f6ca7a3c37aee3a2cab23cf0ad134acf3b063d1c8672f06ec4be6a2c7157fd",
+  "step_sha256": "61aa623a7bf7962d97113f6806ce7d05f962cd751045be0ab05e8812fa36302d",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4861,5 +4861,23 @@
     ],
     "marking_solids": 22,
     "left_panel": "plain gold surface below grille"
+  },
+  "left_direction_pad": {
+    "shift_mm": [
+      9.67774528000001,
+      -6.144659601657558,
+      -0.7790482854528022
+    ],
+    "base_gap_before_mm": 9.67774528000001,
+    "base_gap_after_mm": 0.0,
+    "base_contact_area_mm2": 763.4498712613504,
+    "interference_mm3": {},
+    "button_gap_to_pad_mm": 0.0,
+    "arrows_gap_mm": [
+      1.4210854715202004e-14,
+      1.4210854715202004e-14,
+      1.4210854715202004e-14,
+      1.4210854715202004e-14
+    ]
   }
 }
