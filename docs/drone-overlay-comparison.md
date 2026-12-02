@@ -6,6 +6,8 @@
 
 v450 的底部回环半径筛选保留为独立候选证据。两个候选都使用同一组固定相机和真实 CAD 网格，保存读回显示 667 个可见对象、874 个闭合 STEP 实体，视频 IoU 均低于 v449，因此正式入口不变。候选的哈希、逐视角指标和淘汰原因见 [v450 筛选包](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/README.md)。
 
+v451 的喷口中段深度筛选显示视频与静态参考存在相反趋势。2–4 mm 候选的视频平均 IoU 提升约 0.0046–0.0067 个百分点，静态平均 IoU 下降约 0.0047–0.0082 个百分点，正式入口继续使用 v449。[v451 筛选包](../cad/drone-concept/comparison/v451-nozzle-depth-study/README.md)
+
 | 参考组 | 方位数 | 平均轮廓 IoU |
 | --- | ---: | ---: |
 | 原始旋转视频 | 10 | 86.80995% |

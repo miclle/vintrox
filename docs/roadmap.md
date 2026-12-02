@@ -50,3 +50,5 @@
 v449 保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。视频十方位、静态七图和接触表十格平均轮廓 IoU 分别为 86.80995%、82.95537% 和 90.90438%。原有 17 组部件采样均在投影屏宽的 5% 以内。加上六组回环观测，共 22/23 组达标，视频整圈 IoU 距 90% 还差 3.19 个百分点。第 60 帧左回环在 (651, 693) 处的偏差为 9.56%。在该点的 5% 容差圆内，18/241 条射线穿过回环，均先遇到其他实体。[v449 正式比较包](../cad/drone-concept/comparison/v449-utility-legend/README.md)
 
 v450 回环半径候选已完成保存读回、实体、支柱保护和十方位固定相机复测。2.8 mm 与 3.2 mm 候选的平均视频 IoU 均低于 v449，暂不采用。[筛选报告](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/study-report.json)
+
+v451 喷口中段深度候选已完成视频十方位和静态七图复测。2–4 mm 候选视频略有改善，但静态平均均回退，暂不采用。[筛选报告](../cad/drone-concept/comparison/v451-nozzle-depth-study/study-report.json)

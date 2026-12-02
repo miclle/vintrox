@@ -1,0 +1,372 @@
+{
+  "revision": "v451-nozzle-depth-study",
+  "status": "exploratory fixed-camera candidates; v449 remains formal model",
+  "registration": "fixed calibrated camera projection only; no image warp, stretch, per-part alignment, or omitted visible parts",
+  "baseline": {
+    "revision": "v449-utility-legend",
+    "fcstd_sha256": "2178ec178613a7065e6ea7c32a6d8db1934801840a6edbab0d64e506fa5d15e8",
+    "video_mean_silhouette_iou": 0.8680994780836147,
+    "stills_mean_silhouette_iou": 0.8295536724547399,
+    "video_views": 10,
+    "still_views": 7
+  },
+  "candidates": [
+    {
+      "depth_reduction_mm": 2,
+      "fcstd_sha256": "769d9fbe3f7851a983bf7ae7f2b2f301672824b624954e6fbd201adc9dd94717",
+      "video": {
+        "mean_silhouette_iou": 0.8681480472414392,
+        "delta_vs_v449": 4.856915782458504e-05,
+        "views": [
+          {
+            "view": "video-00",
+            "source_frame": 0,
+            "silhouette_iou": 0.8860802919526571
+          },
+          {
+            "view": "video-01",
+            "source_frame": 30,
+            "silhouette_iou": 0.873222972421039
+          },
+          {
+            "view": "video-02",
+            "source_frame": 60,
+            "silhouette_iou": 0.8532405912032345
+          },
+          {
+            "view": "video-03",
+            "source_frame": 90,
+            "silhouette_iou": 0.8498996071079324
+          },
+          {
+            "view": "video-04",
+            "source_frame": 120,
+            "silhouette_iou": 0.8450199463736838
+          },
+          {
+            "view": "video-05",
+            "source_frame": 150,
+            "silhouette_iou": 0.8243270438112407
+          },
+          {
+            "view": "video-06",
+            "source_frame": 180,
+            "silhouette_iou": 0.8420367663593433
+          },
+          {
+            "view": "video-07",
+            "source_frame": 210,
+            "silhouette_iou": 0.8993692005302373
+          },
+          {
+            "view": "video-08",
+            "source_frame": 240,
+            "silhouette_iou": 0.9083719479019203
+          },
+          {
+            "view": "video-09",
+            "source_frame": 270,
+            "silhouette_iou": 0.8999121047531045
+          }
+        ]
+      },
+      "stills": {
+        "mean_silhouette_iou": 0.829471376661071,
+        "delta_vs_v449": -8.229579366891837e-05,
+        "views": [
+          {
+            "view": "still-01",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-01.jpg",
+            "silhouette_iou": 0.8710900819589932
+          },
+          {
+            "view": "still-02",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-02.jpg",
+            "silhouette_iou": 0.878637632319111
+          },
+          {
+            "view": "still-03",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-03.jpg",
+            "silhouette_iou": 0.8511550338106344
+          },
+          {
+            "view": "still-04",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-04.jpg",
+            "silhouette_iou": 0.7935195525764819
+          },
+          {
+            "view": "still-05",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-05.jpg",
+            "silhouette_iou": 0.7811191729666518
+          },
+          {
+            "view": "still-06",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-06.jpg",
+            "silhouette_iou": 0.7520479428373862
+          },
+          {
+            "view": "still-closeup",
+            "source_image": "references/alexander-shevchuk-drone/closeup-2026-10-19.png",
+            "silhouette_iou": 0.8787302201582388
+          }
+        ]
+      },
+      "changed_objects": [
+        "BassNozzleShell",
+        "BassSideStripe0_0",
+        "BassSideStripe0_1",
+        "BassSideStripe0_2",
+        "BassSideStripe1_0",
+        "BassSideStripe1_1",
+        "BassSideStripe1_2",
+        "BassWarningPlaque",
+        "BassWarningRedBand",
+        "BassWarningTriangle",
+        "BassWarningTriangleInset"
+      ],
+      "decision": "rejected, static seven-view mean regressed versus v449"
+    },
+    {
+      "depth_reduction_mm": 3,
+      "fcstd_sha256": "adedbbd54013fabe29a6038be6d951fa1db7540fa3691c7d493697c70e756b88",
+      "video": {
+        "mean_silhouette_iou": 0.8681665291413359,
+        "delta_vs_v449": 6.705105772120135e-05,
+        "views": [
+          {
+            "view": "video-00",
+            "source_frame": 0,
+            "silhouette_iou": 0.8860802919526571
+          },
+          {
+            "view": "video-01",
+            "source_frame": 30,
+            "silhouette_iou": 0.873222972421039
+          },
+          {
+            "view": "video-02",
+            "source_frame": 60,
+            "silhouette_iou": 0.8534326695446317
+          },
+          {
+            "view": "video-03",
+            "source_frame": 90,
+            "silhouette_iou": 0.8498996071079324
+          },
+          {
+            "view": "video-04",
+            "source_frame": 120,
+            "silhouette_iou": 0.8450199463736838
+          },
+          {
+            "view": "video-05",
+            "source_frame": 150,
+            "silhouette_iou": 0.8243270438112407
+          },
+          {
+            "view": "video-06",
+            "source_frame": 180,
+            "silhouette_iou": 0.8420295070169126
+          },
+          {
+            "view": "video-07",
+            "source_frame": 210,
+            "silhouette_iou": 0.8993692005302373
+          },
+          {
+            "view": "video-08",
+            "source_frame": 240,
+            "silhouette_iou": 0.9083719479019203
+          },
+          {
+            "view": "video-09",
+            "source_frame": 270,
+            "silhouette_iou": 0.8999121047531045
+          }
+        ]
+      },
+      "stills": {
+        "mean_silhouette_iou": 0.8294927255953155,
+        "delta_vs_v449": -6.094685942437117e-05,
+        "views": [
+          {
+            "view": "still-01",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-01.jpg",
+            "silhouette_iou": 0.8710900819589932
+          },
+          {
+            "view": "still-02",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-02.jpg",
+            "silhouette_iou": 0.878637632319111
+          },
+          {
+            "view": "still-03",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-03.jpg",
+            "silhouette_iou": 0.8511550338106344
+          },
+          {
+            "view": "still-04",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-04.jpg",
+            "silhouette_iou": 0.7935195525764819
+          },
+          {
+            "view": "still-05",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-05.jpg",
+            "silhouette_iou": 0.7812686155063635
+          },
+          {
+            "view": "still-06",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-06.jpg",
+            "silhouette_iou": 0.7520479428373862
+          },
+          {
+            "view": "still-closeup",
+            "source_image": "references/alexander-shevchuk-drone/closeup-2026-10-19.png",
+            "silhouette_iou": 0.8787302201582388
+          }
+        ]
+      },
+      "changed_objects": [
+        "BassNozzleShell",
+        "BassSideStripe0_0",
+        "BassSideStripe0_1",
+        "BassSideStripe0_2",
+        "BassSideStripe1_0",
+        "BassSideStripe1_1",
+        "BassSideStripe1_2",
+        "BassWarningPlaque",
+        "BassWarningRedBand",
+        "BassWarningTriangle",
+        "BassWarningTriangleInset"
+      ],
+      "decision": "rejected, static seven-view mean regressed versus v449"
+    },
+    {
+      "depth_reduction_mm": 4,
+      "fcstd_sha256": "87e850961efd3441dddc6223c656dcaca4ffce92c2b5597df4628c6c4f506b92",
+      "video": {
+        "mean_silhouette_iou": 0.8681454415141487,
+        "delta_vs_v449": 4.596343053409058e-05,
+        "views": [
+          {
+            "view": "video-00",
+            "source_frame": 0,
+            "silhouette_iou": 0.8860802919526571
+          },
+          {
+            "view": "video-01",
+            "source_frame": 30,
+            "silhouette_iou": 0.873222972421039
+          },
+          {
+            "view": "video-02",
+            "source_frame": 60,
+            "silhouette_iou": 0.8534592736611645
+          },
+          {
+            "view": "video-03",
+            "source_frame": 90,
+            "silhouette_iou": 0.8498996071079324
+          },
+          {
+            "view": "video-04",
+            "source_frame": 120,
+            "silhouette_iou": 0.8450199463736838
+          },
+          {
+            "view": "video-05",
+            "source_frame": 150,
+            "silhouette_iou": 0.8243270438112407
+          },
+          {
+            "view": "video-06",
+            "source_frame": 180,
+            "silhouette_iou": 0.8417920266285082
+          },
+          {
+            "view": "video-07",
+            "source_frame": 210,
+            "silhouette_iou": 0.8993692005302373
+          },
+          {
+            "view": "video-08",
+            "source_frame": 240,
+            "silhouette_iou": 0.9083719479019203
+          },
+          {
+            "view": "video-09",
+            "source_frame": 270,
+            "silhouette_iou": 0.8999121047531045
+          }
+        ]
+      },
+      "stills": {
+        "mean_silhouette_iou": 0.8295065783020791,
+        "delta_vs_v449": -4.7094152660798194e-05,
+        "views": [
+          {
+            "view": "still-01",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-01.jpg",
+            "silhouette_iou": 0.8710900819589932
+          },
+          {
+            "view": "still-02",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-02.jpg",
+            "silhouette_iou": 0.878637632319111
+          },
+          {
+            "view": "still-03",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-03.jpg",
+            "silhouette_iou": 0.8511550338106344
+          },
+          {
+            "view": "still-04",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-04.jpg",
+            "silhouette_iou": 0.7935195525764819
+          },
+          {
+            "view": "still-05",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-05.jpg",
+            "silhouette_iou": 0.7813655844537075
+          },
+          {
+            "view": "still-06",
+            "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-06.jpg",
+            "silhouette_iou": 0.7520479428373862
+          },
+          {
+            "view": "still-closeup",
+            "source_image": "references/alexander-shevchuk-drone/closeup-2026-10-19.png",
+            "silhouette_iou": 0.8787302201582388
+          }
+        ]
+      },
+      "changed_objects": [
+        "BassNozzleShell",
+        "BassSideStripe0_0",
+        "BassSideStripe0_1",
+        "BassSideStripe0_2",
+        "BassSideStripe1_0",
+        "BassSideStripe1_1",
+        "BassSideStripe1_2",
+        "BassWarningPlaque",
+        "BassWarningRedBand",
+        "BassWarningTriangle",
+        "BassWarningTriangleInset"
+      ],
+      "decision": "rejected, static seven-view mean regressed versus v449"
+    }
+  ],
+  "scope": {
+    "changed_family": "BassNozzleShell and associated warning/stripe surface patches",
+    "protected_requirements": [
+      "four support shafts",
+      "measured flat screen 210 x 160 x 2 mm",
+      "external barrel",
+      "screen-side controls",
+      "side grilles"
+    ],
+    "physical_validation": false
+  },
+  "conclusion": "All three candidates improved the ten-view video mean by 0.00486, 0.00670, and 0.00459 percentage points, but all regressed the seven-view still mean by 0.00824, 0.00608, and 0.00472 percentage points. None replaces v449."
+}
