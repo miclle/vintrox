@@ -1,5 +1,5 @@
 {
-  "revision": "v442-roof-shoulders",
+  "revision": "v443-grip-core-ends",
   "front_cheek_x_scale": 0.995,
   "front_brow_x_scale": 0.985,
   "nozzle_petal_comparison_scale": 0.96,
@@ -93,7 +93,7 @@
   },
   "tree_structure": "flat",
   "group_count": 0,
-  "status": "v442 mirrored gold roof shoulders",
+  "status": "v443 grip core ends under the side insets",
   "physical_tests": false,
   "screen_panel_mm": [
     210,
@@ -168,7 +168,7 @@
     317.55050303971547,
     397.1118046708023
   ],
-  "fcstd_sha256": "a5adba707086c9b0495e2cac6f311fd6f40d75f16f81871bf326125072ba68bb",
+  "fcstd_sha256": "97090829e46cdcdd4313aae7deefe5da23871a1ea9b4b096b44197a820eb4a8f",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -4186,7 +4186,7 @@
     }
   ],
   "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "cef7bad264f5e80a00f71e1ff9266c8ea7cf86c3fde0cc97e8ed31e637bf9efc",
+  "step_sha256": "59d66e50e69298861ed1ea724a86c77e538bb4a4a8ad74a0f3c8545b8e50332e",
   "gold_wing_rear_inset_local_mm": 5,
   "gold_wing_rear_station_weights": {
     "17": 0.2,
@@ -4894,5 +4894,6 @@
     ],
     "lower_return_mm": 18,
     "mirrored_about_x_zero": true
-  }
+  },
+  "grip_core_setback_from_inset_outer_face_mm": 1.5
 }

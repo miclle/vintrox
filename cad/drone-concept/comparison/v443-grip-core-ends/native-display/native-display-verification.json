@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "grip-core",
+      "model": "/private/tmp/vintrox-handle-profile.JBJ141/fixed/candidate.FCStd",
+      "fcstd_sha256": "97090829e46cdcdd4313aae7deefe5da23871a1ea9b4b096b44197a820eb4a8f",
+      "visible_objects": 667,
+      "mesh_fcstd_sha256": "97090829e46cdcdd4313aae7deefe5da23871a1ea9b4b096b44197a820eb4a8f",
+      "palette_contract_sha256": "dc617cf0f7c3c7f7d7476b03d39351556ab2bff525493709efb183d106c326ab",
+      "native_color_triples": 73,
+      "mesh_color_triples": 73,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "grip-core-isometric.png",
+          "sha256": "ca27600b23e1c68ac870ac96fda2794cd2711f820c140a2220d7d524a757103a"
+        },
+        {
+          "view": "front",
+          "path": "grip-core-front.png",
+          "sha256": "9caff287615d9f6c31bf75042fd0d117293fc767c1dc44cf19bb1caa5fdf77cc"
+        },
+        {
+          "view": "rear",
+          "path": "grip-core-rear.png",
+          "sha256": "c3d62367d7cc2136f71587b93c70fa60efc8e07783fed6e2fa933ff0ea3ba7cf"
+        },
+        {
+          "view": "right",
+          "path": "grip-core-right.png",
+          "sha256": "8666e0aecff26f5fb9fd86bb6a652c4586eb203820d30d3a710c26f009ac2d73"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}
