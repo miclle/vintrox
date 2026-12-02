@@ -1,0 +1,334 @@
+{
+  "fcstd_sha256": "97090829e46cdcdd4313aae7deefe5da23871a1ea9b4b096b44197a820eb4a8f",
+  "screen_material_trial": {
+    "parameters": {
+      "generated_xz_center": [
+        0.5,
+        0.43
+      ],
+      "xz_scale": [
+        0.78,
+        0.95
+      ],
+      "ramp_positions": [
+        0.23,
+        0.38,
+        0.51,
+        0.68
+      ],
+      "rgb_multipliers": [
+        [
+          3,
+          1.37,
+          3
+        ],
+        [
+          2.4,
+          1.18,
+          2.3
+        ],
+        [
+          0.4,
+          0.4,
+          0.4
+        ],
+        [
+          0.025,
+          0.025,
+          0.025
+        ]
+      ],
+      "interpolation": "EASE"
+    },
+    "sample_grid_mm": {
+      "x_first_last_step": [
+        -96,
+        96,
+        8
+      ],
+      "z_first_last_step": [
+        80,
+        218,
+        6
+      ],
+      "y": -9
+    },
+    "edge_subset": "abs(x)>=80 or z>=210 or z<=90",
+    "measurement": "Median RGB in 3x3 image neighborhoods at fixed camera projections of the same grid, mean absolute difference across points and channels in each view. Values in order: v443, trial.",
+    "views": [
+      {
+        "view": "video-09",
+        "samples": 600,
+        "edge_samples": 220,
+        "all": [
+          23.443,
+          19.841
+        ],
+        "edge": [
+          36.467,
+          29.673
+        ]
+      },
+      {
+        "view": "video-00",
+        "samples": 600,
+        "edge_samples": 220,
+        "all": [
+          20.807,
+          21.389
+        ],
+        "edge": [
+          26.268,
+          32.452
+        ]
+      },
+      {
+        "view": "video-08",
+        "samples": 600,
+        "edge_samples": 220,
+        "all": [
+          20.18,
+          18.867
+        ],
+        "edge": [
+          28.189,
+          28.321
+        ]
+      },
+      {
+        "view": "still-01",
+        "samples": 600,
+        "edge_samples": 220,
+        "all": [
+          26.28,
+          28.817
+        ],
+        "edge": [
+          30.397,
+          40.017
+        ]
+      },
+      {
+        "view": "still-02",
+        "samples": 600,
+        "edge_samples": 220,
+        "all": [
+          32.614,
+          29.074
+        ],
+        "edge": [
+          41.233,
+          35.258
+        ]
+      },
+      {
+        "view": "still-03",
+        "samples": 600,
+        "edge_samples": 220,
+        "all": [
+          23.239,
+          24.363
+        ],
+        "edge": [
+          24.935,
+          30.236
+        ]
+      },
+      {
+        "view": "still-closeup",
+        "samples": 600,
+        "edge_samples": 220,
+        "all": [
+          32.583,
+          29.075
+        ],
+        "edge": [
+          40.659,
+          34.652
+        ]
+      }
+    ]
+  },
+  "ink_only_trial": {
+    "specular_ior_level": 0.04,
+    "roughness": 0.85,
+    "world_samples": "y=-9.6; eyes x=-36,-33,-30,30,33,36 with z=179..194 step 3; mouth x=-16..16 step 4 with z=101..117 step 4; x=-50,-45,45,50 with z=114..126 step 4",
+    "views": [
+      {
+        "view": "video-09",
+        "samples": 97,
+        "mae": [
+          25.50171821305842,
+          26.625429553264606
+        ],
+        "median_rgb": [
+          [
+            68.0,
+            117.0,
+            54.0
+          ],
+          [
+            88.0,
+            138.0,
+            86.0
+          ],
+          [
+            22.0,
+            112.0,
+            24.0
+          ]
+        ]
+      },
+      {
+        "view": "video-00",
+        "samples": 97,
+        "mae": [
+          22.10996563573883,
+          60.422680412371136
+        ],
+        "median_rgb": [
+          [
+            77.0,
+            125.0,
+            60.0
+          ],
+          [
+            70.0,
+            128.0,
+            63.0
+          ],
+          [
+            18.0,
+            104.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "view": "video-08",
+        "samples": 97,
+        "mae": [
+          18.6426116838488,
+          52.18556701030928
+        ],
+        "median_rgb": [
+          [
+            72.0,
+            119.0,
+            58.0
+          ],
+          [
+            70.0,
+            130.0,
+            69.0
+          ],
+          [
+            19.0,
+            106.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "view": "still-01",
+        "samples": 97,
+        "mae": [
+          26.298969072164947,
+          51.738831615120276
+        ],
+        "median_rgb": [
+          [
+            72.0,
+            113.0,
+            51.0
+          ],
+          [
+            70.0,
+            128.0,
+            63.0
+          ],
+          [
+            18.0,
+            103.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "view": "still-02",
+        "samples": 97,
+        "mae": [
+          24.783505154639176,
+          49.8041237113402
+        ],
+        "median_rgb": [
+          [
+            71.0,
+            117.0,
+            61.0
+          ],
+          [
+            82.0,
+            135.0,
+            73.0
+          ],
+          [
+            20.0,
+            108.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "view": "still-03",
+        "samples": 97,
+        "mae": [
+          31.333333333333332,
+          71.5360824742268
+        ],
+        "median_rgb": [
+          [
+            86.0,
+            127.0,
+            69.0
+          ],
+          [
+            67.0,
+            129.0,
+            66.0
+          ],
+          [
+            18.0,
+            105.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "view": "still-closeup",
+        "samples": 97,
+        "mae": [
+          26.948453608247423,
+          48.855670103092784
+        ],
+        "median_rgb": [
+          [
+            70.0,
+            115.0,
+            56.0
+          ],
+          [
+            81.0,
+            135.0,
+            72.0
+          ],
+          [
+            19.0,
+            107.0,
+            0.0
+          ]
+        ]
+      }
+    ]
+  }
+}
