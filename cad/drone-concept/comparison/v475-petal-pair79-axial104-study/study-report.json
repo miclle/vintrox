@@ -1,0 +1,43 @@
+{
+  "revision": "v475-petal-pair79-axial104-study",
+  "status": "rejected exploratory candidate, v455 retained as formal model",
+  "candidate_fcstd_sha256": "2f4a4981df41c609d764f9a1a3aa66cc1798e2b919e52bf807e4a11b8344b625",
+  "candidate_step_sha256": "8b462f7c3d473403150c4928d6e0cf89a98dd6089a552ae9296e83437f027be3",
+  "comparison_groups": {
+    "video": {
+      "views": 10,
+      "candidate_mean_silhouette_iou": 0.8687593536115372,
+      "baseline_mean_silhouette_iou": 0.8687544348584165,
+      "delta": 4.918753120697339e-06,
+      "candidate_fcstd_sha256": "b0e3495f56a2cfb4c97975f951689a7d2c16b70343d758abdc668217f19c0ba4",
+      "comparison_report_sha256": "2886606ecbacc7edbb1ec491af2fe8cf0a2ae0c636b6a9d9f5241f3fa1727330",
+      "render_manifest_sha256": "9ce5ebf6056afff9fde170dc0ed0c170a8b7f78091784424f75d7709d59928c0"
+    },
+    "stills": {
+      "views": 7,
+      "candidate_mean_silhouette_iou": 0.830357853815469,
+      "baseline_mean_silhouette_iou": 0.8303635807316746,
+      "delta": -5.726916205595067e-06,
+      "candidate_fcstd_sha256": "b0e3495f56a2cfb4c97975f951689a7d2c16b70343d758abdc668217f19c0ba4",
+      "comparison_report_sha256": "e0577788eb438185e6389022444fe0a9fa988e06c2d10fbbd6c239891708481b",
+      "render_manifest_sha256": "ddf870e42959a3d8c100a04e18d88858fb91f65bc9626010792252060be45213"
+    },
+    "sheet": {
+      "views": 10,
+      "candidate_mean_silhouette_iou": 0.9092692903178214,
+      "baseline_mean_silhouette_iou": 0.9092498412709444,
+      "delta": 1.9449046877006992e-05,
+      "candidate_fcstd_sha256": "b0e3495f56a2cfb4c97975f951689a7d2c16b70343d758abdc668217f19c0ba4",
+      "comparison_report_sha256": "eeb0293e160e19b88f3f91806450b6821ee331f4f61af3a70572fb2c8da3a69c",
+      "render_manifest_sha256": "6e095a64452ce8bcbe8f9ce11807c1335928e0207194f4b879adfd3cf2b2163f"
+    }
+  },
+  "candidate_evidence": {
+    "readback": "readback-verification.json",
+    "visible_objects": 667,
+    "step_solids": 1045,
+    "protected_supports_equal": true,
+    "candidate_check": "candidate-check.json",
+    "mesh_rebuild": "tools/export_candidate_drone_meshes.py from candidate.FCStd"
+  }
+}
