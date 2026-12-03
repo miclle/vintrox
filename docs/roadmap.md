@@ -57,6 +57,8 @@ v460 仅收缩镜像对称的 6 组喷口叶片，完成保存读回和三组固
 
 v461 底部回环半径 3.0 mm 候选完成保存读回和三组固定相机复测，三组均低于 v455，暂不采用。[研究报告](../cad/drone-concept/comparison/v461-loop-radius30-study/study-report.json)
 
+v462 屏框每边收缩 0.5 mm 候选完成保存读回和三组固定相机复测，视频和接触表低于 v455，暂不采用。[研究报告](../cad/drone-concept/comparison/v462-bezel-contract0p5-study/study-report.json)
+
 v450 回环半径候选已完成保存读回、实体、支柱保护和十方位固定相机复测。2.8 mm 与 3.2 mm 候选的平均视频 IoU 均低于 v449，暂不采用。[筛选报告](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/study-report.json)
 
 v451 喷口中段深度候选已完成视频十方位和静态七图复测。2–4 mm 候选视频略有改善，但静态平均均回退，暂不采用。[筛选报告](../cad/drone-concept/comparison/v451-nozzle-depth-study/study-report.json)

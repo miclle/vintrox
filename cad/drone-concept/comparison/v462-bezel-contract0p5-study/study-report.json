@@ -1,0 +1,57 @@
+{
+  "revision": "v462-bezel-contract0p5",
+  "status": "rejected exploratory candidate, v455 retained as formal model",
+  "baseline_revision": "v455-lower-pod-rib-tangent",
+  "baseline_fcstd_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
+  "candidate_fcstd_sha256": "3aa810a070870c07b1184ca5272aaa66ab1f3c36f713f0d2dacebd84fc4682dc",
+  "candidate_step_sha256": "46113675e6eeeb5f58c3d0f74b467730f1ed5c40108686bce2fb3e80bee2b81f",
+  "parameter": {
+    "name": "screen_bezel_expansion_per_side_mm",
+    "value": -0.5,
+    "changed_objects": [
+      "ScreenBezel",
+      "BezelLip"
+    ]
+  },
+  "comparison_groups": {
+    "video": {
+      "views": 10,
+      "candidate_mean_silhouette_iou": 0.8686230011262944,
+      "baseline_mean_silhouette_iou": 0.8687544348584165,
+      "delta": -0.0001314337321220993,
+      "comparison_report_sha256": "72fcf8f8eb5b031ccc839aa874ade5731e830bd0753ac770ffd8c3050942c0e0",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e"
+    },
+    "stills": {
+      "views": 7,
+      "candidate_mean_silhouette_iou": 0.8305097634473065,
+      "baseline_mean_silhouette_iou": 0.8303635807316746,
+      "delta": 0.0001461827156319373,
+      "comparison_report_sha256": "3b44a1799013676e25da3648e95209e98c01a70864c514ec442f1ad37b91ecda",
+      "camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb"
+    },
+    "sheet": {
+      "views": 10,
+      "candidate_mean_silhouette_iou": 0.909117191473842,
+      "baseline_mean_silhouette_iou": 0.9092498412709444,
+      "delta": -0.00013264979710247982,
+      "comparison_report_sha256": "368370c443369012a48a752fcdfae88d0cf2d4bbff0897986b199194343a0b7f",
+      "camera_sha256": "fcaae951889ac59207fc04bbae5443623c50557ac082654668189a279f8c57cf"
+    }
+  },
+  "candidate_evidence": {
+    "readback": "readback-verification.json",
+    "visible_objects": 667,
+    "step_solids": 1045,
+    "saved_gui_visible": 667,
+    "saved_color_resources": 669
+  },
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "limitations": [
+    "appearance and saved-CAD consistency study only",
+    "measured planar screen remains 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ]
+}
