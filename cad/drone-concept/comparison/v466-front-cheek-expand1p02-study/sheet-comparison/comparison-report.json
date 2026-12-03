@@ -5,7 +5,7 @@
   "comparison_script_sha256": "2eb2d3aeb7074fbc5268e630045ca9bc130147707d2a35a55806869c1ae803a0",
   "camera_config_sha256": "fcaae951889ac59207fc04bbae5443623c50557ac082654668189a279f8c57cf",
   "camera_status": "direct reference cells with cameras from matching video frames",
-  "registration": "camera projection only; no image warp, stretch or per-part alignment",
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
   "excluded_from_cad": [
     "SupportShaft",
     "SupportFoot",
@@ -210,5 +210,6 @@
       ],
       "matched_video_frame": 284
     }
-  ]
+  ],
+  "candidate_revision": "v466-front-cheek-expand1p02"
 }
