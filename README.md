@@ -10,6 +10,8 @@ VINTROX 是一台带实体 CD 光驱、iPad 改装屏、树莓派、移动硬盘
 
 当前外观评审模型为 v455。28 件 `LowerPodRib` 的局部切向比例设为 0.98，视频十方位、静态七图和接触表十格平均轮廓 IoU 分别为 86.87544%、83.03636% 和 90.92498%。四根支柱、实测平面屏、外挂筒、屏幕侧控件和格栅均保留。[正式模型与固定相机对照](cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)
 
+v476 内缘凹槽窗口 variant-b 是从 v455 派生的独立研究候选。它通过了保存读回、实体接触和 STEP 导出检查，但三组固定相机平均 IoU 分别为 86.61583%、82.85897% 和 90.70128%，低于正式 v455，未替换正式模型。[候选研究包](cad/drone-concept/comparison/v476-petal-inner-window-b-study/study-report.json)
+
 底部支撑按 2026-10-22 用户要求改为从中央向四角斜下伸出的四根细光轴，抬高机身；Ø6mm 轴径与高度为外观假设，固定和稳定性未实测，见 [支撑方案](docs/enclosure.md#底部中央四光轴支撑2026-10-22)。
 
 ![Drone 外形评审草模](cad/drone-concept/renders/hero.png)

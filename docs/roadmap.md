@@ -92,3 +92,5 @@ v473 叶片 7/9 轻量轴向因子 1.08 候选完成保存读回和三组固定�
 
 
 v474/v475 叶片 7/9 细步长候选完成保存读回和三组固定相机复测，未形成三组共同改善，暂不采用。[研究报告](../cad/drone-concept/comparison/v475-petal-pair79-axial104-study/study-report.json)
+
+v476 喷口叶片内缘凹槽窗口 variant-b 候选完成保存读回、闭合实体、内缘插接、STEP 导出及三组固定相机复测。三组平均轮廓 IoU 均低于 v455，暂不采用。[研究报告](../cad/drone-concept/comparison/v476-petal-inner-window-b-study/study-report.json)
