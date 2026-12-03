@@ -1,0 +1,57 @@
+{
+  "revision": "v464-bezel-expand0p1",
+  "status": "rejected exploratory candidate, v455 retained as formal model",
+  "baseline_revision": "v455-lower-pod-rib-tangent",
+  "baseline_fcstd_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
+  "candidate_fcstd_sha256": "9b5a90559afbe3dc05611e17d34f4d5ccffd4ee41f8980701227b54ce9ff9133",
+  "candidate_step_sha256": "a5b9764e843b986fba39dd0b03176872015acd33bbdbf5d939cd638cca86fde8",
+  "parameter": {
+    "name": "screen_bezel_expansion_per_side_mm",
+    "value": 0.1,
+    "changed_objects": [
+      "ScreenBezel",
+      "BezelLip"
+    ]
+  },
+  "comparison_groups": {
+    "video": {
+      "views": 10,
+      "candidate_mean_silhouette_iou": 0.8687544348584165,
+      "baseline_mean_silhouette_iou": 0.8687544348584165,
+      "delta": 0.0,
+      "comparison_report_sha256": "fbe84739577881a9964a35c04e1dde83312ce54d9388319937917bd909249921",
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e"
+    },
+    "stills": {
+      "views": 7,
+      "candidate_mean_silhouette_iou": 0.8303635807316746,
+      "baseline_mean_silhouette_iou": 0.8303635807316746,
+      "delta": 0.0,
+      "comparison_report_sha256": "99410b1301002c000057de76d87e9ee80678f4e99347d39527d7a093cb7e65cc",
+      "camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb"
+    },
+    "sheet": {
+      "views": 10,
+      "candidate_mean_silhouette_iou": 0.9092498412709444,
+      "baseline_mean_silhouette_iou": 0.9092498412709444,
+      "delta": 0.0,
+      "comparison_report_sha256": "dee568113d87693424cc79c20d7a1f0151029fa93cede5fff29f63886fb717b3",
+      "camera_sha256": "fcaae951889ac59207fc04bbae5443623c50557ac082654668189a279f8c57cf"
+    }
+  },
+  "candidate_evidence": {
+    "readback": "readback-verification.json",
+    "visible_objects": 667,
+    "step_solids": 1045,
+    "saved_gui_visible": 667,
+    "saved_color_resources": 669
+  },
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "limitations": [
+    "appearance and saved-CAD consistency study only",
+    "candidate change is below the effective image sampling difference",
+    "measured planar screen remains 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ]
+}
