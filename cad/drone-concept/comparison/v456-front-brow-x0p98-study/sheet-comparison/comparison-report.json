@@ -1,0 +1,215 @@
+{
+  "fcstd_sha256": "4840df44da0866fd0b4eac036d7c054fb9554a2edd8c5965ca95c388aa7a21b3",
+  "reference_video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
+  "render_manifest_sha256": "fba1ed8a0cf8d2b15a194f6107cd248d2ca0d7aa954326f9ef1d850932ef4e4c",
+  "comparison_script_sha256": "2eb2d3aeb7074fbc5268e630045ca9bc130147707d2a35a55806869c1ae803a0",
+  "camera_config_sha256": "fcaae951889ac59207fc04bbae5443623c50557ac082654668189a279f8c57cf",
+  "camera_status": "direct reference cells with cameras from matching video frames",
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "excluded_from_cad": [
+    "SupportShaft",
+    "SupportFoot",
+    "SupportSocket",
+    "CentralSupportSeat"
+  ],
+  "mask_method": "reference max(RGB)>18; one-pixel closing; fill holes smaller than 100 pixels; CAD alpha>127",
+  "limitations": [
+    "black-material/background ambiguity",
+    "camera fit uncertainty",
+    "visible surfaces only"
+  ],
+  "mean_silhouette_iou": 0.9086666245504771,
+  "views": [
+    {
+      "view": "sheet-01",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.9216146706921615,
+      "symmetric_edge_mean_px": 10.10705133597423,
+      "symmetric_edge_p95_px": 69.63512043180003,
+      "reference_foreground_px": 92557,
+      "cad_foreground_px": 96478,
+      "source_crop": [
+        0,
+        0,
+        470,
+        400
+      ],
+      "matched_video_frame": 14
+    },
+    {
+      "view": "sheet-02",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.9036875533225898,
+      "symmetric_edge_mean_px": 11.931809878601229,
+      "symmetric_edge_p95_px": 68.06614430096654,
+      "reference_foreground_px": 78055,
+      "cad_foreground_px": 82601,
+      "source_crop": [
+        470,
+        0,
+        940,
+        400
+      ],
+      "matched_video_frame": 44
+    },
+    {
+      "view": "sheet-03",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.9109488731994142,
+      "symmetric_edge_mean_px": 13.66192392161198,
+      "symmetric_edge_p95_px": 95.524865872714,
+      "reference_foreground_px": 85596,
+      "cad_foreground_px": 89252,
+      "source_crop": [
+        940,
+        0,
+        1410,
+        400
+      ],
+      "matched_video_frame": 74
+    },
+    {
+      "view": "sheet-04",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.8979753575629992,
+      "symmetric_edge_mean_px": 6.8315458095398895,
+      "symmetric_edge_p95_px": 42.05769824867084,
+      "reference_foreground_px": 75080,
+      "cad_foreground_px": 78191,
+      "source_crop": [
+        1410,
+        0,
+        1880,
+        400
+      ],
+      "matched_video_frame": 104
+    },
+    {
+      "view": "sheet-05",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.885942429022082,
+      "symmetric_edge_mean_px": 6.462954079872339,
+      "symmetric_edge_p95_px": 39.0,
+      "reference_foreground_px": 73958,
+      "cad_foreground_px": 79090,
+      "source_crop": [
+        1880,
+        0,
+        2350,
+        400
+      ],
+      "matched_video_frame": 134
+    },
+    {
+      "view": "sheet-06",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.8781015674529437,
+      "symmetric_edge_mean_px": 15.73735095839834,
+      "symmetric_edge_p95_px": 92.08934799183642,
+      "reference_foreground_px": 82572,
+      "cad_foreground_px": 89248,
+      "source_crop": [
+        0,
+        400,
+        470,
+        800
+      ],
+      "matched_video_frame": 164
+    },
+    {
+      "view": "sheet-07",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.9054079900542712,
+      "symmetric_edge_mean_px": 13.608327662381194,
+      "symmetric_edge_p95_px": 65.29931086925804,
+      "reference_foreground_px": 77397,
+      "cad_foreground_px": 81998,
+      "source_crop": [
+        470,
+        400,
+        940,
+        800
+      ],
+      "matched_video_frame": 194
+    },
+    {
+      "view": "sheet-08",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.941858990616282,
+      "symmetric_edge_mean_px": 10.546459651577917,
+      "symmetric_edge_p95_px": 81.13557554655773,
+      "reference_foreground_px": 90574,
+      "cad_foreground_px": 93188,
+      "source_crop": [
+        940,
+        400,
+        1410,
+        800
+      ],
+      "matched_video_frame": 224
+    },
+    {
+      "view": "sheet-09",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.9276854418390608,
+      "symmetric_edge_mean_px": 6.791679199606352,
+      "symmetric_edge_p95_px": 45.39823785126467,
+      "reference_foreground_px": 88419,
+      "cad_foreground_px": 91702,
+      "source_crop": [
+        1410,
+        400,
+        1880,
+        800
+      ],
+      "matched_video_frame": 254
+    },
+    {
+      "view": "sheet-10",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/video-cam.jpeg",
+      "score_interpretation": "contact sheet diagnostic at matched orbit pose",
+      "silhouette_iou": 0.9134433717429669,
+      "symmetric_edge_mean_px": 7.851955873413153,
+      "symmetric_edge_p95_px": 50.53711507397311,
+      "reference_foreground_px": 90402,
+      "cad_foreground_px": 93920,
+      "source_crop": [
+        1880,
+        400,
+        2350,
+        800
+      ],
+      "matched_video_frame": 284
+    }
+  ],
+  "candidate_revision": "v456-front-brow-x0p98"
+}

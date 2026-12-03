@@ -49,6 +49,8 @@
 
 v455 保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记，将 28 件 `LowerPodRib` 的局部切向比例设为 0.98。视频十方位、静态七图和接触表十格平均轮廓 IoU 分别为 86.87544%、83.03636% 和 90.92498%。当前保存模型继续覆盖 17 组主要部件、140 个取点，其中 13/17 组的最大取点偏差在投影屏幕宽度 5% 内，喷口叶片的部分视频方位和静态图 05 超出该阈值。当前三组整机评分仍未达到视频 90% 目标。[v455 正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)
 
+v456 前罩横向比例 `0.98` 候选已完成保存 CAD、STEP、独立读回和视频十方位、静态七图、接触表十格固定相机复测。静态图平均略有改善，但视频和接触表回退，暂不采用。[研究报告](../cad/drone-concept/comparison/v456-front-brow-x0p98-study/study-report.json)
+
 v450 回环半径候选已完成保存读回、实体、支柱保护和十方位固定相机复测。2.8 mm 与 3.2 mm 候选的平均视频 IoU 均低于 v449，暂不采用。[筛选报告](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/study-report.json)
 
 v451 喷口中段深度候选已完成视频十方位和静态七图复测。2–4 mm 候选视频略有改善，但静态平均均回退，暂不采用。[筛选报告](../cad/drone-concept/comparison/v451-nozzle-depth-study/study-report.json)

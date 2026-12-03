@@ -1,10 +1,10 @@
 {
-  "fcstd_sha256": "6a66d7614beebc1052857659d8db2beb77a69283cbf3a2c5ad08aadbeb90183d",
+  "fcstd_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
   "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
   "source_script_sha256": "5b2ff5a402494ef7bc3e5b4b66a87ff42d7d0018e6158d44646200ee60bbd7ef",
-  "comparison_report_sha256": "9283b2832b1d2d63da51e07a507d84651b8225e3088eeb5bedec949373ff674c",
+  "comparison_report_sha256": "9ef99af19feecda835bf4777e4fedfe8487cec397b08764c37b8eb05ced5efd0",
   "primary_iou_unchanged": true,
-  "mean_silhouette_iou": 0.8687399074913653,
+  "mean_silhouette_iou": 0.8687544348584165,
   "method": "partition existing CAD excess by binary-fill-holes location; no revised foreground or IoU",
   "top_exterior_families": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "family": "LowerPodRib",
-      "pixels": 13729
+      "pixels": 13345
     },
     {
       "family": "BrowUnderside",
@@ -21,7 +21,7 @@
     },
     {
       "family": "UnderbodyLoop",
-      "pixels": 11349
+      "pixels": 11350
     },
     {
       "family": "ScreenBezel",
@@ -49,7 +49,7 @@
     },
     {
       "family": "LowerPod",
-      "pixels": 3748
+      "pixels": 3743
     },
     {
       "family": "NozzlePetalRidge",
@@ -96,6 +96,10 @@
       "pixels": 2249
     },
     {
+      "family": "LowerPodEdgeRail",
+      "pixels": 2031
+    },
+    {
       "family": "ClosedBellyPan",
       "pixels": 1955
     },
@@ -116,10 +120,6 @@
       "pixels": 1809
     },
     {
-      "family": "LowerPodEdgeRail",
-      "pixels": 1804
-    },
-    {
       "family": "ControlRailEnd",
       "pixels": 1794
     },
@@ -133,7 +133,7 @@
     },
     {
       "family": "LowerPodDiaphragm",
-      "pixels": 1741
+      "pixels": 1729
     },
     {
       "family": "FrontCheekBridge",
@@ -177,7 +177,7 @@
     },
     {
       "family": "LowerPodPetalRidge",
-      "pixels": 832
+      "pixels": 886
     },
     {
       "family": "HandleGrip",
@@ -431,10 +431,10 @@
   "views": [
     {
       "view": "video-00",
-      "original_silhouette_iou": 0.8860802919526571,
-      "excess_pixels": 40872,
+      "original_silhouette_iou": 0.8860901732264672,
+      "excess_pixels": 40863,
       "excess_in_enclosed_dark_regions_px": 16435,
-      "excess_outside_filled_reference_px": 24437,
+      "excess_outside_filled_reference_px": 24428,
       "top_exterior_objects": [
         {
           "name": "ScreenBezel",
@@ -486,7 +486,7 @@
         },
         {
           "name": "LowerPodRib_1_0",
-          "pixels": 302
+          "pixels": 297
         },
         {
           "name": "UtilityCollarLeft3",
@@ -500,10 +500,10 @@
     },
     {
       "view": "video-01",
-      "original_silhouette_iou": 0.8746646863158133,
-      "excess_pixels": 39700,
+      "original_silhouette_iou": 0.8746745582180756,
+      "excess_pixels": 39688,
       "excess_in_enclosed_dark_regions_px": 24609,
-      "excess_outside_filled_reference_px": 15091,
+      "excess_outside_filled_reference_px": 15079,
       "top_exterior_objects": [
         {
           "name": "BrowUnderside",
@@ -531,7 +531,7 @@
         },
         {
           "name": "LowerPodDiaphragm_1",
-          "pixels": 623
+          "pixels": 621
         },
         {
           "name": "HandleInsetLeft",
@@ -559,7 +559,7 @@
         },
         {
           "name": "LowerPodRib_1_7",
-          "pixels": 301
+          "pixels": 292
         },
         {
           "name": "ControlKnob0",
@@ -569,10 +569,10 @@
     },
     {
       "view": "video-02",
-      "original_silhouette_iou": 0.8552869626004893,
-      "excess_pixels": 46643,
+      "original_silhouette_iou": 0.8553140441096281,
+      "excess_pixels": 46627,
       "excess_in_enclosed_dark_regions_px": 30662,
-      "excess_outside_filled_reference_px": 15981,
+      "excess_outside_filled_reference_px": 15965,
       "top_exterior_objects": [
         {
           "name": "Antenna",
@@ -607,12 +607,12 @@
           "pixels": 464
         },
         {
-          "name": "WingEdgeLeft",
-          "pixels": 414
+          "name": "LowerPodRib_1_2",
+          "pixels": 415
         },
         {
-          "name": "LowerPodRib_1_2",
-          "pixels": 410
+          "name": "WingEdgeLeft",
+          "pixels": 414
         },
         {
           "name": "ProjectingBrow",
@@ -632,13 +632,13 @@
         },
         {
           "name": "LowerPodRib_1_9",
-          "pixels": 300
+          "pixels": 298
         }
       ]
     },
     {
       "view": "video-03",
-      "original_silhouette_iou": 0.850355826514291,
+      "original_silhouette_iou": 0.85032974802383,
       "excess_pixels": 44709,
       "excess_in_enclosed_dark_regions_px": 29992,
       "excess_outside_filled_reference_px": 14717,
@@ -689,7 +689,7 @@
         },
         {
           "name": "LowerPod_1",
-          "pixels": 367
+          "pixels": 368
         },
         {
           "name": "NozzlePetalRidge1",
@@ -700,17 +700,17 @@
           "pixels": 300
         },
         {
-          "name": "LowerPodRib_1_2",
-          "pixels": 280
+          "name": "BassVisualCone",
+          "pixels": 278
         }
       ]
     },
     {
       "view": "video-04",
-      "original_silhouette_iou": 0.8457479561890787,
-      "excess_pixels": 39319,
+      "original_silhouette_iou": 0.8457638110960438,
+      "excess_pixels": 39305,
       "excess_in_enclosed_dark_regions_px": 15009,
-      "excess_outside_filled_reference_px": 24310,
+      "excess_outside_filled_reference_px": 24296,
       "top_exterior_objects": [
         {
           "name": "UnderbodyLoop1",
@@ -776,10 +776,10 @@
     },
     {
       "view": "video-05",
-      "original_silhouette_iou": 0.8250538913992451,
-      "excess_pixels": 54833,
+      "original_silhouette_iou": 0.8250609212312621,
+      "excess_pixels": 54830,
       "excess_in_enclosed_dark_regions_px": 30002,
-      "excess_outside_filled_reference_px": 24831,
+      "excess_outside_filled_reference_px": 24828,
       "top_exterior_objects": [
         {
           "name": "UnderbodyLoop1",
@@ -827,7 +827,7 @@
         },
         {
           "name": "LowerPod_001",
-          "pixels": 673
+          "pixels": 672
         },
         {
           "name": "NozzlePetal11",
@@ -845,10 +845,10 @@
     },
     {
       "view": "video-06",
-      "original_silhouette_iou": 0.8425521960678211,
-      "excess_pixels": 51445,
+      "original_silhouette_iou": 0.8425689748959282,
+      "excess_pixels": 51432,
       "excess_in_enclosed_dark_regions_px": 30038,
-      "excess_outside_filled_reference_px": 21407,
+      "excess_outside_filled_reference_px": 21394,
       "top_exterior_objects": [
         {
           "name": "UnderbodyLoop1",
@@ -914,10 +914,10 @@
     },
     {
       "view": "video-07",
-      "original_silhouette_iou": 0.899373211219233,
-      "excess_pixels": 30382,
+      "original_silhouette_iou": 0.8993949385493408,
+      "excess_pixels": 30368,
       "excess_in_enclosed_dark_regions_px": 16063,
-      "excess_outside_filled_reference_px": 14319,
+      "excess_outside_filled_reference_px": 14305,
       "top_exterior_objects": [
         {
           "name": "BrowUnderside",
@@ -937,7 +937,7 @@
         },
         {
           "name": "LowerPodDiaphragm_001",
-          "pixels": 596
+          "pixels": 591
         },
         {
           "name": "FrontCheekRight",
@@ -945,7 +945,7 @@
         },
         {
           "name": "UnderbodyLoop1",
-          "pixels": 512
+          "pixels": 513
         },
         {
           "name": "NozzlePetal0",
@@ -953,7 +953,7 @@
         },
         {
           "name": "LowerPod_001",
-          "pixels": 457
+          "pixels": 455
         },
         {
           "name": "SlopedUpperArmour",
@@ -983,10 +983,10 @@
     },
     {
       "view": "video-08",
-      "original_silhouette_iou": 0.9083719479019203,
-      "excess_pixels": 31882,
+      "original_silhouette_iou": 0.9084023992119528,
+      "excess_pixels": 31869,
       "excess_in_enclosed_dark_regions_px": 16454,
-      "excess_outside_filled_reference_px": 15428,
+      "excess_outside_filled_reference_px": 15415,
       "top_exterior_objects": [
         {
           "name": "ScreenBezel",
@@ -1022,7 +1022,7 @@
         },
         {
           "name": "LowerPodRib_1_003",
-          "pixels": 257
+          "pixels": 250
         },
         {
           "name": "WingSpineRight",
@@ -1030,7 +1030,7 @@
         },
         {
           "name": "LowerPodRib_1_004",
-          "pixels": 230
+          "pixels": 218
         },
         {
           "name": "Antenna",
@@ -1052,10 +1052,10 @@
     },
     {
       "view": "video-09",
-      "original_silhouette_iou": 0.8999121047531045,
-      "excess_pixels": 29484,
+      "original_silhouette_iou": 0.8999447800216372,
+      "excess_pixels": 29460,
       "excess_in_enclosed_dark_regions_px": 22389,
-      "excess_outside_filled_reference_px": 7095,
+      "excess_outside_filled_reference_px": 7071,
       "top_exterior_objects": [
         {
           "name": "BrowUnderside",
@@ -1083,11 +1083,11 @@
         },
         {
           "name": "LowerPodRib_1_11",
-          "pixels": 258
+          "pixels": 251
         },
         {
           "name": "LowerPodRib_1_13",
-          "pixels": 231
+          "pixels": 223
         },
         {
           "name": "Antenna",
@@ -1095,11 +1095,11 @@
         },
         {
           "name": "LowerPodRib_1_002",
-          "pixels": 177
+          "pixels": 175
         },
         {
           "name": "LowerPodRib_1_004",
-          "pixels": 176
+          "pixels": 167
         },
         {
           "name": "LowerPod_1",
@@ -1107,7 +1107,7 @@
         },
         {
           "name": "LowerPodRib_1_0",
-          "pixels": 151
+          "pixels": 144
         },
         {
           "name": "HoodShoulderPlateRight",

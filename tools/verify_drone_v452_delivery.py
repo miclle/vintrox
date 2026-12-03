@@ -13,7 +13,12 @@ def verify(root):
     def req(condition,message):
         if not condition: errors.append(message)
     model=cad/'vintrox-drone-concept.FCStd'; step=cad/'vintrox-drone-concept.step'; mh=digest(model); sh=digest(step)
-    manifests=sorted(cad.glob('comparison/*/concept-manifest.json'),key=lambda p:p.stat().st_mtime); pkg=manifests[-1].parent
+    manifests = [path for path in cad.glob('comparison/*/concept-manifest.json')
+                 if read(path).get('status', '').startswith('candidate promoted')
+                 and read(path).get('fcstd_sha256') == mh]
+    if len(manifests) != 1:
+        raise ValueError(f'expected one promoted appearance manifest, found {len(manifests)}')
+    pkg = manifests[0].parent
     manifest=read(pkg/'concept-manifest.json'); rb=read(pkg/'readback-verification.json'); colors=read(pkg/'step-colors.json')
     req(manifest['revision']==pkg.name,'wrong package revision'); req(manifest['fcstd_sha256']==mh and manifest['step_sha256']==sh,'manifest hashes differ'); req(rb['fcstd_sha256']==mh and rb['step_sha256']==sh,'readback hashes differ')
     req(rb['all_shapes_valid'] and rb['all_shapes_closed'] and rb['step_valid'] and rb['step_closed'],'invalid or open saved geometry'); req(rb['visible_objects']==667 and rb['visible_solids']==1045 and rb['step_solids']==1045,'entity counts differ'); req(rb['relative_volume_error']<.001,'STEP volume error exceeds bound')
