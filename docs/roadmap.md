@@ -77,6 +77,8 @@ v470 镜像喷口叶片末端轴向因子 1.15 候选完成保存读回和三组
 
 v471/v472 镜像喷口叶片组合候选完成保存读回和三组固定相机复测。v472 视频、接触表略升但静态图回退，暂不采用。[研究报告](../cad/drone-concept/comparison/v472-petal-four-combo-study/study-report.json)
 
+v473 叶片 7/9 轻量轴向因子 1.08 候选完成保存读回和三组固定相机复测。视频略升但静态和接触表未共同改善，暂不采用。[研究报告](../cad/drone-concept/comparison/v473-petal-pair79-axial108-study/study-report.json)
+
 v450 回环半径候选已完成保存读回、实体、支柱保护和十方位固定相机复测。2.8 mm 与 3.2 mm 候选的平均视频 IoU 均低于 v449，暂不采用。[筛选报告](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/study-report.json)
 
 v451 喷口中段深度候选已完成视频十方位和静态七图复测。2–4 mm 候选视频略有改善，但静态平均均回退，暂不采用。[筛选报告](../cad/drone-concept/comparison/v451-nozzle-depth-study/study-report.json)
@@ -84,3 +86,6 @@ v451 喷口中段深度候选已完成视频十方位和静态七图复测。2�
 v453 喷口切向比例 `0.88` 候选已完成保存 CAD、STEP 和视频十方位、静态七图、接触表十格固定相机复测。视频和静态平均略有改善，但接触表回退，暂不采用。[研究报告](../cad/drone-concept/comparison/v453-petal-tangential-0p88-study/study-report.json)
 
 v454 喷口切向比例 `0.86` 候选已完成保存 CAD、STEP、独立读回和视频十方位、静态七图、接触表十格固定相机复测。视频和静态平均略有改善，但接触表回退，暂不采用。[研究报告](../cad/drone-concept/comparison/v454-petal-tangential-0p86-study/study-report.json)
+
+
+v473 叶片 7/9 轻量轴向因子 1.08 候选完成保存读回和三组固定相机复测，未形成三组共同改善，暂不采用。[研究报告](../cad/drone-concept/comparison/v473-petal-pair79-axial108-study/study-report.json)
