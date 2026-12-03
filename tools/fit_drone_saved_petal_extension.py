@@ -43,6 +43,10 @@ def main():
     station = args.station if args.station is not None else (98 if args.joint else 83)
     extra_path = study/'v62-source-leaf-study/tip-holdout-90-150.json'
     tip_path = study/'exit-profile-study/multiview-exit-fit.json'
+    if not extra_path.exists() or not tip_path.exists():
+        # The historical supplemental annotations were retired. Keep the
+        # current fit limited to the three explicit source-video views.
+        extra_path = tip_path = None
     axis = App.Vector(0, .574, -.819)
     axis.normalize()
     frame = App.Placement(App.Vector(0, 180, 173),
@@ -64,10 +68,10 @@ def main():
     video, still = json.loads(video_path.read_text()), json.loads(still_path.read_text())
     observations = [(video, next(p for p in video['views'] if p['source_frame'] == frame_id), xy, 'fit')
                     for frame_id, xy in OBSERVATIONS.items()]
-    for item in json.loads(extra_path.read_text())['views']:
+    for item in json.loads(extra_path.read_text())['views'] if extra_path else []:
         pose = next(p for p in video['views'] if p['source_frame'] == item['source_frame'])
         observations.append((video, pose, item['reference_px'], 'previously_inspected_extra'))
-    for item in json.loads(tip_path.read_text())['observations']:
+    for item in json.loads(tip_path.read_text())['observations'] if tip_path else []:
         if item['view'].startswith('still-'):
             pose = next(p for p in still['views'] if p['name'] == item['view'])
             observations.append((still, pose, item['reference_px'], 'previously_inspected_extra'))
@@ -96,8 +100,9 @@ def main():
                          'distances_px': distances.tolist()})
         record = {'parameters': list(parameters), 'views': rows}
         for selection, key in [('fit', 'fit_rms'), ('previously_inspected_extra', 'extra_rms')]:
-            values = np.concatenate([row['distances_px'] for row in rows if row['selection'] == selection])
-            record[key] = float(np.sqrt(np.mean(values**2)))
+            values = [row['distances_px'] for row in rows if row['selection'] == selection]
+            record[key] = (float(np.sqrt(np.mean(np.concatenate(values)**2)))
+                           if values else None)
         return record
     records = []
     fit_record = None
@@ -120,8 +125,9 @@ def main():
             records.append(record)
     for record in records:
         print(record['parameters'], record['fit_rms'], record['extra_rms'], flush=True)
-    sources = [video_path, still_path, extra_path, tip_path,
-               Path(__file__).with_name('fit_drone_nozzle_outline.py')]
+    sources = [video_path, still_path, Path(__file__).with_name('fit_drone_nozzle_outline.py')]
+    if extra_path: sources.append(extra_path)
+    if tip_path: sources.append(tip_path)
     result = {'baseline_sha256': digest(model), 'script_sha256': digest(Path(__file__)),
               'sources': [{'path': str(p.relative_to(root) if p.is_relative_to(root) else p),
                            'sha256': digest(p)} for p in sources],
@@ -129,7 +135,7 @@ def main():
               'factors': records,
               'parameter_names': ['axial_factor', 'radial_shift_per_17mm', 'centre_y_shift_per_17mm'],
               'joint_fit': fit_record,
-              'limitations': ['previously inspected observations; no fresh held-out views',
+              'limitations': ['three explicit source-video views; supplemental historical annotations were unavailable',
                              'includes hidden hem edges; not silhouette or unique 3D reconstruction',
                              'hypothetical global affine points; actual CAD solid anchoring can differ']}
     args.output.write_text(json.dumps(result, indent=2)+'\n')

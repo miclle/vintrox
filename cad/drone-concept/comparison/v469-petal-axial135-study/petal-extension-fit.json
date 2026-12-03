@@ -1,0 +1,261 @@
+{
+  "baseline_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
+  "script_sha256": "4b9a59ce5f50ff4d76ede99cda50d5fcf5556fdbb3bfb019350cbbb076615dbe",
+  "sources": [
+    {
+      "path": "cad/drone-concept/comparison/v455-lower-pod-rib-tangent/video-comparison/cameras.json",
+      "sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e"
+    },
+    {
+      "path": "cad/drone-concept/comparison/v455-lower-pod-rib-tangent/stills-comparison/cameras.json",
+      "sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb"
+    },
+    {
+      "path": "tools/fit_drone_nozzle_outline.py",
+      "sha256": "18ad388ebef64c3442a7bd9354abb08edcccd4027b9518ca44a4ad34596056af"
+    }
+  ],
+  "station_mm": 116.0,
+  "preserve_below_station": true,
+  "factors": [
+    {
+      "parameters": [
+        1,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "view": "video-04",
+          "selection": "fit",
+          "rms_px": 8.710070327576606,
+          "distances_px": [
+            5.563889939033529,
+            5.376255470986957,
+            12.870010455368362,
+            16.946157426523882,
+            3.0012462138987,
+            3.901902638391112,
+            5.559334786660063,
+            10.674654503814017,
+            1.0152517575786386
+          ]
+        },
+        {
+          "view": "video-02",
+          "selection": "fit",
+          "rms_px": 12.069012686260185,
+          "distances_px": [
+            1.1951474092000605,
+            4.537999153777844,
+            17.197260080019742,
+            15.688149769319303,
+            12.822625511637872
+          ]
+        },
+        {
+          "view": "video-06",
+          "selection": "fit",
+          "rms_px": 9.364074353438582,
+          "distances_px": [
+            0.32568526811759785,
+            7.964444356944891,
+            14.949326568765093,
+            7.966627635391673,
+            9.377711710983576
+          ]
+        }
+      ],
+      "fit_rms": 9.866270837638684,
+      "extra_rms": null
+    },
+    {
+      "parameters": [
+        1.35,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "view": "video-04",
+          "selection": "fit",
+          "rms_px": 6.830685825883469,
+          "distances_px": [
+            1.786076591769598,
+            0.12075876418240726,
+            10.740883782110686,
+            15.278213908428345,
+            0.1712124682770565,
+            3.2142847824039644,
+            4.004949780285036,
+            5.872591163103175,
+            2.6535773327307113
+          ]
+        },
+        {
+          "view": "video-02",
+          "selection": "fit",
+          "rms_px": 8.558471540749121,
+          "distances_px": [
+            0.11725036363534015,
+            1.664912659878731,
+            10.225195937700159,
+            11.879463220494296,
+            10.852429008513695
+          ]
+        },
+        {
+          "view": "video-06",
+          "selection": "fit",
+          "rms_px": 5.420608023036175,
+          "distances_px": [
+            0.37618536218292714,
+            1.0361456238777802,
+            10.014560133209478,
+            1.3828607402847795,
+            6.595159211704398
+          ]
+        }
+      ],
+      "fit_rms": 7.007802238007411,
+      "extra_rms": null
+    },
+    {
+      "parameters": [
+        1.9508184154589718,
+        -1.9035889007073103,
+        -5.575766420863385
+      ],
+      "views": [
+        {
+          "view": "video-04",
+          "selection": "fit",
+          "rms_px": 5.679106463336249,
+          "distances_px": [
+            0.3983420484903356,
+            0.23975469526364995,
+            8.046910393361939,
+            13.176180165760021,
+            0.014026890633379238,
+            2.2910022394043814,
+            4.423677668105469,
+            1.2112062187943118,
+            5.040314476890276
+          ]
+        },
+        {
+          "view": "video-02",
+          "selection": "fit",
+          "rms_px": 3.079806531822017,
+          "distances_px": [
+            1.5338611773808257,
+            3.233034968597944,
+            0.6560489599593315,
+            4.453364511247973,
+            3.7891873059678605
+          ]
+        },
+        {
+          "view": "video-06",
+          "selection": "fit",
+          "rms_px": 3.0273024485959383,
+          "distances_px": [
+            0.6714926368250606,
+            0.07473889054876491,
+            0.13561338138330453,
+            1.2082143844687312,
+            6.624812399250014
+          ]
+        }
+      ],
+      "fit_rms": 4.492795952474248,
+      "extra_rms": null
+    },
+    {
+      "parameters": [
+        1.5,
+        2.5,
+        4
+      ],
+      "views": [
+        {
+          "view": "video-04",
+          "selection": "fit",
+          "rms_px": 6.029086295587806,
+          "distances_px": [
+            3.4346601999635107,
+            1.5015597788591404,
+            8.968994955537669,
+            14.315930215241975,
+            0.18847925517828373,
+            3.124676068437566,
+            2.6185691484159346,
+            3.2938146211710615,
+            0.45098673149894014
+          ]
+        },
+        {
+          "view": "video-02",
+          "selection": "fit",
+          "rms_px": 9.66934067413273,
+          "distances_px": [
+            0.2442980580655768,
+            2.983277653458528,
+            10.373804981549636,
+            17.661527882337076,
+            6.243053846443616
+          ]
+        },
+        {
+          "view": "video-06",
+          "selection": "fit",
+          "rms_px": 4.585564616186415,
+          "distances_px": [
+            0.9984844551738754,
+            1.8872509823921797,
+            9.226745555826914,
+            0.5869779048342021,
+            3.8859941013342993
+          ]
+        }
+      ],
+      "fit_rms": 6.88157988915296,
+      "extra_rms": null
+    }
+  ],
+  "parameter_names": [
+    "axial_factor",
+    "radial_shift_per_17mm",
+    "centre_y_shift_per_17mm"
+  ],
+  "joint_fit": {
+    "parameters": [
+      1.9508184154589718,
+      -1.9035889007073103,
+      -5.575766420863385
+    ],
+    "bounds": [
+      [
+        1,
+        -10,
+        -10
+      ],
+      [
+        2,
+        10,
+        10
+      ]
+    ],
+    "all_seven_views_rms_px": 4.492795952474248,
+    "active_bounds": [
+      0,
+      0,
+      0
+    ]
+  },
+  "limitations": [
+    "three explicit source-video views; supplemental historical annotations were unavailable",
+    "includes hidden hem edges; not silhouette or unique 3D reconstruction",
+    "hypothetical global affine points; actual CAD solid anchoring can differ"
+  ]
+}

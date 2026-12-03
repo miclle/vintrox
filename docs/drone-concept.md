@@ -1,6 +1,6 @@
 # Drone 外形评审草模
 
-当前外观评审模型为 **v455**。v468 天线截面半径候选已完成保存读回、显示颜色审计和固定相机复测，三组指标均低于 v455，因此未替换正式模型。它以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，在保留四根新增支柱、单侧外挂筒、屏幕侧控件和格栅的基础上，将 28 件 `LowerPodRib` 的局部切向比例设为 0.98。模型、固定相机、透明叠加和轮廓差异证据见 [v455 正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)。
+当前外观评审模型为 **v455**。v468 天线截面半径和 v469 喷口叶片末端轴向候选均完成保存读回、彩色 STEP 审计和固定相机复测，三组指标均低于 v455，因此未替换正式模型。它以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，在保留四根新增支柱、单侧外挂筒、屏幕侧控件和格栅的基础上，将 28 件 `LowerPodRib` 的局部切向比例设为 0.98。模型、固定相机、透明叠加和轮廓差异证据见 [v455 正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)。
 
 v450 回环半径筛选只改变两根装饰性底部线束的截面，候选 `2.8 mm` 和 `3.2 mm` 均通过保存读回与支柱保护检查，但固定视频十方位 IoU 分别降至 86.78960% 和 86.76817%，未替换 v449。候选证据和可见性修复记录见 [v450 筛选包](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/README.md)。
 
