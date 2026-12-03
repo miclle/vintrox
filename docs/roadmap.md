@@ -73,6 +73,8 @@ v468 天线截面半径 1.1 mm 候选完成保存读回、颜色与可见性审�
 
 v469 喷口叶片末端轴向因子 1.35 候选完成保存读回、彩色 STEP 审计和三组固定相机复测。三组均低于 v455，且有 2 处末端接触退化，暂不采用。[研究报告](../cad/drone-concept/comparison/v469-petal-axial135-study/study-report.json)
 
+v470 镜像喷口叶片末端轴向因子 1.15 候选完成保存读回和三组固定相机复测。变化处于图像采样噪声范围，暂不采用。[研究报告](../cad/drone-concept/comparison/v470-petal-pair-axial115-study/study-report.json)
+
 v450 回环半径候选已完成保存读回、实体、支柱保护和十方位固定相机复测。2.8 mm 与 3.2 mm 候选的平均视频 IoU 均低于 v449，暂不采用。[筛选报告](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/study-report.json)
 
 v451 喷口中段深度候选已完成视频十方位和静态七图复测。2–4 mm 候选视频略有改善，但静态平均均回退，暂不采用。[筛选报告](../cad/drone-concept/comparison/v451-nozzle-depth-study/study-report.json)
