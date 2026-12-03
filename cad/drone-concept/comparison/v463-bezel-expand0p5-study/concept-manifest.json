@@ -1,0 +1,32 @@
+{
+  "revision": "v463-bezel-expand0p5",
+  "status": "rejected exploratory candidate, v455 retained as formal model",
+  "baseline_revision": "v455-lower-pod-rib-tangent",
+  "fcstd_sha256": "60a3806580e9c36ef516380728e628f3f9da4ed49e8f1389038968181aa167bc",
+  "step_sha256": "bc817f0b9f255b5b660ad895d076caee9ac66c83e989846626262f463d76689e",
+  "visible_features": 667,
+  "step_solids": 1045,
+  "changed_objects": [
+    "ScreenBezel",
+    "BezelLip"
+  ],
+  "expansion_per_side_mm": 0.5,
+  "screen_panel_mm": [
+    210,
+    160,
+    2
+  ],
+  "active_area_mm": [
+    200,
+    150
+  ],
+  "supports": 4,
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "physical_validation": false,
+  "limitations": [
+    "measured screen remains planar 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ]
+}
