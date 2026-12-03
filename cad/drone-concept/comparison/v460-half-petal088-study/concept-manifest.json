@@ -1,0 +1,34 @@
+{
+  "revision": "v460-half-petal088",
+  "status": "rejected exploratory candidate, v455 retained as formal model",
+  "baseline_revision": "v455-lower-pod-rib-tangent",
+  "fcstd_sha256": "7cf257f63a2aead7093689da88ea3f14e8ecf882d30c4da0271b26f21080b7d5",
+  "step_sha256": "e05d809da4e2e0602e486bb42e5c21bd73c7a42fa7ac5ff8894883dfb1dfaea2",
+  "visible_features": 667,
+  "step_solids": 1086,
+  "changed_families": 6,
+  "selected_indices": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11
+  ],
+  "nozzle_petal_tangential_scale": 0.88,
+  "lower_pod_rib_scale": 0.98,
+  "screen_panel_mm": [
+    210,
+    160,
+    2
+  ],
+  "supports": 4,
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "physical_validation": false,
+  "limitations": [
+    "measured screen remains planar 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ]
+}
