@@ -51,6 +51,8 @@ v455 保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标
 
 v456 前罩横向比例 `0.98` 候选已完成保存 CAD、STEP、独立读回和视频十方位、静态七图、接触表十格固定相机复测。静态图平均略有改善，但视频和接触表回退，暂不采用。[研究报告](../cad/drone-concept/comparison/v456-front-brow-x0p98-study/study-report.json)
 
+v457 内衬后移 `1 mm` 候选以及 v458/v459 喷口叶片组合比例 `0.88`、`0.89` 候选均完成保存读回和三组固定相机复测。组合候选改善视频和静态图但接触表回退，v457 静态图略退，均暂不采用。[v457 研究报告](../cad/drone-concept/comparison/v457-liner-setback1mm-study/study-report.json) · [v458 研究报告](../cad/drone-concept/comparison/v458-combined-petal088-study/study-report.json) · [v459 研究报告](../cad/drone-concept/comparison/v459-combined-petal089-study/study-report.json)
+
 v450 回环半径候选已完成保存读回、实体、支柱保护和十方位固定相机复测。2.8 mm 与 3.2 mm 候选的平均视频 IoU 均低于 v449，暂不采用。[筛选报告](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/study-report.json)
 
 v451 喷口中段深度候选已完成视频十方位和静态七图复测。2–4 mm 候选视频略有改善，但静态平均均回退，暂不采用。[筛选报告](../cad/drone-concept/comparison/v451-nozzle-depth-study/study-report.json)
