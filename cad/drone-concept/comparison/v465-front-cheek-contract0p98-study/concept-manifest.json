@@ -1,0 +1,34 @@
+{
+  "revision": "v465-front-cheek-contract0p98",
+  "status": "rejected exploratory candidate, v455 retained as formal model",
+  "baseline_revision": "v455-lower-pod-rib-tangent",
+  "fcstd_sha256": "a31308948144ee0389260777557e37416782c4d349aeea8374b65e6653dea455",
+  "step_sha256": "e582d03b528e404adfa7ca89f9e4f1e6c48998138f7977d5445cea8ea007d3a1",
+  "visible_features": 667,
+  "step_solids": 1045,
+  "changed_objects": [
+    "FrontCheekLeft",
+    "FrontCheekRight",
+    "FrontCheekBridgeLeft",
+    "FrontCheekBridgeRight"
+  ],
+  "x_scale_about_model_center": 0.98,
+  "screen_panel_mm": [
+    210,
+    160,
+    2
+  ],
+  "active_area_mm": [
+    200,
+    150
+  ],
+  "supports": 4,
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "physical_validation": false,
+  "limitations": [
+    "measured screen remains planar 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ]
+}

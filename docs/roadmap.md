@@ -63,6 +63,8 @@ v463 屏框每边外扩 0.5 mm 候选完成保存读回和三组固定相机复�
 
 v464 屏框每边外扩 0.1 mm 候选完成保存读回和三组固定相机复测，三组指标与 v455 相同，记录为低于当前图像采样分辨率的研究结果。[研究报告](../cad/drone-concept/comparison/v464-bezel-expand0p1-study/study-report.json)
 
+v465 前脸颊横向比例 0.98 候选完成保存读回和三组固定相机复测，视频略退、静态不变、接触表略升，暂不采用。[研究报告](../cad/drone-concept/comparison/v465-front-cheek-contract0p98-study/study-report.json)
+
 v450 回环半径候选已完成保存读回、实体、支柱保护和十方位固定相机复测。2.8 mm 与 3.2 mm 候选的平均视频 IoU 均低于 v449，暂不采用。[筛选报告](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/study-report.json)
 
 v451 喷口中段深度候选已完成视频十方位和静态七图复测。2–4 mm 候选视频略有改善，但静态平均均回退，暂不采用。[筛选报告](../cad/drone-concept/comparison/v451-nozzle-depth-study/study-report.json)
