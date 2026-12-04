@@ -107,4 +107,4 @@ v482 用视频邻帧视差约束镜像叶片 1 和 3 的轴向试作。约 1.9 m
 
 v483 比较了完整恢复 v449 叶片及 0.97、0.94 两种切向比例。完整恢复使 17 组既定观测均进入 5% 以内，候选的高级几何检查发现第 8 号叶片自交，正式交付采用 v455。[v483 研究包](../cad/drone-concept/comparison/v483-petal-profile-study/README.md)
 
-v484 保留第 2 号叶片的 v455 几何，合并第 8 号叶片本体的重叠实体，独立读回未发现新增高级几何错误或接触间隙回退。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 9.56%。[回环复测](../cad/drone-concept/comparison/v484-petal-profile-repair/visible-loop-edges.json)视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.81139%、82.95864% 和 90.90789%。[正式比较包](../cad/drone-concept/comparison/v484-petal-profile-repair/README.md)
+v484 保留第 2 号叶片的 v455 几何，合并第 8 号叶片本体的重叠实体，独立读回未发现新增高级几何错误或接触间隙回退。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 9.56%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.81139%、82.95864% 和 90.90789%。[正式比较包](../cad/drone-concept/comparison/v484-petal-profile-repair/README.md) [回环复测](../cad/drone-concept/comparison/v484-petal-profile-repair/visible-loop-edges.json)
