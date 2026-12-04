@@ -1,0 +1,1436 @@
+{
+  "fcstd_sha256": "3783af9b373e3d2d20c0e0bf86bf75d3829073e41b6a912e826cdbd24f2756f3",
+  "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "source_report_sha256": "0de6b640745260603932aadaad61d95220a2d66d1bf2d13c7437a9dfbd5d040d",
+  "render_manifest_sha256": "8cdcdd2310d1e717636e352e8ac8f2dc59c411607545f7a2b677b496cea43d84",
+  "method": "Build weak reference envelope with max RGB > 4 and fill holes. Identify CAD excess beyond a 4 px margin and missing reference beyond 4 px of CAD.",
+  "conditional_iou_definition": "Hypothetically fill all missing primary foreground and remove only CAD excess beyond the weak reference margin. The result is a diagnostic and does not replace primary IoU.",
+  "original_mean": 0.8682729936857079,
+  "conditional_mean": 0.8869546206277368,
+  "views": [
+    {
+      "view": "video-00",
+      "source_frame": 0,
+      "original_iou": 0.8874042095514094,
+      "cad_beyond_weak_and_margin_px": 2123,
+      "reference_missing_px": 4952,
+      "other_cad_excess_px": 38150,
+      "conditional_iou": 0.9045139975221195,
+      "far_cad_components": [
+        {
+          "pixels": 865,
+          "bbox_xyxy": [
+            850,
+            284,
+            871,
+            372
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "BrowUnderside",
+              "pixels": 865
+            }
+          ]
+        },
+        {
+          "pixels": 370,
+          "bbox_xyxy": [
+            210,
+            106,
+            242,
+            167
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "HandleInsetLeft",
+              "pixels": 191
+            },
+            {
+              "name": "HandleArmLeft",
+              "pixels": 177
+            }
+          ]
+        },
+        {
+          "pixels": 215,
+          "bbox_xyxy": [
+            744,
+            243,
+            799,
+            249
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "ProjectingBrow",
+              "pixels": 213
+            }
+          ]
+        },
+        {
+          "pixels": 123,
+          "bbox_xyxy": [
+            339,
+            748,
+            362,
+            765
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRib_1_5",
+              "pixels": 88
+            },
+            {
+              "name": "LowerPodRib_1_4",
+              "pixels": 28
+            },
+            {
+              "name": "LowerPodRib_1_0",
+              "pixels": 7
+            }
+          ]
+        },
+        {
+          "pixels": 112,
+          "bbox_xyxy": [
+            190,
+            571,
+            197,
+            597
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "SideCableLeft",
+              "pixels": 112
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 228,
+          "bbox_xyxy": [
+            304,
+            182,
+            341,
+            203
+          ]
+        },
+        {
+          "pixels": 147,
+          "bbox_xyxy": [
+            273,
+            682,
+            301,
+            696
+          ]
+        },
+        {
+          "pixels": 132,
+          "bbox_xyxy": [
+            370,
+            781,
+            395,
+            792
+          ]
+        },
+        {
+          "pixels": 61,
+          "bbox_xyxy": [
+            201,
+            547,
+            208,
+            573
+          ]
+        },
+        {
+          "pixels": 59,
+          "bbox_xyxy": [
+            618,
+            114,
+            639,
+            140
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "original_iou": 0.8728543628073594,
+      "cad_beyond_weak_and_margin_px": 1128,
+      "reference_missing_px": 4512,
+      "other_cad_excess_px": 39507,
+      "conditional_iou": 0.888383485943049,
+      "far_cad_components": [
+        {
+          "pixels": 373,
+          "bbox_xyxy": [
+            124,
+            159,
+            174,
+            237
+          ]
+        },
+        {
+          "pixels": 308,
+          "bbox_xyxy": [
+            285,
+            120,
+            313,
+            156
+          ]
+        },
+        {
+          "pixels": 224,
+          "bbox_xyxy": [
+            760,
+            232,
+            816,
+            238
+          ]
+        },
+        {
+          "pixels": 62,
+          "bbox_xyxy": [
+            260,
+            619,
+            270,
+            627
+          ]
+        },
+        {
+          "pixels": 39,
+          "bbox_xyxy": [
+            288,
+            163,
+            294,
+            175
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 275,
+          "bbox_xyxy": [
+            382,
+            689,
+            455,
+            728
+          ]
+        },
+        {
+          "pixels": 216,
+          "bbox_xyxy": [
+            552,
+            781,
+            588,
+            792
+          ]
+        },
+        {
+          "pixels": 176,
+          "bbox_xyxy": [
+            478,
+            700,
+            504,
+            711
+          ]
+        },
+        {
+          "pixels": 56,
+          "bbox_xyxy": [
+            535,
+            777,
+            550,
+            788
+          ]
+        },
+        {
+          "pixels": 27,
+          "bbox_xyxy": [
+            524,
+            772,
+            533,
+            781
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-02",
+      "source_frame": 60,
+      "original_iou": 0.8529867379917531,
+      "cad_beyond_weak_and_margin_px": 1044,
+      "reference_missing_px": 4828,
+      "other_cad_excess_px": 46894,
+      "conditional_iou": 0.8689657870323799,
+      "far_cad_components": [
+        {
+          "pixels": 625,
+          "bbox_xyxy": [
+            690,
+            722,
+            734,
+            748
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRib_1_9",
+              "pixels": 275
+            },
+            {
+              "name": "LowerPodRib_1_8",
+              "pixels": 200
+            },
+            {
+              "name": "LowerPodRib_1_10",
+              "pixels": 99
+            },
+            {
+              "name": "LowerPodDiaphragm_1",
+              "pixels": 23
+            },
+            {
+              "name": "LowerPodRib_1_7",
+              "pixels": 17
+            }
+          ]
+        },
+        {
+          "pixels": 60,
+          "bbox_xyxy": [
+            198,
+            569,
+            205,
+            587
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetal9",
+              "pixels": 47
+            },
+            {
+              "name": "NozzlePetalEndHem8",
+              "pixels": 7
+            },
+            {
+              "name": "NozzlePetalEdgeRail9_204",
+              "pixels": 5
+            },
+            {
+              "name": "NozzlePetalEndHem9",
+              "pixels": 1
+            }
+          ]
+        },
+        {
+          "pixels": 59,
+          "bbox_xyxy": [
+            207,
+            587,
+            216,
+            599
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetalEndHem7",
+              "pixels": 46
+            },
+            {
+              "name": "NozzlePetal7",
+              "pixels": 12
+            }
+          ]
+        },
+        {
+          "pixels": 55,
+          "bbox_xyxy": [
+            204,
+            508,
+            213,
+            520
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetal8",
+              "pixels": 42
+            },
+            {
+              "name": "NozzlePetal9",
+              "pixels": 12
+            }
+          ]
+        },
+        {
+          "pixels": 48,
+          "bbox_xyxy": [
+            750,
+            710,
+            755,
+            727
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRib_1_12",
+              "pixels": 18
+            },
+            {
+              "name": "LowerPodRib_1_13",
+              "pixels": 17
+            },
+            {
+              "name": "LowerPodEdgeRail_1_12_17",
+              "pixels": 6
+            },
+            {
+              "name": "LowerPodEdgeRail_1_13_2",
+              "pixels": 5
+            },
+            {
+              "name": "LowerPodPetalRidge_1_12",
+              "pixels": 1
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 299,
+          "bbox_xyxy": [
+            595,
+            687,
+            627,
+            724
+          ]
+        },
+        {
+          "pixels": 258,
+          "bbox_xyxy": [
+            491,
+            687,
+            509,
+            733
+          ]
+        },
+        {
+          "pixels": 123,
+          "bbox_xyxy": [
+            567,
+            685,
+            626,
+            690
+          ]
+        },
+        {
+          "pixels": 119,
+          "bbox_xyxy": [
+            533,
+            688,
+            565,
+            696
+          ]
+        },
+        {
+          "pixels": 105,
+          "bbox_xyxy": [
+            680,
+            752,
+            709,
+            760
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-03",
+      "source_frame": 90,
+      "original_iou": 0.8500717650735592,
+      "cad_beyond_weak_and_margin_px": 1385,
+      "reference_missing_px": 6642,
+      "other_cad_excess_px": 43784,
+      "conditional_iou": 0.8727900821355833,
+      "far_cad_components": [
+        {
+          "pixels": 431,
+          "bbox_xyxy": [
+            339,
+            635,
+            374,
+            656
+          ]
+        },
+        {
+          "pixels": 399,
+          "bbox_xyxy": [
+            221,
+            106,
+            257,
+            164
+          ]
+        },
+        {
+          "pixels": 244,
+          "bbox_xyxy": [
+            296,
+            620,
+            328,
+            640
+          ]
+        },
+        {
+          "pixels": 104,
+          "bbox_xyxy": [
+            409,
+            681,
+            420,
+            701
+          ]
+        },
+        {
+          "pixels": 86,
+          "bbox_xyxy": [
+            478,
+            662,
+            494,
+            672
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 442,
+          "bbox_xyxy": [
+            432,
+            651,
+            463,
+            702
+          ]
+        },
+        {
+          "pixels": 289,
+          "bbox_xyxy": [
+            603,
+            655,
+            628,
+            704
+          ]
+        },
+        {
+          "pixels": 204,
+          "bbox_xyxy": [
+            558,
+            2,
+            590,
+            56
+          ]
+        },
+        {
+          "pixels": 180,
+          "bbox_xyxy": [
+            723,
+            700,
+            749,
+            715
+          ]
+        },
+        {
+          "pixels": 164,
+          "bbox_xyxy": [
+            531,
+            697,
+            557,
+            736
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-04",
+      "source_frame": 120,
+      "original_iou": 0.8457673803184086,
+      "cad_beyond_weak_and_margin_px": 1485,
+      "reference_missing_px": 7754,
+      "other_cad_excess_px": 37853,
+      "conditional_iou": 0.8754204432508573,
+      "far_cad_components": [
+        {
+          "pixels": 893,
+          "bbox_xyxy": [
+            223,
+            503,
+            262,
+            567
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "VisibleWireRight218",
+              "pixels": 244
+            },
+            {
+              "name": "SideGuardRight",
+              "pixels": 180
+            },
+            {
+              "name": "VisibleWireRight105",
+              "pixels": 164
+            },
+            {
+              "name": "RearArmourCheekRight",
+              "pixels": 154
+            },
+            {
+              "name": "PerforatedSpeakerFlangeRight",
+              "pixels": 77
+            }
+          ]
+        },
+        {
+          "pixels": 292,
+          "bbox_xyxy": [
+            350,
+            676,
+            371,
+            712
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "UnderbodyLoop1",
+              "pixels": 291
+            }
+          ]
+        },
+        {
+          "pixels": 173,
+          "bbox_xyxy": [
+            746,
+            50,
+            754,
+            116
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "WingSpineLeft",
+              "pixels": 169
+            }
+          ]
+        },
+        {
+          "pixels": 24,
+          "bbox_xyxy": [
+            192,
+            49,
+            195,
+            65
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "WingSpineRight",
+              "pixels": 24
+            }
+          ]
+        },
+        {
+          "pixels": 21,
+          "bbox_xyxy": [
+            702,
+            308,
+            706,
+            317
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "CyanSideTubeLeft",
+              "pixels": 11
+            },
+            {
+              "name": "VisibleWireLeft230",
+              "pixels": 9
+            },
+            {
+              "name": "RearArmourCheekLeft",
+              "pixels": 1
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 272,
+          "bbox_xyxy": [
+            778,
+            7,
+            788,
+            81
+          ]
+        },
+        {
+          "pixels": 207,
+          "bbox_xyxy": [
+            398,
+            674,
+            407,
+            709
+          ]
+        },
+        {
+          "pixels": 180,
+          "bbox_xyxy": [
+            719,
+            297,
+            728,
+            368
+          ]
+        },
+        {
+          "pixels": 134,
+          "bbox_xyxy": [
+            347,
+            630,
+            356,
+            659
+          ]
+        },
+        {
+          "pixels": 130,
+          "bbox_xyxy": [
+            588,
+            630,
+            595,
+            655
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-05",
+      "source_frame": 150,
+      "original_iou": 0.8246646770459807,
+      "cad_beyond_weak_and_margin_px": 1645,
+      "reference_missing_px": 6573,
+      "other_cad_excess_px": 53587,
+      "conditional_iou": 0.8472656483806517,
+      "far_cad_components": [
+        {
+          "pixels": 405,
+          "bbox_xyxy": [
+            610,
+            618,
+            650,
+            643
+          ]
+        },
+        {
+          "pixels": 354,
+          "bbox_xyxy": [
+            587,
+            630,
+            609,
+            655
+          ]
+        },
+        {
+          "pixels": 351,
+          "bbox_xyxy": [
+            683,
+            106,
+            719,
+            166
+          ]
+        },
+        {
+          "pixels": 94,
+          "bbox_xyxy": [
+            311,
+            686,
+            323,
+            714
+          ]
+        },
+        {
+          "pixels": 51,
+          "bbox_xyxy": [
+            572,
+            645,
+            582,
+            654
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 273,
+          "bbox_xyxy": [
+            460,
+            658,
+            489,
+            679
+          ]
+        },
+        {
+          "pixels": 236,
+          "bbox_xyxy": [
+            851,
+            18,
+            862,
+            82
+          ]
+        },
+        {
+          "pixels": 212,
+          "bbox_xyxy": [
+            294,
+            645,
+            307,
+            676
+          ]
+        },
+        {
+          "pixels": 211,
+          "bbox_xyxy": [
+            351,
+            655,
+            380,
+            691
+          ]
+        },
+        {
+          "pixels": 139,
+          "bbox_xyxy": [
+            326,
+            678,
+            350,
+            689
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-06",
+      "source_frame": 180,
+      "original_iou": 0.8411788035880544,
+      "cad_beyond_weak_and_margin_px": 2033,
+      "reference_missing_px": 4321,
+      "other_cad_excess_px": 50109,
+      "conditional_iou": 0.8582409188638678,
+      "far_cad_components": [
+        {
+          "pixels": 501,
+          "bbox_xyxy": [
+            168,
+            627,
+            209,
+            678
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "ControlRail",
+              "pixels": 260
+            },
+            {
+              "name": "FrontCheekBridgeRight",
+              "pixels": 104
+            },
+            {
+              "name": "MainEnclosureShell",
+              "pixels": 69
+            },
+            {
+              "name": "BottomChassis",
+              "pixels": 45
+            },
+            {
+              "name": "FrontCheekRight",
+              "pixels": 23
+            }
+          ]
+        },
+        {
+          "pixels": 446,
+          "bbox_xyxy": [
+            207,
+            722,
+            239,
+            745
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRib_1_006",
+              "pixels": 296
+            },
+            {
+              "name": "LowerPodRib_1_005",
+              "pixels": 107
+            },
+            {
+              "name": "LowerPodDiaphragm_001",
+              "pixels": 36
+            },
+            {
+              "name": "LowerPodEdgeRail_1_5_001",
+              "pixels": 6
+            }
+          ]
+        },
+        {
+          "pixels": 287,
+          "bbox_xyxy": [
+            582,
+            598,
+            630,
+            636
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetal0",
+              "pixels": 235
+            },
+            {
+              "name": "NozzlePetalInset0",
+              "pixels": 48
+            },
+            {
+              "name": "NozzlePetal11",
+              "pixels": 4
+            }
+          ]
+        },
+        {
+          "pixels": 238,
+          "bbox_xyxy": [
+            234,
+            731,
+            255,
+            749
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRib_1_007",
+              "pixels": 213
+            },
+            {
+              "name": "LowerPodRib_1_008",
+              "pixels": 20
+            },
+            {
+              "name": "LowerPodDiaphragm_001",
+              "pixels": 3
+            },
+            {
+              "name": "LowerPodEdgeRail_1_6_001",
+              "pixels": 1
+            }
+          ]
+        },
+        {
+          "pixels": 215,
+          "bbox_xyxy": [
+            719,
+            158,
+            763,
+            218
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "WingInnerPaintLeft",
+              "pixels": 196
+            },
+            {
+              "name": "WingEdgeLeft",
+              "pixels": 17
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 230,
+          "bbox_xyxy": [
+            483,
+            652,
+            494,
+            689
+          ]
+        },
+        {
+          "pixels": 185,
+          "bbox_xyxy": [
+            334,
+            698,
+            364,
+            710
+          ]
+        },
+        {
+          "pixels": 152,
+          "bbox_xyxy": [
+            435,
+            699,
+            477,
+            714
+          ]
+        },
+        {
+          "pixels": 126,
+          "bbox_xyxy": [
+            281,
+            722,
+            307,
+            746
+          ]
+        },
+        {
+          "pixels": 123,
+          "bbox_xyxy": [
+            603,
+            643,
+            621,
+            659
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-07",
+      "source_frame": 210,
+      "original_iou": 0.8983880088882288,
+      "cad_beyond_weak_and_margin_px": 1955,
+      "reference_missing_px": 4469,
+      "other_cad_excess_px": 29153,
+      "conditional_iou": 0.9162681555902129,
+      "far_cad_components": [
+        {
+          "pixels": 958,
+          "bbox_xyxy": [
+            365,
+            753,
+            423,
+            778
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRib_1_008",
+              "pixels": 302
+            },
+            {
+              "name": "LowerPodRib_1_009",
+              "pixels": 263
+            },
+            {
+              "name": "LowerPodDiaphragm_001",
+              "pixels": 146
+            },
+            {
+              "name": "LowerPodRib_1_007",
+              "pixels": 137
+            },
+            {
+              "name": "LowerPodRib_1_010",
+              "pixels": 92
+            }
+          ]
+        },
+        {
+          "pixels": 294,
+          "bbox_xyxy": [
+            626,
+            109,
+            655,
+            155
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "HandleArmRight",
+              "pixels": 177
+            },
+            {
+              "name": "GripBand9",
+              "pixels": 61
+            },
+            {
+              "name": "HandleGrip",
+              "pixels": 50
+            },
+            {
+              "name": "HandleInsetRight",
+              "pixels": 5
+            }
+          ]
+        },
+        {
+          "pixels": 281,
+          "bbox_xyxy": [
+            317,
+            658,
+            346,
+            708
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPod_001",
+              "pixels": 114
+            },
+            {
+              "name": "MainEnclosureShell",
+              "pixels": 73
+            },
+            {
+              "name": "BottomChassis",
+              "pixels": 64
+            },
+            {
+              "name": "UnderbodyLoop0",
+              "pixels": 13
+            },
+            {
+              "name": "FrontCheekBridgeRight",
+              "pixels": 10
+            }
+          ]
+        },
+        {
+          "pixels": 268,
+          "bbox_xyxy": [
+            122,
+            232,
+            192,
+            239
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "ProjectingBrow",
+              "pixels": 244
+            },
+            {
+              "name": "HoodShoulderCrownLeft",
+              "pixels": 21
+            }
+          ]
+        },
+        {
+          "pixels": 30,
+          "bbox_xyxy": [
+            469,
+            735,
+            478,
+            748
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "UnderbodyLoop1",
+              "pixels": 30
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 197,
+          "bbox_xyxy": [
+            439,
+            683,
+            448,
+            737
+          ]
+        },
+        {
+          "pixels": 48,
+          "bbox_xyxy": [
+            680,
+            602,
+            694,
+            610
+          ]
+        },
+        {
+          "pixels": 36,
+          "bbox_xyxy": [
+            417,
+            767,
+            429,
+            782
+          ]
+        },
+        {
+          "pixels": 18,
+          "bbox_xyxy": [
+            764,
+            240,
+            775,
+            244
+          ]
+        },
+        {
+          "pixels": 16,
+          "bbox_xyxy": [
+            592,
+            33,
+            600,
+            42
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-08",
+      "source_frame": 240,
+      "original_iou": 0.9088194532264183,
+      "cad_beyond_weak_and_margin_px": 543,
+      "reference_missing_px": 3782,
+      "other_cad_excess_px": 31005,
+      "conditional_iou": 0.9198692269919624,
+      "far_cad_components": [
+        {
+          "pixels": 201,
+          "bbox_xyxy": [
+            140,
+            243,
+            197,
+            250
+          ]
+        },
+        {
+          "pixels": 159,
+          "bbox_xyxy": [
+            707,
+            117,
+            728,
+            161
+          ]
+        },
+        {
+          "pixels": 49,
+          "bbox_xyxy": [
+            596,
+            650,
+            608,
+            661
+          ]
+        },
+        {
+          "pixels": 23,
+          "bbox_xyxy": [
+            707,
+            526,
+            713,
+            538
+          ]
+        },
+        {
+          "pixels": 16,
+          "bbox_xyxy": [
+            688,
+            576,
+            692,
+            586
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 194,
+          "bbox_xyxy": [
+            597,
+            191,
+            625,
+            202
+          ]
+        },
+        {
+          "pixels": 86,
+          "bbox_xyxy": [
+            555,
+            777,
+            570,
+            789
+          ]
+        },
+        {
+          "pixels": 68,
+          "bbox_xyxy": [
+            735,
+            193,
+            750,
+            226
+          ]
+        },
+        {
+          "pixels": 21,
+          "bbox_xyxy": [
+            398,
+            30,
+            406,
+            39
+          ]
+        },
+        {
+          "pixels": 17,
+          "bbox_xyxy": [
+            392,
+            39,
+            398,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-09",
+      "source_frame": 270,
+      "original_iou": 0.9005945383659075,
+      "cad_beyond_weak_and_margin_px": 105,
+      "reference_missing_px": 6017,
+      "other_cad_excess_px": 29140,
+      "conditional_iou": 0.9178284605666848,
+      "far_cad_components": [
+        {
+          "pixels": 42,
+          "bbox_xyxy": [
+            190,
+            672,
+            198,
+            692
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRim_1",
+              "pixels": 20
+            },
+            {
+              "name": "LowerPodEdgeRail_1_0_17",
+              "pixels": 12
+            },
+            {
+              "name": "LowerPodEdgeRail_1_1_2",
+              "pixels": 5
+            },
+            {
+              "name": "LowerPodRib_1_0",
+              "pixels": 4
+            },
+            {
+              "name": "LowerPod_1",
+              "pixels": 1
+            }
+          ]
+        },
+        {
+          "pixels": 29,
+          "bbox_xyxy": [
+            749,
+            268,
+            756,
+            277
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "HoodShoulderPlateRight",
+              "pixels": 29
+            }
+          ]
+        },
+        {
+          "pixels": 11,
+          "bbox_xyxy": [
+            184,
+            705,
+            187,
+            711
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRib_1_0",
+              "pixels": 9
+            },
+            {
+              "name": "LowerPodRib_1_1",
+              "pixels": 2
+            }
+          ]
+        },
+        {
+          "pixels": 9,
+          "bbox_xyxy": [
+            186,
+            697,
+            189,
+            704
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodEdgeRail_1_0_17",
+              "pixels": 7
+            },
+            {
+              "name": "LowerPodEdgeRail_1_1_2",
+              "pixels": 2
+            }
+          ]
+        },
+        {
+          "pixels": 2,
+          "bbox_xyxy": [
+            746,
+            675,
+            748,
+            676
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRim_001",
+              "pixels": 2
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 480,
+          "bbox_xyxy": [
+            759,
+            293,
+            768,
+            398
+          ]
+        },
+        {
+          "pixels": 140,
+          "bbox_xyxy": [
+            166,
+            644,
+            203,
+            657
+          ]
+        },
+        {
+          "pixels": 95,
+          "bbox_xyxy": [
+            257,
+            187,
+            263,
+            228
+          ]
+        },
+        {
+          "pixels": 57,
+          "bbox_xyxy": [
+            704,
+            748,
+            720,
+            756
+          ]
+        },
+        {
+          "pixels": 41,
+          "bbox_xyxy": [
+            191,
+            529,
+            206,
+            535
+          ]
+        }
+      ]
+    }
+  ],
+  "object_id_cameras_sha256": "77e558a462ed13de504c2aaec5804ec7f7bb2b264288e473ae0e82d9430972c8",
+  "object_id_manifest_sha256": "1e8a617bebd65b14838e9747ff4ad7bfbbe0f02c0ff8dba28191dba8b5700991"
+}

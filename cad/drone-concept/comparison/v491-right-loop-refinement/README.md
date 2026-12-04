@@ -15,3 +15,9 @@
 从仓库根目录运行 v486 比较包的 `rebuild.py`，将仓库的 `tools` 和 FreeCAD 的 Python 库加入 `PYTHONPATH`，依次传入 v485 的 `candidate.FCStd`、新输出目录及比例 `0.86`。用 `tools/restore_candidate_display.py` 恢复保存显示资源，再按现行流程从保存模型重建网格和比较。独立网格导出与候选比较使用的网格 SHA-256 相同。[构建脚本](../v486-right-loop-width/rebuild.py) · [v485 输入](../v485-small-pod-pose/candidate.FCStd) · [对照复现](../../../../docs/drone-overlay-comparison.md)
 
 第 60 帧 (651, 693) 的 5% 容差圆有 18 条射线穿过左回环，均先碰到左小喷口外罩。将参考视频邻帧估计的三组位置与 v491 保存实体计算最小距离，距外罩 0.26–0.93 mm，距左回环 53.25–55.23 mm。两项证据支持复核标注归属。正式报告继续纳入原始 96 点及 7.94% 偏差。[像素射线](loop-occlusion-neighborhoods.json) · [实体距离](loop-reference-distances.json) · [参考邻帧深度](../v484-petal-profile-repair/loop-reference-depth.json)
+
+## 视频外缘复核
+
+在十个固定视频方位，CAD 独有前景共 412,628 px。其中 13,446 px 位于弱亮度参考包络 4 px 之外。将这些区域全部修正，并假设补齐所有缺失参考前景，推算的平均 IoU 为 88.70%。正式视频均值为 86.82730%。第 60 和 210 帧的小喷口端部同时有多出和缺失区域，第 270 帧前罩侧缘有一条连续缺口。第 0 帧的前罩内衬和第 180 帧的控制条差异仍受暗材质影响。[六帧同尺度近景](boundary-crops.png) · [逐帧报告](boundary-sensitivity.json)
+
+从保存模型重建视频渲染，放在临时目录的 `video-renders/`。将本包的 `boundary-id-cameras.json` 复制为该目录的 `region-cameras.json`，用 `tools/render_drone_object_ids.py` 渲染至 `region-ids/`。用 FreeCAD 随附 Python 调用 `measure-boundary-sensitivity.py` 并依次传入临时目录和本比较包路径，可复算逐帧报告。
