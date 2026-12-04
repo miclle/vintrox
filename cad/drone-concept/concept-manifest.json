@@ -1,9 +1,9 @@
 {
-  "revision": "v491-right-loop-refinement",
+  "revision": "v501-small-pod-terminal",
   "status": "candidate promoted after fixed-camera screening",
-  "baseline_revision": "v485-small-pod-pose",
-  "fcstd_sha256": "3783af9b373e3d2d20c0e0bf86bf75d3829073e41b6a912e826cdbd24f2756f3",
-  "step_sha256": "e0daa9819b804add80df4a2411b450cc7a3ceba2173ede633a3ae0e21c411efb",
+  "baseline_revision": "v491-right-loop-refinement",
+  "fcstd_sha256": "a19fe8ad0016e668c8c92f91927d5ebaad21a47295a62fc1a660393a2e9f0589",
+  "step_sha256": "22c16dec8fe9954a90c99931eea6fdfad1b95d0de3452d3f4da6da671216d564",
   "visible_features": 667,
   "step_solids": 888,
   "color_resources": 669,
@@ -23,9 +23,13 @@
     "grilles"
   ],
   "change": {
-    "object": "UnderbodyLoop1",
-    "x_scale": 0.86,
-    "anchor_x_mm": 44.5
+    "objects": [
+      "LowerPodRib",
+      "LowerPodPetalRidge",
+      "LowerPodEdgeRail"
+    ],
+    "fixed_axial_station_mm": 37,
+    "downstream_axial_scale": 0.925
   },
   "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
   "physical_validation": false,
@@ -35,7 +39,7 @@
     "unobservable interior details are not asserted",
     "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
   ],
-  "comparison_baseline_revision": "v486-right-loop-width",
+  "comparison_baseline_revision": "v491-right-loop-refinement",
   "features": [
     {
       "name": "MainEnclosureShell",
