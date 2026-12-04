@@ -13,3 +13,5 @@
 独立读回复核 667 个可见零件、888 个有效闭合实体，140 处叶片相关接触测量均未发现间隙回退。FreeCAD 原生视图和 STEP 导入均核对了 74 种漫反射颜色，STEP 逐实体匹配位置、体积和颜色。体积相对误差约 4.15 × 10⁻⁷。验证限于保存几何、显示和导出，制造与整机装配仍待实测。[FCStd](candidate.FCStd) · [彩色 STEP](candidate.step) · [读回预览](step-isometric.png) · [几何与接触报告](readback-verification.json)
 
 从 v455 和 v449 的保存 FCStd 运行 `tools/restore_drone_petal_profiles.py`，参数为 `--keep-baseline 2 --fuse-leaf 8`。然后用 `tools/finalize_drone_petal_axial.py` 恢复 v455 的原生显示资源和其余零件 BRep。固定相机及参考输入沿用 v455。预览、比较和逐点测量可从当前保存模型重建。[复现命令](../../../../docs/drone-overlay-comparison.md)
+
+视频 05 整机 IoU 为 82.43%。该方位 CAD 超出参考掩膜的 55,543 个像素中，有 30,003 个位于参考封闭暗区。封闭暗区既可能是材质阴影，也可能是真实开口。外部差异中，右侧底部回环的可见部分占 2,099 个像素。差异归因沿用正式相机和评分掩膜。[视频差异归因图](boundary-regions-board.png) · [逐方位数据](boundary-regions.json)

@@ -9,6 +9,8 @@
 | 切向比例 0.97 | 86.84579% | 82.98526% | 90.93227% | 12/17 | 6.40% |
 | 切向比例 0.94 | 86.86853% | 83.00966% | 90.93973% | 12/17 | 8.46% |
 
-完整恢复方案在 140 个既定取点上全部达到 5%。第 8 号叶片在高级几何检查中报自交。第 2 号叶片与两条导向件的间隙由约 0.1002 mm 增至 0.1038 mm。普通实体检查确认 667 个可见对象、874 个闭合实体，彩色 STEP 读回匹配全部实体的 74 种颜色。正式交付继续使用 v455。[读回报告](restored/readback-verification.json) · [彩色 STEP](restored/step-isometric.png) · [视频叠加](restored/video/comparison-board.png)
+完整恢复方案在 140 个既定取点上全部达到 5%。第 8 号叶片在高级几何检查中报自交。第 2 号叶片与两条导向件的间隙由约 0.1002 mm 增至 0.1038 mm。普通实体检查确认 667 个可见对象、874 个闭合实体，彩色 STEP 读回匹配全部实体的 74 种颜色。本试作完成时沿用 v455。[读回报告](restored/readback-verification.json) · [彩色 STEP](restored/step-isometric.png) · [视频叠加](restored/video/comparison-board.png)
 
 使用 `tools/restore_drone_petal_profiles.py`，将 v455 的候选 FCStd 作为 `--baseline`、v449 的候选 FCStd 作为 `--reference`。切向比例试作对同源形状应用 `drone_concept.contract_nozzle_petal_tangential`，保留根部。使用 `tools/finalize_drone_petal_axial.py` 恢复 v455 的原生显示资源，从重新打开的 FCStd 网格化变更零件，并使用 v455 比较包的固定相机复测。归档保留参数、读回证据、逐视角报告和比较总图。[逐组数据](study-report.json)
+
+保留 v455 第 2、8 号叶片组的中间方案通过闭合实体、高级几何和接触对照。17 组观测中有 16 组达到 5%，视频 05 最大偏差为屏宽 5.51%。该处最近可见的叶片边界受第 8、9 号叶片相互遮挡影响。v484 保留第 2 号叶片，并修复第 8 号恢复几何中的重叠实体。[中间方案逐点报告](retained-2-8/current-component-contours.json) · [v484 正式比较包](../v484-petal-profile-repair/README.md)
