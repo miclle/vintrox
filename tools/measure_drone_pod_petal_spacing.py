@@ -32,8 +32,17 @@ def terminal_curve(doc, side, count):
         # trimmed leaves have a slightly inclined terminal face.
         highest = max(vertex.Point.z for vertex in local.Vertexes)
         tolerance = .002 if count == 14 else .12
-        ends = [list(placement.multVec(vertex.Point)) for vertex in local.Vertexes
-                if vertex.Point.z >= highest - tolerance]
+        end_vertices = [vertex for vertex in local.Vertexes
+                        if vertex.Point.z >= highest - tolerance]
+        if len(end_vertices) != 4:
+            # Trimmed leaves can have extra vertices near the end plane.
+            terminal_faces = [face for face in local.Faces
+                              if face.findPlane(1e-6) is not None
+                              and face.normalAt(0, 0).z > .9]
+            if terminal_faces:
+                terminal = max(terminal_faces, key=lambda face: face.CenterOfMass.z)
+                end_vertices = terminal.Vertexes
+        ends = [list(placement.multVec(vertex.Point)) for vertex in end_vertices]
         if len(ends) != 4:
             raise ValueError(f'expected four terminal corners on {obj.Name}')
         centers[int(obj.Label.split('·')[-1])] = np.mean(ends, axis=0)
@@ -58,9 +67,11 @@ def main():
     camera_path = args.package / 'video-comparison/cameras.json'
     cameras = json.loads(camera_path.read_text())
     manifest = json.loads((args.package / 'concept-manifest.json').read_text())
-    count = manifest.get('lower_pod_petals_per_side', 18)
     doc = App.openDocument(str(model.resolve()))
     try:
+        count = manifest.get('lower_pod_petals_per_side')
+        if count is None:
+            count = sum(obj.Name.startswith('LowerPodRib') for obj in doc.Objects) // 2
         curves = {side: terminal_curve(doc, side, count) for side in (-1, 1)}
     finally:
         App.closeDocument(doc.Name)
