@@ -13,3 +13,7 @@
 独立保存读回确认 667 个可见对象、888 个有效闭合实体，无新增高级几何错误。与支柱、回环的交叠体积为零。小喷口壳体与腹板原有搭接保留，单侧搭接由约 524 mm³ 增至约 730 mm³。搭接用于外观定位，仍需实物装配验证。原生 FreeCAD 和彩色 STEP 均确认 74 种颜色，STEP 逐实体配对通过。实测平面屏为 210 × 160 × 2 mm。参考曲面屏、暗部和遮挡仍限制外观判断。[原生显示](native-display/native-display-verification.json) · [彩色 STEP 预览](step-isometric.png) · [几何读回](readback-verification.json) · [回环干涉检查](loop-clashes.json)
 
 使用 `tools/experiment_drone_small_pod_pose.py` 对 v484 保存模型施加 `candidate-check.json` 内的平移和旋转向量，使用 `tools/restore_candidate_display.py` 恢复保存显示资源，然后重新导出 CAD 网格。相机沿用 v484。联合拟合候选保留参数、保存读回和三组对照。[拟合报告](pose-fit.json) · [复现流程](../../../../docs/drone-overlay-comparison.md)
+
+第 60 帧的 5% 容差圆内仍有 18 条射线穿过左回环，这些射线均先遇到小喷口壳体。参考点中心的首个 CAD 命中深度约为 1099.79 mm。该遮挡复测沿用 v484 的参考标注与相机。[v485 像素射线](loop-occlusion-neighborhoods.json) · [v484 邻帧深度](../v484-petal-profile-repair/loop-reference-depth.json)
+
+使用 `tools/fit_drone_small_pod_pose.py` 计算两组姿态，输入 `--package` 为 v484 比较包，`--observations` 为 `v407-lower-pod-rim/joint-projection.json`。已复算并核对两组参数与逐点估计。
