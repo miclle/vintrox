@@ -173,6 +173,52 @@ def verify(root):
                         'reference_points': sum(len(row['reference_px']) for row in loops['views']),
                         'within_5_percent': sum(value <= .05 for value in fractions),
                         'max_screen_fraction': max(fractions)}
-    return {'passed':not errors,'errors':errors,'revision':manifest['revision'],'fcstd_sha256':mh,'step_sha256':sh,'visible_features':visible,'step_solids':solids,'step_diffuse_colors':colors['distinct_diffuse_rgb'],'comparisons':scores,'component_contours':summary,'underbody_loop_contours':loop_summary,'physical_validation':False,'limitations':['measured planar screen is retained','reference may use curved screen','no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance']}
+    result = {'passed':not errors,'errors':errors,'revision':manifest['revision'],'fcstd_sha256':mh,'step_sha256':sh,'visible_features':visible,'step_solids':solids,'step_diffuse_colors':colors['distinct_diffuse_rgb'],'comparisons':scores,'component_contours':summary,'underbody_loop_contours':loop_summary,'physical_validation':False,'limitations':['measured planar screen is retained','reference may use curved screen','no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance']}
+    lip = manifest.get('side_lip_contour_report')
+    req(entry_manifest.get('side_lip_contour_report') == lip, 'entry model side lip report differs')
+    if lip:
+        annotations_path = pkg.parent / 'side-ring-fit.json'
+        annotations = read(annotations_path)['observations']
+        lip_path = pkg / lip
+        report = read(lip_path)
+        lip_cameras_path = lip_path.with_name('cameras.json')
+        lip_cameras = read(lip_cameras_path)
+        video_cameras = read(pkg / 'video-comparison/cameras.json')
+        fixed_poses = {pose['name']: pose for pose in video_cameras['views']}
+        lip_poses = {pose['name']: pose for pose in lip_cameras['views']}
+        req(report['camera_sha256'] == digest(lip_cameras_path)
+            and lip_cameras['resolution'] == video_cameras['resolution']
+            and lip_cameras['reference_video_sha256'] == video_hash
+            and all(lip_poses.get(row['view']) == fixed_poses.get(row['view'])
+                    and row['view'] in fixed_poses
+                    and fixed_poses[row['view']]['source_frame'] == row['source_frame']
+                    for row in report['views']), 'side lip cameras differ')
+        req(report['fcstd_sha256'] == mh
+            and report['source_annotations_sha256'] == digest(annotations_path),
+            'stale side lip contour report')
+        rows = report['views']
+        req([(row['source_frame'], row['side'], row['reference_px']) for row in rows]
+            == [(row['source_frame'], 'Left' if row['side'] == -1 else 'Right',
+                 row['reference_px']) for row in annotations], 'side lip observations differ')
+        fractions = []
+        for row in rows:
+            edge = row['objects']['SpeakerOuterLip' + row['side']]
+            distances = edge['distance_px']
+            if len(distances) != len(row['reference_px']) or not distances or row['screen_width_px'] <= 0:
+                errors.append('side lip distances or screen width differ')
+                continue
+            fraction = max(distances) / row['screen_width_px']
+            req(all(math.isfinite(distance) and distance >= 0 for distance in distances)
+                and math.isclose(fraction, edge['max_screen_fraction'], abs_tol=1e-12),
+                'side lip screen fraction differs')
+            fractions.append(fraction)
+        result['side_lip_contours'] = {
+            'observations': len(rows),
+            'reference_points': sum(len(row['reference_px']) for row in rows),
+            'within_5_percent': sum(fraction <= .05 for fraction in fractions),
+            'max_screen_fraction': max(fractions, default=None),
+        }
+    result['passed'] = not errors
+    return result
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]; result=verify(root); (root/'cad/drone-concept/delivery-verification-current.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8'); print(json.dumps(result,indent=2,ensure_ascii=False)); raise SystemExit(0 if result['passed'] else 1)
