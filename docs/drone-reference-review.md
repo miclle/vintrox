@@ -15,4 +15,6 @@
 
 用接触表的相机和 470 × 400 px 分辨率对照相应的原视频帧。接触表与视频参考掩膜平均 IoU 为 96.71%，同一 CAD 渲染对接触表为 90.92%、对视频帧为 89.33%。独立视频十方位的正式成绩按原相机和分辨率计算。[逐视角来源对照](../cad/drone-concept/comparison/v491-right-loop-refinement/matched-source-masks.json)
 
+静态图 05 的纹理复核使用 18 个拟合点及 12 个留出点。留出点重投影误差中位数从 13.99 降至 0.99 px，同一 v491 模型的该图诊断 IoU 为 82.55%。正式评分沿用已发布的固定相机。[相机复核](../cad/drone-concept/comparison/v491-right-loop-refinement/still-05-camera-audit/README.md)
+
 参考曲面屏由实测平面屏替代，平面尺寸为 `210 × 160 × 2 mm`。原作内部和遮挡细节无法从参考资料确认，继续按外观假设记录，不把不可观察内容写成已验证结构。

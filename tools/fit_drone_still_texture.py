@@ -71,7 +71,7 @@ def reconstruct(points, matches, matrices):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--view', choices=['still-03', 'still-04'], required=True)
+    parser.add_argument('--view', choices=['still-03', 'still-04', 'still-05'], required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
@@ -84,8 +84,11 @@ def main():
     if digest(video) != orbit['reference_video_sha256'] or digest(source) != still['source_sha256']:
         raise ValueError('Source hash differs from the reference cameras')
     # These intervals place each photograph between multiple known video poses.
-    anchor_frame, frames = ((240, range(221, 260, 2)) if args.view == 'still-03'
-                            else (150, range(135, 176, 2)))
+    anchor_frame, frames = {
+        'still-03': (240, range(221, 260, 2)),
+        'still-04': (150, range(135, 176, 2)),
+        'still-05': (60, range(39, 86, 2)),
+    }[args.view]
     anchor = next(v for v in orbit['views'] if v['source_frame'] == anchor_frame)
     size = still['resolution']
     sift = cv2.SIFT_create(nfeatures=5000, contrastThreshold=.015)
@@ -119,12 +122,26 @@ def main():
     def offsets(q):
         return project(world, q[:6], q[6], size) - xy
 
-    result = least_squares(lambda q: offsets(q)[train].ravel(), start, loss='soft_l1', f_scale=1.5,
-                           bounds=([-5500]*3 + [-360, -89, -30, 800],
-                                   [5500]*3 + [360, 89, 30, 9000]), max_nfev=1500)
+    fit_tracks = train.copy()
+    if args.view == 'still-05':
+        # Repeated grille patterns produce false matches. Use the rough camera
+        # to screen fitting tracks and keep every spatially held-out track.
+        fit_tracks &= np.linalg.norm(offsets(start), axis=1) < 25
+        if fit_tracks.sum() < 6:
+            raise ValueError('Insufficient nearby texture matches for fixed-focal fitting')
+        def fixed_focal(pose):
+            return np.r_[pose, start[6]]
+        result = least_squares(lambda pose: offsets(fixed_focal(pose))[fit_tracks].ravel(),
+                               start[:6], loss='soft_l1', f_scale=2)
+        q = fixed_focal(result.x)
+    else:
+        result = least_squares(lambda q: offsets(q)[fit_tracks].ravel(), start,
+                               loss='soft_l1', f_scale=1.5,
+                               bounds=([-5500]*3 + [-360, -89, -30, 800],
+                                       [5500]*3 + [360, 89, 30, 9000]), max_nfev=1500)
+        q = result.x
     if not result.success:
         raise RuntimeError(result.message)
-    q = result.x
     toward, _, _ = basis(q[:6])
     camera = dict(still, eye_mm=q[:3].tolist(), target_mm=(q[:3]-1000*toward).tolist(),
                   roll_degrees=q[5], lens_mm=q[6]*still['sensor_width_mm']/size[0])
@@ -134,6 +151,9 @@ def main():
                   diagnostic_error=np.linalg.norm(offsets(q), axis=1).tolist(), camera=camera,
                   source_sha256=still['source_sha256'], video_sha256=orbit['reference_video_sha256'],
                   orbit_sha256=digest(folder/'cameras.json'), opencv=cv2.__version__)
+    if args.view == 'still-05':
+        report.update(fit_tracks=fit_tracks.tolist(), fixed_focal_px=float(start[6]),
+                      fitting_track_max_initial_error_px=25)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output/'registration.json').write_text(json.dumps(report, indent=2) + '\n')
     (args.output/'cameras.json').write_text(json.dumps(dict(stills, views=[camera],
