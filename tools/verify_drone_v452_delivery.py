@@ -27,6 +27,9 @@ def verify(root):
         'entry model manifest differs from the formal package')
     req(read(cad/'readback-verification.json') == rb,
         'entry readback differs from the formal package')
+    req(entry_manifest['screen_panel_mm'] == manifest['screen_panel_mm'] == [210, 160, 2]
+        and entry_manifest['active_area_mm'] == manifest['active_area_mm'] == [200, 150],
+        'measured display dimensions differ')
     req(manifest['revision']==pkg.name,'wrong package revision'); req(manifest['fcstd_sha256']==mh and manifest['step_sha256']==sh,'manifest hashes differ'); req(rb['fcstd_sha256']==mh and rb['step_sha256']==sh,'readback hashes differ')
     visible = manifest['visible_features']
     solids = manifest['step_solids']
@@ -53,6 +56,16 @@ def verify(root):
             req(len(shown) == visible, 'saved GUI visibility differs')
             req(all(n.find('./Properties/Property[@name="ShapeAppearance"]/MaterialList') is not None
                     for n in shown), 'saved color resources missing')
+            visible_names = {node.attrib['name'] for node in shown}
+            supports = {name for name in visible_names if name.startswith('SupportShaft')}
+            req(len(supports) == manifest['supports'] == 4, 'missing visible support shaft')
+            req(len([name for name in visible_names if name.startswith('UtilityBarrel')]) == 1,
+                'expected one visible external barrel')
+            for side in ('Left', 'Right'):
+                req({f'CheekDial{side}', f'CheekPerforatedPanel{side}', f'VentBacking{side}'}
+                    <= visible_names
+                    and any(name.startswith(f'CheekVentRib{side}') for name in visible_names),
+                    f'missing visible {side.lower()} controls or grille')
     nm = read(pkg/'native-display/native-display-verification.json')['models'][0]
     req(nm['fcstd_sha256'] == mh and nm['visible_objects'] == visible
         and nm['native_visibility_equals_mesh']
