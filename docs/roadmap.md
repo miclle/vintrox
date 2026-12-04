@@ -110,3 +110,5 @@ v483 比较了完整恢复 v449 叶片及 0.97、0.94 两种切向比例。完�
 v484 保留第 2 号叶片的 v455 几何，合并第 8 号叶片本体的重叠实体，独立读回未发现新增高级几何错误或接触间隙回退。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 9.56%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.81139%、82.95864% 和 90.90789%。[正式比较包](../cad/drone-concept/comparison/v484-petal-profile-repair/README.md) [回环复测](../cad/drone-concept/comparison/v484-petal-profile-repair/visible-loop-edges.json)
 
 v485 用视频口环取点调整两侧底部小喷口姿态。三组固定相机平均 IoU 小幅上升，左回环最大偏差降至投影屏宽的 7.94%。保存读回和逐实体颜色检查通过。[v485 比较包](../cad/drone-concept/comparison/v485-small-pod-pose/README.md)
+
+v486 对右侧底部回环做 92% 和 80% 两档横向缩放。选用 92%，以保留第 120 帧的取点容差。三组平均 IoU 均较 v485 上升，左回环的历史取点仍超差。[v486 比较包](../cad/drone-concept/comparison/v486-right-loop-width/README.md)

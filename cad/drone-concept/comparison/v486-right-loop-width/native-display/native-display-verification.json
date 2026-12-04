@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v486-right-loop-width",
+      "model": "candidate.FCStd",
+      "fcstd_sha256": "9ea28fa90f7710bb49b49e649d9099ddcdb6f1ba0334c97d0dbc782f66551cb1",
+      "visible_objects": 667,
+      "mesh_fcstd_sha256": "9ea28fa90f7710bb49b49e649d9099ddcdb6f1ba0334c97d0dbc782f66551cb1",
+      "palette_contract_sha256": "4b5c6fcf04ffbbc783cb7dc67aab004e497130c2b3301dcd8620f0b013eccc02",
+      "native_color_triples": 74,
+      "mesh_color_triples": 74,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v486-right-loop-width-isometric.png",
+          "sha256": "8d5a139446204532dba7b5b349439ae8bb80edfe1f787874bfb31dad4c0895d1"
+        },
+        {
+          "view": "front",
+          "path": "v486-right-loop-width-front.png",
+          "sha256": "4aa88f2ba3b0a4339de0247eea0b18dc81be14b987e431bdbe62c0da2e9e7ae2"
+        },
+        {
+          "view": "rear",
+          "path": "v486-right-loop-width-rear.png",
+          "sha256": "97130c3b4d194079e933f7e7b3fe82a07b4dec6d8a8f90e82adb3e0e955efff5"
+        },
+        {
+          "view": "right",
+          "path": "v486-right-loop-width-right.png",
+          "sha256": "964b6e7e8c3c9c49ef7ed97bb74acec205a0cb8dd57da9119210990786d7ce7e"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}

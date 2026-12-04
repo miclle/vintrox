@@ -1,0 +1,17 @@
+# v486 右侧底部回环横向轮廓
+
+在 v485 保存模型的十个固定视频方位中，从超出参考外轮廓 3 px 的 CAD 区域以 7 px 间距取样。1,598 条射线中有 1,588 条命中保存几何。将首个命中点投影回各方位，至少三个方位均超出参考外轮廓 3 px 的样本中，82 个首个命中右回环。参考暗边、相机误差和采样间距会影响归因。[跨方位取样](baseline-cross-view-excess.json)
+
+以右回环两个接合端的名义横向位置 X = 44.5 mm 为基准，将保存曲面沿 X 缩至 92%。试作同时比较了 80% 方案。92% 方案在第 150 帧的右回环最大偏差为屏宽的 1.55%，第 120 帧为 4.00%。80% 方案在第 120 帧达到 4.94%，余量较小，因此选用 92%。几何读回确认腹板搭接 550.90 mm³、与已测支撑件无实体交叠。[逐点报告](visible-loop-edges.json) · [80% 对照](scale-0.80/visible-loop-edges.json) · [读回](readback-verification.json)
+
+| 固定参考 | v485 | v486（92%） | 80% 试作 |
+| --- | ---: | ---: | ---: |
+| 视频十方位 | 86.81433% | 86.82252% | 86.83172% |
+| 静态七图 | 82.97036% | 82.97495% | 82.98341% |
+| 接触表十格 | 90.90841% | 90.91713% | 90.92957% |
+
+前罩、翼板和喷口叶片的 140 个取点均在 5% 内，最大偏差为 4.83%。底部回环 6 组中有 5 组达标，第 60 帧左回环仍为 7.94%。排除新增支柱后的整圈 IoU 距 90% 还有 3.18 个百分点。实测平面屏为 210 × 160 × 2 mm，参考曲面屏和遮挡限制了部分边界的判读。[视频叠加](video-comparison/comparison-board.png) · [静态图](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png)
+
+FreeCAD 原生保存模型和 STEP 均读回 667 个可见零件对应的 888 个有效闭合实体与 74 种颜色。四根支柱、外挂筒、屏幕侧控件和格栅可见。模型用于外观评审，实际装配待验证。[FCStd](candidate.FCStd) · [彩色 STEP](candidate.step) · [读回预览](step-isometric.png)
+
+从仓库根目录运行 `rebuild.py` 时，将仓库的 `tools` 和 FreeCAD 的 Python 库加入 `PYTHONPATH`，依次传入 v485 的 `candidate.FCStd`、新输出目录和比例 `0.92`。用 `tools/restore_candidate_display.py` 恢复 v485 的保存显示资源，再从保存模型重建三组固定相机对照。[复现流程](../../../../docs/drone-overlay-comparison.md)

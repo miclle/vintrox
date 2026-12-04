@@ -1,0 +1,108 @@
+{
+  "fcstd_sha256": "9ea28fa90f7710bb49b49e649d9099ddcdb6f1ba0334c97d0dbc782f66551cb1",
+  "reference_video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
+  "render_manifest_sha256": "b8376b159e93fabb9045cf56564cf3b6e3271852c98d8f6b9c560e2784a13355",
+  "comparison_script_sha256": "2eb2d3aeb7074fbc5268e630045ca9bc130147707d2a35a55806869c1ae803a0",
+  "camera_config_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb",
+  "camera_status": "01/02/03/closeup display-corner fit; 04/05/06 reference wing and beacon landmark fits",
+  "registration": "camera projection only; no image warp, stretch or per-part alignment",
+  "excluded_from_cad": [
+    "SupportShaft",
+    "SupportFoot",
+    "SupportSocket",
+    "CentralSupportSeat"
+  ],
+  "mask_method": "reference max(RGB)>18; one-pixel closing; fill holes smaller than 100 pixels; CAD alpha>127",
+  "limitations": [
+    "black-material/background ambiguity",
+    "camera fit uncertainty",
+    "visible surfaces only"
+  ],
+  "mean_silhouette_iou": 0.8297494959683551,
+  "views": [
+    {
+      "view": "still-01",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-01.jpg",
+      "score_interpretation": "display-corner camera fit; curved screen and corner uncertainty remain",
+      "silhouette_iou": 0.8720580214202742,
+      "symmetric_edge_mean_px": 30.094448344095493,
+      "symmetric_edge_p95_px": 123.00589409065407,
+      "reference_foreground_px": 391299,
+      "cad_foreground_px": 429005
+    },
+    {
+      "view": "still-02",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-02.jpg",
+      "score_interpretation": "display-corner camera fit; curved screen and corner uncertainty remain",
+      "silhouette_iou": 0.8799257050265462,
+      "symmetric_edge_mean_px": 31.020630140854227,
+      "symmetric_edge_p95_px": 123.06339809141123,
+      "reference_foreground_px": 417181,
+      "cad_foreground_px": 455285
+    },
+    {
+      "view": "still-03",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-03.jpg",
+      "score_interpretation": "display-corner camera fit; curved screen and corner uncertainty remain",
+      "silhouette_iou": 0.8497930110958558,
+      "symmetric_edge_mean_px": 44.34088711323988,
+      "symmetric_edge_p95_px": 151.6047492659778,
+      "reference_foreground_px": 359851,
+      "cad_foreground_px": 350168
+    },
+    {
+      "view": "still-04",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-04.jpg",
+      "score_interpretation": "four reference-only reconstructed wing/beacon landmarks; manual pixel uncertainty",
+      "silhouette_iou": 0.793561085711493,
+      "symmetric_edge_mean_px": 58.120631321238726,
+      "symmetric_edge_p95_px": 198.11612756158948,
+      "reference_foreground_px": 360988,
+      "cad_foreground_px": 446362
+    },
+    {
+      "view": "still-05",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-05.jpg",
+      "score_interpretation": "four reference-only reconstructed wing/beacon landmarks; manual pixel uncertainty",
+      "silhouette_iou": 0.7809356437689361,
+      "symmetric_edge_mean_px": 63.388153892875174,
+      "symmetric_edge_p95_px": 217.59871150187325,
+      "reference_foreground_px": 362789,
+      "cad_foreground_px": 456030
+    },
+    {
+      "view": "still-06",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/alexander-shevchuk-06.jpg",
+      "score_interpretation": "wireframe: foreground score is not silhouette accuracy; landmark fit only",
+      "silhouette_iou": 0.752001678343604,
+      "symmetric_edge_mean_px": 81.15306536565372,
+      "symmetric_edge_p95_px": 211.43745846211016,
+      "reference_foreground_px": 330417,
+      "cad_foreground_px": 429533
+    },
+    {
+      "view": "still-closeup",
+      "source_frame": null,
+      "time_seconds": null,
+      "source_image": "references/alexander-shevchuk-drone/closeup-2026-10-19.png",
+      "score_interpretation": "display-corner camera fit; curved screen and corner uncertainty remain",
+      "silhouette_iou": 0.879971326411776,
+      "symmetric_edge_mean_px": 31.784771100770968,
+      "symmetric_edge_p95_px": 128.4445405612866,
+      "reference_foreground_px": 418128,
+      "cad_foreground_px": 455192
+    }
+  ]
+}
