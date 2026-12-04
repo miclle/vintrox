@@ -104,3 +104,5 @@ v480 对两侧小喷口外壳做径向比例试验。97% 候选出现两处约 0
 v481 对底部托壳做前后长度试验。97% 候选在视频和接触表略有改善，静态图平均分微降。103% 候选三组均回退。两种候选通过保存读回和 STEP 实体检查，正式模型继续采用 v455。[v481 研究包](../cad/drone-concept/comparison/v481-belly-pan-depth-study/README.md)
 
 v482 用视频邻帧视差约束镜像叶片 1 和 3 的轴向试作。约 1.9 mm 和 6.1 mm 的延伸均通过保存实体和接触检查。三组整机 IoU 均回退，部件观测仍为 13/17 组达标。[v482 研究包](../cad/drone-concept/comparison/v482-petal-parallax-study/README.md)
+
+v483 比较了完整恢复 v449 叶片及 0.97、0.94 两种切向比例。完整恢复使 17 组既定观测均进入 5% 以内，候选的高级几何检查发现第 8 号叶片自交，正式交付采用 v455。[v483 研究包](../cad/drone-concept/comparison/v483-petal-profile-study/README.md)

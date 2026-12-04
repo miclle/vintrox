@@ -6,6 +6,8 @@ v456 前罩横向比例 0.98 候选已完成三组固定相机复测。静态七
 
 v457 内衬后移 1 mm 候选以及 v458/v459 喷口叶片组合比例 0.88、0.89 候选均已保存读回并完成三组固定相机复测。v458 和 v459 改善视频、静态图但接触表回退，正式模型继续保持 v455。[v457](../cad/drone-concept/comparison/v457-liner-setback1mm-study/README.md) · [v458](../cad/drone-concept/comparison/v458-combined-petal088-study/README.md) · [v459](../cad/drone-concept/comparison/v459-combined-petal089-study/README.md)
 
+最新叶片复测保存了三组固定相机对照。完整恢复 v449 叶片后，17 组既定取点的最大偏差降到 4.83%。第 8 号叶片的高级自交检查和第 2 号叶片的导向件间隙限制了该方案的采用。[v483 研究包](../cad/drone-concept/comparison/v483-petal-profile-study/README.md)
+
 ## v407 迭代记录
 
 上一正式模型为 v407，两侧翼板轮心各有六块浅色标记，并保留四根支柱、外挂筒、屏幕侧控件和格栅。视频十方位、静态七图和拼图十格平均 IoU 分别为 86.21960%、82.67596% 和 90.07413%。FreeCAD 与 STEP 读回共 872 个有效闭合实体，原生窗口核对 697 个可见对象和 72 种颜色。[v407 正式记录](../cad/drone-concept/comparison/v407-wing-leading-edge/README.md)

@@ -1,0 +1,55 @@
+{
+  "baseline_fcstd_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
+  "baseline_contours": {
+    "observations": 17,
+    "reference_points": 140,
+    "within_5_percent": 13,
+    "max_screen_fraction": 0.09931725727120869
+  },
+  "baseline_iou": {
+    "video": 0.8687544348584165,
+    "stills": 0.8303635807316746,
+    "sheet": 0.9092498412709444
+  },
+  "candidates": {
+    "restored": {
+      "contours": {
+        "observations": 17,
+        "reference_points": 140,
+        "within_5_percent": 17,
+        "max_screen_fraction": 0.048291245735563704
+      },
+      "mean_iou": {
+        "video": 0.8681138565608455,
+        "stills": 0.8295863996494566,
+        "sheet": 0.9090722355342622
+      }
+    },
+    "0.97": {
+      "contours": {
+        "observations": 17,
+        "reference_points": 140,
+        "within_5_percent": 12,
+        "max_screen_fraction": 0.06400652140655733
+      },
+      "mean_iou": {
+        "video": 0.8684578869781749,
+        "stills": 0.8298526420317286,
+        "sheet": 0.9093227225760577
+      }
+    },
+    "0.94": {
+      "contours": {
+        "observations": 17,
+        "reference_points": 140,
+        "within_5_percent": 12,
+        "max_screen_fraction": 0.08457265827171537
+      },
+      "mean_iou": {
+        "video": 0.8686852837045336,
+        "stills": 0.8300966391287808,
+        "sheet": 0.9093972750076931
+      }
+    }
+  }
+}

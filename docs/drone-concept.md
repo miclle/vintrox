@@ -22,7 +22,7 @@ v451 喷口中段深度筛选减少 `2 mm`、`3 mm`、`4 mm` 的视频 IoU 均�
 
 比较过程使用真实 CAD 渲染和固定相机，保存 10 个视频方位、7 张静态图和 10 个接触表方位的原始渲染、叠加、边缘和差异图。不得通过图像变形、逐件省略或更换参考相机来提高分数。模型零件颜色属于保存的 FreeCAD 显示属性，验证脚本会检查原生显示读回。
 
-正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，1045 个实体均匹配源模型中对应实体的漫反射颜色，共 74 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[逐实体核验结果](../cad/drone-concept/comparison/v452-petal-tangential-0p90/step-colors.json)
+正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，1045 个实体均匹配源模型中对应实体的漫反射颜色，共 74 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[逐实体核验结果](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/step-colors.json)
 
 可用独立 FreeCAD 进程从保存的 FCStd 重建彩色 STEP。运行以下命令后，导出文件、读回报告和截图位于 `$work/export`。
 
