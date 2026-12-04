@@ -1,0 +1,142 @@
+{
+  "baseline_fcstd_sha256": "9ea28fa90f7710bb49b49e649d9099ddcdb6f1ba0334c97d0dbc782f66551cb1",
+  "fcstd_sha256": "3261b781e0f324c51d5ed70cccc5bce050d3cd2d16e431663a384077e434ac51",
+  "script_sha256": "b5b89f3cd55e0fc1e27203cbfa9f0b49a26b8f566b8b5cf4ff6981925fcdd0e7",
+  "radius_mm": 5.0,
+  "cover_front": true,
+  "changed_objects": [
+    "ProjectingBrow",
+    "HoodEdge",
+    "BrowUnderside"
+  ],
+  "geometry": {
+    "ProjectingBrow": {
+      "removed_volume_mm3": 587.1442694378784,
+      "advanced_errors": [
+        "Error in Edge: BOPAlgo GeomAbs_C0",
+        "Error in Face: BOPAlgo GeomAbs_C0",
+        "Error in Face: BOPAlgo GeomAbs_C0",
+        "Error in Face: BOPAlgo GeomAbs_C0"
+      ],
+      "contacts": [
+        {
+          "object": "HoodEdge",
+          "baseline_gap_mm": 0.0,
+          "candidate_gap_mm": 0.0,
+          "baseline_overlap_mm3": 36.39056887780537,
+          "candidate_overlap_mm3": 36.109280015018186
+        },
+        {
+          "object": "BrowUnderside",
+          "baseline_gap_mm": 0.0,
+          "candidate_gap_mm": 0.0,
+          "baseline_overlap_mm3": 16805.006183529786,
+          "candidate_overlap_mm3": 16741.862282330276
+        },
+        {
+          "object": "ScreenBezel",
+          "baseline_gap_mm": 0.4662500000000023,
+          "candidate_gap_mm": 0.4662500000000023,
+          "baseline_overlap_mm3": 0.0,
+          "candidate_overlap_mm3": 0.0
+        },
+        {
+          "object": "HoodShoulderPlateLeft",
+          "baseline_gap_mm": 0.0,
+          "candidate_gap_mm": 0.0,
+          "baseline_overlap_mm3": 5447.848425877561,
+          "candidate_overlap_mm3": 5321.776671341645
+        },
+        {
+          "object": "HoodShoulderPlateRight",
+          "baseline_gap_mm": 0.0,
+          "candidate_gap_mm": 0.0,
+          "baseline_overlap_mm3": 5447.850165829692,
+          "candidate_overlap_mm3": 5321.778390393661
+        }
+      ]
+    },
+    "HoodEdge": {
+      "removed_volume_mm3": 7.670581745459685,
+      "advanced_errors": [],
+      "contacts": [
+        {
+          "object": "ProjectingBrow",
+          "baseline_gap_mm": 0.0,
+          "candidate_gap_mm": 0.0,
+          "baseline_overlap_mm3": 36.39056719952529,
+          "candidate_overlap_mm3": 36.109278349959176
+        },
+        {
+          "object": "BrowUnderside",
+          "baseline_gap_mm": 4.507227364483878,
+          "candidate_gap_mm": 4.507227364483878,
+          "baseline_overlap_mm3": 0.0,
+          "candidate_overlap_mm3": 0.0
+        },
+        {
+          "object": "ScreenBezel",
+          "baseline_gap_mm": 26.810820110229525,
+          "candidate_gap_mm": 28.773289999756607,
+          "baseline_overlap_mm3": 0.0,
+          "candidate_overlap_mm3": 0.0
+        },
+        {
+          "object": "HoodShoulderPlateLeft",
+          "baseline_gap_mm": 0.8946028816882418,
+          "candidate_gap_mm": 0.8946028816882418,
+          "baseline_overlap_mm3": 0.0,
+          "candidate_overlap_mm3": 0.0
+        },
+        {
+          "object": "HoodShoulderPlateRight",
+          "baseline_gap_mm": 0.8946028817029017,
+          "candidate_gap_mm": 0.8946028817029017,
+          "baseline_overlap_mm3": 0.0,
+          "candidate_overlap_mm3": 0.0
+        }
+      ]
+    },
+    "BrowUnderside": {
+      "removed_volume_mm3": 202.05587463777192,
+      "advanced_errors": [],
+      "contacts": [
+        {
+          "object": "ProjectingBrow",
+          "baseline_gap_mm": 0.0,
+          "candidate_gap_mm": 0.0,
+          "baseline_overlap_mm3": 16805.00632273532,
+          "candidate_overlap_mm3": 16741.8623923226
+        },
+        {
+          "object": "HoodEdge",
+          "baseline_gap_mm": 4.507227364483878,
+          "candidate_gap_mm": 4.507227364483878,
+          "baseline_overlap_mm3": 0.0,
+          "candidate_overlap_mm3": 0.0
+        },
+        {
+          "object": "ScreenBezel",
+          "baseline_gap_mm": 0.0,
+          "candidate_gap_mm": 0.0,
+          "baseline_overlap_mm3": 1427.668094693392,
+          "candidate_overlap_mm3": 1427.668094693392
+        },
+        {
+          "object": "HoodShoulderPlateLeft",
+          "baseline_gap_mm": 2.4446836364747067,
+          "candidate_gap_mm": 2.4446836364747067,
+          "baseline_overlap_mm3": 0.0,
+          "candidate_overlap_mm3": 0.0
+        },
+        {
+          "object": "HoodShoulderPlateRight",
+          "baseline_gap_mm": 2.4446836365071993,
+          "candidate_gap_mm": 2.4446836365071993,
+          "baseline_overlap_mm3": 0.0,
+          "candidate_overlap_mm3": 0.0
+        }
+      ]
+    }
+  }
+}

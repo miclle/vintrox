@@ -112,3 +112,5 @@ v484 保留第 2 号叶片的 v455 几何，合并第 8 号叶片本体的重叠
 v485 用视频口环取点调整两侧底部小喷口姿态。三组固定相机平均 IoU 小幅上升，左回环最大偏差降至投影屏宽的 7.94%。保存读回和逐实体颜色检查通过。[v485 比较包](../cad/drone-concept/comparison/v485-small-pod-pose/README.md)
 
 v486 对右侧底部回环做 92% 和 80% 两档横向缩放。选用 92%，以保留第 120 帧的取点容差。三组平均 IoU 均较 v485 上升，左回环的历史取点仍超差。[v486 比较包](../cad/drone-concept/comparison/v486-right-loop-width/README.md)
+
+v487 根据跨方位轮廓取样试作前罩两侧下端 R5 mm 圆角。几何读回通过，三组平均 IoU 均小幅下降，继续采用 v486。[v487 试作](../cad/drone-concept/comparison/v487-brow-tip-roundover-study/README.md)
