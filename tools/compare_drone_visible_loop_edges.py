@@ -9,7 +9,8 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from fit_drone_lower_pod_outline import project
+from study_drone_source_registration import initial_pose
+from study_drone_still_focal import project
 
 
 def digest(path):
@@ -69,7 +70,10 @@ def main():
         frame, side = obs['source_frame'], obs['side']
         reference = Image.open(candidate/'video-comparison/reference-frames'/f'frame-{frame//30+1:02d}.png').convert('RGB')
         xy = np.asarray(obs['reference_px'])
-        span = float(np.ptp(project(screen, frame, cameras)[:, 0]))
+        pose = next(item for item in cameras['views'] if item['source_frame'] == frame)
+        size = pose.get('resolution', cameras['resolution'])
+        focal = pose['lens_mm'] / pose['sensor_width_mm'] * size[0]
+        span = float(np.ptp(project(screen, initial_pose(pose), focal, size)[:, 0]))
         box = (int(xy[:, 0].min())-18, int(xy[:, 1].min())-18,
                int(xy[:, 0].max())+18, int(xy[:, 1].max())+18)
         row = Image.new('RGB', (480*len(sources), 360), (20, 20, 20))

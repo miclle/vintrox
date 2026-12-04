@@ -8,7 +8,7 @@ VINTROX 是一台带实体 CD 光驱、iPad 改装屏、树莓派、移动硬盘
 
 已建立独立的 [Drone 外形评审草模](docs/drone-concept.md)，包含前罩、提手、翼板、侧面模块及背面喷口低音占位，并输出真实 CAD 几何渲染。**未打印、未实物装配，低音单元/功放未选型**。先前 `vintrox-terminal` 保留作布局资料，其预览和验证不代表新设计。
 
-当前外观评审模型为 **v484**。喷口叶片修复后，17 组主要部件观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.81139%、82.95864% 和 90.90789%。四根支柱、实测平面屏、外挂筒、屏幕侧控件和格栅均保留。[正式模型与固定相机对照](cad/drone-concept/comparison/v484-petal-profile-repair/README.md)
+当前外观评审模型为 **v484**。喷口叶片修复后，前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 9.56%。[回环复测](cad/drone-concept/comparison/v484-petal-profile-repair/visible-loop-edges.json)视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.81139%、82.95864% 和 90.90789%。四根支柱、实测平面屏、外挂筒、屏幕侧控件和格栅均保留。[正式模型与固定相机对照](cad/drone-concept/comparison/v484-petal-profile-repair/README.md)
 
 v476 和 v477 分别验证了两种喷口叶片凹槽窗口。两种候选均通过保存读回及彩色 STEP 逐实体检查，三组固定相机平均 IoU 均低于 v455。[v476](cad/drone-concept/comparison/v476-petal-inner-window-b-study/README.md) · [v477](cad/drone-concept/comparison/v477-petal-inner-window-a-study/README.md)
 
