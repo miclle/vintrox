@@ -1,9 +1,9 @@
 {
-  "revision": "v502-handle-end-profile",
+  "revision": "v505-side-lip-profile",
   "status": "candidate promoted after fixed-camera screening",
-  "baseline_revision": "v501-small-pod-terminal",
-  "fcstd_sha256": "11596874ea933c7c801dc8b0b2344998635af0c2837f45f6e34e5d319aec0adb",
-  "step_sha256": "e5620bb6154e117b9284a934766bbaf0c45e490848f896fbd7580d26e0aeca5f",
+  "baseline_revision": "v502-handle-end-profile",
+  "fcstd_sha256": "ecf2959ef70d3a274b4a84879ada5049395805555a1b5c4019cf019bcbb99c37",
+  "step_sha256": "37685662d9cfadaa6ed4b70e102945b63ae52a2ac1c6aa40156e7ab01f69c178",
   "visible_features": 667,
   "step_solids": 888,
   "color_resources": 669,
@@ -24,12 +24,10 @@
   ],
   "change": {
     "objects": [
-      "HandleArm",
-      "HandleInset",
-      "HandleGripCuff"
+      "SpeakerOuterLipLeft",
+      "SpeakerOuterLipRight"
     ],
-    "cut_shift_mm": 5,
-    "symmetry": "mirror"
+    "radial_extension_mm": 1.5
   },
   "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
   "physical_validation": false,
@@ -39,7 +37,7 @@
     "unobservable interior details are not asserted",
     "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
   ],
-  "comparison_baseline_revision": "v501-small-pod-terminal",
+  "comparison_baseline_revision": "v502-handle-end-profile",
   "features": [
     {
       "name": "MainEnclosureShell",

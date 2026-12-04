@@ -1,13 +1,13 @@
 # 设计决策
 
-本文记录当前仍有效的 VINTROX 方向和 v502 外观交付边界。当前快照保留旧候选的比较总图和必要测量，存储范围见[清理记录](storage-cleanup.md)。
+本文记录当前仍有效的 VINTROX 方向和 v505 外观交付边界。当前快照保留旧候选的比较总图和必要测量，存储范围见[清理记录](storage-cleanup.md)。
 
 ## 当前有效决策
 
 - **Drone 外观优先**：以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，尽量还原可观察轮廓和局部层次。
 - **保留参考部件**：除四根新增支柱外，保留单侧外挂筒、屏幕侧控件和格栅。外挂筒只位于红翼一侧，不向黄翼镜像添加。
 - **真实 CAD 证据**：使用保存后的 FreeCAD 几何、固定相机、真实渲染、半透明叠加、边缘图和轮廓差异推动迭代。不使用非刚性图像变形，不通过省略部件提高指标。
-- **当前正式模型**为 v502。提手两侧支臂、嵌面与端箍镜像裁切，四组平均 IoU 上升。第 60 帧左回环仍为投影屏宽的 7.94%。[比较包](../cad/drone-concept/comparison/v502-handle-end-profile/README.md)
+- **当前正式模型**为 v505。侧圆环口沿向外加宽 1.5 mm，56 个原取点均在投影屏宽 5% 内。第 60 帧左回环仍为投影屏宽的 7.94%。[比较包](../cad/drone-concept/comparison/v505-side-lip-profile/README.md)
 - **v455 LowerPodRib 切向比例结论**：从 v452 保存模型派生的 0.98 候选在视频十方位、静态七图和接触表十格均小幅改善，分别为 86.87544%、83.03636% 和 90.92498%，因此写入正式模型。28 件变更对象的保存读回、STEP 实体、颜色与可见性证据见 v455 比较包。
 - **v456 前罩横向收缩结论**：从 v455 保存模型派生的 `ProjectingBrow` 与 `BrowUnderside` 横向比例 0.98 候选仅改善静态七图，视频十方位和接触表十格回退至 86.83884% 和 90.86666%，因此保留为拒绝研究包，不替换 v455。证据见 `cad/drone-concept/comparison/v456-front-brow-x0p98-study/`。
 - **v457 前罩内衬后移结论**：从 v455 保存模型派生的 `BrowUnderside` 前缘后移 1 mm 候选使视频和接触表保持不变，静态七图略有回退，因此保留为拒绝研究包，不替换 v455。证据见 `cad/drone-concept/comparison/v457-liner-setback1mm-study/`。

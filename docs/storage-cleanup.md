@@ -1,6 +1,6 @@
 # Drone 模型与历史产物清理
 
-当前发布快照保留 v502 正式 FCStd、彩色 STEP、预览、转台、三组固定相机对照、颜色及可见性证据。当前完整比较包覆盖 10 个视频方位、7 张静态图和 10 格接触表。[正式比较包](../cad/drone-concept/comparison/v502-handle-end-profile/README.md)
+当前发布快照保留 v505 正式 FCStd、彩色 STEP、预览、转台、三组固定相机对照、颜色及可见性证据。当前完整比较包覆盖 10 个视频方位、7 张静态图和 10 格接触表。[正式比较包](../cad/drone-concept/comparison/v505-side-lip-profile/README.md)
 
 v431、v430、v429、v428、v427、v426、v425、v424、v423、v422、v421、v420、v419、v418、v417、v416、v415、v414、v413、v412、v411、v410 和 v407 基线保留三组比较总图、逐图评分和重建参数。旧基线的 FCStd、STEP 与重复逐图媒体已从当前工作树和可达 Git 历史移除。此前记录的本机临时恢复目录已不存在。详细记录见 [Git 历史清理](history-cleanup.md)。
 

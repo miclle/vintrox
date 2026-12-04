@@ -1,6 +1,6 @@
 # 测量与验证清单
 
-当前 Drone v502 的保存读回与 STEP 逐实体颜色核对通过。核对了 667 个可见对象、888 个闭合实体和 74 种颜色。提手端部试作的六个零件闭合，16 对接合的最小间隙一致。固定相机覆盖视频十方位、静态七图、接触表十格和整圈 60 方位。制造与整机装配仍待实物验证。[保存读回](../cad/drone-concept/comparison/v502-handle-end-profile/readback-verification.json) · [交付检查](../cad/drone-concept/delivery-verification-current.json)
+当前 Drone v505 的保存读回与 STEP 逐实体颜色核对通过。核对了 667 个可见对象、888 个闭合实体和 74 种颜色。两侧口沿均为闭合实体，28 对原有接合保持接触。固定相机覆盖视频十方位、静态七图、接触表十格和整圈 60 方位。制造与整机装配仍待实物验证。[保存读回](../cad/drone-concept/comparison/v505-side-lip-profile/readback-verification.json) · [交付检查](../cad/drone-concept/delivery-verification-current.json)
 
 v455 从 v452 保存模型派生，将 28 件 `LowerPodRib` 的局部切向比例设为 0.98。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.87544%、83.03636% 和 90.92498%，三组均改善后写入正式模型。独立保存读回确认 669 个保存对象、667 个可见对象、1045 个闭合实体，STEP 体积相对误差约 `4.15×10⁻⁷`，颜色和保存可见性读回通过。[正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)
 

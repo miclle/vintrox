@@ -1,8 +1,8 @@
 # VINTROX Drone 外观迭代交接
 
-当前正式模型为 v502。两侧提手支臂、嵌面和端箍经过镜像裁切。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.87527%、83.00168% 和 90.96241%。前罩、翼板和大喷口叶片 17 组取点的最大偏差为投影屏宽的 4.83%。第 60 帧左回环仍有一处 7.94% 超差，其像点的遮挡证据指向左小喷口外罩。[正式比较包](../cad/drone-concept/comparison/v502-handle-end-profile/README.md)
+当前正式模型为 v505。两侧侧圆环口沿向外加宽 1.5 mm，四个方位的 56 个口沿取点均在屏宽 5% 以内。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.87438%、83.00168% 和 90.96222%。前罩、翼板和大喷口叶片 17 组取点的最大偏差为投影屏宽的 4.83%。第 60 帧左回环仍有一处 7.94% 超差，其像点的遮挡证据指向左小喷口外罩。[正式比较包](../cad/drone-concept/comparison/v505-side-lip-profile/README.md)
 
-整圈 60 方位均值为 86.79053%，第 160 帧最低，为 82.18555%。第 150、160 帧的提手端部横向边缘偏差分别降至 8.58 px 和 8.25 px。第 110、140 帧对大喷口端缘的邻帧复测中，11 个稳定取点的最近实体均属于大喷口叶片或其附件，轴向偏差方向随取点变化。按现有前景面积计算，60 个方位的平均 IoU 上限为 89.68%。[60 方位评分](../cad/drone-concept/comparison/v502-handle-end-profile/dense-video-audit/comparison-report.json) · [后侧端缘复核](../cad/drone-concept/comparison/v502-handle-end-profile/dense-video-audit/nozzle-parallax/README.md)
+整圈 60 方位均值为 86.79022%，第 160 帧最低，为 82.18555%。第 150、160 帧的提手端部横向边缘偏差分别降至 8.58 px 和 8.25 px。第 110、140 帧对大喷口端缘的邻帧复测中，11 个稳定取点的最近实体均属于大喷口叶片或其附件，轴向偏差方向随取点变化。按现有前景面积计算，60 个方位的平均 IoU 上限为 89.68%。[60 方位评分](../cad/drone-concept/comparison/v505-side-lip-profile/dense-video-audit/comparison-report.json) · [后侧端缘复核](../cad/drone-concept/comparison/v502-handle-end-profile/dense-video-audit/nozzle-parallax/README.md)
 
 v486 右回环沿 X 缩至 92% 后，第 150 帧右回环最大偏差为 1.55%，第 120 帧为 4.00%。独立重建已复现 27 个正式比较视角，另十个视频中间方位的均值从 86.68578% 升至 86.69489%。前罩 R5 圆角、提手内收 1° 和四组叶片缩窄 2% 的试作已归档，后一项使部件达标组数跌至 13/17。[复现](../cad/drone-concept/comparison/v486-right-loop-width/reproduction-check.json) · [叶片试作](../cad/drone-concept/comparison/v489-petal-width-study/README.md)
 

@@ -8,7 +8,7 @@ VINTROX 是一台带实体 CD 光驱、iPad 改装屏、树莓派、移动硬盘
 
 已建立独立的 [Drone 外形评审草模](docs/drone-concept.md)，包含前罩、提手、翼板、侧面模块及背面喷口低音占位，并输出真实 CAD 几何渲染。**未打印、未实物装配，低音单元/功放未选型**。先前 `vintrox-terminal` 保留作布局资料，其预览和验证不代表新设计。
 
-当前外观评审模型为 **v502**。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.87527%、83.00168% 和 90.96241%。四根支柱、实测平面屏、外挂筒、屏幕侧控件和格栅均保留。[正式模型与固定相机对照](cad/drone-concept/comparison/v502-handle-end-profile/README.md) [回环复测](cad/drone-concept/comparison/v502-handle-end-profile/visible-loop-edges.json)
+当前外观评审模型为 **v505**。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.87438%、83.00168% 和 90.96222%。四根支柱、实测平面屏、外挂筒、屏幕侧控件和格栅均保留。[正式模型与固定相机对照](cad/drone-concept/comparison/v505-side-lip-profile/README.md) [回环复测](cad/drone-concept/comparison/v505-side-lip-profile/visible-loop-edges.json)
 
 v476 和 v477 分别验证了两种喷口叶片凹槽窗口。两种候选均通过保存读回及彩色 STEP 逐实体检查，三组固定相机平均 IoU 均低于 v455。[v476](cad/drone-concept/comparison/v476-petal-inner-window-b-study/README.md) · [v477](cad/drone-concept/comparison/v477-petal-inner-window-a-study/README.md)
 
@@ -44,7 +44,7 @@ v476 和 v477 分别验证了两种喷口叶片凹槽窗口。两种候选均通
 - Type-C 是外部接口要求，不要求整机只用 5V；PD 档位、电池和转换电路必须匹配。
 - 插拔外部电源时不中断运行是设计目标；普通“边充边放”充电宝不等于已验证的 UPS。
 
-当前 v502 可随普通 Git 检出。旧版本数据的保留与清理见[存储说明](docs/storage-cleanup.md)。当前交付使用普通 Git，不依赖 GitHub LFS。
+当前 v505 可随普通 Git 检出。旧版本数据的保留与清理见[存储说明](docs/storage-cleanup.md)。当前交付使用普通 Git，不依赖 GitHub LFS。
 
 ## 文档导航
 
