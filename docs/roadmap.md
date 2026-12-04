@@ -122,3 +122,5 @@ v489 对第 0、1、3、4 号喷口叶片组切向缩窄 2%。三组整机平均
 v490 用后侧五帧区分侧圆环和格栅暗面与回环外缘。左回环缩窄至 90% 的两种试作复测后，仍有第 60 帧 7.94% 超差，三组正式比较各有回退，正式版采用 v486。[v490 试作](../cad/drone-concept/comparison/v490-left-loop-width-study/README.md)
 
 v491 将右回环由 92% 进一步缩至原宽的 86%。三组平均 IoU 均小幅提升，第 120 帧右回环最大偏差 4.38%，左回环的历史超差仍为 7.94%。[v491 比较包](../cad/drone-concept/comparison/v491-right-loop-refinement/README.md)
+
+v492 试作将两侧小喷口的 28 片叶片切向缩至 96%。三组平均 IoU 小幅上升，28 处端面边界改变且 60 对接合间隙扩大。正式模型采用 v491。[v492 试作](../cad/drone-concept/comparison/v492-small-pod-rib-width-study/README.md)

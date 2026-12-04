@@ -15,14 +15,18 @@
 
 ## 复现
 
-在仓库根目录按[现行流程](../../../../docs/drone-overlay-comparison.md)重建 v486 的 `meshes.json`，再执行：
+v486 的保存模型可从提交 `3c62b8c` 取回。在仓库根目录执行以下命令，重建网格并运行试作。
 
 ```sh
 fc=/Applications/FreeCAD.app/Contents/Resources
+work=$(mktemp -d)
 base=cad/drone-concept/comparison/v486-right-loop-width
 study=cad/drone-concept/comparison/v490-left-loop-width-study
+git show "3c62b8c:$base/candidate.FCStd" > "$work/v486.FCStd"
+PYTHONPATH="$fc/lib" "$fc/bin/python" tools/export_candidate_drone_meshes.py \
+  --model "$work/v486.FCStd" --output "$work/meshes.json"
 PYTHONPATH="$fc/lib:$PWD/tools" "$fc/bin/python" "$study/rebuild.py" \
-  "$base/candidate.FCStd" "$work/meshes.json" "$work/left-loop" --scale 0.90 --lift-mm 0
+  "$work/v486.FCStd" "$work/meshes.json" "$work/left-loop" --scale 0.90 --lift-mm 0
 ```
 
 第二组设 `--lift-mm 3` 并使用另一个新输出目录。以输出的 `candidate.FCStd` 和 `meshes.json` 渲染，三组正式相机取自 v486，后侧五方位使用本目录的相机。用 `tools/compare_drone_reference.py` 复算 IoU 与叠加图。后侧暗区归因另用 `tools/render_drone_object_ids.py` 和 `tools/analyze_drone_boundary_regions.py`。回环复测使用 v449 的 `path-fit.json`、视频对照生成的参考帧以及候选的对象 ID 图。归档保留参数、复测结果和对照总图。
