@@ -1,0 +1,6038 @@
+{
+  "fcstd_sha256": "e61b19d9d08cddb726db6b83c115d81e4c3306d46c09faccd730f04b6b758620",
+  "mesh_sha256": "c3c14487b8c52cf882af1edf35428b13528731cfc0cdfd8c11e6b7978cca1748",
+  "camera_sha256": "5b37f17186e9cda51d794350938acf5e5befb84fe6f6c357b0307a7e57d77020",
+  "render_manifest_sha256": "f324ba34ddf052da77df022c0526aa3cd4af3ba08c1435f85344521e72ed9d34",
+  "sampled": 39017,
+  "misses": 57,
+  "source_margin_px": 3,
+  "sample_grid_px": 5,
+  "neighbor_offsets_frames": [
+    -15,
+    -10,
+    -5,
+    5,
+    10,
+    15
+  ],
+  "min_visible_neighbors": 2,
+  "occlusion_epsilon_mm": 0.25,
+  "regions": {
+    "official": {
+      "samples": 28990,
+      "by_part": {
+        "BrowUnderside": 2241,
+        "ScreenBezel": 1868,
+        "MainEnclosureShell": 1213,
+        "UnderbodyLoop0": 974,
+        "UnderbodyLoop1": 970,
+        "SpeakerVisualConeRight": 862,
+        "SpeakerHubNeckRight": 856,
+        "RoofRaisedRib1": 673,
+        "SpeakerOuterLipLeft": 639,
+        "ProjectingBrow": 521,
+        "SideSocketBaseRight": 510,
+        "SideStatusPlateRight": 508,
+        "SpeakerHubNeckLeft": 492,
+        "ControlRail": 485,
+        "SideStatusPlateLeft": 472,
+        "SpeakerVisualConeLeft": 428,
+        "NozzlePetal0": 427,
+        "PerforatedSpeakerFlangeRight": 426,
+        "RearBeaconBase_001": 398,
+        "SideSocketBaseLeft": 385,
+        "ClosedBellyPan": 380,
+        "LowerPod_1": 357,
+        "SideCableLeft": 346,
+        "NozzlePetal1": 323,
+        "LowerPod_001": 304,
+        "PerforatedSpeakerFlangeLeft": 296,
+        "SideGuardRight": 295,
+        "NozzlePetal3": 280,
+        "FrontCheekLeft": 258,
+        "RoofSideClosure_001": 254,
+        "NozzlePetal4": 244,
+        "NozzlePetal10": 238,
+        "FrontCheekRight": 223,
+        "NozzlePetal11": 222,
+        "BottomChassis": 212,
+        "NozzlePetalRidge1": 203,
+        "SlopedUpperArmour": 199,
+        "SpeakerScallopCollarRight": 197,
+        "HandleArmLeft": 195,
+        "NozzlePetalRidge3": 193,
+        "WingFoldFacetLeft": 192,
+        "ScreenCurvedCover": 189,
+        "SideSocketRecessLeft": 177,
+        "SpeakerOuterLipRight": 169,
+        "SideCableTopBootLeft": 167,
+        "HandleGrip": 164,
+        "NozzlePetal5": 155,
+        "SideSocketRecessRight": 152,
+        "WingEdgeLeft": 151,
+        "SideGuardLeft": 146,
+        "SpeakerSurroundRight": 143,
+        "SpeakerSurroundLeft": 137,
+        "RearArmourCheekRight": 135,
+        "HandleArmRight": 128,
+        "NozzlePetal6": 125,
+        "WingInnerPaintLeft": 121,
+        "SpeakerScallopCollarLeft": 119,
+        "NozzlePetal7": 117,
+        "NozzlePetalInset11": 113,
+        "RoofSideClosure_1": 111,
+        "NozzlePetal8": 110,
+        "UtilityCapLeft": 109,
+        "NozzlePetal9": 105,
+        "UtilityCollarLeft3": 102,
+        "GripBand9": 99,
+        "NozzlePetalInset0": 96,
+        "SpeakerRearSealRight": 94,
+        "VisibleWireLeft105": 86,
+        "LowerPodDiaphragm_1": 86,
+        "HandleGripCuffRight": 86,
+        "NozzlePetalRidge4": 86,
+        "LowerPodDiaphragm_001": 82,
+        "HandleInsetLeft": 79,
+        "LowerPodRib_1_7": 78,
+        "ControlKeyBed": 76,
+        "LowerPodRib_1_8": 75,
+        "LowerPodRib_1_008": 74,
+        "UnderbodyHarness4": 72,
+        "NozzlePetalEndHem7": 70,
+        "LowerPodRib_1_007": 70,
+        "SpeakerBarrelLeft": 69,
+        "CheekPerforatedPanelLeft": 68,
+        "LowerPodRib_1_9": 65,
+        "SideMechanicalBackingRight": 65,
+        "ControlRailEndRight": 65,
+        "Antenna": 64,
+        "ControlInset": 64,
+        "SideClosureRight": 63,
+        "LowerPodRib_1_006": 62,
+        "ControlRailEndLeft": 61,
+        "LowerPodRib_1_6": 60,
+        "RearRecessLiner": 59,
+        "LowerPodRib_1_009": 59,
+        "LowerPodRib_1_1": 58,
+        "NozzlePetalEndHem9": 58,
+        "RearBeaconBase_1": 57,
+        "SpeakerBridgeWireLeft0": 56,
+        "VisibleWireRight218": 56,
+        "VisibleWireRight105": 55,
+        "RearLowerSlope": 54,
+        "NozzlePetalRidge0": 54,
+        "SpeakerBridgeWireRight0": 54,
+        "HandleGripCuffLeft": 51,
+        "CyanSideTubeRight": 51,
+        "NozzlePetalRidge11": 49,
+        "UnderbodyHarness3": 47,
+        "NozzlePetalInset5": 46,
+        "SpeakerRearSealLeft": 46,
+        "ControlKnob0": 45,
+        "GripBand0": 45,
+        "LowerPodRib_1_004": 45,
+        "SideSocketLipLeft": 44,
+        "RearArmourCheekLeft": 42,
+        "SideSocketLipRight": 42,
+        "SpeakerBarrelRight": 42,
+        "LowerPodRib_1_010": 40,
+        "NozzlePetalInset4": 37,
+        "SideFrameShoeRight": 37,
+        "FrontCheekBridgeRight": 37,
+        "UtilityControlInsetLeft": 34,
+        "LowerPodRib_1_10": 34,
+        "UnderbodyHarness0": 34,
+        "RoofRaisedRib0": 34,
+        "WingPaintLeft": 33,
+        "ControlKnob2": 33,
+        "LowerPodRib_1_005": 33,
+        "LowerPodRib_1_5": 32,
+        "UtilityBarrelLeft": 32,
+        "UnderbodyHarness2": 32,
+        "TopInstrumentPanel": 32,
+        "LowerPodRib_1_003": 31,
+        "NozzlePetalInset3": 30,
+        "FrontCheekBridgeLeft": 29,
+        "BassInnerThroat": 29,
+        "RoofAccessPanel": 29,
+        "WingSpineLeft": 29,
+        "WingSpineRight": 28,
+        "LowerPodRib_1_11": 27,
+        "TopSlotTrim": 27,
+        "HandleInsetRight": 27,
+        "ControlKnob1": 26,
+        "HoodEdge": 25,
+        "BellyServicePlateLeft": 24,
+        "SideClosureLeft": 24,
+        "RearServicePanel": 24,
+        "NozzlePetalInset1": 24,
+        "NozzlePetal2": 19,
+        "NozzlePetalInset10": 19,
+        "CheekDialRight": 19,
+        "HoodShoulderCrownLeft": 19,
+        "NozzlePetalEndHem6": 18,
+        "NozzlePetalEndHem10": 18,
+        "LowerPodRim_001": 18,
+        "NozzlePetalEndHem4": 17,
+        "HoodShoulderCrownRight": 17,
+        "CyanSideTubeLeft": 17,
+        "BassNozzleShell": 16,
+        "LowerPodRib_1_12": 15,
+        "SideFrontSpineRight": 15,
+        "NozzlePetalEndHem0": 15,
+        "SideStatusMarkLeft2": 14,
+        "GripBand1": 14,
+        "LowerPodRib_1_0": 13,
+        "LowerPodEdgeRail_1_1_17": 13,
+        "LowerPodRib_1_2": 13,
+        "UnderbodyHarness1": 13,
+        "LowerPodRib_1_011": 13,
+        "ActiveArea200x150": 13,
+        "UtilityLinerLeft": 12,
+        "NozzlePetalEdgeRail5_133": 12,
+        "TopMeterLatch": 12,
+        "NozzlePetalInset9": 11,
+        "BezelLip": 11,
+        "HoodShoulderSlotLinerLeft": 10,
+        "HoodShoulderPlateRight": 10,
+        "RearBeaconBand_1_1": 10,
+        "NozzlePetalEdgeRail10_226": 10,
+        "NozzlePetalEdgeRail11_249": 10,
+        "HoodShoulderSlotLinerRight": 10,
+        "LowerPodRim_1": 9,
+        "RearCavityClipLowerLeft": 9,
+        "LowerPodRib_1_013": 9,
+        "RoofAccessBolt2": 9,
+        "NozzlePetalEndHem11": 9,
+        "KnobFlute0": 8,
+        "LowerPodPetalRidge_1_1": 8,
+        "BassNozzleMouthRing": 8,
+        "RoofAccessBolt3": 8,
+        "RearStructuralFrame": 8,
+        "LowerPodRib_1_001": 8,
+        "VisibleWireLeft218": 7,
+        "LowerPodRib_1_4": 7,
+        "NozzlePetalEndHem3": 7,
+        "NozzlePetalEdgeRail6_155": 7,
+        "NozzlePetalGuide3_0": 7,
+        "LowerPodPetalRidge_1_004": 7,
+        "NozzlePetalEndHem5": 6,
+        "LowerPodEdgeRail_1_13_2": 6,
+        "LowerPodPetalRidge_1_0": 6,
+        "CheekVentRibLeft8": 6,
+        "NozzlePetalGuide1_1": 6,
+        "RearCavityClipLowerRight": 6,
+        "LowerPodEdgeRail_1_0_002": 6,
+        "LowerPodRib_1_002": 6,
+        "LowerPodEdgeRail_1_1_002": 6,
+        "LowerPodClamp_1": 5,
+        "SideStatusMarkLeft0": 5,
+        "UtilitySwitchLeft": 5,
+        "SideFrontSpineLeft": 5,
+        "LowerPodRib_1_13": 5,
+        "CheekVentRibLeft9": 5,
+        "CheekVentRibLeft7": 5,
+        "LowerPodEdgeRail_1_12_001": 5,
+        "CheekUtilityLabelRight": 5,
+        "BellyServicePlateRight": 5,
+        "LowerPodClamp_001": 5,
+        "WingPaintRight": 5,
+        "NozzlePetalEdgeRail0_1": 5,
+        "CheekDialLeft": 5,
+        "VentBackingLeft": 5,
+        "LowerPodEdgeRail_1_0_17": 5,
+        "LowerPodPetalRidge_1_11": 5,
+        "NozzlePetalEdgeRail3_88": 4,
+        "NozzlePetalEdgeRail7_178": 4,
+        "NozzlePetalEndHem8": 4,
+        "LowerPodEdgeRail_1_2_2": 4,
+        "NozzlePetalGuide1_0": 4,
+        "NozzlePetalEndHem2": 4,
+        "LowerPodEdgeRail_1_13_002": 4,
+        "LowerPodEdgeRail_1_0_001": 4,
+        "LowerPodPetalRidge_1_001": 4,
+        "RearBeaconBand_1_002": 4,
+        "NozzlePetalEdgeRail1_24": 4,
+        "KnobFace2": 4,
+        "SpeakerBridgeWireRight1": 4,
+        "SideMechanicalBackingLeft": 3,
+        "KnobFlute1": 3,
+        "NozzlePetalEdgeRail5_114": 3,
+        "NozzlePetalEdgeRail4_110": 3,
+        "WingInnerPaintRight": 3,
+        "NozzlePetalRidge5": 3,
+        "NozzlePetalEdgeRail3_69": 3,
+        "NozzlePetalRidge9": 3,
+        "NozzlePetalGuide3_1": 3,
+        "LowerPodRib_1_012": 3,
+        "NozzlePetalGuide4_0": 3,
+        "WingStripeLeft0": 3,
+        "LowerPodEdgeRail_1_2_002": 3,
+        "HoodShoulderPlateLeft": 3,
+        "CheekVentRibLeft6": 3,
+        "ControlEndBoltLeft": 3,
+        "KnobFlute2": 2,
+        "UtilityControlLeft": 2,
+        "NozzlePetalEdgeRail9_204": 2,
+        "LowerPodEdgeRail_1_13_17": 2,
+        "LowerPodEdgeRail_1_2_17": 2,
+        "CheekVentRibLeft2": 2,
+        "NozzlePetalInset6": 2,
+        "NozzlePetalGuide0_1": 2,
+        "NozzlePetalGuide6_1": 2,
+        "NozzlePetalGuide4_1": 2,
+        "LowerPodEdgeRail_1_1_001": 2,
+        "LowerPodEdgeRail_1_6_001": 2,
+        "LowerPodPetalRidge_1_003": 2,
+        "CheekVentRibLeft5": 2,
+        "CheekVentRibLeft3": 2,
+        "UtilityCollarLeft0": 2,
+        "UtilityCollarLeft2": 1,
+        "UtilityCapRibLeft1": 1,
+        "LowerPodPetalRidge_1_2": 1,
+        "LowerPodEdgeRail_1_7_17": 1,
+        "NozzlePetalRidge7": 1,
+        "LowerPodEdgeRail_1_12_2": 1,
+        "NozzlePetalGuide9_0": 1,
+        "LowerPodEdgeRail_1_12_17": 1,
+        "NozzlePetalEdgeRail6_136": 1,
+        "LowerPodEdgeRail_1_9_17": 1,
+        "NozzlePetalEdgeRail8_181": 1,
+        "LowerPodPetalRidge_1_13": 1,
+        "NozzlePetalEdgeRail9_223": 1,
+        "NozzlePetalInset8": 1,
+        "RearCoolingFin7": 1,
+        "LowerPodEdgeRail_1_0_2": 1,
+        "AntennaBase": 1,
+        "BassVisualCone": 1,
+        "NozzlePetalEdgeRail11_268": 1,
+        "CheekUtilityRedBandRight": 1,
+        "NozzlePetalGuide7_1": 1,
+        "LowerPodEdgeRail_1_9_002": 1,
+        "LowerPodRib_1_014": 1,
+        "WingFoldFacetRight": 1,
+        "NozzlePetalGuide11_0": 1,
+        "NozzlePetalGuide11_1": 1,
+        "WingRaisedFaceRight": 1,
+        "NozzlePetalHinge0": 1,
+        "NozzlePetalEdgeRail0_20": 1,
+        "LowerPodPetalRidge_1_002": 1,
+        "LowerPodEdgeRail_1_7_002": 1,
+        "LowerPodEdgeRail_1_2_001": 1,
+        "VisibleWireRight230": 1,
+        "CheekVentRibLeft4": 1,
+        "TopMeterGrid3": 1,
+        "LowerPodEdgeRail_1_1_2": 1,
+        "VisibleWireLeft230": 1
+      }
+    },
+    "weak": {
+      "samples": 10668,
+      "by_part": {
+        "BrowUnderside": 796,
+        "SpeakerHubNeckRight": 487,
+        "MainEnclosureShell": 471,
+        "UnderbodyLoop1": 388,
+        "ProjectingBrow": 383,
+        "RoofRaisedRib1": 377,
+        "SpeakerVisualConeRight": 370,
+        "UnderbodyLoop0": 278,
+        "ScreenBezel": 270,
+        "NozzlePetal0": 244,
+        "ControlRail": 231,
+        "SideSocketBaseRight": 223,
+        "NozzlePetal1": 217,
+        "PerforatedSpeakerFlangeLeft": 196,
+        "NozzlePetal3": 185,
+        "LowerPod_001": 185,
+        "NozzlePetalRidge3": 173,
+        "SpeakerHubNeckLeft": 167,
+        "NozzlePetalRidge1": 167,
+        "PerforatedSpeakerFlangeRight": 164,
+        "ClosedBellyPan": 162,
+        "SideCableLeft": 133,
+        "NozzlePetal4": 129,
+        "LowerPod_1": 127,
+        "SideStatusPlateLeft": 127,
+        "SideGuardRight": 113,
+        "WingEdgeLeft": 109,
+        "WingFoldFacetLeft": 102,
+        "SideSocketBaseLeft": 101,
+        "SpeakerVisualConeLeft": 100,
+        "SideSocketRecessRight": 100,
+        "BottomChassis": 99,
+        "SideStatusPlateRight": 96,
+        "SpeakerScallopCollarRight": 94,
+        "HandleArmLeft": 89,
+        "SpeakerRearSealRight": 74,
+        "LowerPodRib_1_7": 73,
+        "SideSocketRecessLeft": 72,
+        "SpeakerScallopCollarLeft": 71,
+        "WingInnerPaintLeft": 71,
+        "LowerPodRib_1_8": 70,
+        "LowerPodRib_1_008": 70,
+        "LowerPodDiaphragm_1": 69,
+        "SpeakerOuterLipLeft": 69,
+        "LowerPodRib_1_007": 67,
+        "HandleArmRight": 66,
+        "NozzlePetalRidge4": 65,
+        "SideCableTopBootLeft": 63,
+        "HandleGrip": 59,
+        "NozzlePetal5": 59,
+        "LowerPodRib_1_006": 59,
+        "LowerPodDiaphragm_001": 59,
+        "HandleInsetLeft": 58,
+        "LowerPodRib_1_6": 58,
+        "LowerPodRib_1_009": 58,
+        "LowerPodRib_1_9": 56,
+        "UnderbodyHarness4": 50,
+        "VisibleWireRight218": 45,
+        "NozzlePetal10": 44,
+        "SpeakerBridgeWireLeft0": 40,
+        "NozzlePetal11": 40,
+        "FrontCheekRight": 40,
+        "NozzlePetalEndHem7": 39,
+        "RearArmourCheekRight": 39,
+        "NozzlePetalInset11": 39,
+        "SpeakerBarrelLeft": 38,
+        "SlopedUpperArmour": 35,
+        "NozzlePetalRidge0": 35,
+        "NozzlePetalInset0": 34,
+        "LowerPodRib_1_010": 33,
+        "ControlRailEndLeft": 31,
+        "NozzlePetalEndHem9": 31,
+        "FrontCheekLeft": 30,
+        "UnderbodyHarness3": 29,
+        "LowerPodRib_1_5": 28,
+        "RearBeaconBase_001": 27,
+        "SideMechanicalBackingRight": 27,
+        "GripBand9": 26,
+        "LowerPodRib_1_005": 25,
+        "WingSpineLeft": 24,
+        "LowerPodRib_1_10": 22,
+        "RearLowerSlope": 22,
+        "Antenna": 21,
+        "SideSocketLipRight": 21,
+        "SpeakerBarrelRight": 21,
+        "ControlKnob0": 20,
+        "ScreenCurvedCover": 19,
+        "SideGuardLeft": 19,
+        "UtilityCollarLeft3": 19,
+        "UnderbodyHarness0": 19,
+        "SpeakerSurroundRight": 19,
+        "GripBand0": 18,
+        "SideSocketLipLeft": 18,
+        "UnderbodyHarness2": 18,
+        "FrontCheekBridgeRight": 18,
+        "NozzlePetal7": 17,
+        "SpeakerBridgeWireRight0": 17,
+        "NozzlePetal2": 16,
+        "NozzlePetalEndHem4": 15,
+        "SpeakerRearSealLeft": 15,
+        "NozzlePetal9": 15,
+        "ControlRailEndRight": 15,
+        "HandleInsetRight": 15,
+        "HoodShoulderCrownRight": 14,
+        "NozzlePetal6": 14,
+        "HoodShoulderCrownLeft": 14,
+        "NozzlePetalEndHem0": 12,
+        "SpeakerOuterLipRight": 12,
+        "VisibleWireRight105": 11,
+        "UnderbodyHarness1": 11,
+        "ControlKnob1": 10,
+        "FrontCheekBridgeLeft": 10,
+        "RoofSideClosure_001": 10,
+        "NozzlePetalEndHem6": 9,
+        "VisibleWireLeft105": 9,
+        "RoofRaisedRib0": 8,
+        "LowerPodRim_001": 8,
+        "WingSpineRight": 8,
+        "SideFrameShoeRight": 8,
+        "NozzlePetalRidge11": 8,
+        "LowerPodRib_1_004": 8,
+        "LowerPodRib_1_011": 8,
+        "TopSlotTrim": 7,
+        "NozzlePetalGuide3_0": 7,
+        "WingPaintLeft": 6,
+        "NozzlePetalInset3": 6,
+        "NozzlePetalInset5": 6,
+        "NozzlePetalGuide1_1": 6,
+        "CyanSideTubeRight": 6,
+        "LowerPodEdgeRail_1_13_2": 5,
+        "NozzlePetalEndHem10": 5,
+        "LowerPodEdgeRail_1_0_002": 5,
+        "LowerPodRim_1": 5,
+        "LowerPodRib_1_4": 4,
+        "LowerPodRib_1_1": 4,
+        "NozzlePetalEndHem5": 4,
+        "NozzlePetal8": 4,
+        "LowerPodRib_1_13": 4,
+        "LowerPodRib_1_0": 4,
+        "NozzlePetalGuide1_0": 4,
+        "NozzlePetalEndHem2": 4,
+        "LowerPodRib_1_002": 4,
+        "LowerPodRib_1_003": 4,
+        "LowerPodEdgeRail_1_1_002": 4,
+        "KnobFace2": 4,
+        "HoodEdge": 4,
+        "CheekVentRibLeft9": 4,
+        "CheekVentRibLeft8": 4,
+        "UtilityCapLeft": 4,
+        "ControlKnob2": 3,
+        "LowerPodPetalRidge_1_1": 3,
+        "LowerPodEdgeRail_1_1_17": 3,
+        "LowerPodPetalRidge_1_0": 3,
+        "NozzlePetalGuide4_0": 3,
+        "LowerPodRib_1_001": 3,
+        "CheekVentRibLeft7": 3,
+        "LowerPodEdgeRail_1_0_17": 3,
+        "CheekPerforatedPanelLeft": 3,
+        "LowerPodRib_1_12": 2,
+        "CyanSideTubeLeft": 2,
+        "BassInnerThroat": 2,
+        "NozzlePetalGuide3_1": 2,
+        "LowerPodEdgeRail_1_13_002": 2,
+        "NozzlePetalGuide4_1": 2,
+        "LowerPodEdgeRail_1_0_001": 2,
+        "LowerPodPetalRidge_1_001": 2,
+        "SideClosureRight": 2,
+        "LowerPodEdgeRail_1_1_001": 2,
+        "LowerPodEdgeRail_1_6_001": 2,
+        "HoodShoulderPlateRight": 1,
+        "HandleGripCuffLeft": 1,
+        "KnobFlute0": 1,
+        "LowerPodEdgeRail_1_7_17": 1,
+        "LowerPodRib_1_11": 1,
+        "NozzlePetalEdgeRail7_178": 1,
+        "NozzlePetalEdgeRail3_88": 1,
+        "NozzlePetalGuide9_0": 1,
+        "NozzlePetalEndHem8": 1,
+        "LowerPodEdgeRail_1_12_17": 1,
+        "RoofAccessBolt3": 1,
+        "LowerPodEdgeRail_1_9_17": 1,
+        "NozzlePetalEdgeRail5_133": 1,
+        "LowerPodPetalRidge_1_13": 1,
+        "HandleGripCuffRight": 1,
+        "LowerPodEdgeRail_1_0_2": 1,
+        "NozzlePetalGuide0_1": 1,
+        "BassVisualCone": 1,
+        "RearRecessLiner": 1,
+        "CheekUtilityRedBandRight": 1,
+        "LowerPodPetalRidge_1_002": 1,
+        "LowerPodEdgeRail_1_2_002": 1,
+        "NozzlePetalInset1": 1,
+        "LowerPodEdgeRail_1_7_002": 1,
+        "LowerPodRib_1_012": 1,
+        "CheekUtilityLabelRight": 1,
+        "CheekVentRibLeft3": 1,
+        "CheekVentRibLeft2": 1,
+        "CheekDialRight": 1,
+        "CheekVentRibLeft6": 1,
+        "HoodShoulderPlateLeft": 1,
+        "LowerPodEdgeRail_1_1_2": 1
+      }
+    },
+    "weak_exterior": {
+      "samples": 4295,
+      "by_part": {
+        "BrowUnderside": 568,
+        "ProjectingBrow": 382,
+        "UnderbodyLoop1": 198,
+        "NozzlePetal0": 180,
+        "ControlRail": 157,
+        "NozzlePetal1": 151,
+        "MainEnclosureShell": 118,
+        "NozzlePetalRidge1": 116,
+        "LowerPod_001": 108,
+        "WingEdgeLeft": 107,
+        "WingFoldFacetLeft": 102,
+        "NozzlePetal3": 100,
+        "SideGuardRight": 100,
+        "NozzlePetalRidge3": 93,
+        "HandleArmLeft": 89,
+        "NozzlePetal4": 89,
+        "SideCableLeft": 85,
+        "WingInnerPaintLeft": 71,
+        "LowerPodRib_1_008": 70,
+        "LowerPodRib_1_007": 67,
+        "HandleArmRight": 66,
+        "HandleGrip": 59,
+        "LowerPodRib_1_006": 59,
+        "LowerPodDiaphragm_001": 59,
+        "HandleInsetLeft": 58,
+        "LowerPodRib_1_009": 58,
+        "BottomChassis": 56,
+        "NozzlePetalRidge4": 49,
+        "VisibleWireRight218": 41,
+        "NozzlePetalEndHem7": 35,
+        "NozzlePetal5": 35,
+        "SlopedUpperArmour": 34,
+        "NozzlePetalRidge0": 34,
+        "RearArmourCheekRight": 33,
+        "LowerPodRib_1_010": 33,
+        "NozzlePetalEndHem9": 30,
+        "UnderbodyLoop0": 27,
+        "GripBand9": 26,
+        "LowerPodRib_1_005": 25,
+        "NozzlePetalInset0": 25,
+        "ControlRailEndLeft": 24,
+        "WingSpineLeft": 24,
+        "Antenna": 21,
+        "NozzlePetal11": 21,
+        "UtilityCollarLeft3": 19,
+        "GripBand0": 18,
+        "UnderbodyHarness4": 18,
+        "NozzlePetal7": 16,
+        "NozzlePetalEndHem4": 15,
+        "HandleInsetRight": 15,
+        "HoodShoulderCrownRight": 14,
+        "HoodShoulderCrownLeft": 14,
+        "RearLowerSlope": 14,
+        "NozzlePetal9": 13,
+        "UnderbodyHarness3": 12,
+        "NozzlePetalEndHem0": 12,
+        "VisibleWireRight105": 9,
+        "NozzlePetalEndHem6": 8,
+        "LowerPodRim_001": 8,
+        "WingSpineRight": 8,
+        "LowerPodRib_1_004": 8,
+        "FrontCheekBridgeRight": 8,
+        "LowerPodRib_1_011": 8,
+        "TopSlotTrim": 7,
+        "NozzlePetal6": 7,
+        "NozzlePetal10": 7,
+        "ControlRailEndRight": 6,
+        "SideFrameShoeRight": 6,
+        "LowerPodEdgeRail_1_13_2": 5,
+        "NozzlePetalEndHem10": 5,
+        "FrontCheekRight": 5,
+        "LowerPodEdgeRail_1_0_002": 5,
+        "LowerPodRim_1": 5,
+        "NozzlePetalEndHem5": 4,
+        "LowerPodRib_1_13": 4,
+        "LowerPodRib_1_0": 4,
+        "ClosedBellyPan": 4,
+        "LowerPodRib_1_002": 4,
+        "LowerPodRib_1_003": 4,
+        "LowerPodEdgeRail_1_1_002": 4,
+        "KnobFace2": 4,
+        "HoodEdge": 4,
+        "CheekVentRibLeft9": 4,
+        "CheekVentRibLeft8": 4,
+        "NozzlePetalGuide1_0": 3,
+        "UnderbodyHarness2": 3,
+        "LowerPodPetalRidge_1_0": 3,
+        "WingPaintLeft": 3,
+        "NozzlePetalGuide4_0": 3,
+        "LowerPodRib_1_001": 3,
+        "CheekVentRibLeft7": 3,
+        "LowerPodEdgeRail_1_0_17": 3,
+        "NozzlePetalInset5": 2,
+        "NozzlePetal8": 2,
+        "LowerPodRib_1_12": 2,
+        "NozzlePetalGuide1_1": 2,
+        "LowerPodEdgeRail_1_13_002": 2,
+        "NozzlePetalGuide4_1": 2,
+        "NozzlePetalGuide3_0": 2,
+        "LowerPodEdgeRail_1_0_001": 2,
+        "LowerPodPetalRidge_1_001": 2,
+        "LowerPodEdgeRail_1_1_001": 2,
+        "LowerPodEdgeRail_1_6_001": 2,
+        "HoodShoulderPlateRight": 1,
+        "HandleGripCuffLeft": 1,
+        "NozzlePetalInset3": 1,
+        "LowerPodRib_1_11": 1,
+        "NozzlePetalEdgeRail7_178": 1,
+        "NozzlePetalGuide9_0": 1,
+        "NozzlePetalEndHem8": 1,
+        "LowerPodEdgeRail_1_12_17": 1,
+        "NozzlePetalEdgeRail5_133": 1,
+        "FrontCheekLeft": 1,
+        "LowerPodPetalRidge_1_13": 1,
+        "HandleGripCuffRight": 1,
+        "LowerPodEdgeRail_1_0_2": 1,
+        "NozzlePetalGuide0_1": 1,
+        "CheekUtilityRedBandRight": 1,
+        "LowerPodPetalRidge_1_002": 1,
+        "LowerPodEdgeRail_1_2_002": 1,
+        "LowerPodEdgeRail_1_7_002": 1,
+        "LowerPodRib_1_012": 1,
+        "CheekVentRibLeft3": 1,
+        "CheekVentRibLeft2": 1,
+        "CheekVentRibLeft6": 1,
+        "HoodShoulderPlateLeft": 1,
+        "LowerPodEdgeRail_1_1_2": 1,
+        "LowerPodRib_1_1": 1,
+        "LowerPodPetalRidge_1_1": 1,
+        "LowerPodEdgeRail_1_1_17": 1
+      }
+    }
+  },
+  "cad_only_px_mean": 41247.78333333333,
+  "cad_only_weak_exterior_px_mean": 5730.95,
+  "red_wing_trailing_edge_samples": [
+    {
+      "frame": 0,
+      "px": [
+        122,
+        187
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.94879,
+        256.69873,
+        277.4472
+      ],
+      "other_frames": [
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "frame": 0,
+      "px": [
+        132,
+        217
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.41357,
+        245.8634,
+        262.67255
+      ],
+      "other_frames": [
+        290,
+        295,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "frame": 0,
+      "px": [
+        137,
+        227
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.59991,
+        240.47986,
+        257.86246
+      ],
+      "other_frames": [
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "frame": 0,
+      "px": [
+        142,
+        242
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.81799,
+        235.16486,
+        250.57904
+      ],
+      "other_frames": [
+        295,
+        5,
+        10
+      ]
+    },
+    {
+      "frame": 0,
+      "px": [
+        147,
+        257
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.03461,
+        229.88184,
+        243.33896
+      ],
+      "other_frames": [
+        290,
+        295,
+        5
+      ]
+    },
+    {
+      "frame": 0,
+      "px": [
+        162,
+        297
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.65411,
+        214.17456,
+        224.36002
+      ],
+      "other_frames": [
+        290,
+        5
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        112,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.77502,
+        259.94586,
+        282.9762
+      ],
+      "other_frames": [
+        0,
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        117,
+        192
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.00629,
+        255.44159,
+        275.62225
+      ],
+      "other_frames": [
+        0,
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        122,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.17029,
+        250.97083,
+        270.7818
+      ],
+      "other_frames": [
+        295,
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        127,
+        217
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.388,
+        246.52399,
+        263.48727
+      ],
+      "other_frames": [
+        290,
+        295,
+        0,
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        132,
+        227
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.5387,
+        242.11194,
+        258.69702
+      ],
+      "other_frames": [
+        0,
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        137,
+        237
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.71466,
+        237.68311,
+        253.93207
+      ],
+      "other_frames": [
+        295,
+        0,
+        10
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        142,
+        247
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.89532,
+        233.26764,
+        249.1907
+      ],
+      "other_frames": [
+        295,
+        0,
+        10
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        147,
+        257
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.07275,
+        228.87701,
+        244.47198
+      ],
+      "other_frames": [
+        295,
+        0
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        147,
+        262
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.07104,
+        228.95563,
+        242.00613
+      ],
+      "other_frames": [
+        290,
+        295,
+        0
+      ]
+    },
+    {
+      "frame": 5,
+      "px": [
+        162,
+        297
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.58722,
+        215.99249,
+        225.54306
+      ],
+      "other_frames": [
+        290,
+        295,
+        0,
+        10,
+        15
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        102,
+        162
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.52924,
+        265.10577,
+        290.79233
+      ],
+      "other_frames": [
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        112,
+        182
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.9007,
+        257.36212,
+        281.13596
+      ],
+      "other_frames": [
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        112,
+        187
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.90985,
+        257.42572,
+        278.68616
+      ],
+      "other_frames": [
+        0,
+        5,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        117,
+        197
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.06201,
+        253.61267,
+        273.88544
+      ],
+      "other_frames": [
+        0,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        122,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.22009,
+        249.73364,
+        271.54681
+      ],
+      "other_frames": [
+        20,
+        25
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        122,
+        207
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.21802,
+        249.80786,
+        269.10211
+      ],
+      "other_frames": [
+        5,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        127,
+        217
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.37323,
+        246.01709,
+        264.33575
+      ],
+      "other_frames": [
+        0,
+        5,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        137,
+        237
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.68231,
+        238.47516,
+        254.85376
+      ],
+      "other_frames": [
+        295,
+        0,
+        5,
+        15
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        142,
+        247
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.836,
+        234.72437,
+        250.13794
+      ],
+      "other_frames": [
+        295,
+        0,
+        5
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        167,
+        297
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.5744,
+        216.19238,
+        226.80426
+      ],
+      "other_frames": [
+        295,
+        0,
+        5,
+        15
+      ]
+    },
+    {
+      "frame": 10,
+      "px": [
+        172,
+        307
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.72015,
+        212.52521,
+        222.18636
+      ],
+      "other_frames": [
+        0,
+        5
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        102,
+        162
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.51562,
+        264.92047,
+        291.23099
+      ],
+      "other_frames": [
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        112,
+        182
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.85541,
+        258.18018,
+        281.70013
+      ],
+      "other_frames": [
+        10,
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        112,
+        187
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.89093,
+        258.21124,
+        279.29037
+      ],
+      "other_frames": [
+        0,
+        5,
+        10,
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        117,
+        192
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.01141,
+        254.836,
+        276.95291
+      ],
+      "other_frames": [
+        0,
+        10,
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        117,
+        197
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.04022,
+        254.87262,
+        274.54468
+      ],
+      "other_frames": [
+        0,
+        5,
+        10,
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        122,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.14746,
+        251.51935,
+        272.21695
+      ],
+      "other_frames": [
+        10,
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        122,
+        207
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.18896,
+        251.54279,
+        269.81125
+      ],
+      "other_frames": [
+        5,
+        10,
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        127,
+        212
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.2832,
+        248.21112,
+        267.49307
+      ],
+      "other_frames": [
+        5,
+        10,
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        132,
+        222
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.4187,
+        244.91119,
+        262.78122
+      ],
+      "other_frames": [
+        0,
+        5,
+        10,
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        137,
+        227
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.55536,
+        241.55811,
+        260.48331
+      ],
+      "other_frames": [
+        20,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        137,
+        232
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.55804,
+        241.61572,
+        258.08167
+      ],
+      "other_frames": [
+        0,
+        5,
+        10,
+        20,
+        25
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        142,
+        237
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.69006,
+        238.27606,
+        255.79378
+      ],
+      "other_frames": [
+        0,
+        5,
+        10
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        142,
+        242
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.70544,
+        238.32068,
+        253.39478
+      ],
+      "other_frames": [
+        0,
+        5,
+        10
+      ]
+    },
+    {
+      "frame": 15,
+      "px": [
+        177,
+        302
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.60321,
+        215.50031,
+        225.68286
+      ],
+      "other_frames": [
+        0,
+        5,
+        10
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        107,
+        162
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.50208,
+        264.30557,
+        291.66452
+      ],
+      "other_frames": [
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        107,
+        167
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.57635,
+        264.30685,
+        289.29282
+      ],
+      "other_frames": [
+        5,
+        10,
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        112,
+        172
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.64978,
+        261.31357,
+        286.96027
+      ],
+      "other_frames": [
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        112,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.72437,
+        261.31393,
+        284.58969
+      ],
+      "other_frames": [
+        5,
+        10,
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        117,
+        182
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.84155,
+        258.29251,
+        282.26624
+      ],
+      "other_frames": [
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        117,
+        187
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.87189,
+        258.32669,
+        279.89505
+      ],
+      "other_frames": [
+        5,
+        10,
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        122,
+        192
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.99194,
+        255.30899,
+        277.57932
+      ],
+      "other_frames": [
+        10,
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        122,
+        197
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.01929,
+        255.3447,
+        275.20886
+      ],
+      "other_frames": [
+        5,
+        10,
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        127,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.11359,
+        252.35275,
+        272.89938
+      ],
+      "other_frames": [
+        10,
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        132,
+        207
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.23615,
+        249.34586,
+        270.59671
+      ],
+      "other_frames": [
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        132,
+        212
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.23895,
+        249.39883,
+        268.22784
+      ],
+      "other_frames": [
+        5,
+        10,
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        137,
+        217
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.35706,
+        246.40109,
+        265.93237
+      ],
+      "other_frames": [
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        137,
+        222
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.38556,
+        246.4335,
+        263.56573
+      ],
+      "other_frames": [
+        5,
+        10,
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        142,
+        227
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.47791,
+        243.4614,
+        261.27615
+      ],
+      "other_frames": [
+        5,
+        10,
+        15,
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 20,
+      "px": [
+        147,
+        237
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.60382,
+        240.5228,
+        256.62836
+      ],
+      "other_frames": [
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        112,
+        157
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.4162,
+        266.18768,
+        294.39206
+      ],
+      "other_frames": [
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        117,
+        167
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.56207,
+        263.4679,
+        289.75064
+      ],
+      "other_frames": [
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        117,
+        172
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.63531,
+        263.47516,
+        287.41711
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        122,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.70789,
+        260.75122,
+        285.1145
+      ],
+      "other_frames": [
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        127,
+        187
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.8811,
+        258.02051,
+        280.48474
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        132,
+        192
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.9931,
+        255.28003,
+        278.19241
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        132,
+        197
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.9989,
+        255.32703,
+        275.85803
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        137,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.10352,
+        252.59473,
+        273.57043
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        137,
+        207
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.14423,
+        252.61951,
+        271.2377
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        142,
+        207
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.21497,
+        249.86255,
+        271.2869
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        142,
+        212
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.21613,
+        249.91083,
+        268.95349
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        147,
+        217
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.32526,
+        247.18372,
+        266.67487
+      ],
+      "other_frames": [
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        147,
+        222
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.36102,
+        247.21008,
+        264.34326
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        152,
+        222
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.43634,
+        244.45972,
+        264.40009
+      ],
+      "other_frames": [
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        152,
+        227
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.43524,
+        244.50775,
+        262.06769
+      ],
+      "other_frames": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        157,
+        232
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.54645,
+        241.78723,
+        259.79791
+      ],
+      "other_frames": [
+        15,
+        20,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 25,
+      "px": [
+        162,
+        237
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.6571,
+        239.07153,
+        257.53189
+      ],
+      "other_frames": [
+        15,
+        20
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        127,
+        162
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.47687,
+        265.00955,
+        292.4632
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        127,
+        167
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.54889,
+        265.02258,
+        290.1662
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        132,
+        172
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.62067,
+        262.50073,
+        287.88889
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        137,
+        177
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.71021,
+        259.97293,
+        285.61438
+      ],
+      "other_frames": [
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        137,
+        182
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.7644,
+        259.99338,
+        283.31714
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        142,
+        182
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.86102,
+        257.41861,
+        283.34436
+      ],
+      "other_frames": [
+        20,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        142,
+        187
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.89856,
+        257.44635,
+        281.04727
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        142,
+        192
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.90778,
+        257.48755,
+        278.74792
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        147,
+        197
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.00653,
+        254.9592,
+        276.4798
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        152,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.10968,
+        252.43146,
+        274.2142
+      ],
+      "other_frames": [
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        152,
+        207
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.12292,
+        252.46936,
+        271.91492
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        157,
+        207
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.21295,
+        249.90625,
+        271.95099
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        157,
+        212
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.21204,
+        249.95007,
+        269.65161
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        162,
+        217
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.31512,
+        247.42673,
+        267.39133
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        162,
+        222
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.33752,
+        247.45905,
+        265.09241
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        167,
+        227
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.41711,
+        244.94855,
+        262.83383
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 30,
+      "px": [
+        172,
+        232
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.51996,
+        242.4299,
+        260.57886
+      ],
+      "other_frames": [
+        15,
+        20,
+        25,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        132,
+        142
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.18152,
+        270.84183,
+        301.85715
+      ],
+      "other_frames": [
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        137,
+        152
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.32324,
+        268.49036,
+        297.34314
+      ],
+      "other_frames": [
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        142,
+        157
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.39417,
+        266.12097,
+        295.09109
+      ],
+      "other_frames": [
+        25,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        142,
+        162
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.46503,
+        266.13904,
+        292.82935
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        147,
+        167
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.53619,
+        263.77011,
+        290.5784
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        147,
+        172
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.60724,
+        263.78763,
+        288.31573
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        152,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.67792,
+        261.41946,
+        286.06589
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        157,
+        182
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.78235,
+        259.04083,
+        283.81824
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        157,
+        187
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.81976,
+        259.06891,
+        281.55359
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        162,
+        187
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.92432,
+        256.65051,
+        281.57309
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        162,
+        192
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.93549,
+        256.68704,
+        279.30762
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        162,
+        197
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.96161,
+        256.71841,
+        277.0415
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        167,
+        197
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.03253,
+        254.31284,
+        277.06213
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        167,
+        202
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.03229,
+        254.35254,
+        274.79489
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        172,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.12952,
+        251.93979,
+        274.81781
+      ],
+      "other_frames": [
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        172,
+        207
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.12885,
+        251.979,
+        272.55051
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        177,
+        207
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.2265,
+        249.56802,
+        272.57465
+      ],
+      "other_frames": [
+        30,
+        40
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        172,
+        212
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.17413,
+        252.00275,
+        270.28406
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        177,
+        212
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.22583,
+        249.6066,
+        270.30731
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        177,
+        217
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.24475,
+        249.63855,
+        268.03961
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        182,
+        217
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.32251,
+        247.23538,
+        268.06525
+      ],
+      "other_frames": [
+        25,
+        30,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        182,
+        222
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.32184,
+        247.27328,
+        265.79657
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        187,
+        227
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.41882,
+        244.90259,
+        263.55566
+      ],
+      "other_frames": [
+        20,
+        25,
+        30,
+        40
+      ]
+    },
+    {
+      "frame": 35,
+      "px": [
+        192,
+        232
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.51562,
+        242.53317,
+        261.31589
+      ],
+      "other_frames": [
+        25,
+        30,
+        40
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        157,
+        147
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.24438,
+        269.14938,
+        299.8566
+      ],
+      "other_frames": [
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        162,
+        157
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.38434,
+        266.91513,
+        295.40396
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        167,
+        162
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.45447,
+        264.65784,
+        293.17932
+      ],
+      "other_frames": [
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        167,
+        167
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.52448,
+        264.67993,
+        290.9494
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        172,
+        172
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.59436,
+        262.42218,
+        288.72424
+      ],
+      "other_frames": [
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        172,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.66449,
+        262.44379,
+        286.49292
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        177,
+        177
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.68695,
+        260.15936,
+        286.49976
+      ],
+      "other_frames": [
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        177,
+        182
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.7345,
+        260.18549,
+        284.26724
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        182,
+        182
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.82574,
+        257.88647,
+        284.27682
+      ],
+      "other_frames": [
+        35,
+        45
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        177,
+        187
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.80469,
+        260.20663,
+        282.03448
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        182,
+        187
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.86096,
+        257.91479,
+        282.04352
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        182,
+        192
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.88434,
+        257.94574,
+        279.80865
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        187,
+        192
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.9776,
+        255.64642,
+        279.81961
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        187,
+        197
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.97717,
+        255.68198,
+        277.58337
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        192,
+        197
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.07001,
+        253.38348,
+        277.59497
+      ],
+      "other_frames": [
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        187,
+        202
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.01501,
+        255.70921,
+        275.34747
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        192,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.06946,
+        253.41843,
+        275.35812
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        192,
+        207
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.08496,
+        253.44992,
+        273.12073
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        197,
+        207
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.16199,
+        251.15485,
+        273.13297
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        197,
+        212
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.16125,
+        251.18921,
+        270.89429
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45,
+        50
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        202,
+        212
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.2547,
+        248.89133,
+        270.90787
+      ],
+      "other_frames": [
+        25,
+        35,
+        45
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        202,
+        217
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.25385,
+        248.92511,
+        268.66858
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        202,
+        222
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.29535,
+        248.94997,
+        266.43018
+      ],
+      "other_frames": [
+        25,
+        30,
+        35,
+        45
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        207,
+        222
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.34637,
+        246.66107,
+        266.44296
+      ],
+      "other_frames": [
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        207,
+        227
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.36548,
+        246.69005,
+        264.20288
+      ],
+      "other_frames": [
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        212,
+        227
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.43909,
+        244.39705,
+        264.21741
+      ],
+      "other_frames": [
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        212,
+        232
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.43835,
+        244.42955,
+        261.97571
+      ],
+      "other_frames": [
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 40,
+      "px": [
+        217,
+        232
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.53143,
+        242.13318,
+        261.99191
+      ],
+      "other_frames": [
+        25,
+        30,
+        35
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        182,
+        147
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.23712,
+        269.54965,
+        300.0896
+      ],
+      "other_frames": [
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        187,
+        157
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.37524,
+        267.39496,
+        295.69254
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        192,
+        162
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.44464,
+        265.21204,
+        293.49222
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        192,
+        167
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.51349,
+        265.23837,
+        291.2916
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        197,
+        172
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.58301,
+        263.05399,
+        289.08926
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        197,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.65198,
+        263.07986,
+        286.88675
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        202,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.65216,
+        260.86859,
+        286.88589
+      ],
+      "other_frames": [
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        202,
+        182
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.72137,
+        260.89401,
+        284.6824
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        207,
+        182
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.7843,
+        258.67581,
+        284.68347
+      ],
+      "other_frames": [
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        207,
+        187
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.81982,
+        258.70419,
+        282.478
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        207,
+        192
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.86005,
+        258.73209,
+        280.27167
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        212,
+        192
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.94232,
+        256.51111,
+        280.27356
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        212,
+        197
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.94196,
+        256.54251,
+        278.06473
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        217,
+        197
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.03198,
+        254.3204,
+        278.06705
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        217,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.03149,
+        254.35123,
+        275.85715
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        222,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.12146,
+        252.12877,
+        275.85959
+      ],
+      "other_frames": [
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        217,
+        207
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.06836,
+        254.37848,
+        273.64758
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        222,
+        207
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.12115,
+        252.15898,
+        273.64859
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        222,
+        212
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.138,
+        252.18759,
+        271.43713
+      ],
+      "other_frames": [
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        227,
+        212
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.21082,
+        249.96577,
+        271.43909
+      ],
+      "other_frames": [
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        227,
+        217
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.21033,
+        249.99544,
+        269.22577
+      ],
+      "other_frames": [
+        30,
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 45,
+      "px": [
+        232,
+        217
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.30042,
+        247.77164,
+        269.22861
+      ],
+      "other_frames": [
+        30,
+        40
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        212,
+        147
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.23065,
+        269.62369,
+        300.29868
+      ],
+      "other_frames": [
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        217,
+        157
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.36707,
+        267.51385,
+        295.95126
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        222,
+        162
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.43567,
+        265.37091,
+        293.77243
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        222,
+        167
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.50391,
+        265.40125,
+        291.59808
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        227,
+        167
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.50439,
+        263.22601,
+        291.59161
+      ],
+      "other_frames": [
+        35,
+        40
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        227,
+        172
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.57263,
+        263.25589,
+        289.4158
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        227,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.64093,
+        263.2858,
+        287.23914
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        232,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.64154,
+        261.10861,
+        287.23157
+      ],
+      "other_frames": [
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        232,
+        182
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.70972,
+        261.13809,
+        285.05344
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        237,
+        182
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.76556,
+        258.9603,
+        285.04703
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        237,
+        187
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.80054,
+        258.98877,
+        282.86646
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        237,
+        192
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.84711,
+        259.01746,
+        280.68524
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        242,
+        192
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.92841,
+        256.83829,
+        280.67889
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        242,
+        197
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -132.92859,
+        256.8656,
+        278.49457
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        247,
+        197
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.01697,
+        254.68523,
+        278.4881
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        247,
+        202
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.01666,
+        254.71198,
+        276.30215
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        247,
+        207
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.05353,
+        254.73952,
+        274.11664
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        252,
+        207
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.10474,
+        252.55644,
+        274.10785
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 50,
+      "px": [
+        252,
+        212
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.1228,
+        252.58305,
+        271.91998
+      ],
+      "other_frames": [
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "frame": 135,
+      "px": [
+        802,
+        232
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.45886,
+        242.32159,
+        258.18933
+      ],
+      "other_frames": [
+        140,
+        145,
+        150
+      ]
+    },
+    {
+      "frame": 140,
+      "px": [
+        827,
+        182
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.77393,
+        260.27026,
+        282.07428
+      ],
+      "other_frames": [
+        145,
+        150,
+        155
+      ]
+    },
+    {
+      "frame": 140,
+      "px": [
+        817,
+        207
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.02234,
+        251.70239,
+        269.80148
+      ],
+      "other_frames": [
+        135,
+        145,
+        150,
+        155
+      ]
+    },
+    {
+      "frame": 140,
+      "px": [
+        812,
+        217
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.82037,
+        247.82184,
+        264.82169
+      ],
+      "other_frames": [
+        145,
+        150,
+        155
+      ]
+    },
+    {
+      "frame": 145,
+      "px": [
+        832,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.61353,
+        261.43677,
+        283.95053
+      ],
+      "other_frames": [
+        150,
+        155,
+        160
+      ]
+    },
+    {
+      "frame": 145,
+      "px": [
+        827,
+        187
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.22693,
+        258.28625,
+        279.02313
+      ],
+      "other_frames": [
+        150,
+        155,
+        160
+      ]
+    },
+    {
+      "frame": 145,
+      "px": [
+        812,
+        217
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.3681,
+        247.12024,
+        263.97729
+      ],
+      "other_frames": [
+        150,
+        155,
+        160
+      ]
+    },
+    {
+      "frame": 145,
+      "px": [
+        802,
+        237
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.23438,
+        238.59692,
+        253.70566
+      ],
+      "other_frames": [
+        135,
+        140,
+        150,
+        155
+      ]
+    },
+    {
+      "frame": 150,
+      "px": [
+        827,
+        182
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.53339,
+        259.37628,
+        280.90625
+      ],
+      "other_frames": [
+        155,
+        160,
+        165
+      ]
+    },
+    {
+      "frame": 150,
+      "px": [
+        822,
+        192
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.69147,
+        255.9259,
+        275.87292
+      ],
+      "other_frames": [
+        145,
+        155,
+        160,
+        165
+      ]
+    },
+    {
+      "frame": 150,
+      "px": [
+        817,
+        202
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.85077,
+        252.4541,
+        270.80859
+      ],
+      "other_frames": [
+        155,
+        160,
+        165
+      ]
+    },
+    {
+      "frame": 150,
+      "px": [
+        812,
+        212
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.48517,
+        248.49103,
+        265.68338
+      ],
+      "other_frames": [
+        145,
+        155,
+        160,
+        165
+      ]
+    },
+    {
+      "frame": 150,
+      "px": [
+        807,
+        222
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.38226,
+        244.242,
+        260.50272
+      ],
+      "other_frames": [
+        140,
+        145,
+        155,
+        160,
+        165
+      ]
+    },
+    {
+      "frame": 150,
+      "px": [
+        797,
+        237
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.01428,
+        237.76843,
+        252.70963
+      ],
+      "other_frames": [
+        145,
+        155
+      ]
+    },
+    {
+      "frame": 155,
+      "px": [
+        827,
+        172
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.39252,
+        262.10651,
+        285.37805
+      ],
+      "other_frames": [
+        160,
+        165,
+        170
+      ]
+    },
+    {
+      "frame": 155,
+      "px": [
+        822,
+        182
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.55212,
+        258.93433,
+        280.30453
+      ],
+      "other_frames": [
+        150,
+        160,
+        165,
+        170
+      ]
+    },
+    {
+      "frame": 155,
+      "px": [
+        817,
+        192
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.82416,
+        255.65607,
+        275.19879
+      ],
+      "other_frames": [
+        145,
+        150,
+        160,
+        165,
+        170
+      ]
+    },
+    {
+      "frame": 155,
+      "px": [
+        812,
+        197
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.79462,
+        252.54224,
+        272.59821
+      ],
+      "other_frames": [
+        160,
+        165,
+        170
+      ]
+    },
+    {
+      "frame": 155,
+      "px": [
+        812,
+        202
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.69373,
+        251.88135,
+        270.03378
+      ],
+      "other_frames": [
+        140,
+        145,
+        150,
+        160,
+        165,
+        170
+      ]
+    },
+    {
+      "frame": 155,
+      "px": [
+        807,
+        207
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.95654,
+        249.32001,
+        267.45108
+      ],
+      "other_frames": [
+        150,
+        160,
+        165,
+        170
+      ]
+    },
+    {
+      "frame": 155,
+      "px": [
+        802,
+        217
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.6076,
+        245.68506,
+        262.24698
+      ],
+      "other_frames": [
+        150,
+        160,
+        165,
+        170
+      ]
+    },
+    {
+      "frame": 155,
+      "px": [
+        797,
+        222
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.20288,
+        242.82947,
+        259.61954
+      ],
+      "other_frames": [
+        160,
+        165,
+        170
+      ]
+    },
+    {
+      "frame": 155,
+      "px": [
+        792,
+        232
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.87708,
+        239.13959,
+        254.36221
+      ],
+      "other_frames": [
+        145,
+        150,
+        160
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        822,
+        167
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.70453,
+        263.47571,
+        287.41626
+      ],
+      "other_frames": [
+        150,
+        155,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        817,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.01971,
+        260.39819,
+        282.27753
+      ],
+      "other_frames": [
+        145,
+        150,
+        155,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        812,
+        182
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.57166,
+        257.74066,
+        279.68973
+      ],
+      "other_frames": [
+        150,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        812,
+        187
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.78424,
+        257.01727,
+        277.09528
+      ],
+      "other_frames": [
+        145,
+        150,
+        155,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        807,
+        192
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.73413,
+        254.73584,
+        274.51776
+      ],
+      "other_frames": [
+        150,
+        155,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        802,
+        197
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.81702,
+        251.71344,
+        271.88437
+      ],
+      "other_frames": [
+        155,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        802,
+        202
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.53699,
+        251.30164,
+        269.29095
+      ],
+      "other_frames": [
+        150,
+        155,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        797,
+        207
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.9809,
+        248.68127,
+        266.67139
+      ],
+      "other_frames": [
+        145,
+        150,
+        155,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        792,
+        212
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.06488,
+        245.6333,
+        264.0105
+      ],
+      "other_frames": [
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        792,
+        217
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.16559,
+        244.96649,
+        261.37701
+      ],
+      "other_frames": [
+        145,
+        150,
+        155,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 160,
+      "px": [
+        787,
+        222
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.2301,
+        242.57324,
+        258.75595
+      ],
+      "other_frames": [
+        155,
+        165,
+        170,
+        175
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        807,
+        172
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.42517,
+        261.46472,
+        284.34271
+      ],
+      "other_frames": [
+        155,
+        160,
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        802,
+        177
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.50793,
+        258.59827,
+        281.71274
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        802,
+        182
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.11658,
+        258.34088,
+        279.10809
+      ],
+      "other_frames": [
+        150,
+        155,
+        160,
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        797,
+        187
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.67249,
+        255.73242,
+        276.48233
+      ],
+      "other_frames": [
+        150,
+        155,
+        160,
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        792,
+        192
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.75598,
+        252.84528,
+        273.8288
+      ],
+      "other_frames": [
+        160,
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        792,
+        197
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.93347,
+        252.80542,
+        271.22632
+      ],
+      "other_frames": [
+        150,
+        155,
+        160,
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        787,
+        202
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.92163,
+        249.95667,
+        268.56232
+      ],
+      "other_frames": [
+        155,
+        160,
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        782,
+        207
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.00574,
+        247.04858,
+        265.88495
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        782,
+        212
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.16321,
+        246.49701,
+        263.22021
+      ],
+      "other_frames": [
+        150,
+        155,
+        160,
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        777,
+        217
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.17249,
+        244.13702,
+        260.582
+      ],
+      "other_frames": [
+        150,
+        155,
+        160,
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 165,
+      "px": [
+        772,
+        222
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.25745,
+        241.20776,
+        257.88052
+      ],
+      "other_frames": [
+        160,
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        797,
+        162
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.27539,
+        263.89264,
+        289.1088
+      ],
+      "other_frames": [
+        175,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        792,
+        172
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.44104,
+        261.13803,
+        283.84161
+      ],
+      "other_frames": [
+        155,
+        160,
+        165,
+        175,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        787,
+        177
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.52478,
+        258.35693,
+        281.18069
+      ],
+      "other_frames": [
+        160,
+        165,
+        175,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        787,
+        182
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.65967,
+        257.96191,
+        278.52002
+      ],
+      "other_frames": [
+        155,
+        160,
+        165,
+        175,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        782,
+        187
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.69141,
+        255.58347,
+        275.8822
+      ],
+      "other_frames": [
+        155,
+        160,
+        165,
+        175,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        777,
+        192
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.77576,
+        252.78519,
+        273.20093
+      ],
+      "other_frames": [
+        160,
+        165,
+        175,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        772,
+        197
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.86035,
+        249.97864,
+        270.51178
+      ],
+      "other_frames": [
+        160,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        772,
+        202
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.94336,
+        249.99261,
+        267.87076
+      ],
+      "other_frames": [
+        155,
+        160,
+        165,
+        175,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        767,
+        207
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.02832,
+        247.17697,
+        265.16895
+      ],
+      "other_frames": [
+        160,
+        165,
+        175,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        762,
+        212
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.11365,
+        244.35306,
+        262.45917
+      ],
+      "other_frames": [
+        175,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 170,
+      "px": [
+        757,
+        222
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.65137,
+        241.38232,
+        257.06485
+      ],
+      "other_frames": [
+        155,
+        160,
+        165,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        782,
+        157
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.20459,
+        265.0936,
+        291.36008
+      ],
+      "other_frames": [
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        777,
+        167
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.37207,
+        262.40024,
+        286.03174
+      ],
+      "other_frames": [
+        160,
+        165,
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        772,
+        172
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.45654,
+        259.67633,
+        283.3465
+      ],
+      "other_frames": [
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        767,
+        177
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.54138,
+        256.9458,
+        280.65469
+      ],
+      "other_frames": [
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        772,
+        177
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -132.7959,
+        259.34476,
+        280.64859
+      ],
+      "other_frames": [
+        160,
+        165,
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        767,
+        182
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.62488,
+        256.96713,
+        277.99103
+      ],
+      "other_frames": [
+        160,
+        165,
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        762,
+        187
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.71008,
+        254.229,
+        275.28851
+      ],
+      "other_frames": [
+        165,
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        757,
+        192
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.79529,
+        251.48428,
+        272.57944
+      ],
+      "other_frames": [
+        160,
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        757,
+        197
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.87927,
+        251.50385,
+        269.90567
+      ],
+      "other_frames": [
+        160,
+        165,
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        752,
+        202
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.96484,
+        248.75146,
+        267.18579
+      ],
+      "other_frames": [
+        160,
+        165,
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        747,
+        207
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.05054,
+        245.9924,
+        264.45926
+      ],
+      "other_frames": [
+        160,
+        165,
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        742,
+        217
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.08313,
+        242.9888,
+        258.99591
+      ],
+      "other_frames": [
+        160,
+        165,
+        170,
+        180,
+        185
+      ]
+    },
+    {
+      "frame": 175,
+      "px": [
+        737,
+        222
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.30762,
+        240.46982,
+        256.29373
+      ],
+      "other_frames": [
+        160,
+        165,
+        170
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        762,
+        157
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.21582,
+        265.03491,
+        291.00269
+      ],
+      "other_frames": [
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        757,
+        162
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.30103,
+        262.34277,
+        288.29749
+      ],
+      "other_frames": [
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        757,
+        167
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.3855,
+        262.37073,
+        285.60739
+      ],
+      "other_frames": [
+        165,
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        752,
+        172
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.47083,
+        259.67242,
+        282.89328
+      ],
+      "other_frames": [
+        165,
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        747,
+        177
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.55652,
+        256.96881,
+        280.17383
+      ],
+      "other_frames": [
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        747,
+        182
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.64124,
+        256.99506,
+        277.47485
+      ],
+      "other_frames": [
+        165,
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        742,
+        187
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.72717,
+        254.28517,
+        274.74643
+      ],
+      "other_frames": [
+        165,
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        737,
+        192
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.81311,
+        251.56998,
+        272.01263
+      ],
+      "other_frames": [
+        165,
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        732,
+        202
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.98425,
+        248.87305,
+        266.56189
+      ],
+      "other_frames": [
+        165,
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        727,
+        207
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.07068,
+        246.14619,
+        263.81366
+      ],
+      "other_frames": [
+        165,
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 180,
+      "px": [
+        722,
+        212
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.15771,
+        243.41385,
+        261.05997
+      ],
+      "other_frames": [
+        170,
+        175,
+        185
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        742,
+        152
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.14087,
+        266.25882,
+        293.39066
+      ],
+      "other_frames": [
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        737,
+        162
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.31213,
+        263.60263,
+        287.93857
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        732,
+        167
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.39832,
+        260.90833,
+        285.20129
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        727,
+        172
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.4845,
+        258.2099,
+        282.45987
+      ],
+      "other_frames": [
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        727,
+        177
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.57019,
+        258.24133,
+        279.7301
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        722,
+        182
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.65674,
+        255.5379,
+        276.98151
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        717,
+        187
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.74353,
+        252.83035,
+        274.2287
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        717,
+        192
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.82935,
+        252.86005,
+        271.49106
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        712,
+        197
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -131.91626,
+        250.14746,
+        268.73105
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        707,
+        202
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.00317,
+        247.43077,
+        265.96683
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 185,
+      "px": [
+        702,
+        207
+      ],
+      "part": "WingInnerPaintLeft",
+      "xyz_mm": [
+        -132.09021,
+        244.7099,
+        263.19836
+      ],
+      "other_frames": [
+        170,
+        175,
+        180
+      ]
+    },
+    {
+      "frame": 290,
+      "px": [
+        152,
+        217
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -133.47266,
+        243.59436,
+        261.10999
+      ],
+      "other_frames": [
+        295,
+        0,
+        5
+      ]
+    },
+    {
+      "frame": 290,
+      "px": [
+        167,
+        287
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.58255,
+        215.96399,
+        226.69772
+      ],
+      "other_frames": [
+        295,
+        0,
+        5
+      ]
+    },
+    {
+      "frame": 290,
+      "px": [
+        172,
+        312
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -134.92474,
+        207.07751,
+        214.63928
+      ],
+      "other_frames": [
+        285,
+        5
+      ]
+    },
+    {
+      "frame": 295,
+      "px": [
+        142,
+        222
+      ],
+      "part": "WingEdgeLeft",
+      "xyz_mm": [
+        -133.51624,
+        242.81555,
+        259.41119
+      ],
+      "other_frames": [
+        290,
+        0,
+        5,
+        10
+      ]
+    },
+    {
+      "frame": 295,
+      "px": [
+        152,
+        257
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.05899,
+        229.28943,
+        242.28265
+      ],
+      "other_frames": [
+        290,
+        0,
+        5
+      ]
+    },
+    {
+      "frame": 295,
+      "px": [
+        162,
+        292
+      ],
+      "part": "WingFoldFacetLeft",
+      "xyz_mm": [
+        -134.58759,
+        215.99707,
+        225.43329
+      ],
+      "other_frames": [
+        290,
+        0,
+        5,
+        10
+      ]
+    }
+  ]
+}
