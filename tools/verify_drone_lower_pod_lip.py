@@ -51,20 +51,22 @@ def main():
                     if obj.Name.startswith('LowerPodRib'):
                         # A finite slab includes the loft's changing derivative;
                         # compare the actual terminal face for the fixed-station gate.
-                        box = Part.makeBox(100, 100, .001, App.Vector(-50, -50, 52.999))
-                        first, second = shape.common(box), previous.common(box)
-                        delta = first.cut(second).Volume+second.cut(first).Volume
                         faces = [max([f for f in s.Faces if f.findPlane(1e-6) is not None],
                                      key=lambda f: f.CenterOfMass.z) for s in (shape, previous)]
                         face, old_face = faces
+                        station = old_face.CenterOfMass.z
+                        box = Part.makeBox(100, 100, .001, App.Vector(-50, -50, station - .001))
+                        first, second = shape.common(box), previous.common(box)
+                        delta = first.cut(second).Volume+second.cut(first).Volume
                         area_delta = face.cut(old_face).Area+old_face.cut(face).Area
                         edge_points = [[p for e in f.Edges for p in e.discretize(Number=25)] for f in faces]
                         boundary_delta = max(Part.Vertex(p).distToShape(other.OuterWire)[0]
                                              for points, other in zip(edge_points, reversed(faces)) for p in points)
-                        z_delta = max(abs(f.CenterOfMass.z-53) for f in faces)
+                        z_delta = abs(face.CenterOfMass.z - station)
                         records.append({'name': obj.Name, 'terminal_slice_difference_mm3': delta,
                                         'terminal_face_difference_mm2': area_delta,
                                         'terminal_boundary_max_distance_mm': boundary_delta,
+                                        'baseline_terminal_station_mm': station,
                                         'terminal_station_error_mm': z_delta,
                                         'regressed': area_delta >= 1e-6 or boundary_delta >= 1e-6 or z_delta >= 1e-6})
                         pairs += [(obj, shell), (obj, rim), (obj, diaphragm)]

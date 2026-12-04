@@ -1,0 +1,34 @@
+{
+  "revision": "v480-pod-shell-0.97",
+  "status": "saved LowerPod shell candidate; fixed-camera comparison pending",
+  "baseline_fcstd_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
+  "fcstd_sha256": "e44298c75ec4194af3d7ef65e00db18bd4d9b2862e95f46d61b157fe57f66fff",
+  "scale": 0.97,
+  "changed_objects": [
+    "LowerPod_1",
+    "LowerPod_001"
+  ],
+  "fixed_z_stations": true,
+  "records": [
+    {
+      "name": "LowerPod_1",
+      "baseline_errors": [],
+      "candidate_errors": [],
+      "baseline_volume_mm3": 21245.702455861465,
+      "candidate_volume_mm3": 19989.93975686113
+    },
+    {
+      "name": "LowerPod_001",
+      "baseline_errors": [],
+      "candidate_errors": [],
+      "baseline_volume_mm3": 21245.70245586145,
+      "candidate_volume_mm3": 19989.93975692719
+    }
+  ],
+  "registration": "fixed cameras; no image warp, stretch, per-part alignment, or omitted visible parts",
+  "limitations": [
+    "radial shell transform is an appearance hypothesis",
+    "flat measured screen retained; curved reference screen remains an assumption",
+    "no manufacturing, fit, optical, thermal, electrical, or physical acceptance"
+  ]
+}

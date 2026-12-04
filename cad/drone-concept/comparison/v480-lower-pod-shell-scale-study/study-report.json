@@ -1,0 +1,41 @@
+{
+  "baseline_fcstd_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
+  "candidates": [
+    {
+      "scale": 0.97,
+      "model_sha256": "e44298c75ec4194af3d7ef65e00db18bd4d9b2862e95f46d61b157fe57f66fff",
+      "mean_silhouette_iou": {
+        "video": 0.8687682310775244,
+        "stills": 0.8303303104121095,
+        "sheet": 0.9092384111560566
+      },
+      "contact_regressions": [
+        {
+          "objects": [
+            "LowerPod_1",
+            "LowerPodRim_1"
+          ],
+          "gap_mm": 0.3940945426962553,
+          "baseline_gap_mm": 1.0048591735576161e-14,
+          "regressed": true
+        },
+        {
+          "objects": [
+            "LowerPod_001",
+            "LowerPodRim_001"
+          ],
+          "gap_mm": 0.39409454269626576,
+          "baseline_gap_mm": 1.4210854715202004e-14,
+          "regressed": true
+        }
+      ],
+      "terminal_faces_preserved": 28,
+      "contact_verification_sha256": "228a8897bce5e18e96a5a823e49498c1811409d1029562c9de375003ad8009a6"
+    },
+    {
+      "scale": 1.03,
+      "status": "stopped at the transformed-shell validity gate",
+      "object": "LowerPod_1"
+    }
+  ]
+}
