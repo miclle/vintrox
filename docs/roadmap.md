@@ -139,4 +139,4 @@ v498 复测两侧小喷口的保存端面和口环，用视频口环拟合结果
 
 v499 复测提手下方两条亮边并试作将后排顶筋降低 1.2 mm。后侧六帧均值略升，三组正式固定相机比较均下降，采用 v491。[v499 试作](../cad/drone-concept/comparison/v499-rear-roof-rib-study/README.md)
 
-v500 将左侧方向盘内收 1 mm。三组整机均值小幅上升。第 55 帧留出点首先命中屏框，正式版采用 v491。[v500 试作](../cad/drone-concept/comparison/v500-direction-pad-inset-study/README.md)
+v500 分别将左侧方向盘内收 1 mm 和 0.5 mm。两档三组整机均值均小幅上升。第 55 帧留出点在两档中均首先命中屏框，正式版采用 v491。[v500 试作](../cad/drone-concept/comparison/v500-direction-pad-inset-study/README.md)
