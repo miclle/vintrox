@@ -16,3 +16,5 @@
 保留四根支柱、外挂筒、屏幕侧控件、格栅、210 × 160 × 2 mm 实测平面屏及 200 × 150 mm 可视区。曲面屏效果、遮挡后的结构与实际制造和装配仍有验证限制。四根支柱在展示和原生模型中可见，轮廓评分沿用既定的支柱排除范围。[视频对照](video-comparison/comparison-board.png) · [静态对照](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png)
 
 用 FreeCAD 随附 Python 执行本包的 `rebuild.py`，将仓库 `tools` 与 FreeCAD 库加入 `PYTHONPATH`。传入 v506 的 `candidate.FCStd` 和新的输出目录，默认内收 0.75 mm。用本包的 `verify.py` 核对保存几何及独立 STEP，依次传入基线 FCStd、候选 FCStd、候选 STEP 和报告路径。[完整渲染与测量流程](../../../../docs/drone-overlay-comparison.md)
+
+v508 发布后保留本版 FCStd、相机、原始参考帧、对照总图、评分、回环归属及重建记录。旧 STEP 和重复逐视角图可从 v507 发布提交 `5752409` 取回。
