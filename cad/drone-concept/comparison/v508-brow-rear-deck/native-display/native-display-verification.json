@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v508",
+      "model": "/private/tmp/vintrox-v507-loop.72ctbr/brow-2/candidate.FCStd",
+      "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+      "visible_objects": 667,
+      "mesh_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+      "palette_contract_sha256": "46235b60027fa562ab1a848aeb7555e549c6d0b4e1d1e22c0e5d0308088b6940",
+      "native_color_triples": 74,
+      "mesh_color_triples": 74,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v508-isometric.png",
+          "sha256": "47569b553f230394c6d77c9fb35b4b89c651a51c1fe503355dc794015b990828"
+        },
+        {
+          "view": "front",
+          "path": "v508-front.png",
+          "sha256": "cbe387ec36f93fc72b75ab76e2d3ab6dc0e9525d27ed2a057aa7f4127766a5d2"
+        },
+        {
+          "view": "rear",
+          "path": "v508-rear.png",
+          "sha256": "41de58fa401d7416b3ebec85bb801d2cea96b6b08a02223c880a9e86a571b86e"
+        },
+        {
+          "view": "right",
+          "path": "v508-right.png",
+          "sha256": "6cb9ef6312ed555d69905b77775144414a4171f569ac366a73606c8bb2cad91f"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}

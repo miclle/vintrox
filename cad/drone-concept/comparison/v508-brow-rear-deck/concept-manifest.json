@@ -1,0 +1,64 @@
+{
+  "revision": "v508-brow-rear-deck",
+  "status": "candidate promoted after fixed-camera screening",
+  "baseline_revision": "v507-red-wing-trailing-edge",
+  "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+  "step_sha256": "3e792a21a9e231788bb5c83bb7499bfc53d9be5d1be291a5bc5a375004d5748a",
+  "visible_features": 667,
+  "step_solids": 888,
+  "color_resources": 669,
+  "screen_panel_mm": [
+    210,
+    160,
+    2
+  ],
+  "active_area_mm": [
+    200,
+    150
+  ],
+  "supports": 4,
+  "restored_reference_modules": [
+    "single-side utility barrel",
+    "screen-side controls",
+    "grilles"
+  ],
+  "change": {
+    "objects": [
+      "ProjectingBrow"
+    ],
+    "rear_deck_cut_max_mm": 2,
+    "profile_yz_mm": [
+      [
+        -25,
+        253.2
+      ],
+      [
+        7,
+        251.2
+      ],
+      [
+        40,
+        251.2
+      ],
+      [
+        40,
+        280
+      ],
+      [
+        -25,
+        280
+      ]
+    ]
+  },
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "physical_validation": false,
+  "limitations": [
+    "measured screen remains planar 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ],
+  "comparison_baseline_revision": "v507-red-wing-trailing-edge",
+  "dense_video_views": 60,
+  "side_lip_contour_report": "side-lip/visible-lip.json"
+}

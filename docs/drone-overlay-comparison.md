@@ -1,8 +1,8 @@
 # Drone 参考叠加与迭代
 
-## 当前正式版本 v507
+## 当前正式版本 v508
 
-`v507-red-wing-trailing-edge` 是当前外观评审入口。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
+`v508-brow-rear-deck` 是当前外观评审入口。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
 
 v450 的底部回环半径筛选保留为独立候选证据。两个候选都使用同一组固定相机和真实 CAD 网格，保存读回显示 667 个可见对象、1045 个闭合 STEP 实体，视频 IoU 均低于 v449，因此正式入口已切换至 v452。候选的哈希、逐视角指标和淘汰原因见 [v450 筛选包](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/README.md)。
 
@@ -14,12 +14,12 @@ v454 的喷口切向比例 `0.86` 研究候选继续改善视频和静态平均 
 
 | 参考组 | 方位数 | 平均轮廓 IoU |
 | --- | ---: | ---: |
-| 原始旋转视频 | 10 | 86.88696% |
-| 独立静态图 | 7 | 83.00680% |
-| 十格接触表 | 10 | 90.97338% |
-| 原视频整圈 | 60 | 86.80342% |
+| 原始旋转视频 | 10 | 86.89937% |
+| 独立静态图 | 7 | 83.00910% |
+| 十格接触表 | 10 | 90.99348% |
+| 原视频整圈 | 60 | 86.82083% |
 
-前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。复测使用历史人工标注的可观察片段。接触表均值为 90.97%，视频整圈 60 方位均值为 86.80342%，距 90% 还有 3.20 个百分点。 [回环复测](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/visible-loop-edges.json)
+前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。复测使用历史人工标注的可观察片段。接触表均值为 90.99%，视频整圈 60 方位均值为 86.82083%，距 90% 还有 3.18 个百分点。 [回环复测](../cad/drone-concept/comparison/v508-brow-rear-deck/visible-loop-edges.json)
 
 v456 前罩横向比例 `0.98` 研究候选只改善静态七图，视频十方位和接触表十格回退，因此正式入口继续采用 v455。[v456 研究包](../cad/drone-concept/comparison/v456-front-brow-x0p98-study/README.md)
 
@@ -38,24 +38,24 @@ v476 和 v477 从 v455 的保存模型与网格运行 `tools/experiment_drone_pe
 
 ```sh
 python3 tools/recompute_drone_component_contours.py \
-  --package cad/drone-concept/comparison/v507-red-wing-trailing-edge \
+  --package cad/drone-concept/comparison/v508-brow-rear-deck \
   --annotations cad/drone-concept/comparison/v449-utility-legend/visible-components.json \
   --work-dir "$work" \
-  --output /tmp/v507-current-component-contours.json
+  --output /tmp/v508-current-component-contours.json
 ```
 
-交付包的 `current-component-contours.json` 汇总 v507 保存模型的参考像点、最近可见边缘距离和按投影屏宽计算的容差。投影采用固定相机的滚转角。报告绑定当前 FCStd、网格、固定相机和对象 ID 图哈希。每组所有取点达标才计入达标组数，超差组保留方位、零件、坐标、偏差和容差。
+交付包的 `current-component-contours.json` 汇总 v508 保存模型的参考像点、最近可见边缘距离和按投影屏宽计算的容差。投影采用固定相机的滚转角。报告绑定当前 FCStd、网格、固定相机和对象 ID 图哈希。每组所有取点达标才计入达标组数，超差组保留方位、零件、坐标、偏差和容差。
 
-完整证据位于 [v507 正式比较包](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
+完整证据位于 [v508 正式比较包](../cad/drone-concept/comparison/v508-brow-rear-deck/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
-### 从 v507 保存模型重建 27 个视角
+### 从 v508 保存模型重建 27 个视角
 
 在仓库根目录运行以下命令。使用 FreeCAD 1.1.4 随附的 Python、Blender 5.1 和 ffmpeg，网格与图像写入临时目录。
 
 ```sh
 (
   set -e
-  pkg=cad/drone-concept/comparison/v507-red-wing-trailing-edge
+  pkg=cad/drone-concept/comparison/v508-brow-rear-deck
   work=$(mktemp -d)
   fc=/Applications/FreeCAD.app/Contents/Resources
   bl=/Applications/Blender.app/Contents/MacOS/Blender
@@ -81,7 +81,7 @@ python3 tools/recompute_drone_component_contours.py \
 令 `work` 指向上一步的输出目录，分别生成视频和静态对象 ID 图，再复测保存的 140 个参考点。
 
 ```sh
-pkg=cad/drone-concept/comparison/v507-red-wing-trailing-edge
+pkg=cad/drone-concept/comparison/v508-brow-rear-deck
 fc=/Applications/FreeCAD.app/Contents/Resources
 bl=/Applications/Blender.app/Contents/MacOS/Blender
 for group in video stills; do

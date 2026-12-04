@@ -1,12 +1,12 @@
 # Drone 外形评审草模
 
-当前外观评审模型为 **v507**。红翼后缘中段内收最多 0.75 mm。四根支柱、外挂筒、屏幕侧控件和格栅均保留。[正式比较包](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/README.md)
+当前外观评审模型为 **v508**。前罩后段顶面降低最多 2 mm。四根支柱、外挂筒、屏幕侧控件和格栅均保留。[正式比较包](../cad/drone-concept/comparison/v508-brow-rear-deck/README.md)
 
 v450 回环半径筛选只改变两根装饰性底部线束的截面，候选 `2.8 mm` 和 `3.2 mm` 均通过保存读回与支柱保护检查，但固定视频十方位 IoU 分别降至 86.78960% 和 86.76817%，未替换 v449。候选证据和可见性修复记录见 [v450 筛选包](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/README.md)。
 
 v451 喷口中段深度筛选减少 `2 mm`、`3 mm`、`4 mm` 的视频 IoU 均略有提升，但静态七图均回退，未替换 v449。逐视角结果见 [v451 筛选包](../cad/drone-concept/comparison/v451-nozzle-depth-study/README.md)。
 
-视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.88696%、83.00680% 和 90.97338%。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频整圈 60 方位均值为 86.80342%，距 90% 还有 3.20 个百分点。 [回环复测](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/visible-loop-edges.json)
+视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.89937%、83.00910% 和 90.99348%。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频整圈 60 方位均值为 86.82083%，距 90% 还有 3.18 个百分点。 [回环复测](../cad/drone-concept/comparison/v508-brow-rear-deck/visible-loop-edges.json)
 
 ## 当前交付
 
@@ -23,7 +23,7 @@ v451 喷口中段深度筛选减少 `2 mm`、`3 mm`、`4 mm` 的视频 IoU 均�
 
 比较过程使用真实 CAD 渲染和固定相机，保存 10 个视频方位、7 张静态图和 10 个接触表方位的并排对照、叠加、边缘和差异图。独立原始渲染可从保存模型重建。不得通过图像变形、逐件省略或更换参考相机来提高分数。模型零件颜色属于保存的 FreeCAD 显示属性，验证脚本会检查原生显示读回。
 
-正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，888 个实体均匹配源模型中对应实体的漫反射颜色，共 74 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[逐实体核验结果](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/step-colors.json)
+正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，888 个实体均匹配源模型中对应实体的漫反射颜色，共 74 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[逐实体核验结果](../cad/drone-concept/comparison/v508-brow-rear-deck/step-colors.json)
 
 可用独立 FreeCAD 进程从保存的 FCStd 重建彩色 STEP。运行以下命令后，导出文件、读回报告和截图位于 `$work/export`。
 
