@@ -152,3 +152,5 @@ v504 试作将两侧口沿向内延伸 1.5 mm。第 30 帧左口沿八个邻帧�
 v505 将两侧侧圆环口沿径向加宽 1.5 mm。第 30 帧最大偏差从屏宽 8.05% 降至 4.69%，四个口沿方位的 56 个原取点达标。整圈平均 IoU 为 86.79022%。[v505 正式比较包](../cad/drone-concept/comparison/v505-side-lip-profile/README.md)
 
 v506 将右侧护壳与桥接板的下缘抬高 3 mm。第 160 帧七个取点的平均偏差由 1.96 px 降至 1.14 px，整圈 60 方位平均 IoU 为 86.79212%。[v506 比较包](../cad/drone-concept/comparison/v506-right-cheek-lower-edge/README.md)
+
+v507 将红翼后缘中段内收最多 0.75 mm。前罩、翼板和大喷口的 140 个原取点均在投影屏宽 5% 内，整圈均值升至 86.80342%。[v507 比较包](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/README.md)

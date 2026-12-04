@@ -1,9 +1,9 @@
 {
-  "revision": "v506-right-cheek-lower-edge",
+  "revision": "v507-red-wing-trailing-edge",
   "status": "candidate promoted after fixed-camera screening",
-  "baseline_revision": "v505-side-lip-profile",
-  "fcstd_sha256": "e61b19d9d08cddb726db6b83c115d81e4c3306d46c09faccd730f04b6b758620",
-  "step_sha256": "c3aa4b80dae92e6732ce18c3b4ec13d830dd45d63483df4233e801a071f6ae4c",
+  "baseline_revision": "v506-right-cheek-lower-edge",
+  "fcstd_sha256": "e3eda8de5f9101521a287abf2788ab9eaf9f9ffb7104a59ccc3a13b62ac945bb",
+  "step_sha256": "79a8f151864fde54c7e9d73428d5fa5fa8fa3483075db8df79c47d8abe16df8f",
   "visible_features": 667,
   "step_solids": 888,
   "color_resources": 669,
@@ -24,10 +24,17 @@
   ],
   "change": {
     "objects": [
-      "FrontCheekRight",
-      "FrontCheekBridgeRight"
+      "WingEdgeLeft",
+      "WingInnerPaintLeft",
+      "WingFoldFacetLeft",
+      "WingStripeLeft0",
+      "WingStripeLeft1"
     ],
-    "lower_edge_raise_mm": 3
+    "trailing_edge_inset_mm": 0.75,
+    "planar_rebuild": [
+      "WingEdgeLeft",
+      "WingInnerPaintLeft"
+    ]
   },
   "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
   "physical_validation": false,
@@ -37,7 +44,7 @@
     "unobservable interior details are not asserted",
     "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
   ],
-  "comparison_baseline_revision": "v505-side-lip-profile",
+  "comparison_baseline_revision": "v506-right-cheek-lower-edge",
   "features": [
     {
       "name": "MainEnclosureShell",

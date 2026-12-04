@@ -1,0 +1,50 @@
+{
+  "revision": "v507-red-wing-trailing-edge",
+  "status": "candidate promoted after fixed-camera screening",
+  "baseline_revision": "v506-right-cheek-lower-edge",
+  "fcstd_sha256": "e3eda8de5f9101521a287abf2788ab9eaf9f9ffb7104a59ccc3a13b62ac945bb",
+  "step_sha256": "79a8f151864fde54c7e9d73428d5fa5fa8fa3483075db8df79c47d8abe16df8f",
+  "visible_features": 667,
+  "step_solids": 888,
+  "color_resources": 669,
+  "screen_panel_mm": [
+    210,
+    160,
+    2
+  ],
+  "active_area_mm": [
+    200,
+    150
+  ],
+  "supports": 4,
+  "restored_reference_modules": [
+    "single-side utility barrel",
+    "screen-side controls",
+    "grilles"
+  ],
+  "change": {
+    "objects": [
+      "WingEdgeLeft",
+      "WingInnerPaintLeft",
+      "WingFoldFacetLeft",
+      "WingStripeLeft0",
+      "WingStripeLeft1"
+    ],
+    "trailing_edge_inset_mm": 0.75,
+    "planar_rebuild": [
+      "WingEdgeLeft",
+      "WingInnerPaintLeft"
+    ]
+  },
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "physical_validation": false,
+  "limitations": [
+    "measured screen remains planar 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ],
+  "comparison_baseline_revision": "v506-right-cheek-lower-edge",
+  "dense_video_views": 60,
+  "side_lip_contour_report": "side-lip/visible-lip.json"
+}
