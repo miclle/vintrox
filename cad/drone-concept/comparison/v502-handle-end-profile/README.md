@@ -11,7 +11,7 @@
 | 接触表十格 | 90.93034% | 90.96241% |
 | 视频整圈六十方位 | 86.76078% | 86.79053% |
 
-前罩、翼板和大喷口的 17 组、140 个取点均在投影屏宽 5% 内，最大偏差 4.83%。底部回环 6 组中 5 组达标。第 60 帧的左回环取点 (651, 693) 仍为 7.94%。上一版的遮挡复核显示这处边界与左小喷口外罩对应。原取点继续纳入评分。[部件轮廓](current-component-contours.json) · [回环轮廓](visible-loop-edges.json) · [遮挡复核](../v501-small-pod-terminal/loop-occlusion-neighborhoods.json)
+前罩、翼板和大喷口的 17 组、140 个取点均在投影屏宽 5% 内，最大偏差 4.83%。底部回环 6 组中 5 组达标。第 60 帧的左回环取点 (651, 693) 仍为 7.94%。v502 复算的 241 条像素射线中，穿过左回环的 18 条均先命中左小喷口外罩。原取点继续纳入评分。[部件轮廓](current-component-contours.json) · [回环轮廓](visible-loop-edges.json) · [遮挡复核](loop-occlusion-neighborhoods.json)
 
 保留四根支柱、实测 210 × 160 × 2 mm 平面屏、外挂筒、屏幕侧控件和格栅。FreeCAD 核对了 667 个可见对象，彩色 STEP 核对了 888 个有效闭合实体和 74 种漫反射颜色。参考曲面屏、受遮挡细节和实际装配仍有限制。[几何读回](readback-verification.json) · [原生显示](native-display/v502-isometric.png) · [STEP 颜色](step-colors.json)
 
