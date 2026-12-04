@@ -12,3 +12,5 @@
 前罩、翼板和大喷口 140 点的最大偏差为投影屏宽的 4.83%，侧圆环口沿 56 点的最大偏差为 4.69%。历史左回环标注仍按 7.94% 计分，邻帧和遮挡证据指向小喷口外罩。四根支柱、屏幕侧控件、格栅、外挂筒和 210 × 160 × 2 mm 实测平面屏继续保留。参考曲面屏和遮挡部分仍限制比对。[部件轮廓](current-component-contours.json) · [口沿轮廓](side-lip/visible-lip.json) · [回环轮廓](visible-loop-edges.json) · [整圈](dense-video-audit/comparison-report.json)
 
 FreeCAD 原生显示核对了 667 个可见对象。彩色 STEP 核对了 888 个有效闭合实体与 74 种漫反射颜色。从 v505 的保存 FCStd 运行本包的 `rebuild.py`，将仓库的 `tools` 与 FreeCAD 库加入 `PYTHONPATH`，传入 FCStd 和新输出目录。保存模型的网格独立导出两次，哈希一致。使用本包的 `verify.py` 核对独立 STEP 读回，传入基线、候选 FCStd、候选 STEP 和报告路径。[保存读回](readback-verification.json) · [原生显示](native-display/v506-isometric.png) · [STEP 颜色](step-colors.json) · [渲染流程](../../../../docs/drone-overlay-comparison.md)
+
+独立从 v505 重建 v506 后，保存的几何、形状映射、原生显示 XML 和 667 条网格记录一致。27 个固定参考视角的逐图评分与解码后的 RGBA 像素一致。[独立重建核对](reproduction-check.json)
