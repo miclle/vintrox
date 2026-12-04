@@ -1,6 +1,6 @@
 # VINTROX Drone 外观迭代交接
 
-当前正式模型为 v486。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.82252%、82.97495% 和 90.91713%。视频 05 的整机 IoU 为 82.46%，是十方位中的最低值。v484 的差异归因可用于定位这一后侧方位的封闭暗区及回环边界。[正式比较包](../cad/drone-concept/comparison/v486-right-loop-width/README.md) [回环复测](../cad/drone-concept/comparison/v486-right-loop-width/visible-loop-edges.json)
+当前正式模型为 v486。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.82252%、82.97495% 和 90.91713%。视频 05 的整机 IoU 为 82.46%，是十方位中的最低值。第 150 帧有 30,003 个 CAD 多出像素落在参考封闭暗区，后续外形调整可用第 135、150、165 帧交叉核对。[正式比较包](../cad/drone-concept/comparison/v486-right-loop-width/README.md) [回环复测](../cad/drone-concept/comparison/v486-right-loop-width/visible-loop-edges.json)
 
 v456 前罩横向比例 0.98 候选已完成三组固定相机复测。静态七图升至 83.05612%，视频十方位降至 86.83884%，接触表十格降至 90.86666%，保留为拒绝研究包，正式模型保持 v455。[v456 研究包](../cad/drone-concept/comparison/v456-front-brow-x0p98-study/README.md)
 
