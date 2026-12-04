@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import math
+import re
 from zipfile import ZipFile
 from xml.etree import ElementTree
 
@@ -23,6 +24,13 @@ def verify(root):
     req(manifest['revision']==pkg.name,'wrong package revision'); req(manifest['fcstd_sha256']==mh and manifest['step_sha256']==sh,'manifest hashes differ'); req(rb['fcstd_sha256']==mh and rb['step_sha256']==sh,'readback hashes differ')
     req(rb['all_shapes_valid'] and rb['all_shapes_closed'] and rb['step_valid'] and rb['step_closed'],'invalid or open saved geometry'); req(rb['visible_objects']==667 and rb['visible_solids']==1045 and rb['step_solids']==1045,'entity counts differ'); req(rb['relative_volume_error']<.001,'STEP volume error exceeds bound')
     req(colors['fcstd_sha256']==mh and colors['step_sha256']==sh and colors['checked_solids']==1045 and colors['expected_solids']==1045 and colors['unmatched_solids']==0,'STEP color readback incomplete')
+    step_data = step.read_bytes()
+    exported_styles = len(re.findall(rb'^#\d+\s*=\s*STYLED_ITEM\s*\(', step_data, re.MULTILINE))
+    exported_colors = len(re.findall(rb'^#\d+\s*=\s*COLOUR_RGB\s*\(', step_data, re.MULTILINE))
+    req(exported_styles > 0 and exported_colors > 0, 'STEP contains no explicit RGB surface styles')
+    color_preview = pkg/'step-isometric.png'
+    req(color_preview.is_file() and digest(color_preview) == colors.get('screenshot_sha256'),
+        'STEP color readback preview differs')
     with ZipFile(model) as z:
         req('GuiDocument.xml' in z.namelist(),'GuiDocument.xml missing')
         if 'GuiDocument.xml' in z.namelist():
