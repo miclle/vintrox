@@ -25,3 +25,5 @@
 接触表和对应视频帧采用相同相机、相同 470 × 400 px 分辨率时，两份参考的掩膜平均 IoU 为 96.71%。同一 CAD 渲染对视频为 89.33%、对接触表为 90.92%。用 `measure-matched-source-masks.py` 可复算，依次传入空临时目录、本包目录和按接触表相机生成的 CAD 原始渲染目录。[来源对照](matched-source-masks.json)
 
 第 60 帧邻帧深度已从原视频重新估算，逐窗口结果与 v484 的记录一致。整圈掩膜约束在 5% 容差圆内找到可与 60 个前景掩膜相容的三维采样位置。该检查只约束投影范围，像点归属仍以邻帧外观和保存模型的遮挡证据判断。 [复算输入](loop-depth-points.json) · [邻帧深度复算](recomputed-loop-reference-depth.json) · [整圈掩膜约束](left-loop-orbit-masks.json)
+
+侧插座和状态板的暗区像素已结合保存实体和原参考点复查。插座口沿最大偏差为投影屏宽的 3.16%，状态标记最大为 2.57%。[保存读回及接合](side-recess-readback/README.md)

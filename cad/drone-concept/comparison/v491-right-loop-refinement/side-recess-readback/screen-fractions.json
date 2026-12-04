@@ -1,0 +1,94 @@
+{
+  "fcstd_sha256": "3783af9b373e3d2d20c0e0bf86bf75d3829073e41b6a912e826cdbd24f2756f3",
+  "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+  "socket_sha256": "cc4e549d0bd541b718f7261566b5bc67ad036491babdbe9a9da18c8e62041a96",
+  "status_sha256": "810f065b004ea59d0639da775d9be2c796638fabaa160eca2f80eea2e875314d",
+  "diagnostic_observations": [
+    {
+      "feature": "socket-mouth",
+      "source_frame": 60,
+      "side": -1,
+      "points": 7,
+      "max_distance_px": 5.637261028464777,
+      "projected_screen_width_px": 178.13425882918386,
+      "max_screen_fraction": 0.03164613626551447
+    },
+    {
+      "feature": "socket-mouth",
+      "source_frame": 90,
+      "side": -1,
+      "points": 12,
+      "max_distance_px": 4.694541989644976,
+      "projected_screen_width_px": 326.0433503948875,
+      "max_screen_fraction": 0.014398520883677523
+    },
+    {
+      "feature": "socket-mouth",
+      "source_frame": 150,
+      "side": 1,
+      "points": 11,
+      "max_distance_px": 5.036745506171318,
+      "projected_screen_width_px": 321.59017880195285,
+      "max_screen_fraction": 0.015662000391103773
+    },
+    {
+      "feature": "socket-mouth",
+      "source_frame": 180,
+      "side": 1,
+      "points": 6,
+      "max_distance_px": 3.345855374135491,
+      "projected_screen_width_px": 169.20602047595082,
+      "max_screen_fraction": 0.019773855355288826
+    },
+    {
+      "feature": "status-fitted",
+      "source_frame": 150,
+      "side": 1,
+      "points": 3,
+      "max_distance_px": 1.698371439080063,
+      "projected_screen_width_px": 321.59017880195285,
+      "max_screen_fraction": 0.005281166997720982
+    },
+    {
+      "feature": "status-fitted",
+      "source_frame": 180,
+      "side": 1,
+      "points": 3,
+      "max_distance_px": 1.4459260057440424,
+      "projected_screen_width_px": 169.20602047595082,
+      "max_screen_fraction": 0.008545357911478991
+    },
+    {
+      "feature": "status-fitted",
+      "source_frame": 210,
+      "side": 1,
+      "points": 3,
+      "max_distance_px": 0.7826319634803884,
+      "projected_screen_width_px": 99.53175684771435,
+      "max_screen_fraction": 0.007863138241172931
+    },
+    {
+      "feature": "status-opposite-side",
+      "source_frame": 60,
+      "side": -1,
+      "points": 3,
+      "max_distance_px": 4.571893423699516,
+      "projected_screen_width_px": 178.13425882918386,
+      "max_screen_fraction": 0.025665436024204565
+    },
+    {
+      "feature": "status-opposite-side",
+      "source_frame": 90,
+      "side": -1,
+      "points": 3,
+      "max_distance_px": 1.693145070179691,
+      "projected_screen_width_px": 326.0433503948875,
+      "max_screen_fraction": 0.005193005985642823
+    }
+  ],
+  "max_screen_fraction": 0.03164613626551447,
+  "limitations": [
+    "Existing source points and CAD-projected contours, with open-edge visibility checked separately.",
+    "This supplement does not change the formal sample groups or the original IoU."
+  ]
+}
