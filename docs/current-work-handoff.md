@@ -2,6 +2,8 @@
 
 当前正式模型为 v486。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.82252%、82.97495% 和 90.91713%。视频 05 的整机 IoU 为 82.46%，是十方位中的最低值。第 150 帧有 30,003 个 CAD 多出像素落在参考封闭暗区，后续外形调整可用第 135、150、165 帧交叉核对。[正式比较包](../cad/drone-concept/comparison/v486-right-loop-width/README.md) [回环复测](../cad/drone-concept/comparison/v486-right-loop-width/visible-loop-edges.json)
 
+右回环沿 X 缩至 92% 后，第 150 帧右回环最大偏差为 1.55%，第 120 帧为 4.00%。独立重建已复现 27 个正式比较视角，另十个视频中间方位的均值从 86.68578% 升至 86.69489%。前罩 R5 圆角、提手内收 1° 和四组叶片缩窄 2% 的试作已归档，后一项使部件达标组数跌至 13/17。[复现](../cad/drone-concept/comparison/v486-right-loop-width/reproduction-check.json) · [叶片试作](../cad/drone-concept/comparison/v489-petal-width-study/README.md)
+
 v456 前罩横向比例 0.98 候选已完成三组固定相机复测。静态七图升至 83.05612%，视频十方位降至 86.83884%，接触表十格降至 90.86666%，保留为拒绝研究包，正式模型保持 v455。[v456 研究包](../cad/drone-concept/comparison/v456-front-brow-x0p98-study/README.md)
 
 v457 内衬后移 1 mm 候选以及 v458/v459 喷口叶片组合比例 0.88、0.89 候选均已保存读回并完成三组固定相机复测。v458 和 v459 改善视频、静态图但接触表回退，正式模型继续保持 v455。[v457](../cad/drone-concept/comparison/v457-liner-setback1mm-study/README.md) · [v458](../cad/drone-concept/comparison/v458-combined-petal088-study/README.md) · [v459](../cad/drone-concept/comparison/v459-combined-petal089-study/README.md)

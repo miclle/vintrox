@@ -53,13 +53,18 @@ def main():
         distance, index = tree.query(ids[:, :, :3].reshape(-1, 3))
         assigned = (distance.reshape(cad.shape) < 6) & (ids[:, :, 3] > 127)
         count = np.bincount(index[(exterior & assigned).ravel()], minlength=len(objects))
+        dark_count = np.bincount(index[(excess & enclosed & assigned).ravel()],
+                                 minlength=len(objects))
         aggregate += count
         views.append({'view': name, 'original_silhouette_iou': report['views'][i]['silhouette_iou'],
                       'excess_pixels': int(excess.sum()),
                       'excess_in_enclosed_dark_regions_px': int((excess & enclosed).sum()),
                       'excess_outside_filled_reference_px': int(exterior.sum()),
                       'top_exterior_objects': [{'name': objects[j]['name'], 'pixels': int(count[j])}
-                                               for j in np.argsort(-count)[:15] if count[j]]})
+                                               for j in np.argsort(-count)[:15] if count[j]],
+                      'top_enclosed_dark_objects': [
+                          {'name': objects[j]['name'], 'pixels': int(dark_count[j])}
+                          for j in np.argsort(-dark_count)[:15] if dark_count[j]]})
         diagnostic = (np.asarray(source)*.3).astype(np.uint8)
         diagnostic[excess & enclosed] = [255, 170, 0]
         diagnostic[exterior] = [255, 50, 100]

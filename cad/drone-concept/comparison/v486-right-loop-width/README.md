@@ -25,3 +25,5 @@ FreeCAD 原生保存模型和 STEP 均读回 667 个可见零件对应的 888 �
 用原视频相机轨道每隔半步取第 15、45 至 285 帧的另十个方位，按固定轨道插值，相机参数沿用原标定。v486 在这十个方位的平均 IoU 从 v485 的 86.68578% 升至 86.69489%，五帧略升、五帧持平。[相机](intermediate-video-views/cameras.json) · [v485 对照](intermediate-video-views/v485/comparison-board.png) · [v486 对照](intermediate-video-views/v486/comparison-board.png)
 
 十个视频方位合计有 412,854 个像素仅见于 CAD 前景，其中 231,653 个位于参考封闭暗区。整圈最低的第 150 帧 IoU 为 82.46%，该帧的 55,309 个 CAD 多出像素中，有 30,003 个位于封闭暗区。封闭暗区还需结合相邻视频方位辨认遮挡、阴影与真实开口。[差异总图](boundary-regions-board.png) · [逐方位计数](boundary-regions.json)
+
+第 150 帧封闭暗区中，按最前方可见 CAD 对象计数，侧插座底座占 2,580 像素、扬声器轴颈占 2,091、顶部凸肋占 1,930。计数采用原固定相机和评分掩膜，遮挡关系来自保存模型。[逐视角零件归因](boundary-regions.json)
