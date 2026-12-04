@@ -150,3 +150,5 @@ v503 试作将两侧侧圆环轴颈中段半径由 27 mm 收至 24 mm。视频�
 v504 试作将两侧口沿向内延伸 1.5 mm。第 30 帧左口沿八个邻帧点的平均表面距离下降，第 240 帧右口沿六个点的表面距离增加。第 30 帧可见口沿的最大偏差为屏宽 8.89%。正式模型采用 v502。[v504 口沿试作](../cad/drone-concept/comparison/v504-side-lip-depth-study/README.md)
 
 v505 将两侧侧圆环口沿径向加宽 1.5 mm。第 30 帧最大偏差从屏宽 8.05% 降至 4.69%，四个口沿方位的 56 个原取点达标。整圈平均 IoU 为 86.79022%。[v505 正式比较包](../cad/drone-concept/comparison/v505-side-lip-profile/README.md)
+
+v506 将右侧护壳与桥接板的下缘抬高 3 mm。第 160 帧七个取点的平均偏差由 1.96 px 降至 1.14 px，整圈 60 方位平均 IoU 为 86.79212%。[v506 比较包](../cad/drone-concept/comparison/v506-right-cheek-lower-edge/README.md)

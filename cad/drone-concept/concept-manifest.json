@@ -1,9 +1,9 @@
 {
-  "revision": "v505-side-lip-profile",
+  "revision": "v506-right-cheek-lower-edge",
   "status": "candidate promoted after fixed-camera screening",
-  "baseline_revision": "v502-handle-end-profile",
-  "fcstd_sha256": "ecf2959ef70d3a274b4a84879ada5049395805555a1b5c4019cf019bcbb99c37",
-  "step_sha256": "37685662d9cfadaa6ed4b70e102945b63ae52a2ac1c6aa40156e7ab01f69c178",
+  "baseline_revision": "v505-side-lip-profile",
+  "fcstd_sha256": "e61b19d9d08cddb726db6b83c115d81e4c3306d46c09faccd730f04b6b758620",
+  "step_sha256": "c3aa4b80dae92e6732ce18c3b4ec13d830dd45d63483df4233e801a071f6ae4c",
   "visible_features": 667,
   "step_solids": 888,
   "color_resources": 669,
@@ -24,10 +24,10 @@
   ],
   "change": {
     "objects": [
-      "SpeakerOuterLipLeft",
-      "SpeakerOuterLipRight"
+      "FrontCheekRight",
+      "FrontCheekBridgeRight"
     ],
-    "radial_extension_mm": 1.5
+    "lower_edge_raise_mm": 3
   },
   "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
   "physical_validation": false,
@@ -37,7 +37,7 @@
     "unobservable interior details are not asserted",
     "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
   ],
-  "comparison_baseline_revision": "v502-handle-end-profile",
+  "comparison_baseline_revision": "v505-side-lip-profile",
   "features": [
     {
       "name": "MainEnclosureShell",
