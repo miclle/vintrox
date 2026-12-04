@@ -7,3 +7,5 @@
 用复核相机从保存的 v491 几何重渲染，静态图 05 的轮廓 IoU 为 82.54743%。发布所用固定相机测得 78.09738%。两套取景的等尺度叠加显示，翼板和侧面模块的部分差异来自相机位置。小喷口、下腹板和侧圆环暗面在复核图上仍有局部差异。正式比较继续采用发布相机。[复核叠加](still-05-comparison.png) · [发布叠加](../stills-comparison/still-05-comparison.png)
 
 使用装有 OpenCV、NumPy、SciPy 和 Pillow 的 Python 运行 `tools/fit_drone_still_texture.py --view still-05 --output <临时目录>`。对输出的 `cameras.json` 采用[保存模型渲染流程](../../../../../docs/drone-overlay-comparison.md)。
+
+在同一纹理复核相机下，前罩扩宽的 v493 为 82.50021%，宽度与深度组合的 v494 为 82.51318%，v491 为 82.54743%。这两档在复核相机下仍出现静态图 05 的小幅回退，正式交付采用 v491。[v493 复核](v493/comparison-report.json) · [v494 复核](v494/comparison-report.json)
