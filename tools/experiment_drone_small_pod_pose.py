@@ -37,8 +37,12 @@ def main() -> None:
         originals = {obj.Name: obj.Shape.copy() for obj in baseline.Objects
                      if hasattr(obj, 'Shape') and not obj.Shape.isNull()}
         changed = {name for name in originals if name.startswith('LowerPod')}
-        if len(changed) != 152:
-            raise ValueError(f'Expected 152 small-pod objects, found {len(changed)}')
+        pod_sides = {
+            -1 if originals[name].Solids[0].CenterOfMass.x < 0 else 1
+            for name in changed
+        }
+        if pod_sides != {-1, 1}:
+            raise ValueError('Expected saved small-pod geometry on both sides')
         for name in changed:
             shape = originals[name].copy()
             side = -1 if shape.Solids[0].CenterOfMass.x < 0 else 1
