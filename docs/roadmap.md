@@ -126,3 +126,5 @@ v491 将右回环由 92% 进一步缩至原宽的 86%。三组平均 IoU 均小�
 v492 试作将两侧小喷口的 28 片叶片切向缩至 96%。三组平均 IoU 小幅上升，28 处端面边界改变且 60 对接合间隙扩大。正式模型采用 v491。[v492 试作](../cad/drone-concept/comparison/v492-small-pod-rib-width-study/README.md)
 
 v493 将前罩和内衬横向扩至 102%。第 270 帧及视频均值改善，静态七图平均 IoU 下降 0.05506 个百分点，正式模型采用 v491。[v493 试作](../cad/drone-concept/comparison/v493-brow-width-study/README.md)
+
+v494 将前罩总成宽度扩至 101%、深度缩至 98%，视频和接触表均值高于 v491，静态七图均值仍低 0.02114 个百分点。正式模型采用 v491。[v494 试作](../cad/drone-concept/comparison/v494-brow-proportion-study/README.md)
