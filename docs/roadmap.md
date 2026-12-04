@@ -114,3 +114,5 @@ v485 用视频口环取点调整两侧底部小喷口姿态。三组固定相机
 v486 对右侧底部回环做 92% 和 80% 两档横向缩放。选用 92%，以保留第 120 帧的取点容差。三组平均 IoU 均较 v485 上升，左回环的历史取点仍超差。[v486 比较包](../cad/drone-concept/comparison/v486-right-loop-width/README.md)
 
 v487 根据跨方位轮廓取样试作前罩两侧下端 R5 mm 圆角。几何读回通过，三组平均 IoU 均小幅下降，继续采用 v486。[v487 试作](../cad/drone-concept/comparison/v487-brow-tip-roundover-study/README.md)
+
+v488 将两侧提手支臂绕根部向内转 1°。几何与接触检查通过，三组固定相机平均 IoU 均回退，保留 v486。[v488 试作](../cad/drone-concept/comparison/v488-handle-inward-study/README.md)
