@@ -1,10 +1,10 @@
 # VINTROX Drone 外观迭代交接
 
-当前正式模型为 v486。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.82252%、82.97495% 和 90.91713%。视频 05 的整机 IoU 为 82.46%，是十方位中的最低值。第 150 帧有 30,003 个 CAD 多出像素落在参考封闭暗区，后续外形调整可用第 135、150、165 帧交叉核对。[正式比较包](../cad/drone-concept/comparison/v486-right-loop-width/README.md) [回环复测](../cad/drone-concept/comparison/v486-right-loop-width/visible-loop-edges.json)
+当前正式模型为 v491。右回环保留名义接合位置，沿 X 缩至原宽的 86%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.82730%、82.97915% 和 90.92383%，另十个中间视频方位为 86.70109%。前罩、翼板和喷口叶片 17 组取点全部在投影屏宽的 5% 内，最大偏差 4.83%。第 60 帧左回环仍有一处 7.94% 超差。第 150 帧仍是视频十方位最低分，可与第 135、165 帧的暗区证据交叉核对。[正式比较包](../cad/drone-concept/comparison/v491-right-loop-refinement/README.md) [后侧暗区试作](../cad/drone-concept/comparison/v490-left-loop-width-study/README.md)
 
-右回环沿 X 缩至 92% 后，第 150 帧右回环最大偏差为 1.55%，第 120 帧为 4.00%。独立重建已复现 27 个正式比较视角，另十个视频中间方位的均值从 86.68578% 升至 86.69489%。前罩 R5 圆角、提手内收 1° 和四组叶片缩窄 2% 的试作已归档，后一项使部件达标组数跌至 13/17。[复现](../cad/drone-concept/comparison/v486-right-loop-width/reproduction-check.json) · [叶片试作](../cad/drone-concept/comparison/v489-petal-width-study/README.md)
+v486 右回环沿 X 缩至 92% 后，第 150 帧右回环最大偏差为 1.55%，第 120 帧为 4.00%。独立重建已复现 27 个正式比较视角，另十个视频中间方位的均值从 86.68578% 升至 86.69489%。前罩 R5 圆角、提手内收 1° 和四组叶片缩窄 2% 的试作已归档，后一项使部件达标组数跌至 13/17。[复现](../cad/drone-concept/comparison/v486-right-loop-width/reproduction-check.json) · [叶片试作](../cad/drone-concept/comparison/v489-petal-width-study/README.md)
 
-第 135、150、165 帧近景确认侧圆环和格栅有可见暗面。左回环缩窄与抬高试作均未改善第 60 帧超差，正式版采用 v486。后侧五方位已保存同位置裁图、对象 ID 归因及候选对照。[v490 试作](../cad/drone-concept/comparison/v490-left-loop-width-study/README.md)
+第 135、150、165 帧近景确认侧圆环和格栅有可见暗面。左回环缩窄与抬高试作均未改善第 60 帧超差。后侧五方位已保存同位置裁图、对象 ID 归因及候选对照。[v490 试作](../cad/drone-concept/comparison/v490-left-loop-width-study/README.md)
 
 v456 前罩横向比例 0.98 候选已完成三组固定相机复测。静态七图升至 83.05612%，视频十方位降至 86.83884%，接触表十格降至 90.86666%，保留为拒绝研究包，正式模型保持 v455。[v456 研究包](../cad/drone-concept/comparison/v456-front-brow-x0p98-study/README.md)
 

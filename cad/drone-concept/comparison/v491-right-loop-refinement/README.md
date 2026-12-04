@@ -1,0 +1,15 @@
+# v491 右侧底部回环
+
+以 v485 的右回环保存几何为输入，绕两个接合端的名义横向位置 X = 44.5 mm 沿 X 缩至 86%。此前 v486 使用 92%。86% 与 88% 两档采用相同固定相机复测。右回环在第 120 帧的最大偏差分别为屏宽的 4.38% 和 4.21%，第 150 帧均为 1.55%。选用三组整机评分均较高的 86%。[几何参数](candidate-check.json) · [局部偏差](visible-loop-edges.json) · [88% 试作](scale-0.88/visible-loop-edges.json)
+
+| 固定参考 | v486（92%） | 88% 试作 | v491（86%） |
+| --- | ---: | ---: | ---: |
+| 视频十方位 | 86.82252% | 86.82600% | 86.82730% |
+| 静态七图 | 82.97495% | 82.97782% | 82.97915% |
+| 接触表十格 | 90.91713% | 90.92239% | 90.92383% |
+
+另十个视频中间方位的平均 IoU 从 86.69489% 升至 86.70109%。前罩、翼板和喷口叶片的 140 个取点覆盖 17 组，各组均达到 5% 要求，最大偏差 4.83%。底部回环 96 个取点覆盖 6 组，5 组达标。第 60 帧左回环最大偏差仍为 7.94%。四根支柱在发布模型和展示渲染中均可见，整机比较沿用既定的支柱排除规则。[部件取点](current-component-contours.json) · [视频](video-comparison/comparison-board.png) · [静态](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png) · [中间方位](intermediate-video-views/comparison-board.png)
+
+独立导出与保存读回核对了 667 个可见对象、888 个闭合实体和 74 种颜色。右回环与腹板的搭接为 518.53 mm³，与中央支撑座和右后支柱的交叠体积均为零。保留实测 210 × 160 × 2 mm 平面屏、单侧外挂筒、屏幕侧控件和格栅。参考曲面屏和遮挡细节仍限制比较。打印、整机装配和声学仍待实物验证。[几何读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json) · [STEP 颜色](step-colors.json)
+
+从仓库根目录运行 v486 比较包的 `rebuild.py`，将仓库的 `tools` 和 FreeCAD 的 Python 库加入 `PYTHONPATH`，依次传入 v485 的 `candidate.FCStd`、新输出目录及比例 `0.86`。用 `tools/restore_candidate_display.py` 恢复保存显示资源，再按现行流程从保存模型重建网格和比较。独立网格导出与候选比较使用的网格 SHA-256 相同。[构建脚本](../v486-right-loop-width/rebuild.py) · [v485 输入](../v485-small-pod-pose/candidate.FCStd) · [对照复现](../../../../docs/drone-overlay-comparison.md)

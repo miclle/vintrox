@@ -1,0 +1,39 @@
+{
+  "revision": "v491-right-loop-refinement",
+  "status": "candidate promoted after fixed-camera screening",
+  "baseline_revision": "v485-small-pod-pose",
+  "fcstd_sha256": "3783af9b373e3d2d20c0e0bf86bf75d3829073e41b6a912e826cdbd24f2756f3",
+  "step_sha256": "e0daa9819b804add80df4a2411b450cc7a3ceba2173ede633a3ae0e21c411efb",
+  "visible_features": 667,
+  "step_solids": 888,
+  "color_resources": 669,
+  "screen_panel_mm": [
+    210,
+    160,
+    2
+  ],
+  "active_area_mm": [
+    200,
+    150
+  ],
+  "supports": 4,
+  "restored_reference_modules": [
+    "single-side utility barrel",
+    "screen-side controls",
+    "grilles"
+  ],
+  "change": {
+    "object": "UnderbodyLoop1",
+    "x_scale": 0.86,
+    "anchor_x_mm": 44.5
+  },
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "physical_validation": false,
+  "limitations": [
+    "measured screen remains planar 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ],
+  "comparison_baseline_revision": "v486-right-loop-width"
+}

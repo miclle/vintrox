@@ -120,3 +120,5 @@ v488 将两侧提手支臂绕根部向内转 1°。几何与接触检查通过�
 v489 对第 0、1、3、4 号喷口叶片组切向缩窄 2%。三组整机平均 IoU 略升，部件取点由 17/17 降至 13/17 组达标，正式版采用 v486。[v489 试作](../cad/drone-concept/comparison/v489-petal-width-study/README.md)
 
 v490 用后侧五帧区分侧圆环和格栅暗面与回环外缘。左回环缩窄至 90% 的两种试作复测后，仍有第 60 帧 7.94% 超差，三组正式比较各有回退，正式版采用 v486。[v490 试作](../cad/drone-concept/comparison/v490-left-loop-width-study/README.md)
+
+v491 将右回环由 92% 进一步缩至原宽的 86%。三组平均 IoU 均小幅提升，第 120 帧右回环最大偏差 4.38%，左回环的历史超差仍为 7.94%。[v491 比较包](../cad/drone-concept/comparison/v491-right-loop-refinement/README.md)
