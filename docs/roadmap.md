@@ -100,3 +100,5 @@ v478 验证喷口绕安装点的 −1° 和 +1° 俯仰。两种姿态均通过 
 v479 将前罩内衬高度分别缩至 96% 和 92%。两个候选均保持与前罩接触，静态图和接触表平均 IoU 均回退，继续采用 v455。[v479 研究包](../cad/drone-concept/comparison/v479-brow-liner-height-study/README.md)
 
 v480 对两侧小喷口外壳做径向比例试验。97% 候选出现两处约 0.394 mm 的口环间隙，103% 候选未通过几何检查。[v480 研究包](../cad/drone-concept/comparison/v480-lower-pod-shell-scale-study/README.md)
+
+v481 对底部托壳做前后长度试验。97% 候选在视频和接触表略有改善，静态图平均分微降。103% 候选三组均回退。两种候选通过保存读回和 STEP 实体检查，正式模型继续采用 v455。[v481 研究包](../cad/drone-concept/comparison/v481-belly-pan-depth-study/README.md)

@@ -14,9 +14,9 @@ v454 的喷口切向比例 `0.86` 研究候选继续改善视频和静态平均 
 
 | 参考组 | 方位数 | 平均轮廓 IoU |
 | --- | ---: | ---: |
-| 原始旋转视频 | 10 | 86.87399% |
-| 独立静态图 | 7 | 83.03301% |
-| 十格接触表 | 10 | 90.92213% |
+| 原始旋转视频 | 10 | 86.87544% |
+| 独立静态图 | 7 | 83.03636% |
+| 十格接触表 | 10 | 90.92498% |
 
 v455 沿用 17 组主要部件观测和 140 个参考取点。13/17 组的最大取点偏差在投影屏幕宽度 5% 内，喷口叶片的部分视频方位和静态图 05 超出该阈值。该复测覆盖历史人工标注的可观察片段，不等同于完整部件轮廓验收。当前三组整机评分仍未达到视频 90% 目标，接触表达到 90% 只表示该参考组的平均分，不替代视频整圈目标。
 
@@ -33,7 +33,7 @@ v456 前罩横向比例 `0.98` 研究候选只改善静态七图，视频十方�
 
 v476 和 v477 从 v455 的保存模型与网格运行 `tools/experiment_drone_petal_inner_edge_v455.py`，分别选择 `--variant b` 和 `--variant a`。在临时目录中使用 `tools/finalize_drone_petal_axial.py`，将 v455 同时作为 `--base` 和 `--appearance-source`，恢复候选的原生显示资源并从重新打开的 FCStd 重新网格化变更零件。彩色 STEP 使用 `tools/export_drone_colored_step.FCMacro` 导出和逐实体读回。逐组比较复用正式包的 `cameras.json`。候选包保留对应的渲染清单、比较总图和逐视角评分，临时网格和原始渲染可按上述步骤重建。
 
-当前部件轮廓报告的可复现入口如下，命令中的 `work` 需要包含由 `tools/render_drone_object_ids.py` 生成的 `meshes.json`、`video-ids/` 和 `stills-ids/`。
+当前部件轮廓报告的可复现入口如下，命令中的 `work` 需要包含由保存 FCStd 导出的 `meshes.json`，以及 `tools/render_drone_object_ids.py` 生成的 `video-ids/` 和 `stills-ids/`。
 
 ```sh
 python3 tools/recompute_drone_component_contours.py \
@@ -47,90 +47,52 @@ python3 tools/recompute_drone_component_contours.py \
 
 完整证据位于 [v455 正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
-### 从 v449 模型重建 27 个视角
+### 从 v455 保存模型重建 27 个视角
 
-在仓库根目录运行以下命令。示例使用 macOS 上 FreeCAD 1.1.4 的 Python、Blender 5.1，以及安装了 NumPy、SciPy、Pillow 的 Python 3.13。视频取帧需要 ffmpeg。网格和图像写入临时目录。
-
-```sh
-pkg=cad/drone-concept/comparison/v452-petal-tangential-0p90
-work=$(mktemp -d)
-fc=/Applications/FreeCAD.app/Contents/Resources
-bl=/Applications/Blender.app/Contents
-PYTHONPATH="$fc/lib" "$fc/bin/python" tools/export_saved_drone_meshes.py \
-  --model "$pkg/candidate.FCStd" --manifest "$pkg/concept-manifest.json" --output "$work/meshes.json"
-for group in video stills sheet; do
-  cameras="$pkg/$group-comparison/cameras.json"
-  "$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/render_drone_concept.py -- \
-    --model "$pkg/candidate.FCStd" --meshes "$work/meshes.json" --device METAL \
-    --comparison "$cameras" --output "$work/$group-render" || break
-  PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" "$bl/Resources/5.1/python/bin/python3.13" \
-    tools/compare_drone_reference.py --renders "$work/$group-render" --cameras "$cameras" \
-    --output "$work/$group-comparison" || break
-  jq -e -s '.[0].views == .[1].views' "$pkg/$group-comparison/comparison-report.json" \
-    "$work/$group-comparison/comparison-report.json" || break
-done
-```
-
-正式模型的网格 SHA-256 见包内 `mesh-archive.json`。复查各个视角时比较前景掩膜和逐图测量。
-
-### 复测底部回环
-
-沿用上一步的网格和临时目录，生成十张对象 ID 图并复测六组回环观测。
+在仓库根目录运行以下命令。使用 FreeCAD 1.1.4 随附的 Python、Blender 5.1 和 ffmpeg，网格与图像写入临时目录。
 
 ```sh
-"$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/render_drone_object_ids.py -- \
-  --model "$pkg/candidate.FCStd" --meshes "$work/meshes.json" \
-  --cameras "$pkg/video-comparison/cameras.json" --output "$work/video-ids"
-PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" "$bl/Resources/5.1/python/bin/python3.13" \
-  tools/compare_drone_visible_loop_edges.py --candidate "$pkg" --work-dir "$work"
+(
+  set -e
+  pkg=cad/drone-concept/comparison/v455-lower-pod-rib-tangent
+  work=$(mktemp -d)
+  fc=/Applications/FreeCAD.app/Contents/Resources
+  bl=/Applications/Blender.app/Contents/MacOS/Blender
+  PYTHONPATH="$fc/lib" "$fc/bin/python" tools/export_candidate_drone_meshes.py \
+    --model "$pkg/candidate.FCStd" --output "$work/meshes.json"
+  test "$(shasum -a 256 "$work/meshes.json" | cut -d' ' -f1)" = "$(jq -r .mesh_sha256 "$pkg/mesh-archive.json")"
+  for group in video stills sheet; do
+    cameras="$pkg/$group-comparison/cameras.json"
+    "$bl" --background --factory-startup --python-exit-code 1 --python tools/render_drone_concept.py -- \
+      --model "$pkg/candidate.FCStd" --meshes "$work/meshes.json" --device CPU \
+      --comparison "$cameras" --output "$work/$group-renders"
+    "$fc/bin/python" tools/compare_drone_reference.py --renders "$work/$group-renders" \
+      --cameras "$cameras" --output "$work/$group-comparison"
+  done
+  echo "$work"
+)
 ```
 
-用 `jq` 对照正式报告，核对每帧的参考标注、投影屏宽、最近可见边界坐标、遮挡对象和逐点偏差。以下命令在两个文件的测量值一致时返回成功。
-
-```sh
-jq -e -s '
-  def candidate_views: [.views[] | .measurements |=
-    [ .[] | select(.model == "candidate") | del(.id_manifest_sha256) ]];
-  (.[0] | candidate_views) == (.[1] | candidate_views)
-' "$pkg/visible-loop-edges.json" "$work/visible-loop-edges.json"
-```
+本轮按相同网格和相机重新渲染。27 个视角中 5 个的 CAD 前景计数相差 1 px，另 22 个计数一致。三组平均 IoU 的最大差值约为 0.000061 个百分点。复查时结合逐视角分数及前景计数，避免用输出文件的逐字节相等判断是否复现。[复现记录](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/reproduction-check.json)
 
 ### 复测前罩、翼板和喷口
 
-复用视频对象 ID 图，再由同一网格和固定静态相机生成静态对象 ID 图。以下命令用当前包中保存的 140 个原始像点复测 17 组观测。前罩轮廓包含眉板与内衬，内衬另有单独观测。工具从可见对象像素求最近边界，再由保存的屏幕几何独立计算各视角的投影屏宽，逐项核对原报告。
+令 `work` 指向上一步的输出目录，分别生成视频和静态对象 ID 图，再复测保存的 140 个参考点。
 
 ```sh
-"$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/render_drone_object_ids.py -- \
-  --model "$pkg/candidate.FCStd" --meshes "$work/meshes.json" \
-  --cameras "$pkg/stills-comparison/cameras.json" --output "$work/stills-ids"
-PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" "$bl/Resources/5.1/python/bin/python3.13" \
-  tools/check_drone_component_edges.py --package "$pkg" --work-dir "$work"
+pkg=cad/drone-concept/comparison/v455-lower-pod-rib-tangent
+fc=/Applications/FreeCAD.app/Contents/Resources
+bl=/Applications/Blender.app/Contents/MacOS/Blender
+for group in video stills; do
+  "$bl" --background --factory-startup --python-exit-code 1 --python tools/render_drone_object_ids.py -- \
+    --model "$pkg/candidate.FCStd" --meshes "$work/meshes.json" \
+    --cameras "$pkg/$group-comparison/cameras.json" --output "$work/$group-ids" || break
+done
+"$fc/bin/python" tools/recompute_drone_component_contours.py \
+  --package "$pkg" --annotations cad/drone-concept/comparison/v449-utility-legend/visible-components.json \
+  --work-dir "$work" --output "$work/current-component-contours.json"
 ```
 
-### 复查回环遮挡
+### 历史回环遮挡记录
 
-以下命令复查超差点的遮挡。射线穿过全模型，记录遇到的第一个对象、是否穿过目标回环，以及被遮挡的回环相对于首个命中点的深度。
-
-```sh
-"$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/trace_drone_loop_outliers.py -- \
-  --candidate "$pkg" --work-dir "$work"
-cmp "$pkg/loop-outlier-rays.json" "$work/loop-outlier-rays.json"
-```
-
-使用与比较脚本相同的 Blender Python 环境运行相邻轨道检查，确认超差点在每 5 帧采样的整圈中是否持续落在参考掩膜外。
-
-```sh
-PYTHONPATH="$HOME/.local/lib/python3.13/site-packages" \
-  "$bl/Resources/5.1/python/bin/python3.13" tools/check_drone_loop_orbit_masks.py \
-  --package "$pkg" --output "$work/orbit-mask-check.json"
-```
-
-保存的射线报告记录了所有超差点各自的首个命中对象及遮挡关系。相邻轨道检查按每 5 帧采样。
-
-第 60 帧左回环在 (651, 693) 处的偏差为 9.56%。在该点的 5% 容差圆内，18/241 条射线穿过回环，均先遇到其他实体。v449 的历史逐像素射线复核保留在原正式包中
-
-```sh
-"$bl/MacOS/blender" -b --factory-startup --python-exit-code 2 -P tools/measure_drone_loop_occlusion.py -- \
-  --package "$pkg" --meshes "$work/meshes.json" --output "$work/loop-occlusion-neighborhoods.json"
-cmp "$pkg/loop-occlusion-neighborhoods.json" "$work/loop-occlusion-neighborhoods.json"
-```
+v449 的 60 帧相邻轨道检查、回环取点与像素射线保存在原模型目录。第 60 帧左回环在 (651, 693) 处的偏差为投影屏宽的 9.56%。在该点的 5% 容差圆内，有 18 条射线穿过回环，且都先遇到其他实体。[回环比对](../cad/drone-concept/comparison/v449-utility-legend/visible-loop-edges.json) · [遮挡报告](../cad/drone-concept/comparison/v449-utility-legend/loop-occlusion-neighborhoods.json)
