@@ -14,3 +14,7 @@
 本轮采用 v505 以满足侧圆环原取点的 5% 容差，整圈平均 IoU 减少 0.00031 个百分点。前罩、翼板和大喷口的 140 个取点最大偏差为 4.83%。第 60 帧左回环的原始取点仍为 7.94%，v502 的邻帧和像素射线证据指向小喷口外罩。参考曲面屏、遮挡部分与实际装配仍有限制。[主要部件](current-component-contours.json) · [回环](visible-loop-edges.json) · [遮挡证据](../v502-handle-end-profile/loop-point-attribution.json) · [整圈 60 方位](dense-video-audit/comparison-report.json)
 
 FreeCAD 原生读回核对了 667 个可见对象。彩色 STEP 逐实体核对了 888 个有效闭合实体和 74 种漫反射颜色。重建时按 v504 口沿研究包的流程使用本包 `rebuild.py`，输入 v502 保存 FCStd 和新输出目录。网格和固定相机使用现行重建流程。[原生显示](native-display/v505-isometric.png) · [几何读回](readback-verification.json) · [STEP 颜色](step-colors.json) · [渲染流程](../../../../docs/drone-overlay-comparison.md)
+
+从 v502 独立重建 v505 后，保存的 BRep、形状映射、原生显示 XML 和 667 条网格对象记录一致。27 个固定视角的逐图评分和解码后的 RGBA 像素一致。[独立重建](reproduction-check.json)
+
+第 155、160、165、170 帧按 v496 的原取点复测右回环。最大偏差为投影屏宽的 2.73%，逐点距离与 v491 一致。[后侧回环](dense-video-audit/rear-loop-v505.json) · [复测相机](dense-video-audit/rear-loop-cameras.json)
