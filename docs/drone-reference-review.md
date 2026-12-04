@@ -13,4 +13,6 @@
 
 视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.82730%、82.97915% 和 90.92383%。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。取点覆盖已标注的可见边缘。视频整圈平均 IoU 距离 90% 还有 3.17 个百分点。[逐点偏差](../cad/drone-concept/comparison/v491-right-loop-refinement/current-component-contours.json) [回环复测](../cad/drone-concept/comparison/v491-right-loop-refinement/visible-loop-edges.json)
 
+用接触表的相机和 470 × 400 px 分辨率对照相应的原视频帧。接触表与视频参考掩膜平均 IoU 为 96.71%，同一 CAD 渲染对接触表为 90.92%、对视频帧为 89.33%。独立视频十方位的正式成绩按原相机和分辨率计算。[逐视角来源对照](../cad/drone-concept/comparison/v491-right-loop-refinement/matched-source-masks.json)
+
 参考曲面屏由实测平面屏替代，平面尺寸为 `210 × 160 × 2 mm`。原作内部和遮挡细节无法从参考资料确认，继续按外观假设记录，不把不可观察内容写成已验证结构。

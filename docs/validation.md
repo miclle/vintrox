@@ -1,5 +1,7 @@
 # 测量与验证清单
 
+当前 Drone v491 的保存读回及彩色 STEP 检查通过。读回确认 667 个可见对象、888 个闭合实体和 74 种颜色。右回环与腹板搭接 518.53 mm³，与已检查的支撑座和右后支柱交叠体积为零。27 个固定参考视角的逐图指标已复现。制造与整机装配仍待实物验证。[v491 读回](../cad/drone-concept/comparison/v491-right-loop-refinement/readback-verification.json) · [交付检查](../cad/drone-concept/delivery-verification-current.json)
+
 v455 从 v452 保存模型派生，将 28 件 `LowerPodRib` 的局部切向比例设为 0.98。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.87544%、83.03636% 和 90.92498%，三组均改善后写入正式模型。独立保存读回确认 669 个保存对象、667 个可见对象、1045 个闭合实体，STEP 体积相对误差约 `4.15×10⁻⁷`，颜色和保存可见性读回通过。[正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)
 
 v458 和 v459 在 v455 基础上分别将 12 组 `NozzlePetal*` 切向比例设为 0.88、0.89。两组均完成保存 FCStd、STEP、GUI 资源恢复、独立读回和三组固定相机复测。v458 视频／静态／接触表为 86.91658%／83.08160%／90.87397%，v459 为 86.91332%／83.07942%／90.87877%。视频和静态图改善伴随接触表回退，均未替换 v455。[v458](../cad/drone-concept/comparison/v458-combined-petal088-study/README.md) · [v459](../cad/drone-concept/comparison/v459-combined-petal089-study/README.md)

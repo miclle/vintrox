@@ -21,3 +21,5 @@
 在十个固定视频方位，CAD 独有前景共 412,628 px。其中 13,446 px 位于弱亮度参考包络 4 px 之外。将这些区域全部修正，并假设补齐所有缺失参考前景，推算的平均 IoU 为 88.70%。正式视频均值为 86.82730%。第 60 和 210 帧的小喷口端部同时有多出和缺失区域，第 270 帧前罩侧缘有一条连续缺口。第 0 帧的前罩内衬和第 180 帧的控制条差异仍受暗材质影响。[六帧同尺度近景](boundary-crops.png) · [逐帧报告](boundary-sensitivity.json)
 
 从保存模型重建视频渲染，放在临时目录的 `video-renders/`。将本包的 `boundary-id-cameras.json` 复制为该目录的 `region-cameras.json`，用 `tools/render_drone_object_ids.py` 渲染至 `region-ids/`。用 FreeCAD 随附 Python 调用 `measure-boundary-sensitivity.py` 并依次传入临时目录和本比较包路径，可复算逐帧报告。
+
+接触表和对应视频帧采用相同相机、相同 470 × 400 px 分辨率时，两份参考的掩膜平均 IoU 为 96.71%。同一 CAD 渲染对视频为 89.33%、对接触表为 90.92%。用 `measure-matched-source-masks.py` 可复算，依次传入空临时目录、本包目录和按接触表相机生成的 CAD 原始渲染目录。[来源对照](matched-source-masks.json)
