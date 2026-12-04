@@ -18,10 +18,15 @@ def main():
     parser.add_argument('--reference', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--keep-baseline', type=int, nargs='*', choices=range(12), default=[])
+    parser.add_argument('--fuse-leaf', type=int, nargs='*', choices=range(12), default=[],
+                        help='Fuse overlapping solids within the body of selected leaves')
     args = parser.parse_args()
     retained = set(args.keep_baseline)
+    fused = set(args.fuse_leaf)
     if retained != {(4-index) % 12 for index in retained}:
         parser.error('retained leaf profiles must mirror about the nozzle centerplane')
+    if fused & retained or fused != {(4-index) % 12 for index in fused}:
+        parser.error('fused leaves must be restored and mirror about the nozzle centerplane')
     args.output.mkdir(parents=True)
     baseline = App.openDocument(str(args.baseline.resolve()))
     reference = App.openDocument(str(args.reference.resolve()))
@@ -35,7 +40,14 @@ def main():
                 old = reference.getObject(obj.Name)
                 if old is None or not old.Shape.isValid() or not old.Shape.isClosed() or not old.Shape.Solids:
                     raise ValueError(f'Invalid source shape for {obj.Name}')
-                obj.Shape = old.Shape.copy()
+                shape = old.Shape.copy()
+                if obj.Name == f'NozzlePetal{match[1]}' and int(match[1]) in fused:
+                    solids = shape.Solids
+                    shape = solids[0].fuse(solids[1:]).removeSplitter()
+                    shape.check(True)
+                    if not shape.isValid() or not shape.isClosed():
+                        raise ValueError(f'Invalid fused body for {obj.Name}')
+                obj.Shape = shape
                 changed.append(obj.Name)
             expected[obj.Name] = signature(obj.Shape)
         baseline.recompute()
@@ -56,6 +68,7 @@ def main():
               'reference_geometry_fcstd_sha256': digest(args.reference),
               'fcstd_sha256': digest(model), 'changed_objects': sorted(changed),
               'retained_baseline_leaf_indices': sorted(retained),
+              'fused_leaf_indices': sorted(fused),
               'saved_shape_signatures_matched': len(expected)}
     (args.output/'candidate-check.json').write_text(json.dumps(report, indent=2)+'\n')
 

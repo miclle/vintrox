@@ -1,13 +1,13 @@
 # 设计决策
 
-本文记录当前仍有效的 VINTROX 方向和 v455 外观交付边界。当前快照保留旧候选的比较总图和必要测量，存储范围见[清理记录](storage-cleanup.md)。
+本文记录当前仍有效的 VINTROX 方向和 v484 外观交付边界。当前快照保留旧候选的比较总图和必要测量，存储范围见[清理记录](storage-cleanup.md)。
 
 ## 当前有效决策
 
 - **Drone 外观优先**：以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，尽量还原可观察轮廓和局部层次。
 - **保留参考部件**：除四根新增支柱外，保留单侧外挂筒、屏幕侧控件和格栅。外挂筒只位于红翼一侧，不向黄翼镜像添加。
 - **真实 CAD 证据**：使用保存后的 FreeCAD 几何、固定相机、真实渲染、半透明叠加、边缘图和轮廓差异推动迭代。不使用非刚性图像变形，不通过省略部件提高指标。
-- **当前正式模型**：v455 `vintrox-drone-concept.FCStd`，对应 STEP 导出和 `cad/drone-concept/comparison/v455-lower-pod-rib-tangent/` 比较包。
+- **当前正式模型**为 v484。取点最大偏差降至屏宽 4.83%，优先满足 5% 目标。三组平均 IoU 较 v455 下降 0.06406、0.07772 和 0.01710 个百分点。[比较包](../cad/drone-concept/comparison/v484-petal-profile-repair/README.md)
 - **v455 LowerPodRib 切向比例结论**：从 v452 保存模型派生的 0.98 候选在视频十方位、静态七图和接触表十格均小幅改善，分别为 86.87544%、83.03636% 和 90.92498%，因此写入正式模型。28 件变更对象的保存读回、STEP 实体、颜色与可见性证据见 v455 比较包。
 - **v456 前罩横向收缩结论**：从 v455 保存模型派生的 `ProjectingBrow` 与 `BrowUnderside` 横向比例 0.98 候选仅改善静态七图，视频十方位和接触表十格回退至 86.83884% 和 90.86666%，因此保留为拒绝研究包，不替换 v455。证据见 `cad/drone-concept/comparison/v456-front-brow-x0p98-study/`。
 - **v457 前罩内衬后移结论**：从 v455 保存模型派生的 `BrowUnderside` 前缘后移 1 mm 候选使视频和接触表保持不变，静态七图略有回退，因此保留为拒绝研究包，不替换 v455。证据见 `cad/drone-concept/comparison/v457-liner-setback1mm-study/`。
@@ -39,7 +39,7 @@
 
 ## 当前证据
 
-v455 的视频十方位、静态七图和接触表十格平均轮廓 IoU 分别为 **86.87544%**、**83.03636%** 和 **90.92498%**。17 组主要部件观测共 140 个取点，13 组的最大取点偏差在投影屏幕宽度 5% 内。视频 02、03、06 和静态图 05 的喷口叶片观测超过 5%。视频整圈平均 IoU 仍低于 90%。物理打印、装配、声学、电气、热和承力验证尚未完成。[部件轮廓报告](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/current-component-contours.json)
+上一正式版本 v455 的视频十方位、静态七图和接触表十格平均轮廓 IoU 分别为 **86.87544%**、**83.03636%** 和 **90.92498%**。17 组主要部件观测共 140 个取点，13 组的最大取点偏差在投影屏幕宽度 5% 内。视频 02、03、06 和静态图 05 的喷口叶片观测超过 5%。视频整圈平均 IoU 仍低于 90%。物理打印、装配、声学、电气、热和承力验证尚未完成。[部件轮廓报告](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/current-component-contours.json)
 
 运行 `python3 tools/verify_drone_current_delivery.py` 可复核模型、STEP、比较包、参考素材、颜色、预览和转台的一致性。
 

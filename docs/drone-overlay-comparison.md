@@ -1,8 +1,8 @@
 # Drone 参考叠加与迭代
 
-## 当前正式版本 v455
+## 当前正式版本 v484
 
-`v455-lower-pod-rib-tangent` 是当前外观评审入口。模型将 28 件 `LowerPodRib` 局部切向比例设为 0.98，并保留四根支柱、单侧外挂筒、屏幕侧控件、格栅和轮心标记。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
+`v484-petal-profile-repair` 是当前外观评审入口。比较过程使用保存后的真实 FreeCAD 几何，沿固定相机生成渲染、半透明叠加、差异图和轮廓 IoU。
 
 v450 的底部回环半径筛选保留为独立候选证据。两个候选都使用同一组固定相机和真实 CAD 网格，保存读回显示 667 个可见对象、1045 个闭合 STEP 实体，视频 IoU 均低于 v449，因此正式入口已切换至 v452。候选的哈希、逐视角指标和淘汰原因见 [v450 筛选包](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/README.md)。
 
@@ -14,11 +14,11 @@ v454 的喷口切向比例 `0.86` 研究候选继续改善视频和静态平均 
 
 | 参考组 | 方位数 | 平均轮廓 IoU |
 | --- | ---: | ---: |
-| 原始旋转视频 | 10 | 86.87544% |
-| 独立静态图 | 7 | 83.03636% |
-| 十格接触表 | 10 | 90.92498% |
+| 原始旋转视频 | 10 | 86.81139% |
+| 独立静态图 | 7 | 82.95864% |
+| 十格接触表 | 10 | 90.90789% |
 
-v455 沿用 17 组主要部件观测和 140 个参考取点。13/17 组的最大取点偏差在投影屏幕宽度 5% 内，喷口叶片的部分视频方位和静态图 05 超出该阈值。该复测覆盖历史人工标注的可观察片段，不等同于完整部件轮廓验收。当前三组整机评分仍未达到视频 90% 目标，接触表达到 90% 只表示该参考组的平均分，不替代视频整圈目标。
+17 组主要部件观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。复测使用历史人工标注的可观察片段。接触表均值为 90.91%，视频整圈平均 IoU 距离 90% 还有 3.19 个百分点。
 
 v456 前罩横向比例 `0.98` 研究候选只改善静态七图，视频十方位和接触表十格回退，因此正式入口继续采用 v455。[v456 研究包](../cad/drone-concept/comparison/v456-front-brow-x0p98-study/README.md)
 
@@ -37,24 +37,24 @@ v476 和 v477 从 v455 的保存模型与网格运行 `tools/experiment_drone_pe
 
 ```sh
 python3 tools/recompute_drone_component_contours.py \
-  --package cad/drone-concept/comparison/v455-lower-pod-rib-tangent \
+  --package cad/drone-concept/comparison/v484-petal-profile-repair \
   --annotations cad/drone-concept/comparison/v449-utility-legend/visible-components.json \
   --work-dir "$work" \
-  --output /tmp/v455-current-component-contours.json
+  --output /tmp/v484-current-component-contours.json
 ```
 
-交付包的 `current-component-contours.json` 汇总 v455 保存模型的参考像点、最近可见边缘距离和按投影屏宽计算的容差。投影采用固定相机的滚转角。报告绑定当前 FCStd、网格、固定相机和对象 ID 图哈希。每组所有取点达标才计入达标组数，超差组保留方位、零件、坐标、偏差和容差。
+交付包的 `current-component-contours.json` 汇总 v484 保存模型的参考像点、最近可见边缘距离和按投影屏宽计算的容差。投影采用固定相机的滚转角。报告绑定当前 FCStd、网格、固定相机和对象 ID 图哈希。每组所有取点达标才计入达标组数，超差组保留方位、零件、坐标、偏差和容差。
 
-完整证据位于 [v455 正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
+完整证据位于 [v484 正式比较包](../cad/drone-concept/comparison/v484-petal-profile-repair/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
-### 从 v455 保存模型重建 27 个视角
+### 从 v484 保存模型重建 27 个视角
 
 在仓库根目录运行以下命令。使用 FreeCAD 1.1.4 随附的 Python、Blender 5.1 和 ffmpeg，网格与图像写入临时目录。
 
 ```sh
 (
   set -e
-  pkg=cad/drone-concept/comparison/v455-lower-pod-rib-tangent
+  pkg=cad/drone-concept/comparison/v484-petal-profile-repair
   work=$(mktemp -d)
   fc=/Applications/FreeCAD.app/Contents/Resources
   bl=/Applications/Blender.app/Contents/MacOS/Blender
@@ -73,14 +73,14 @@ python3 tools/recompute_drone_component_contours.py \
 )
 ```
 
-本轮按相同网格和相机重新渲染。27 个视角中 5 个的 CAD 前景计数相差 1 px，另 22 个计数一致。三组平均 IoU 的最大差值约为 0.000061 个百分点。复查时结合逐视角分数及前景计数，避免用输出文件的逐字节相等判断是否复现。[复现记录](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/reproduction-check.json)
+历史 v455 的 27 个视角重渲染记录可用于核对采样波动。复查时核对逐视角评分和前景像素数。[v455 复现记录](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/reproduction-check.json)
 
 ### 复测前罩、翼板和喷口
 
 令 `work` 指向上一步的输出目录，分别生成视频和静态对象 ID 图，再复测保存的 140 个参考点。
 
 ```sh
-pkg=cad/drone-concept/comparison/v455-lower-pod-rib-tangent
+pkg=cad/drone-concept/comparison/v484-petal-profile-repair
 fc=/Applications/FreeCAD.app/Contents/Resources
 bl=/Applications/Blender.app/Contents/MacOS/Blender
 for group in video stills; do

@@ -1,16 +1,16 @@
 # Drone 参考逐图评审
 
-当前评审入口为 v455。模型以参考目录中的六张编号图片、补充近景、十视角接触表和 `video-cam.mp4` 进行固定相机比较。此前取消的外挂筒、屏幕侧控件和格栅已按最新要求保留，四根支柱继续保留。
+当前评审入口为 v484。模型以参考目录中的六张编号图片、补充近景、十视角接触表和 `video-cam.mp4` 进行固定相机比较。此前取消的外挂筒、屏幕侧控件和格栅已按最新要求保留，四根支柱继续保留。
 
 ## 当前证据
 
-- [v455 正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)
-- [视频十方位报告](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/video-comparison/comparison-report.json)
-- [静态七图报告](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/stills-comparison/comparison-report.json)
-- [接触表十格报告](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/sheet-comparison/comparison-report.json)
+- [v484 正式比较包](../cad/drone-concept/comparison/v484-petal-profile-repair/README.md)
+- [视频十方位报告](../cad/drone-concept/comparison/v484-petal-profile-repair/video-comparison/comparison-report.json)
+- [静态七图报告](../cad/drone-concept/comparison/v484-petal-profile-repair/stills-comparison/comparison-report.json)
+- [接触表十格报告](../cad/drone-concept/comparison/v484-petal-profile-repair/sheet-comparison/comparison-report.json)
 - [参考输入索引](../cad/drone-concept/comparison/review-index.json)
 - [复现方法](drone-overlay-comparison.md)
 
-当前平均 IoU 为视频 86.87544%、静态图 83.03636%、接触表 90.92498%。这些数值用于外观轮廓迭代，不代表完全一致、可打印、可装配或实物验收。v455 当前保存模型已重新复测 17 组主要部件观测，共 140 个参考取点，其中 13/17 组的最大取点偏差在投影屏幕宽度 5% 内，视频 02、03、06 的喷口叶片观测和静态图 05 的喷口叶片观测超出该阈值。详见正式包中的 `current-component-contours.json`。视频整圈平均 IoU 仍低于 90%。
+视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.81139%、82.95864% 和 90.90789%。17 组主要部件观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。取点覆盖已标注的可见边缘。视频整圈平均 IoU 距离 90% 还有 3.19 个百分点。[逐点偏差](../cad/drone-concept/comparison/v484-petal-profile-repair/current-component-contours.json)
 
 参考曲面屏由实测平面屏替代，平面尺寸为 `210 × 160 × 2 mm`。原作内部和遮挡细节无法从参考资料确认，继续按外观假设记录，不把不可观察内容写成已验证结构。

@@ -1,0 +1,57 @@
+{
+  "status": "native-open-and-view-capture-completed",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "models": [
+    {
+      "name": "v484-petal-profile-repair",
+      "model": "candidate.FCStd",
+      "fcstd_sha256": "48c1482596d2699f02c052f8ea51c1e90ff2968d8a0facaeb2290f8ce4a8d2f2",
+      "visible_objects": 667,
+      "mesh_fcstd_sha256": "48c1482596d2699f02c052f8ea51c1e90ff2968d8a0facaeb2290f8ce4a8d2f2",
+      "palette_contract_sha256": "0eb14bc36cc12a52cdc3303b26e9d36e26fe10e40086a19e71d8f22772894295",
+      "native_color_triples": 74,
+      "mesh_color_triples": 74,
+      "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
+      "native_visibility_equals_mesh": true,
+      "views": [
+        {
+          "view": "isometric",
+          "path": "v484-petal-profile-repair-isometric.png",
+          "sha256": "d04380d4fd08ee768d3d3864964215efcf894ff353512b96bf958649fca9f679"
+        },
+        {
+          "view": "front",
+          "path": "v484-petal-profile-repair-front.png",
+          "sha256": "1d342724af4e10e28829c38cf9dfa3001f4e818f29643f190f533ea95c9b30d2"
+        },
+        {
+          "view": "rear",
+          "path": "v484-petal-profile-repair-rear.png",
+          "sha256": "700e8e04c03381f76ba8bb14958194d5ca394e0e7987030bb2f35635a267d2d8"
+        },
+        {
+          "view": "right",
+          "path": "v484-petal-profile-repair-right.png",
+          "sha256": "b143d6041c2301619d60d0d944fee5f0c43664672f18e6513f6afbb644f31a05"
+        }
+      ],
+      "file_unchanged_after_native_close": true
+    }
+  ],
+  "limitations": [
+    "screenshots require visual review",
+    "views do not expose every hidden face",
+    "native GUI uses 8-bit saved colors; mesh palette uses floats",
+    "no physical, optical, manufacturing or assembly acceptance"
+  ]
+}

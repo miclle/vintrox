@@ -22,8 +22,15 @@ def verify(root):
     pkg = manifests[0].parent
     manifest=read(pkg/'concept-manifest.json'); rb=read(pkg/'readback-verification.json'); colors=read(pkg/'step-colors.json')
     req(manifest['revision']==pkg.name,'wrong package revision'); req(manifest['fcstd_sha256']==mh and manifest['step_sha256']==sh,'manifest hashes differ'); req(rb['fcstd_sha256']==mh and rb['step_sha256']==sh,'readback hashes differ')
-    req(rb['all_shapes_valid'] and rb['all_shapes_closed'] and rb['step_valid'] and rb['step_closed'],'invalid or open saved geometry'); req(rb['visible_objects']==667 and rb['visible_solids']==1045 and rb['step_solids']==1045,'entity counts differ'); req(rb['relative_volume_error']<.001,'STEP volume error exceeds bound')
-    req(colors['fcstd_sha256']==mh and colors['step_sha256']==sh and colors['checked_solids']==1045 and colors['expected_solids']==1045 and colors['unmatched_solids']==0,'STEP color readback incomplete')
+    visible = manifest['visible_features']
+    solids = manifest['step_solids']
+    req(rb['all_shapes_valid'] and rb['all_shapes_closed'] and rb['step_valid'] and rb['step_closed'],'invalid or open saved geometry')
+    req(visible > 0 and solids > 0 and rb['visible_objects'] == visible
+        and rb['visible_solids'] == rb['step_solids'] == solids, 'entity counts differ')
+    req(rb['relative_volume_error'] < .001, 'STEP volume error exceeds bound')
+    req(colors['fcstd_sha256'] == mh and colors['step_sha256'] == sh
+        and colors['checked_solids'] == colors['expected_solids'] == solids
+        and colors['unmatched_solids'] == 0, 'STEP color readback incomplete')
     step_data = step.read_bytes()
     exported_styles = len(re.findall(rb'^#\d+\s*=\s*STYLED_ITEM\s*\(', step_data, re.MULTILINE))
     exported_colors = len(re.findall(rb'^#\d+\s*=\s*COLOUR_RGB\s*\(', step_data, re.MULTILINE))
@@ -34,8 +41,19 @@ def verify(root):
     with ZipFile(model) as z:
         req('GuiDocument.xml' in z.namelist(),'GuiDocument.xml missing')
         if 'GuiDocument.xml' in z.namelist():
-            gui=ElementTree.fromstring(z.read('GuiDocument.xml')); providers=gui.findall('.//ViewProvider'); visible=[n for n in providers if n.find('./Properties/Property[@name="Visibility"]/Bool[@value="true"]') is not None]; req(len(visible)==667,'saved GUI visibility differs'); req(sum(1 for n in providers if n.find('./Properties/Property[@name="ShapeAppearance"]/MaterialList') is not None)>=667,'saved color resources missing')
-    native=read(pkg/'native-display/native-display-verification.json'); nm=native['models'][0]; req(nm['fcstd_sha256']==digest(pkg/'candidate.FCStd') and nm['visible_objects']==667 and nm['native_visibility_equals_mesh'],'native display audit incomplete')
+            gui = ElementTree.fromstring(z.read('GuiDocument.xml'))
+            providers = gui.findall('.//ViewProvider')
+            shown = [n for n in providers if n.find('./Properties/Property[@name="Visibility"]/Bool[@value="true"]') is not None]
+            req(len(shown) == visible, 'saved GUI visibility differs')
+            req(all(n.find('./Properties/Property[@name="ShapeAppearance"]/MaterialList') is not None
+                    for n in shown), 'saved color resources missing')
+    nm = read(pkg/'native-display/native-display-verification.json')['models'][0]
+    req(nm['fcstd_sha256'] == mh and nm['visible_objects'] == visible
+        and nm['native_visibility_equals_mesh']
+        and nm['native_color_triples'] == colors['distinct_diffuse_rgb'], 'native display audit incomplete')
+    for item in nm.get('views', []):
+        path = pkg/'native-display'/item['path']
+        req(path.is_file() and digest(path) == item['sha256'], f'native preview differs: {path.name}')
     req(digest(pkg/'candidate.FCStd') == mh and digest(pkg/'candidate.step') == sh,
         'comparison package CAD differs from the formal delivery')
     render_dir = cad/'renders'
@@ -78,6 +96,15 @@ def verify(root):
                 req((folder/f"{pose['name']}-{suffix}.png").is_file(),
                     f"{group} missing {pose['name']} {suffix}")
     req(used_images == reference_images, 'reference image coverage differs')
-    return {'passed':not errors,'errors':errors,'revision':manifest['revision'],'fcstd_sha256':mh,'step_sha256':sh,'visible_features':667,'step_solids':1045,'step_diffuse_colors':colors['distinct_diffuse_rgb'],'comparisons':scores,'physical_validation':False,'limitations':['measured planar screen is retained','reference may use curved screen','no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance']}
+    contours = read(pkg/'current-component-contours.json')
+    rows = contours['views']
+    summary = {'observations': len(rows),
+               'reference_points': sum(len(row['reference_px']) for row in rows),
+               'within_5_percent': sum(row['max_screen_fraction'] <= .05 for row in rows),
+               'max_screen_fraction': max(row['max_screen_fraction'] for row in rows)}
+    req(contours['fcstd_sha256'] == mh
+        and contours['mesh_sha256'] == read(pkg/'mesh-archive.json')['mesh_sha256']
+        and contours['summary'] == summary, 'component contour report differs')
+    return {'passed':not errors,'errors':errors,'revision':manifest['revision'],'fcstd_sha256':mh,'step_sha256':sh,'visible_features':visible,'step_solids':solids,'step_diffuse_colors':colors['distinct_diffuse_rgb'],'comparisons':scores,'component_contours':summary,'physical_validation':False,'limitations':['measured planar screen is retained','reference may use curved screen','no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance']}
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]; result=verify(root); (root/'cad/drone-concept/delivery-verification-current.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8'); print(json.dumps(result,indent=2,ensure_ascii=False)); raise SystemExit(0 if result['passed'] else 1)

@@ -1,19 +1,19 @@
 # Drone 外形评审草模
 
-当前外观评审模型为 **v455**。v468 天线截面半径、v469 喷口叶片末端轴向和 v470 镜像叶片末端候选均完成保存读回、彩色 STEP 审计和固定相机复测，均未形成足够的三组共同改善，因此未替换正式模型。它以 `references/alexander-shevchuk-drone` 的图片和 `video-cam.mp4` 为参考，在保留四根新增支柱、单侧外挂筒、屏幕侧控件和格栅的基础上，将 28 件 `LowerPodRib` 的局部切向比例设为 0.98。模型、固定相机、透明叠加和轮廓差异证据见 [v455 正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)。
+当前外观评审模型为 **v484**。以 v455 为基线，恢复喷口叶片轮廓，保留第 2 号叶片及附件的 v455 几何，并合并第 8 号叶片本体中的重叠实体。四根支柱、外挂筒、屏幕侧控件和格栅均保留。[正式比较包](../cad/drone-concept/comparison/v484-petal-profile-repair/README.md)
 
 v450 回环半径筛选只改变两根装饰性底部线束的截面，候选 `2.8 mm` 和 `3.2 mm` 均通过保存读回与支柱保护检查，但固定视频十方位 IoU 分别降至 86.78960% 和 86.76817%，未替换 v449。候选证据和可见性修复记录见 [v450 筛选包](../cad/drone-concept/comparison/v450-underbody-loop-radius-study/README.md)。
 
 v451 喷口中段深度筛选减少 `2 mm`、`3 mm`、`4 mm` 的视频 IoU 均略有提升，但静态七图均回退，未替换 v449。逐视角结果见 [v451 筛选包](../cad/drone-concept/comparison/v451-nozzle-depth-study/README.md)。
 
-视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 **86.87544%**、**83.03636%** 和 **90.92498%**。当前模型沿用 17 组主要部件、140 个取点的轮廓复测，13/17 组的最大取点偏差在投影屏幕宽度 5% 内，喷口叶片的部分视频方位和静态图 05 仍超出该阈值。当前三组整机评分仍未达到视频 90% 目标。
+视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.81139%、82.95864% 和 90.90789%。17 组主要部件观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。本轮优先满足 5% 的取点目标，视频整圈平均 IoU 距离 90% 还有 3.19 个百分点。
 
 ## 当前交付
 
 - FreeCAD 模型 [vintrox-drone-concept.FCStd](../cad/drone-concept/vintrox-drone-concept.FCStd)
 - STEP 导出 [vintrox-drone-concept.step](../cad/drone-concept/vintrox-drone-concept.step)
 - 九张展示图和 12 秒转台，见 [渲染清单](../cad/drone-concept/renders/render-manifest.json)
-- 667 个可见对象、1045 个 STEP 闭合实体、74 种颜色和 4 个保存显示方位
+- 667 个可见对象、888 个 STEP 闭合实体、74 种颜色和 4 个保存显示方位
 - 实测平面屏 `210 × 160 × 2 mm`，可视区 `200 × 150 mm`
 
 从仓库根目录运行 `python3 tools/verify_drone_current_delivery.py` 可复核保存读回、实体、导出、颜色、媒体、固定相机和参考输入哈希。物理打印、装配、声学、电气和热验证仍未完成，曲面屏效果及不可观察细节不宣称完全一致。
@@ -22,7 +22,7 @@ v451 喷口中段深度筛选减少 `2 mm`、`3 mm`、`4 mm` 的视频 IoU 均�
 
 比较过程使用真实 CAD 渲染和固定相机，保存 10 个视频方位、7 张静态图和 10 个接触表方位的原始渲染、叠加、边缘和差异图。不得通过图像变形、逐件省略或更换参考相机来提高分数。模型零件颜色属于保存的 FreeCAD 显示属性，验证脚本会检查原生显示读回。
 
-正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，1045 个实体均匹配源模型中对应实体的漫反射颜色，共 74 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[逐实体核验结果](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/step-colors.json)
+正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，888 个实体均匹配源模型中对应实体的漫反射颜色，共 74 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[逐实体核验结果](../cad/drone-concept/comparison/v484-petal-profile-repair/step-colors.json)
 
 可用独立 FreeCAD 进程从保存的 FCStd 重建彩色 STEP。运行以下命令后，导出文件、读回报告和截图位于 `$work/export`。
 
