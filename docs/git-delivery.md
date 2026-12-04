@@ -15,8 +15,8 @@
 推送后分别执行以下命令，要求本地与远端 SHA 一致，并确认正式模型路径存在。
 
 ```bash
-git rev-parse HEAD
-git ls-remote origin refs/heads/main refs/heads/migration/no-github-lfs
-git ls-tree -r --name-only HEAD | rg 'cad/drone-concept/(vintrox-drone-concept|comparison/v452-petal-tangential-0p90)'
+git rev-parse HEAD refs/remotes/origin/main
+git ls-remote origin refs/heads/main
+git ls-tree -r --name-only HEAD | rg 'cad/drone-concept/(vintrox-drone-concept|comparison/v491-right-loop-refinement)'
 python3 tools/verify_drone_current_delivery.py
 ```

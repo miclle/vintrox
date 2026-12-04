@@ -21,6 +21,12 @@ def verify(root):
         raise ValueError(f'expected one promoted appearance manifest, found {len(manifests)}')
     pkg = manifests[0].parent
     manifest=read(pkg/'concept-manifest.json'); rb=read(pkg/'readback-verification.json'); colors=read(pkg/'step-colors.json')
+    entry_manifest = read(cad/'concept-manifest.json')
+    req(all(entry_manifest.get(key) == manifest[key]
+            for key in ('revision', 'fcstd_sha256', 'step_sha256', 'visible_features')),
+        'entry model manifest differs from the formal package')
+    req(read(cad/'readback-verification.json') == rb,
+        'entry readback differs from the formal package')
     req(manifest['revision']==pkg.name,'wrong package revision'); req(manifest['fcstd_sha256']==mh and manifest['step_sha256']==sh,'manifest hashes differ'); req(rb['fcstd_sha256']==mh and rb['step_sha256']==sh,'readback hashes differ')
     visible = manifest['visible_features']
     solids = manifest['step_solids']

@@ -1,100 +1,12 @@
 {
-  "revision": "v452-petal-tangential-0p90",
-  "front_cheek_x_scale": 0.995,
-  "front_brow_x_scale": 0.985,
-  "nozzle_petal_comparison_scale": 0.96,
-  "belly_relief": {
-    "outer_floor_z_mm": 52.5,
-    "central_strip_width_mm": 64,
-    "outer_flat_start_x_mm": 62,
-    "basis": "appearance-derived closed lower shell; support geometry retained, no load validation"
-  },
-  "nozzle_marking_spec": {
-    "triangle": [
-      0.15418656123994104,
-      34.21085354447391,
-      30.111802117826446,
-      26.490943736852692
-    ],
-    "plaque": [
-      0.23496463076827287,
-      68.68872555473642,
-      47.32734150401426,
-      14.065844727972232
-    ]
-  },
-  "rear_shoulder_section_exponent": 1.25,
-  "gold_wing_crease_offsets_local_y_mm": [
-    1.9071327831418121,
-    6.203890280847322,
-    3.3243336866335516
-  ],
-  "petal_recess_stations_mm": [
-    96.71284038119202,
-    126.86223165382317
-  ],
-  "petal_recess_corner_radius_mm": 1.0,
-  "petal_inset_window_degrees": [
-    4.4,
-    18.1
-  ],
-  "nozzle_radial_scale": 0.9,
-  "nozzle_shell_radial_scale": 0.96,
-  "nozzle_petal_tangential_scale": 0.9,
-  "rear_lower_edge_rise_mm": 6,
-  "rear_fold_radius_mm": 24,
-  "nozzle_lip_parameters_mm": {
-    "gold_major_radius": 54.019312188677304,
-    "gold_minor_radius": 1.0,
-    "gold_station": 92.55336381702557,
-    "metal_major_radius": 53.520812188677304,
-    "metal_minor_radius": 1.0,
-    "metal_station": 93.76006381702558,
-    "gasket_outer_radius": 53.699312188677304
-  },
-  "nozzle_root_profile": {
-    "local_delta_z_radius_y_tilt": [
-      -3.0466361829744244,
-      1.199312188677304,
-      8.517128593165324,
-      -0.33662871354521684
-    ],
-    "guide_span_degrees": 5.4,
-    "terminal_circle_preserved": true,
-    "basis": "five fixed video views; manual root centreline observations"
-  },
-  "nozzle_mid_depth_reduction_mm": 3,
-  "nozzle_fairing_fit": {
-    "root_fraction": 0.0,
-    "depth_extra_mm": 0.0,
-    "shoulder_inset_mm": 0.0,
-    "lower_inset_mm": 0.0,
-    "basis": "v61 fixed-camera rear fairing candidate; appearance only"
-  },
-  "fairing_root_blend_power": 4,
-  "fairing_middle_depth_extra_mm": 4,
-  "fairing_shoulder_inset_mm": 6,
-  "fairing_lower_inset_mm": 0,
-  "nozzle_interior": {
-    "throat_end_station_before_root_map_mm": 112,
-    "bowl_depth_mm": 23,
-    "bowl_radial_wall_mm": 1,
-    "back_plate_mm": 1,
-    "basis": "appearance-only recessed bowl; hidden speaker hardware unselected"
-  },
-  "side_profile_reprojection": {
-    "outer_x_mm": 108.0,
-    "scale": 1.0089049846660512,
-    "eye_mm": [
-      1100.478706826763,
-      481.9590609254328,
-      317.0386845391606
-    ]
-  },
-  "tree_structure": "flat",
-  "group_count": 0,
-  "status": "v452 nozzle petal tangential contraction",
-  "physical_tests": false,
+  "revision": "v491-right-loop-refinement",
+  "status": "candidate promoted after fixed-camera screening",
+  "baseline_revision": "v485-small-pod-pose",
+  "fcstd_sha256": "3783af9b373e3d2d20c0e0bf86bf75d3829073e41b6a912e826cdbd24f2756f3",
+  "step_sha256": "e0daa9819b804add80df4a2411b450cc7a3ceba2173ede633a3ae0e21c411efb",
+  "visible_features": 667,
+  "step_solids": 888,
+  "color_resources": 669,
   "screen_panel_mm": [
     210,
     160,
@@ -104,71 +16,26 @@
     200,
     150
   ],
-  "bass_axis": [
-    0.0,
-    0.5668311112656655,
-    -0.8239778463656231
+  "supports": 4,
+  "restored_reference_modules": [
+    "single-side utility barrel",
+    "screen-side controls",
+    "grilles"
   ],
-  "bass_origin_mm": [
-    0.0,
-    180.99127346450163,
-    172.00003807693582
-  ],
-  "nozzle_petals": 12,
-  "rear_cavity": {
-    "aperture_mm": [
-      138,
-      116
-    ],
-    "back_y_mm": 223,
-    "lip_y_mm": 247,
-    "light_front_y_mm": 241.2,
-    "basis": "appearance assumption; recessed housing shadow is not a continuous nozzle wall"
+  "change": {
+    "object": "UnderbodyLoop1",
+    "x_scale": 0.86,
+    "anchor_x_mm": 44.5
   },
-  "bass_warning_label_local_mm": [
-    13.8986353827754,
-    -59.47771880361054,
-    76.68872555473642
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "physical_validation": false,
+  "limitations": [
+    "measured screen remains planar 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
   ],
-  "bass_alert_local_mm": [
-    2.154186561239941,
-    -63.998496197959355,
-    55.93342740869312
-  ],
-  "bass_warning_text_size_mm": 6.2,
-  "bass_alert_text_size_mm": 18.5,
-  "woofer_reservation_mm": {
-    "diameter": 88,
-    "depth": 40,
-    "basis": "unselected placeholder"
-  },
-  "support": {
-    "shafts": 4,
-    "shaft_diameter_mm": 6,
-    "ground_z_mm": -100,
-    "foot_centres_span_mm": [
-      244,
-      216
-    ],
-    "basis": "appearance assumptions; load and stability untested"
-  },
-  "visible_features": 667,
-  "bbox_mm": [
-    298.0551999273958,
-    418.71714703447265,
-    515.7153407552687
-  ],
-  "bbox_min_mm": [
-    -155.6881324478357,
-    -62.68552454842416,
-    -100.0
-  ],
-  "bbox_max_mm": [
-    142.3670674795601,
-    356.0316224860485,
-    415.71534075526876
-  ],
-  "fcstd_sha256": "6a66d7614beebc1052857659d8db2beb77a69283cbf3a2c5ad08aadbeb90183d",
+  "comparison_baseline_revision": "v486-right-loop-width",
   "features": [
     {
       "name": "MainEnclosureShell",
@@ -1979,25 +1846,25 @@
     {
       "name": "NozzlePetal2",
       "label": "低音喷口曲面叶片 — ·03",
-      "solids": 5,
+      "solids": 8,
       "valid": true
     },
     {
       "name": "NozzlePetalInset2",
       "label": "喷口叶片凹槽衬片 — ·03",
-      "solids": 1,
+      "solids": 3,
       "valid": true
     },
     {
       "name": "NozzlePetalEdgeRail2_46",
       "label": "喷口叶片圆边压条 — 2_·47",
-      "solids": 1,
+      "solids": 3,
       "valid": true
     },
     {
       "name": "NozzlePetalEdgeRail2_65",
       "label": "喷口叶片圆边压条 — 2_·66",
-      "solids": 1,
+      "solids": 3,
       "valid": true
     },
     {
@@ -2009,19 +1876,19 @@
     {
       "name": "NozzlePetalRidge2",
       "label": "低音喷口叶片加强条 — ·03",
-      "solids": 1,
+      "solids": 3,
       "valid": true
     },
     {
       "name": "NozzlePetalGuide2_0",
       "label": "喷口叶片凹槽导轨 — 2_·01",
-      "solids": 1,
+      "solids": 3,
       "valid": true
     },
     {
       "name": "NozzlePetalGuide2_1",
       "label": "喷口叶片凹槽导轨 — 2_·02",
-      "solids": 1,
+      "solids": 3,
       "valid": true
     },
     {
@@ -2303,7 +2170,7 @@
     {
       "name": "NozzlePetal8",
       "label": "低音喷口曲面叶片 — ·09",
-      "solids": 4,
+      "solids": 3,
       "valid": true
     },
     {
@@ -4185,715 +4052,55 @@
       "valid": true
     }
   ],
-  "bounds_basis": "saved FCStd independent readback; optimal trimmed-surface bounds without triangulation",
-  "step_sha256": "88c61b09f59816aab356b22ee6090c8d33ffaf9ea3008e63c33abf4dfff9e2af",
-  "gold_wing_rear_inset_local_mm": 5,
-  "gold_wing_rear_station_weights": {
-    "17": 0.2,
-    "18": 0.75,
-    "19": 1,
-    "20": 0.9,
-    "21": 0.25
-  },
-  "gold_wing_front_offsets_local_mm": {
-    "0": 0.24979456387005392,
-    "1": 0.10895878444219352,
-    "2": 3.9725032395522653,
-    "3": 0.610352946441759,
-    "4": -1.0349514596274656,
-    "5": -0.9146803885638398,
-    "6": 0.3978195585407856,
-    "7": 0.48408636028260005,
-    "8": 0.5985929454634998,
-    "9": 0.42173119320254693,
-    "10": -0.2137145410795358,
-    "11": 0.42005916259500947,
-    "12": -0.6354174349971189,
-    "13": 1.4384849374332236,
-    "14": 3.4890480775408625,
-    "15": 4.249243284121743,
-    "16": 0.860868470473976,
-    "17": -1.444331571158871,
-    "18": -1.158461633236872,
-    "19": 0.8691550061314443,
-    "20": -0.6112136201533971,
-    "21": -2.440747935419609,
-    "22": 1.2306596853883656,
-    "23": 1.6770696134786902
-  },
-  "handle_arm_inward_tilt_degrees": 4.0,
-  "antenna_curve": {
-    "root_y_mm": 243.75,
-    "coefficients": [
-      -2.3022039897610758,
-      5.698489891039438,
-      13.669369575763282
-    ],
-    "control_heights_mm": [
-      236,
-      244,
-      252,
-      260,
-      268,
-      276,
-      284,
-      292,
-      300,
-      308,
-      316,
-      324,
-      332,
-      340,
-      348,
-      356,
-      364,
-      372,
-      380,
-      385
-    ],
-    "radius_mm": 1.1,
-    "v419_saved_profile_adjustment": {
-      "baseline_revision": "v418-loop-sections",
-      "section_count": 36,
-      "vertical_range_mm": [
-        236,
-        396
-      ],
-      "parameters": [
-        -0.35274643492247293,
-        0.7908836102331822,
-        0.21282665553854319,
-        -0.28467769370190954,
-        0.5730199749008709
-      ],
-      "method": "Loft through the baseline mast section curves, scaled about their centers and translated using t = clamp((z - 236) / 160, 0, 1.1). Center offset XY = t*p[:2]+4*t*(1-t)*p[2:4]. Section scale = 1+clamp(t*10,0,1)*p[4]."
-    }
-  },
-  "barrel_panel": {
-    "frame_angle_deg": [
-      -78,
-      -48
-    ],
-    "frame_span_y_mm": [
-      94,
-      140
-    ],
-    "upper_controls_angle_deg": -34,
-    "red_button_y_mm": 125,
-    "black_switch_y_mm": 107
-  },
-  "barrel_rear_socket_center_mm": [
-    -143.8,
-    157.72,
-    78.5
+  "bbox_mm": [
+    298.0551999273958,
+    418.71714703447265,
+    515.7153407552687
   ],
-  "underbody_loops": {
-    "periodic_cubic_section": {
-      "angular_samples": 16,
-      "longitudinal_samples": 33
-    },
-    "end_centres_fixed": true,
-    "construction": "Nine equally spaced spline parameters with circular cross-sections normal to the centreline. A periodic cubic interpolates the 16 circumferential samples at each of 33 longitudinal sections.",
-    "geometry": {
-      "UnderbodyLoop0": {
-        "stations_mm": [
-          [
-            -44.500000002574446,
-            72.79999999955307,
-            57.00000000023088
-          ],
-          [
-            -53.65424225699795,
-            72.74228772287847,
-            34.96468828722951
-          ],
-          [
-            -61.43846413001805,
-            73.73605494938104,
-            18.237336905485968
-          ],
-          [
-            -61.1442581747953,
-            90.09277681160265,
-            5.449400433428049
-          ],
-          [
-            -56.14481629954452,
-            109.49215757096678,
-            1.5513290824293482
-          ],
-          [
-            -46.16229391179937,
-            123.36697080842382,
-            5.6984299501804365
-          ],
-          [
-            -40.3233293496161,
-            129.48325416518855,
-            13.832372283560193
-          ],
-          [
-            -46.42129467398526,
-            128.49041730910773,
-            35.83615934906697
-          ],
-          [
-            -44.50000000223866,
-            126.60000000037273,
-            57.00000000092269
-          ]
-        ],
-        "radius_mm": [
-          2.2,
-          1.9491809966528373,
-          4.4869970018839185,
-          3.9219823302660117,
-          4.997656434762725,
-          4.3264812393686185,
-          4.251592654227775,
-          3.9295480934603484,
-          2.2
-        ],
-        "end_contact_mm3": [
-          33.49164179551756,
-          42.35911963607871
-        ],
-        "overlap_baseline_trial_mm3": {
-          "MainEnclosureShell": [
-            73.51179157490385,
-            42.40584454643422
-          ],
-          "BottomChassis": [
-            249.9418638862842,
-            131.31354297901572
-          ],
-          "ClosedBellyPan": [
-            890.601144049591,
-            464.78241440203703
-          ]
-        }
-      },
-      "UnderbodyLoop1": {
-        "stations_mm": [
-          [
-            44.50000000263778,
-            72.79999999999517,
-            57.000000000145725
-          ],
-          [
-            52.37015800420356,
-            75.80469876709911,
-            38.477867065110374
-          ],
-          [
-            58.91414713122319,
-            82.06190566661645,
-            22.482629583808336
-          ],
-          [
-            62.692711593394414,
-            96.94162988719941,
-            10.654227699651118
-          ],
-          [
-            55.82557207624059,
-            113.8495276920238,
-            6.038032071203712
-          ],
-          [
-            47.411606695203545,
-            122.88348854578292,
-            8.967492207940177
-          ],
-          [
-            42.23070688560436,
-            130.00059884317898,
-            24.122698748740717
-          ],
-          [
-            43.034777082531576,
-            128.02563579147224,
-            40.35173229553075
-          ],
-          [
-            44.50000000228432,
-            126.60000000099755,
-            57.00000000087514
-          ]
-        ],
-        "radius_mm": [
-          2.2,
-          2.823952162336777,
-          3.0276537702187793,
-          4.365092112400891,
-          3.326687089545848,
-          5.173071419962918,
-          4.255359533226157,
-          3.1850987685550245,
-          2.2
-        ],
-        "end_contact_mm3": [
-          41.2071600311869,
-          40.77561786036499
-        ],
-        "overlap_baseline_trial_mm3": {
-          "MainEnclosureShell": [
-            58.07190323969052,
-            37.14890482852844
-          ],
-          "BottomChassis": [
-            205.1393990115578,
-            133.52970489924277
-          ],
-          "ClosedBellyPan": [
-            714.9503953932152,
-            593.4179577380942
-          ]
-        }
-      }
-    }
-  },
-  "appearance_changes": {
-    "baseline_fcstd_sha256": "cbcfce406f31f80160e0b59f6a010919edf521eb035ea3044e5802ca75fe2971",
-    "changed_objects": [
-      "MainEnclosureShell",
-      "BottomChassis",
-      "ClosedBellyPan"
-    ]
-  },
-  "rear_belly_relief": {
-    "baseline_fcstd_sha256": "73240674f4251aa47b574bbfed4cc076a28ea09abdb5279805e2ca78b4d701b3",
-    "retained_central_strip_mm": 104,
-    "cut_profile_yz_mm": [
-      [
-        127,
-        46
-      ],
-      [
-        136,
-        53.35
-      ],
-      [
-        230,
-        53.35
-      ],
-      [
-        230,
-        10
-      ],
-      [
-        127,
-        10
-      ]
-    ],
-    "removed_mm3": 1090.243892718514
-  },
-  "front_brow_depth_scale": 0.985,
-  "front_brow_depth_basis": "appearance-derived complete front-brow assembly depth scale about saved rear plane",
-  "front_cheek_scale_basis": "appearance-derived bilateral cheek and bridge contraction about model centre",
-  "bottom_chassis_y_scale": 0.98,
-  "bottom_chassis_fixed_y_min_mm": 11.25,
-  "closed_belly_y_scale": 0.9506,
-  "closed_belly_fixed_y_min_mm": 25.0,
-  "brow_tip_profile": {
-    "radius_mm": 8,
-    "cover_front": true
-  },
-  "nozzle_tip_splice": {
-    "leaf_indices": [
-      6,
-      10
-    ],
-    "station_mm": 111,
-    "axial_factor": 1.28,
-    "radial_shift_per_17_mm": 0.75,
-    "centre_y_shift_per_17_mm": 1
-  },
-  "rear_beacon_length": {
-    "body_axial_scale": 1.3,
-    "fixed_mount_y_mm": 238.5,
-    "lens_translation_y_mm": 6.75
-  },
-  "side_grille_v392": {
-    "count_per_side": 10,
-    "face_abs_x_mm": 115.4,
-    "middle_yz_mm": [
-      10.12,
-      118.76
-    ],
-    "slot_length_mm": 42.2,
-    "slot_radius_mm": 1.24,
-    "pitch_mm": 4.256,
-    "input_revision": "v388"
-  },
-  "side_knob_v393": {
-    "tip_centre_mm": [
-      134.77,
-      10.59,
-      164.01
-    ],
-    "radius_dial_mm": 18,
-    "stripe_width_mm": 0.9,
-    "input_revision": "v392"
-  },
-  "central_leaf_v400": {
-    "input_revision": "v393",
-    "index": 8,
-    "fixed_station_mm": 110.5,
-    "axial_factor": 1.235,
-    "centre_y_shift_per_17_mm": 0.725
-  },
-  "hub_mark_v402": {
-    "segments_per_side": 6,
-    "thickness_mm": 0.27,
-    "parameters": "comparison/v402-six-hub-marks/marks.json"
-  },
-  "wing_profile_v407": {
-    "base": "v402-six-hub-marks",
-    "fit": "comparison/v396-wing-front-fit/front-fit.json",
-    "fraction": 0.5
-  },
-  "wing_world_mount_adjustment": {
-    "axis_angle_vector_deg": [
-      0.2329526496818995,
-      0.4057056984518405,
-      -0.058127909200003845
-    ],
-    "hub": [
-      134.88761102221918,
-      125.9599999999886,
-      150.92869668896557
-    ],
-    "objects": {
-      "WingEdgeRight": 1,
-      "WingRaisedFaceRight": 1,
-      "WingPaintRight": 1,
-      "WingFoldFacetRight": 1,
-      "WingInnerPaintRight": 1,
-      "WingSpineRight": 1,
-      "WingHubSeatRight": 1,
-      "WingHubMarkRight": 6
-    },
-    "gap_mm": [
-      0.0,
-      0.0
-    ],
-    "overlap_mm3": [
-      1665.3107826980217,
-      1664.9126471675381
-    ]
-  },
-  "petal_hinges_v409": {
-    "changed_indices": [
-      1,
-      3,
-      5,
-      11
-    ],
-    "angle_degrees": 4,
-    "axis_basis": "tangential axis through the volume-weighted centre of the saved hinge"
-  },
-  "wing_increment_v410": {
-    "axis_angle_vector_deg": [
-      -0.1952043056955605,
-      1.3480827814079936,
-      1.576464265905987
-    ],
-    "hub": [
-      134.88761102221918,
-      125.9599999999886,
-      150.92869668896557
-    ],
-    "objects": {
-      "WingEdgeRight": 1,
-      "WingRaisedFaceRight": 1,
-      "WingPaintRight": 1,
-      "WingFoldFacetRight": 1,
-      "WingInnerPaintRight": 1,
-      "WingSpineRight": 1,
-      "WingHubSeatRight": 1,
-      "WingHubMarkRight": 6
-    },
-    "gap_mm": [
-      0.0,
-      0.0
-    ],
-    "overlap_mm3": [
-      1664.9126471673953,
-      1666.1065210949027
-    ]
-  },
-  "rear_assembly_translation_v410_mm": [
-    0,
-    0,
-    -1
+  "bbox_min_mm": [
+    -155.6881324478357,
+    -62.68552454842416,
+    -100.0
   ],
-  "nozzle_mount_v414": {
-    "angle_x_degrees": -0.5,
-    "translation_mm": [
-      0,
-      1,
-      1
-    ],
-    "pivot_mm": [
-      0,
-      180,
-      172
-    ]
-  },
-  "handle_mount_adjustment": {
-    "names": [
-      "HandleArmLeft",
-      "HandleInsetLeft",
-      "HandleMarkLeft0",
-      "HandleMarkLeft1",
-      "HandleMarkLeft2",
-      "HandleGripCuffLeft",
-      "HandleArmRight",
-      "HandleInsetRight",
-      "HandleMarkRight0",
-      "HandleMarkRight1",
-      "HandleMarkRight2",
-      "HandleGripCuffRight",
-      "HandleGrip",
-      "GripBand0",
-      "GripBand1",
-      "GripBand2",
-      "GripBand3",
-      "GripBand4",
-      "GripBand5",
-      "GripBand6",
-      "GripBand7",
-      "GripBand8",
-      "GripBand9"
-    ],
-    "translation_mm": [
-      0,
-      -2,
-      0
-    ],
-    "before": [
-      {
-        "SideClosureLeft": 48.19954333060214,
-        "SideGuardLeft": 0.0,
-        "CyanSideTubeLeft": 0.0,
-        "WingStripeLeft0": 0.0,
-        "WingStripeLeft1": 0.0,
-        "VisibleWireLeft230": 0.0
-      },
-      {
-        "WingStripeLeft0": 0.0,
-        "WingStripeLeft1": 0.0,
-        "SideClosureRight": 48.199550981129555,
-        "SideGuardRight": 0.0,
-        "CyanSideTubeRight": 0.0,
-        "PerforatedSpeakerFlangeRight": 0.0,
-        "VisibleWireRight230": 0.0
-      }
-    ],
-    "after": [
-      {
-        "SideClosureLeft": 46.38376628852535,
-        "SideGuardLeft": 0.0,
-        "CyanSideTubeLeft": 0.0,
-        "WingStripeLeft0": 0.0,
-        "WingStripeLeft1": 0.0,
-        "VisibleWireLeft230": 0.0
-      },
-      {
-        "WingStripeLeft0": 0.0,
-        "WingStripeLeft1": 0.0,
-        "SideClosureRight": 46.38379563122528,
-        "SideGuardRight": 0.0,
-        "CyanSideTubeRight": 0.0,
-        "PerforatedSpeakerFlangeRight": 0.0,
-        "VisibleWireRight230": 0.0
-      }
-    ]
-  },
-  "wing_spine_v420": [
-    1.0,
-    0.0,
-    0.008294523721855575,
-    -2.762024254981154,
-    0.0,
-    1.0,
-    0.0008358069918552682,
-    -1.866062366278006,
-    0.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
+  "bbox_max_mm": [
+    142.3670674795601,
+    356.0316224860485,
+    415.71534075526876
   ],
-  "rear_beacon_v421": [
-    0.9920823325136867,
-    1.104101719200525,
-    0.7047953691412562,
-    11.986038541069716
-  ],
-  "wing_spine_v426": {
-    "z_range_mm": [
-      170.97376562099768,
-      344.71124179201865
-    ],
-    "offset_xy_at_tip_mm": [
-      -1.0352218112524914,
-      -1.361402010500864
-    ],
-    "offset_xy_at_root_mm": [
-      0,
-      0
-    ]
-  },
-  "control_rail_returns": {
-    "baseline": "v432-lower-pod-pose",
-    "size_mm": [
-      8,
-      14.5,
-      17.5
-    ],
-    "lower_z_mm": 39,
-    "front_y_mm": 16.5,
-    "outer_x_mm": 103,
-    "radius_mm": 1.2,
-    "relief": "cut against saved BottomChassis before fusing with ControlRail"
-  },
-  "screen_hood_return": {
-    "section_yz_mm": [
-      [
-        -15.9,
-        242.5
-      ],
-      [
-        -13.8,
-        242.5
-      ],
-      [
-        -13.8,
-        237.12
-      ],
-      [
-        -14.6,
-        237.12
-      ],
-      [
-        -15.9,
-        238.3
-      ]
-    ],
-    "width_mm": 192,
-    "added_volume_mm3": 1693.5397429846198,
-    "contacts": {}
-  },
-  "rear_beacon_lens_fit": {
-    "parameter_order": [
-      "outward_offset_mm",
-      "rear_offset_mm",
-      "vertical_offset_mm",
-      "base_radius_scale",
-      "cap_height_scale"
-    ],
-    "parameters": [
-      -0.22739366242286815,
-      2.2058156303695267,
-      -1.3399816154269386,
-      0.9143247242497876,
-      0.40240112725306204
-    ],
-    "profile": "Spherical cap, housing extension anchored at base, bands follow the same housing transformation."
-  },
-  "underbody_side_relief": [
-    [
-      95,
-      39
-    ],
-    [
-      110,
-      52
-    ],
-    [
-      125,
-      61.5
-    ],
-    [
-      138,
-      63
-    ],
-    [
-      149,
-      62.5
-    ],
-    [
-      161,
-      59
-    ],
-    [
-      177,
-      47
-    ],
-    [
-      187,
-      38
-    ]
-  ],
+  "bounds_basis": "optimal bounds of visible saved BReps",
+  "tree_structure": "flat",
+  "group_count": 0,
+  "nozzle_petals": 12,
   "lower_pod_petals_per_side": 14,
-  "rear_warning_lettering": {
-    "heading": "WARNING",
-    "caption_legible_prefix": "マテリアル",
-    "source_still": "alexander-shevchuk-04.jpg",
-    "modeled_ink_depth_mm": 0.1
-  },
-  "screen_side_plaque": {
-    "side": "right",
-    "words": [
-      "GENERAL",
-      "UTILITY",
-      "SYSTEM"
-    ],
-    "reference_stills": [
-      "still-02",
-      "still-03",
-      "still-05"
-    ],
-    "marking_solids": 22,
-    "left_panel": "plain gold surface below grille"
-  },
-  "left_direction_pad": {
-    "shift_mm": [
-      9.67774528000001,
-      -6.144659601657558,
-      -0.7790482854528022
-    ],
-    "base_gap_before_mm": 9.67774528000001,
-    "base_gap_after_mm": 0.0,
-    "base_contact_area_mm2": 763.4498712613504,
-    "interference_mm3": {},
-    "button_gap_to_pad_mm": 0.0,
-    "arrows_gap_mm": [
-      1.4210854715202004e-14,
-      1.4210854715202004e-14,
-      1.4210854715202004e-14,
-      1.4210854715202004e-14
+  "bass_axis": [
+    0.0,
+    0.5668311112656655,
+    -0.8239778463656231
+  ],
+  "bass_origin_mm": [
+    0.0,
+    180.99127346450163,
+    172.00003807693582
+  ],
+  "bass_warning_label_local_mm": [
+    13.8986353827754,
+    -59.47771880361054,
+    76.68872555473642
+  ],
+  "bass_alert_local_mm": [
+    2.154186561239941,
+    -63.998496197959355,
+    55.93342740869312
+  ],
+  "bass_warning_text_size_mm": 6.2,
+  "bass_alert_text_size_mm": 18.5,
+  "side_profile_reprojection": {
+    "outer_x_mm": 108.0,
+    "scale": 1.0089049846660512,
+    "eye_mm": [
+      1100.478706826763,
+      481.9590609254328,
+      317.0386845391606
     ]
-  },
-  "roof_shoulders": {
-    "profile": "ellipsoidal upper surface, vertical lower return trimmed to adjacent parts",
-    "ellipsoid_center_mm": [
-      93.79921527196385,
-      198.43743463151844,
-      258.6902784800873
-    ],
-    "ellipsoid_radii_mm": [
-      8,
-      41.07036676201207,
-      8.84149128954519
-    ],
-    "lower_return_mm": 18,
-    "mirrored_about_x_zero": true
-  },
-  "grip_core_setback_from_inset_outer_face_mm": 1.5
+  }
 }

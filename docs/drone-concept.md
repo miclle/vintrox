@@ -12,6 +12,7 @@ v451 喷口中段深度筛选减少 `2 mm`、`3 mm`、`4 mm` 的视频 IoU 均�
 
 - FreeCAD 模型 [vintrox-drone-concept.FCStd](../cad/drone-concept/vintrox-drone-concept.FCStd)
 - STEP 导出 [vintrox-drone-concept.step](../cad/drone-concept/vintrox-drone-concept.step)
+- [当前模型清单](../cad/drone-concept/concept-manifest.json)和[保存读回报告](../cad/drone-concept/readback-verification.json)
 - 九张展示图和 12 秒转台。转台按保存几何的投影包络统一取景，96 个方位均留出至少 5% 的画面边距，见 [渲染清单](../cad/drone-concept/renders/render-manifest.json)
 - 667 个可见对象、888 个 STEP 闭合实体、74 种颜色和 4 个保存显示方位
 - 实测平面屏 `210 × 160 × 2 mm`，可视区 `200 × 150 mm`
