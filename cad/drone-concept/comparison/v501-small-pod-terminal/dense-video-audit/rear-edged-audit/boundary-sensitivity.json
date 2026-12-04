@@ -1,0 +1,843 @@
+{
+  "fcstd_sha256": "a19fe8ad0016e668c8c92f91927d5ebaad21a47295a62fc1a660393a2e9f0589",
+  "camera_sha256": "8d9fd92f5674841f888a87a148e79c8c3099461ef8d6b7c8215c62fa73b72cf3",
+  "source_report_sha256": "1a20c6f9f1b00c26542e71d070d8d2ac47477ef796a89cbfaa01c9f462cbdad3",
+  "render_manifest_sha256": "aadd64bf92b7052a520bedb61b9af326edcf82a6256dea8992e03dc1161a8ccf",
+  "method": "Build weak reference envelope with max RGB > 4 and fill holes. Identify CAD excess beyond a 4 px margin and missing reference beyond 4 px of CAD.",
+  "conditional_iou_definition": "Hypothetically fill all missing primary foreground and remove only CAD excess beyond the weak reference margin. The result is a diagnostic and does not replace primary IoU.",
+  "original_mean": 0.8316203929693369,
+  "conditional_mean": 0.8554160979428133,
+  "views": [
+    {
+      "view": "orbit-110",
+      "source_frame": 110,
+      "original_iou": 0.8513488135215571,
+      "cad_beyond_weak_and_margin_px": 3520,
+      "reference_missing_px": 7828,
+      "other_cad_excess_px": 35353,
+      "conditional_iou": 0.8861948526453025,
+      "far_cad_components": [
+        {
+          "pixels": 2218,
+          "bbox_xyxy": [
+            366,
+            629,
+            495,
+            665
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetal1",
+              "pixels": 648
+            },
+            {
+              "name": "ClosedBellyPan",
+              "pixels": 427
+            },
+            {
+              "name": "NozzlePetalRidge1",
+              "pixels": 413
+            },
+            {
+              "name": "NozzlePetal3",
+              "pixels": 170
+            },
+            {
+              "name": "NozzlePetalRidge3",
+              "pixels": 147
+            }
+          ]
+        },
+        {
+          "pixels": 559,
+          "bbox_xyxy": [
+            218,
+            492,
+            261,
+            604
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "SideGuardRight",
+              "pixels": 360
+            },
+            {
+              "name": "RearArmourCheekRight",
+              "pixels": 198
+            }
+          ]
+        },
+        {
+          "pixels": 330,
+          "bbox_xyxy": [
+            535,
+            628,
+            554,
+            653
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "ClosedBellyPan",
+              "pixels": 328
+            },
+            {
+              "name": "BottomChassis",
+              "pixels": 2
+            }
+          ]
+        },
+        {
+          "pixels": 305,
+          "bbox_xyxy": [
+            370,
+            672,
+            387,
+            708
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "UnderbodyLoop1",
+              "pixels": 303
+            }
+          ]
+        },
+        {
+          "pixels": 81,
+          "bbox_xyxy": [
+            697,
+            48,
+            700,
+            87
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "WingSpineLeft",
+              "pixels": 80
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 706,
+          "bbox_xyxy": [
+            735,
+            515,
+            787,
+            563
+          ]
+        },
+        {
+          "pixels": 312,
+          "bbox_xyxy": [
+            718,
+            4,
+            735,
+            107
+          ]
+        },
+        {
+          "pixels": 272,
+          "bbox_xyxy": [
+            510,
+            656,
+            532,
+            678
+          ]
+        },
+        {
+          "pixels": 248,
+          "bbox_xyxy": [
+            575,
+            640,
+            595,
+            692
+          ]
+        },
+        {
+          "pixels": 190,
+          "bbox_xyxy": [
+            536,
+            697,
+            574,
+            729
+          ]
+        }
+      ]
+    },
+    {
+      "view": "orbit-140",
+      "source_frame": 140,
+      "original_iou": 0.8322129725771699,
+      "cad_beyond_weak_and_margin_px": 3121,
+      "reference_missing_px": 6079,
+      "other_cad_excess_px": 46711,
+      "conditional_iou": 0.8584965389800215,
+      "far_cad_components": [
+        {
+          "pixels": 2268,
+          "bbox_xyxy": [
+            512,
+            622,
+            626,
+            665
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetal3",
+              "pixels": 588
+            },
+            {
+              "name": "UnderbodyLoop0",
+              "pixels": 557
+            },
+            {
+              "name": "NozzlePetalRidge3",
+              "pixels": 402
+            },
+            {
+              "name": "NozzlePetal4",
+              "pixels": 289
+            },
+            {
+              "name": "NozzlePetalRidge4",
+              "pixels": 275
+            }
+          ]
+        },
+        {
+          "pixels": 192,
+          "bbox_xyxy": [
+            320,
+            679,
+            341,
+            716
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "UnderbodyLoop1",
+              "pixels": 192
+            }
+          ]
+        },
+        {
+          "pixels": 186,
+          "bbox_xyxy": [
+            711,
+            123,
+            729,
+            164
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "HandleArmLeft",
+              "pixels": 172
+            },
+            {
+              "name": "HandleGrip",
+              "pixels": 14
+            }
+          ]
+        },
+        {
+          "pixels": 104,
+          "bbox_xyxy": [
+            429,
+            659,
+            443,
+            673
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "UnderbodyHarness4",
+              "pixels": 58
+            },
+            {
+              "name": "UnderbodyHarness3",
+              "pixels": 45
+            }
+          ]
+        },
+        {
+          "pixels": 77,
+          "bbox_xyxy": [
+            543,
+            691,
+            550,
+            708
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "UnderbodyLoop0",
+              "pixels": 77
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 216,
+          "bbox_xyxy": [
+            844,
+            12,
+            855,
+            79
+          ]
+        },
+        {
+          "pixels": 149,
+          "bbox_xyxy": [
+            306,
+            642,
+            319,
+            670
+          ]
+        },
+        {
+          "pixels": 127,
+          "bbox_xyxy": [
+            336,
+            672,
+            357,
+            683
+          ]
+        },
+        {
+          "pixels": 113,
+          "bbox_xyxy": [
+            244,
+            120,
+            262,
+            163
+          ]
+        },
+        {
+          "pixels": 112,
+          "bbox_xyxy": [
+            514,
+            695,
+            523,
+            714
+          ]
+        }
+      ]
+    },
+    {
+      "view": "video-05",
+      "source_frame": 150,
+      "original_iou": 0.8247062496452291,
+      "cad_beyond_weak_and_margin_px": 1628,
+      "reference_missing_px": 6687,
+      "other_cad_excess_px": 53448,
+      "conditional_iou": 0.8476014507630192,
+      "far_cad_components": [
+        {
+          "pixels": 405,
+          "bbox_xyxy": [
+            610,
+            618,
+            650,
+            643
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetalRidge4",
+              "pixels": 192
+            },
+            {
+              "name": "NozzlePetal4",
+              "pixels": 180
+            },
+            {
+              "name": "NozzlePetal9",
+              "pixels": 14
+            },
+            {
+              "name": "NozzlePetalEndHem9",
+              "pixels": 14
+            },
+            {
+              "name": "NozzlePetalGuide4_0",
+              "pixels": 3
+            }
+          ]
+        },
+        {
+          "pixels": 354,
+          "bbox_xyxy": [
+            587,
+            630,
+            609,
+            655
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetalRidge3",
+              "pixels": 193
+            },
+            {
+              "name": "NozzlePetal3",
+              "pixels": 155
+            },
+            {
+              "name": "NozzlePetalGuide3_1",
+              "pixels": 6
+            }
+          ]
+        },
+        {
+          "pixels": 351,
+          "bbox_xyxy": [
+            683,
+            106,
+            719,
+            166
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "HandleArmLeft",
+              "pixels": 278
+            },
+            {
+              "name": "HandleGrip",
+              "pixels": 70
+            },
+            {
+              "name": "HandleGripCuffLeft",
+              "pixels": 2
+            }
+          ]
+        },
+        {
+          "pixels": 94,
+          "bbox_xyxy": [
+            311,
+            686,
+            323,
+            714
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "UnderbodyLoop1",
+              "pixels": 94
+            }
+          ]
+        },
+        {
+          "pixels": 51,
+          "bbox_xyxy": [
+            572,
+            645,
+            582,
+            654
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetal3",
+              "pixels": 51
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 273,
+          "bbox_xyxy": [
+            460,
+            658,
+            489,
+            679
+          ]
+        },
+        {
+          "pixels": 236,
+          "bbox_xyxy": [
+            851,
+            18,
+            862,
+            82
+          ]
+        },
+        {
+          "pixels": 212,
+          "bbox_xyxy": [
+            294,
+            645,
+            307,
+            676
+          ]
+        },
+        {
+          "pixels": 211,
+          "bbox_xyxy": [
+            351,
+            655,
+            380,
+            691
+          ]
+        },
+        {
+          "pixels": 139,
+          "bbox_xyxy": [
+            326,
+            678,
+            350,
+            689
+          ]
+        }
+      ]
+    },
+    {
+      "view": "orbit-160",
+      "source_frame": 160,
+      "original_iou": 0.8213004898406984,
+      "cad_beyond_weak_and_margin_px": 993,
+      "reference_missing_px": 6039,
+      "other_cad_excess_px": 57795,
+      "conditional_iou": 0.8402473340004091,
+      "far_cad_components": [
+        {
+          "pixels": 415,
+          "bbox_xyxy": [
+            661,
+            107,
+            698,
+            169
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "HandleArmLeft",
+              "pixels": 269
+            },
+            {
+              "name": "HandleGrip",
+              "pixels": 125
+            },
+            {
+              "name": "HandleGripCuffLeft",
+              "pixels": 18
+            }
+          ]
+        },
+        {
+          "pixels": 152,
+          "bbox_xyxy": [
+            784,
+            177,
+            818,
+            229
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "WingInnerPaintLeft",
+              "pixels": 105
+            },
+            {
+              "name": "WingEdgeLeft",
+              "pixels": 45
+            }
+          ]
+        },
+        {
+          "pixels": 144,
+          "bbox_xyxy": [
+            634,
+            623,
+            654,
+            637
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetalRidge4",
+              "pixels": 87
+            },
+            {
+              "name": "NozzlePetal4",
+              "pixels": 57
+            }
+          ]
+        },
+        {
+          "pixels": 65,
+          "bbox_xyxy": [
+            602,
+            636,
+            623,
+            648
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "NozzlePetalRidge3",
+              "pixels": 37
+            },
+            {
+              "name": "NozzlePetal3",
+              "pixels": 28
+            }
+          ]
+        },
+        {
+          "pixels": 57,
+          "bbox_xyxy": [
+            153,
+            667,
+            160,
+            690
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodEdgeRail_1_0_002",
+              "pixels": 15
+            },
+            {
+              "name": "LowerPodEdgeRail_1_1_001",
+              "pixels": 14
+            },
+            {
+              "name": "LowerPodRib_1_001",
+              "pixels": 13
+            },
+            {
+              "name": "LowerPodRib_1_002",
+              "pixels": 9
+            },
+            {
+              "name": "LowerPodPetalRidge_1_002",
+              "pixels": 3
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 233,
+          "bbox_xyxy": [
+            288,
+            652,
+            302,
+            683
+          ]
+        },
+        {
+          "pixels": 167,
+          "bbox_xyxy": [
+            321,
+            684,
+            349,
+            696
+          ]
+        },
+        {
+          "pixels": 166,
+          "bbox_xyxy": [
+            516,
+            649,
+            526,
+            689
+          ]
+        },
+        {
+          "pixels": 111,
+          "bbox_xyxy": [
+            471,
+            651,
+            484,
+            669
+          ]
+        },
+        {
+          "pixels": 102,
+          "bbox_xyxy": [
+            472,
+            700,
+            491,
+            710
+          ]
+        }
+      ]
+    },
+    {
+      "view": "orbit-170",
+      "source_frame": 170,
+      "original_iou": 0.82853343926203,
+      "cad_beyond_weak_and_margin_px": 903,
+      "reference_missing_px": 5040,
+      "other_cad_excess_px": 56215,
+      "conditional_iou": 0.8445403133253135,
+      "far_cad_components": [
+        {
+          "pixels": 311,
+          "bbox_xyxy": [
+            180,
+            709,
+            220,
+            730
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRib_1_005",
+              "pixels": 133
+            },
+            {
+              "name": "LowerPodRib_1_006",
+              "pixels": 128
+            },
+            {
+              "name": "LowerPodRib_1_007",
+              "pixels": 25
+            },
+            {
+              "name": "LowerPodRib_1_004",
+              "pixels": 15
+            },
+            {
+              "name": "LowerPodEdgeRail_1_5_001",
+              "pixels": 7
+            }
+          ]
+        },
+        {
+          "pixels": 185,
+          "bbox_xyxy": [
+            756,
+            171,
+            794,
+            223
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "WingInnerPaintLeft",
+              "pixels": 155
+            },
+            {
+              "name": "WingEdgeLeft",
+              "pixels": 27
+            }
+          ]
+        },
+        {
+          "pixels": 122,
+          "bbox_xyxy": [
+            625,
+            106,
+            648,
+            127
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "GripBand0",
+              "pixels": 101
+            },
+            {
+              "name": "HandleGrip",
+              "pixels": 12
+            },
+            {
+              "name": "HandleArmLeft",
+              "pixels": 7
+            }
+          ]
+        },
+        {
+          "pixels": 77,
+          "bbox_xyxy": [
+            165,
+            685,
+            172,
+            709
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "LowerPodRib_1_002",
+              "pixels": 26
+            },
+            {
+              "name": "LowerPodPetalRidge_1_002",
+              "pixels": 23
+            },
+            {
+              "name": "LowerPodEdgeRail_1_1_002",
+              "pixels": 17
+            },
+            {
+              "name": "LowerPodRib_1_003",
+              "pixels": 7
+            },
+            {
+              "name": "LowerPodEdgeRail_1_1_001",
+              "pixels": 3
+            }
+          ]
+        },
+        {
+          "pixels": 41,
+          "bbox_xyxy": [
+            648,
+            129,
+            656,
+            141
+          ],
+          "visible_cad_objects": [
+            {
+              "name": "HandleGrip",
+              "pixels": 25
+            },
+            {
+              "name": "HandleArmLeft",
+              "pixels": 16
+            }
+          ]
+        }
+      ],
+      "far_reference_components": [
+        {
+          "pixels": 270,
+          "bbox_xyxy": [
+            288,
+            657,
+            304,
+            690
+          ]
+        },
+        {
+          "pixels": 223,
+          "bbox_xyxy": [
+            501,
+            631,
+            510,
+            682
+          ]
+        },
+        {
+          "pixels": 181,
+          "bbox_xyxy": [
+            324,
+            691,
+            352,
+            703
+          ]
+        },
+        {
+          "pixels": 126,
+          "bbox_xyxy": [
+            451,
+            646,
+            475,
+            672
+          ]
+        },
+        {
+          "pixels": 126,
+          "bbox_xyxy": [
+            443,
+            698,
+            470,
+            710
+          ]
+        }
+      ]
+    }
+  ],
+  "object_id_cameras_sha256": "8d9fd92f5674841f888a87a148e79c8c3099461ef8d6b7c8215c62fa73b72cf3",
+  "object_id_manifest_sha256": "eeada5f3a939285d485acac04eeecc93e957303a142990f5585813c177bd1e0a"
+}

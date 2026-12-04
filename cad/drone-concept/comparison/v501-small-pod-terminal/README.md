@@ -18,3 +18,5 @@
 从仓库根目录运行本包的 `rebuild.py`。将仓库 `tools` 和 FreeCAD 库加入 `PYTHONPATH`，传入 v491 的 `candidate.FCStd` 和新输出目录。按保存模型流程重建网格和三组对照。将 `dense-video-audit/cameras.json` 作为相机输入可重建整圈 60 方位。两组视频及静态图 05 的托壳近景使用 `underbody-cameras.json`，其中橙色为托壳、青色为底盘、粉色为小喷口、绿色为回环。复算原端面标注使用 `tools/measure_drone_pod_petal_spacing.py`。独立 STEP 读回使用本包的 `verify.py`，依次传入基线、候选 FCStd、候选 STEP 和报告路径。[视频十方位](video-comparison/comparison-board.png) · [静态七图](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png) · [重建流程](../../../../docs/drone-overlay-comparison.md)
 
 独立从 v491 重建 v501，669 份 BRep 和 667 条网格对象记录一致。27 个固定参考视角的逐图指标与解码后的 RGBA 像素一致。新保存文档和 PNG 文件的二进制哈希各自记录。[独立重建核对](reproduction-check.json)
+
+第 110、140、150、160、170 帧另外复核了喷口、提手端部和暗区的差异。第 160 帧的 58,788 个 CAD 独有前景中，有 993 个位于弱参考包络 4 px 以远。[五方位复核](dense-video-audit/rear-edged-audit/README.md)
