@@ -1,0 +1,1292 @@
+{
+  "camera_sha256": "4e5a68b1112a03d9264fb0d3de451328c9f4fd3ac48362bac4d1cd797ff057ee",
+  "reference_video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
+  "observations_sha256": "7236aaa96070751d82f6dd8b4069c57d50b777bacc2818307bad1942103be0ab",
+  "script_sha256": "1d9c3c89bd1a9176aed1a21721b9fbc08e2f54c45ea02b5470eedaea6d284570",
+  "orbit_degrees_per_frame": -1.2,
+  "neighbor_frame_offsets": [
+    -8,
+    -6,
+    -4,
+    4,
+    6,
+    8
+  ],
+  "search_depth_mm": [
+    860.0,
+    1350.0
+  ],
+  "depth_step_mm": 1,
+  "method": "Zero-mean normalized luminance correlation in patches projected at each axial depth",
+  "limitations": [
+    "Silhouette pixels can jump between surfaces as the camera turns.",
+    "Shadows, low contrast and reflections can bias the inferred depth.",
+    "Earlier/later and patch-size sensitivity use the same source video."
+  ],
+  "records": [
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        394,
+        351
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 13.016345089292484,
+          "point_mm": [
+            -137.65752968557922,
+            133.11191992512644,
+            209.34779332176254
+          ],
+          "joint": {
+            "depth_mm": 1023.0,
+            "correlation": 0.7716073318086846,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1023.0,
+            "correlation": 0.9185942180777542,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1003.0,
+            "correlation": 0.6530401195848886,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 19.30951025801824,
+          "point_mm": [
+            -137.65752968557922,
+            133.11191992512644,
+            209.34779332176254
+          ],
+          "joint": {
+            "depth_mm": 1023.0,
+            "correlation": 0.7001949189450417,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1023.0,
+            "correlation": 0.7550238948129695,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1023.0,
+            "correlation": 0.645365943077114,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 27.56926719265752,
+          "point_mm": [
+            -137.65752968557922,
+            133.11191992512644,
+            209.34779332176254
+          ],
+          "joint": {
+            "depth_mm": 1023.0,
+            "correlation": 0.708463324903886,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1023.0,
+            "correlation": 0.7738180654267466,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1023.0,
+            "correlation": 0.6431085843810253,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        427,
+        352
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 6.386418325274824,
+          "point_mm": [
+            -94.6142556733812,
+            131.80716416004392,
+            204.57009807426664
+          ],
+          "joint": {
+            "depth_mm": 1064.0,
+            "correlation": 0.9070831999476162,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1064.0,
+            "correlation": 0.8799345085756144,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1063.0,
+            "correlation": 0.9348430479821483,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 14.394638199728472,
+          "point_mm": [
+            -95.55867420489994,
+            131.49463010886464,
+            204.67580163297424
+          ],
+          "joint": {
+            "depth_mm": 1063.0,
+            "correlation": 0.9717062684018204,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1061.0,
+            "correlation": 0.9754255735150511,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1065.0,
+            "correlation": 0.9688964040124256,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 24.7266276154135,
+          "point_mm": [
+            -97.44751126793733,
+            130.86956200650613,
+            204.88720875038945
+          ],
+          "joint": {
+            "depth_mm": 1061.0,
+            "correlation": 0.9871892667762868,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1061.0,
+            "correlation": 0.9874435960734133,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1062.0,
+            "correlation": 0.98718268135974,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        460,
+        363
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 25.570882936342006,
+          "point_mm": [
+            -106.79829239333719,
+            111.87277301318974,
+            201.37017406168553
+          ],
+          "joint": {
+            "depth_mm": 1047.0,
+            "correlation": 0.9584408023760599,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1048.0,
+            "correlation": 0.9642751878963886,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1047.0,
+            "correlation": 0.9552525846822042,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 35.722772088176065,
+          "point_mm": [
+            -105.8501765568368,
+            112.17134210517438,
+            201.25969792942433
+          ],
+          "joint": {
+            "depth_mm": 1048.0,
+            "correlation": 0.956421412508701,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1048.0,
+            "correlation": 0.9636489376443764,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1047.0,
+            "correlation": 0.9492626564283707,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 39.640213438884764,
+          "point_mm": [
+            -106.79829239333719,
+            111.87277301318974,
+            201.37017406168553
+          ],
+          "joint": {
+            "depth_mm": 1047.0,
+            "correlation": 0.8955057582820696,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1048.0,
+            "correlation": 0.8565716869086945,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1047.0,
+            "correlation": 0.9351523425079793,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        492,
+        383
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 22.031517312750857,
+          "point_mm": [
+            -107.36495956207978,
+            96.39503052313583,
+            192.76154365182842
+          ],
+          "joint": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9707718613352424,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9766234430022394,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9649202796682456,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 25.302612952464457,
+          "point_mm": [
+            -107.36495956207978,
+            96.39503052313583,
+            192.76154365182842
+          ],
+          "joint": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9711702969540349,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9750003703652829,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9673402235427869,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 28.25793404435834,
+          "point_mm": [
+            -107.36495956207978,
+            96.39503052313583,
+            192.76154365182842
+          ],
+          "joint": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9411138083484185,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9476276971375622,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9345999195592749,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        518,
+        413
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 9.356781200586653,
+          "point_mm": [
+            -108.35968372243008,
+            83.7343296699809,
+            179.58225018871724
+          ],
+          "joint": {
+            "depth_mm": 1040.0,
+            "correlation": 0.9139571199334741,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1039.0,
+            "correlation": 0.8754771846304861,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1041.0,
+            "correlation": 0.973393079584287,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 12.297857999890043,
+          "point_mm": [
+            -107.40668767484658,
+            84.00785216610072,
+            179.45008054030333
+          ],
+          "joint": {
+            "depth_mm": 1041.0,
+            "correlation": 0.9502040838848956,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1040.0,
+            "correlation": 0.9246134646914709,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1041.0,
+            "correlation": 0.9778608749436004,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 14.011499476248575,
+          "point_mm": [
+            -107.40668767484658,
+            84.00785216610072,
+            179.45008054030333
+          ],
+          "joint": {
+            "depth_mm": 1041.0,
+            "correlation": 0.9574274665425916,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1041.0,
+            "correlation": 0.9430638859619815,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1041.0,
+            "correlation": 0.9717910471232015,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        535,
+        445
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 11.46953300801334,
+          "point_mm": [
+            -105.91682005254586,
+            76.33587460629118,
+            164.85093883998408
+          ],
+          "joint": {
+            "depth_mm": 1042.0,
+            "correlation": 0.9307390550942672,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1042.0,
+            "correlation": 0.9199565270932554,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1042.0,
+            "correlation": 0.941521583095279,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 15.794789800749816,
+          "point_mm": [
+            -105.91682005254586,
+            76.33587460629118,
+            164.85093883998408
+          ],
+          "joint": {
+            "depth_mm": 1042.0,
+            "correlation": 0.9080206960004412,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1042.0,
+            "correlation": 0.8762721411405284,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1042.0,
+            "correlation": 0.9397692508603539,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 17.907525178040956,
+          "point_mm": [
+            -104.96330877312482,
+            76.6017718624341,
+            164.70488534123248
+          ],
+          "joint": {
+            "depth_mm": 1043.0,
+            "correlation": 0.8936833218555306,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1043.0,
+            "correlation": 0.8794193580892898,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1043.0,
+            "correlation": 0.9079472856217715,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        539,
+        477
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 54.924104236261954,
+          "point_mm": [
+            -103.32651579612025,
+            75.10365633063228,
+            149.74421739172143
+          ],
+          "joint": {
+            "depth_mm": 1046.0,
+            "correlation": 0.983999781306295,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1047.0,
+            "correlation": 0.994411843243013,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1045.0,
+            "correlation": 0.9830205654466683,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 77.8648620845567,
+          "point_mm": [
+            -103.32651579612025,
+            75.10365633063228,
+            149.74421739172143
+          ],
+          "joint": {
+            "depth_mm": 1046.0,
+            "correlation": 0.95308692196488,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1047.0,
+            "correlation": 0.9962589798866429,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1044.0,
+            "correlation": 0.9407166647305366,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 89.98019070146671,
+          "point_mm": [
+            -103.32651579612025,
+            75.10365633063228,
+            149.74421739172143
+          ],
+          "joint": {
+            "depth_mm": 1046.0,
+            "correlation": 0.95512276973191,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1046.0,
+            "correlation": 0.9730451183616803,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1046.0,
+            "correlation": 0.9372004211021396,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        531,
+        510
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 14.499163399151758,
+          "point_mm": [
+            -106.23253044624175,
+            78.03397803701759,
+            134.76788158055098
+          ],
+          "joint": {
+            "depth_mm": 1046.0,
+            "correlation": 0.7518683809414796,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1139.0,
+            "correlation": 0.7816302121413038,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 947.0,
+            "correlation": 0.789283867539971,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 14.620682788031258,
+          "point_mm": [
+            -106.23253044624175,
+            78.03397803701759,
+            134.76788158055098
+          ],
+          "joint": {
+            "depth_mm": 1046.0,
+            "correlation": 0.6741209316874182,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1046.0,
+            "correlation": 0.6272409954222736,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1046.0,
+            "correlation": 0.7210008679525627,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 18.69202391373569,
+          "point_mm": [
+            -106.23253044624175,
+            78.03397803701759,
+            134.76788158055098
+          ],
+          "joint": {
+            "depth_mm": 1046.0,
+            "correlation": 0.6846253224688419,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1047.0,
+            "correlation": 0.672828279018607,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1045.0,
+            "correlation": 0.7135168661147354,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        513,
+        538
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 71.62079092434034,
+          "point_mm": [
+            -106.43548440013706,
+            86.51357084426357,
+            121.31507380376934
+          ],
+          "joint": {
+            "depth_mm": 1050.0,
+            "correlation": 0.9164187555989324,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1049.0,
+            "correlation": 0.9004083598708291,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1050.0,
+            "correlation": 0.9506744145058105,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 64.17710501264207,
+          "point_mm": [
+            -106.43548440013706,
+            86.51357084426357,
+            121.31507380376934
+          ],
+          "joint": {
+            "depth_mm": 1050.0,
+            "correlation": 0.8990058544616049,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1049.0,
+            "correlation": 0.8924751882586465,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1050.0,
+            "correlation": 0.9216755581618608,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 63.56035258101848,
+          "point_mm": [
+            -106.43548440013706,
+            86.51357084426357,
+            121.31507380376934
+          ],
+          "joint": {
+            "depth_mm": 1050.0,
+            "correlation": 0.8873864961411863,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1050.0,
+            "correlation": 0.8634209250535715,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1050.0,
+            "correlation": 0.9113520672288011,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        486,
+        559
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 5.217070624964987,
+          "point_mm": [
+            -108.45042417992852,
+            98.84847083928773,
+            111.16168903369419
+          ],
+          "joint": {
+            "depth_mm": 1053.0,
+            "correlation": 0.896746844770838,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1053.0,
+            "correlation": 0.9076567840623705,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1052.0,
+            "correlation": 0.8867863054013144,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 5.205632816124134,
+          "point_mm": [
+            -108.45042417992852,
+            98.84847083928773,
+            111.16168903369419
+          ],
+          "joint": {
+            "depth_mm": 1053.0,
+            "correlation": 0.9005561164321736,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1053.0,
+            "correlation": 0.9060161877910317,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1052.0,
+            "correlation": 0.8958462881713428,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 6.670846465800884,
+          "point_mm": [
+            -109.39156867093459,
+            98.56397175369042,
+            111.3572037492739
+          ],
+          "joint": {
+            "depth_mm": 1052.0,
+            "correlation": 0.8903145329632527,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1052.0,
+            "correlation": 0.8718908541033269,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1053.0,
+            "correlation": 0.9130755389633949,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        452,
+        576
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 28.90788772137206,
+          "point_mm": [
+            -131.81682819287255,
+            107.84063437329812,
+            107.24989609106984
+          ],
+          "joint": {
+            "depth_mm": 1034.0,
+            "correlation": 0.9509645477840118,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1035.0,
+            "correlation": 0.9385802943800831,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1034.0,
+            "correlation": 0.9653571325714719,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 26.550570326011613,
+          "point_mm": [
+            -131.81682819287255,
+            107.84063437329812,
+            107.24989609106984
+          ],
+          "joint": {
+            "depth_mm": 1034.0,
+            "correlation": 0.9487940544305502,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1035.0,
+            "correlation": 0.941159087979393,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1034.0,
+            "correlation": 0.9568384432405157,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 39.26477682077229,
+          "point_mm": [
+            -130.88098801393994,
+            108.13905768148769,
+            107.0470055799982
+          ],
+          "joint": {
+            "depth_mm": 1035.0,
+            "correlation": 0.9650724610852931,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1035.0,
+            "correlation": 0.9598207534861333,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1035.0,
+            "correlation": 0.9703241686844528,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        418,
+        581
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 21.75713127573205,
+          "point_mm": [
+            -133.85328952960697,
+            123.37907555325543,
+            104.39160693282102
+          ],
+          "joint": {
+            "depth_mm": 1037.0,
+            "correlation": 0.9259357507581044,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1037.0,
+            "correlation": 0.9027558035974197,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1036.0,
+            "correlation": 0.9498520287890205,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 23.586406021301265,
+          "point_mm": [
+            -134.784458559192,
+            123.0665315399016,
+            104.59666679550796
+          ],
+          "joint": {
+            "depth_mm": 1036.0,
+            "correlation": 0.907528408534685,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1036.0,
+            "correlation": 0.8693418435090595,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1036.0,
+            "correlation": 0.9457149735603106,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 25.589928452810305,
+          "point_mm": [
+            -134.784458559192,
+            123.0665315399016,
+            104.59666679550796
+          ],
+          "joint": {
+            "depth_mm": 1036.0,
+            "correlation": 0.8145736041733344,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1036.0,
+            "correlation": 0.7185822582719735,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1036.0,
+            "correlation": 0.9105649500746952,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        382,
+        574
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 10.727164271657276,
+          "point_mm": [
+            -78.9897344382473,
+            160.0649415624869,
+            94.61161430063342
+          ],
+          "joint": {
+            "depth_mm": 1101.0,
+            "correlation": 0.8743170020574547,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1100.0,
+            "correlation": 0.880124428207008,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1102.0,
+            "correlation": 0.8698762322726125,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 11.319284441798803,
+          "point_mm": [
+            -80.84347801457977,
+            159.4095482693767,
+            95.0156598414845
+          ],
+          "joint": {
+            "depth_mm": 1099.0,
+            "correlation": 0.759654849264818,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1096.0,
+            "correlation": 0.7433224146640217,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1101.0,
+            "correlation": 0.8684936318649835,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 17.383449234031616,
+          "point_mm": [
+            -90.11219589624204,
+            156.13258180382556,
+            97.03588754574
+          ],
+          "joint": {
+            "depth_mm": 1089.0,
+            "correlation": 0.7015913742871004,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1086.0,
+            "correlation": 0.6767264053936005,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1094.0,
+            "correlation": 0.868105133108835,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        350,
+        558
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 56.91437557804326,
+          "point_mm": [
+            -93.71009919771609,
+            170.97467627827345,
+            104.59564405462913
+          ],
+          "joint": {
+            "depth_mm": 1089.0,
+            "correlation": 0.9834019066824515,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1090.0,
+            "correlation": 0.9829250878474163,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1089.0,
+            "correlation": 0.9870962431767869,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 70.83612168050675,
+          "point_mm": [
+            -93.71009919771609,
+            170.97467627827345,
+            104.59564405462913
+          ],
+          "joint": {
+            "depth_mm": 1089.0,
+            "correlation": 0.9872794091231759,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1089.0,
+            "correlation": 0.9856688215469026,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1089.0,
+            "correlation": 0.9888899966994492,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 84.58912780019563,
+          "point_mm": [
+            -93.71009919771609,
+            170.97467627827345,
+            104.59564405462913
+          ],
+          "joint": {
+            "depth_mm": 1089.0,
+            "correlation": 0.9884918719047167,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1089.0,
+            "correlation": 0.9878831931148534,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1089.0,
+            "correlation": 0.9891005506945799,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        326,
+        534
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 92.11650356516589,
+          "point_mm": [
+            -93.87556607301951,
+            183.02370477806673,
+            115.56594290295598
+          ],
+          "joint": {
+            "depth_mm": 1091.0,
+            "correlation": 0.9891258126899051,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1091.0,
+            "correlation": 0.98685140659046,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1091.0,
+            "correlation": 0.9914002187893504,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 93.85800662549913,
+          "point_mm": [
+            -93.87556607301951,
+            183.02370477806673,
+            115.56594290295598
+          ],
+          "joint": {
+            "depth_mm": 1091.0,
+            "correlation": 0.9892304865140599,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1091.0,
+            "correlation": 0.9894692122138636,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1091.0,
+            "correlation": 0.988991760814256,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 94.82458452937391,
+          "point_mm": [
+            -93.87556607301951,
+            183.02370477806673,
+            115.56594290295598
+          ],
+          "joint": {
+            "depth_mm": 1091.0,
+            "correlation": 0.9877272553832296,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1091.0,
+            "correlation": 0.988031468372952,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1091.0,
+            "correlation": 0.987423042393507,
+            "at_search_bound": false
+          }
+        }
+      }
+    },
+    {
+      "view": "video-01",
+      "source_frame": 30,
+      "reference_px": [
+        312,
+        506
+      ],
+      "windows": {
+        "7": {
+          "source_luminance_std": 79.74444291982412,
+          "point_mm": [
+            -87.7939731640057,
+            192.41053540103704,
+            127.61217641239773
+          ],
+          "joint": {
+            "depth_mm": 1098.0,
+            "correlation": 0.9554721169352386,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1098.0,
+            "correlation": 0.9494943862536069,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1098.0,
+            "correlation": 0.96144984761687,
+            "at_search_bound": false
+          }
+        },
+        "9": {
+          "source_luminance_std": 77.62791558752333,
+          "point_mm": [
+            -88.7153589563967,
+            192.0524847619699,
+            127.7846960008556
+          ],
+          "joint": {
+            "depth_mm": 1097.0,
+            "correlation": 0.9331939803119228,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1097.0,
+            "correlation": 0.9173036026730004,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1098.0,
+            "correlation": 0.9532301669131379,
+            "at_search_bound": false
+          }
+        },
+        "13": {
+          "source_luminance_std": 72.02333952910318,
+          "point_mm": [
+            -88.7153589563967,
+            192.0524847619699,
+            127.7846960008556
+          ],
+          "joint": {
+            "depth_mm": 1097.0,
+            "correlation": 0.9008145733970082,
+            "at_search_bound": false
+          },
+          "earlier": {
+            "depth_mm": 1097.0,
+            "correlation": 0.8819672648391391,
+            "at_search_bound": false
+          },
+          "later": {
+            "depth_mm": 1097.0,
+            "correlation": 0.9196618819548773,
+            "at_search_bound": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -146,3 +146,5 @@ v501 缩短两侧小喷口叶片末段约 1.14 mm。16 个端面取点的均方�
 v502 镜像裁切两侧提手支臂、嵌面和端箍。第 150、160 帧端缘平均偏差分别降到 8.58 px 和 8.25 px，整圈 60 方位平均 IoU 为 86.79053%。[v502 正式比较包](../cad/drone-concept/comparison/v502-handle-end-profile/README.md)
 
 v503 试作将两侧侧圆环轴颈中段半径由 27 mm 收至 24 mm。视频十方位均值小幅增加，接触表和后侧六方位小幅回退。正式模型采用 v502。[v503 轴颈试作](../cad/drone-concept/comparison/v503-hub-neck-study/README.md)
+
+v504 试作将两侧口沿向内延伸 1.5 mm。第 30 帧左口沿八个邻帧点的平均表面距离下降，第 240 帧右口沿六个点的表面距离增加。第 30 帧可见口沿的最大偏差为屏宽 8.89%。正式模型采用 v502。[v504 口沿试作](../cad/drone-concept/comparison/v504-side-lip-depth-study/README.md)

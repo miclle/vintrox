@@ -1,0 +1,170 @@
+{
+  "status": "60 fixed orbit views every 5 frames; archived poses reused at 30- and 15-frame intervals",
+  "resolution": [
+    940,
+    800
+  ],
+  "reference_video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
+  "views": [
+    {
+      "name": "video-00",
+      "source_frame": 0,
+      "time_seconds": 0,
+      "eye_mm": [
+        -688.7616263421987,
+        -782.0884918356131,
+        317.0386845391606
+      ],
+      "target_mm": [
+        0.501566808748322,
+        140.6149973153713,
+        170.38720767320478
+      ],
+      "ortho_scale_mm": 412.280701754386,
+      "projection": "PERSP",
+      "lens_mm": 87.56332021440045,
+      "sensor_width_mm": 36
+    },
+    {
+      "name": "video-01",
+      "source_frame": 30,
+      "time_seconds": 1,
+      "eye_mm": [
+        -1099.4755732092665,
+        -200.72906629469006,
+        317.0386845391606
+      ],
+      "target_mm": [
+        0.501566808748322,
+        140.6149973153713,
+        170.38720767320478
+      ],
+      "ortho_scale_mm": 412.280701754386,
+      "projection": "PERSP",
+      "lens_mm": 87.56332021440045,
+      "sensor_width_mm": 36
+    },
+    {
+      "name": "video-06",
+      "source_frame": 180,
+      "time_seconds": 6,
+      "eye_mm": [
+        1100.478706826763,
+        481.9590609254328,
+        317.0386845391606
+      ],
+      "target_mm": [
+        0.501566808748322,
+        140.6149973153713,
+        170.38720767320478
+      ],
+      "ortho_scale_mm": 412.280701754386,
+      "projection": "PERSP",
+      "lens_mm": 87.56332021440045,
+      "sensor_width_mm": 36
+    },
+    {
+      "name": "orbit-230",
+      "source_frame": 230,
+      "time_seconds": 7.666666666666667,
+      "eye_mm": [
+        846.1027673350802,
+        -641.321117717351,
+        317.0386845391606
+      ],
+      "target_mm": [
+        0.501566808748322,
+        140.6149973153713,
+        170.38720767320478
+      ],
+      "ortho_scale_mm": 412.280701754386,
+      "projection": "PERSP",
+      "lens_mm": 87.56332021440045,
+      "sensor_width_mm": 36
+    },
+    {
+      "name": "orbit-235",
+      "source_frame": 235,
+      "time_seconds": 7.833333333333333,
+      "eye_mm": [
+        759.7358950040338,
+        -725.4269838921762,
+        317.0386845391606
+      ],
+      "target_mm": [
+        0.501566808748322,
+        140.6149973153713,
+        170.38720767320478
+      ],
+      "ortho_scale_mm": 412.280701754386,
+      "projection": "PERSP",
+      "lens_mm": 87.56332021440045,
+      "sensor_width_mm": 36
+    },
+    {
+      "name": "video-08",
+      "source_frame": 240,
+      "time_seconds": 8,
+      "eye_mm": [
+        665.0506924932824,
+        -800.0443128899559,
+        317.0386845391606
+      ],
+      "target_mm": [
+        0.501566808748322,
+        140.6149973153713,
+        170.38720767320478
+      ],
+      "ortho_scale_mm": 412.280701754386,
+      "projection": "PERSP",
+      "lens_mm": 87.56332021440045,
+      "sensor_width_mm": 36
+    },
+    {
+      "name": "orbit-245",
+      "source_frame": 245,
+      "time_seconds": 8.166666666666666,
+      "eye_mm": [
+        563.0845506956862,
+        -864.3555816395103,
+        317.0386845391606
+      ],
+      "target_mm": [
+        0.501566808748322,
+        140.6149973153713,
+        170.38720767320478
+      ],
+      "ortho_scale_mm": 412.280701754386,
+      "projection": "PERSP",
+      "lens_mm": 87.56332021440045,
+      "sensor_width_mm": 36
+    },
+    {
+      "name": "orbit-250",
+      "source_frame": 250,
+      "time_seconds": 8.333333333333334,
+      "eye_mm": [
+        454.95463199856687,
+        -917.6561824224212,
+        317.0386845391606
+      ],
+      "target_mm": [
+        0.501566808748322,
+        140.6149973153713,
+        170.38720767320478
+      ],
+      "ortho_scale_mm": 412.280701754386,
+      "projection": "PERSP",
+      "lens_mm": 87.56332021440045,
+      "sensor_width_mm": 36
+    }
+  ],
+  "calibration": {
+    "method": "joint perspective fit to 20 extracted wing tips and 12 manual display corners; 36 degree increments; source display height fitted, actual CAD screen unchanged",
+    "fit_file": "camera-fit.json",
+    "rms_px": 1.9515212603254646,
+    "reference_display_height_fitted_mm": 156.63337552539048,
+    "cad_display_height_mm": 150,
+    "note": "derived appearance proportions, not physical measurement"
+  }
+}
