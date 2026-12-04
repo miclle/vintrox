@@ -18,3 +18,7 @@
 将仓库 `tools` 与 FreeCAD 库加入 `PYTHONPATH`，运行本包的 `rebuild.py`，依次传入 v501 的 `candidate.FCStd`、从该模型导出的网格和新输出目录。从保存模型独立导出的网格与试作网格哈希一致。沿用三个正式相机文件或本包整圈相机重建比较。用本包的 `verify.py` 读回实体，依次传入基线、候选 FCStd、候选 STEP 和报告路径。[视频十方位](video-comparison/comparison-board.png) · [静态七图](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png) · [整圈 60 方位](dense-video-audit/comparison-report.json) · [重建流程](../../../../docs/drone-overlay-comparison.md)
 
 第 110、140 帧的叶片、回环和托壳投影接缝处另取 18 点复核邻帧深度。11 点通过窗口一致性筛选，最近的保存实体均属于大喷口叶片或其附件。[后侧端缘复核](dense-video-audit/nozzle-parallax/README.md)
+
+独立从 v501 重建后，1,040 份 BRep 及形状映射、667 条网格对象记录和原生显示 XML 均一致。27 个固定参考视角的逐图指标与解码后的 RGBA 像素一致。[独立重建核对](reproduction-check.json)
+
+按每个方位两个掩膜现有前景面积之比计算，视频整圈 60 方位的平均 IoU 上限为 89.68123%。该计算假设每个方位中较小掩膜完全落入较大掩膜。参考暗部和实际空隙仍需结合邻帧辨认。[逐方位面积](dense-video-audit/comparison-report.json)
