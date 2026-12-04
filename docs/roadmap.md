@@ -102,3 +102,5 @@ v479 将前罩内衬高度分别缩至 96% 和 92%。两个候选均保持与前
 v480 对两侧小喷口外壳做径向比例试验。97% 候选出现两处约 0.394 mm 的口环间隙，103% 候选未通过几何检查。[v480 研究包](../cad/drone-concept/comparison/v480-lower-pod-shell-scale-study/README.md)
 
 v481 对底部托壳做前后长度试验。97% 候选在视频和接触表略有改善，静态图平均分微降。103% 候选三组均回退。两种候选通过保存读回和 STEP 实体检查，正式模型继续采用 v455。[v481 研究包](../cad/drone-concept/comparison/v481-belly-pan-depth-study/README.md)
+
+v482 用视频邻帧视差约束镜像叶片 1 和 3 的轴向试作。约 1.9 mm 和 6.1 mm 的延伸均通过保存实体和接触检查。三组整机 IoU 均回退，部件观测仍为 13/17 组达标。[v482 研究包](../cad/drone-concept/comparison/v482-petal-parallax-study/README.md)
