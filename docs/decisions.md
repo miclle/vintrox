@@ -28,6 +28,7 @@
 - **v473 叶片 7/9 轻量结论**：根据 opaque ID 边界将末端轴向因子缩至 1.08，视频平均 IoU 升至 86.87625%，静态图和接触表分别为 83.03527% 和 90.92795%，未形成三组共同改善，因此保留为拒绝研究包，不替换 v455。证据见 `cad/drone-concept/comparison/v473-petal-pair79-axial108-study/`。
 - **v474/v475 叶片 7/9 细步长结论**：1.06 和 1.04 倍末端轴向候选均未形成三组共同改善，作为拒绝研究记录保留，不替换 v455。证据见 `cad/drone-concept/comparison/v475-petal-pair79-axial104-study/`。
 - **v476/v477 喷口叶片凹槽窗口**。两种候选均通过保存读回及彩色 STEP 逐实体检查，三组固定相机平均 IoU 均低于 v455。[v476](../cad/drone-concept/comparison/v476-petal-inner-window-b-study/README.md) · [v477](../cad/drone-concept/comparison/v477-petal-inner-window-a-study/README.md)
+- **v478 喷口俯仰**。绕安装点旋转 −1° 后，静态平均 IoU 升至 83.04092%，视频和接触表回退。+1° 的最大部件偏差降至 9.55%，达标组数降至 12/17，三组平均 IoU 均回退。继续使用 v455。[v478 研究包](../cad/drone-concept/comparison/v478-nozzle-pitch-study/README.md)
 - **v450 回环筛选结论**：2.8 mm 和 3.2 mm 的底部回环半径候选均未超过 v449 的固定视频 IoU，作为 v449 历史筛选记录保留。候选只改变装饰线束，未改变四根支柱、实测屏幕、外挂筒、侧控件和格栅。
 - **v451 喷口深度筛选结论**：2–4 mm 的中段深度候选均改善视频平均 IoU，却使静态七图平均 IoU 回退，作为 v449 历史筛选记录保留。视频与静态参考的相机和观察条件不同，不能用单组指标替换正式模型。
 - **v453 喷口切向 0.88 筛选结论**：从 v452 保存模型派生的 0.88 候选使视频和静态平均 IoU 分别升至 86.91514% 和 83.07828%，但接触表十格降至 90.87112%，因此保留为研究包，不替换 v452。候选 FCStd、STEP、固定相机报告和淘汰依据见 `cad/drone-concept/comparison/v453-petal-tangential-0p88-study/`。

@@ -44,7 +44,9 @@ def main() -> None:
         moving = [obj for obj in doc.Objects if obj.Name.startswith(('Bass', 'Nozzle', 'Woofer'))
                   and hasattr(obj, 'Shape') and not obj.Shape.isNull()]
         before = {obj.Name: obj.Shape.copy() for obj in moving}
-        if not all(name in before for name in HOUSING_JOINTS) or len(moving) != 143:
+        required = {*HOUSING_JOINTS, 'WooferEnvelope_D88_Depth40',
+                    *(f'NozzlePetal{i}' for i in range(12))}
+        if not required <= before.keys():
             raise ValueError(f'unexpected nozzle assembly ({len(moving)} shapes)')
         for obj in moving:
             old = before[obj.Name]

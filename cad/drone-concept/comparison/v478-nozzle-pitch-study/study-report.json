@@ -1,0 +1,74 @@
+{
+  "revision": "v478-nozzle-pitch-study",
+  "baseline": "v455-lower-pod-rib-tangent",
+  "baseline_fcstd_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
+  "camera_registration": "fixed v455 cameras",
+  "candidates": [
+    {
+      "angle_degrees": -1,
+      "path": "minus1",
+      "fcstd_sha256": "ed49290568af68e5341ae472d4343780dc7c7dc818fae0e806f8351f7af532f1",
+      "step_sha256": "65c1802f8ef633a94aacd4747701b72933726e2d4c31963a79d0c26ebf8d35d5",
+      "comparison_groups": {
+        "video": {
+          "candidate_iou": 0.8686256043057987,
+          "baseline_iou": 0.8687544348584165,
+          "views": 10,
+          "report_sha256": "694b96698ebbb5704e8db15af42c3bc2e448209f5198ed7cb2f120dc12c9f34e"
+        },
+        "stills": {
+          "candidate_iou": 0.8304092337254482,
+          "baseline_iou": 0.8303635807316746,
+          "views": 7,
+          "report_sha256": "29209f045a82b32e379929143d0d46fec1f0b4da0fa08343af043967116fdff2"
+        },
+        "sheet": {
+          "candidate_iou": 0.9091870763353953,
+          "baseline_iou": 0.9092498412709444,
+          "views": 10,
+          "report_sha256": "198be1ca0edf0b347a1b98079280bdfdad7dde623d4fa49005f77354dada7569"
+        }
+      },
+      "contours": {
+        "observations": 17,
+        "reference_points": 140,
+        "within_5_percent": 13,
+        "max_screen_fraction": 0.10351231164504604
+      },
+      "retention": "Rebuild candidate CAD and STEP at the recorded angle."
+    },
+    {
+      "angle_degrees": 1,
+      "path": "plus1",
+      "fcstd_sha256": "d2a1347d9f32499049fc6663dbe7ad96d9c07e9adba84d38ee315829a50a0ff5",
+      "step_sha256": "80f319e8d91121a30348e2073ac5a50131785f740f0975a53c1455f7c48c5d84",
+      "comparison_groups": {
+        "video": {
+          "candidate_iou": 0.8685912610897676,
+          "baseline_iou": 0.8687544348584165,
+          "views": 10,
+          "report_sha256": "6ef059ec1cd602a675fde50d0bd018a61e66badd63360d281d70d6c27bcb1f85"
+        },
+        "stills": {
+          "candidate_iou": 0.8302912850514242,
+          "baseline_iou": 0.8303635807316746,
+          "views": 7,
+          "report_sha256": "32f2a6cc77e782fe6e8577974af1423d58942b7328455f7babe422672a624e0f"
+        },
+        "sheet": {
+          "candidate_iou": 0.9092407597227312,
+          "baseline_iou": 0.9092498412709444,
+          "views": 10,
+          "report_sha256": "a0f1c2c1db7b0637e7e79594de21be9f9fecf1ced08ce6ce50715e50ea9fe213"
+        }
+      },
+      "contours": {
+        "observations": 17,
+        "reference_points": 140,
+        "within_5_percent": 12,
+        "max_screen_fraction": 0.09547824820866634
+      },
+      "retention": "Rebuild candidate CAD and STEP at the recorded angle."
+    }
+  ]
+}

@@ -28,9 +28,48 @@ def verify(root):
         if 'GuiDocument.xml' in z.namelist():
             gui=ElementTree.fromstring(z.read('GuiDocument.xml')); providers=gui.findall('.//ViewProvider'); visible=[n for n in providers if n.find('./Properties/Property[@name="Visibility"]/Bool[@value="true"]') is not None]; req(len(visible)==667,'saved GUI visibility differs'); req(sum(1 for n in providers if n.find('./Properties/Property[@name="ShapeAppearance"]/MaterialList') is not None)>=667,'saved color resources missing')
     native=read(pkg/'native-display/native-display-verification.json'); nm=native['models'][0]; req(nm['fcstd_sha256']==digest(pkg/'candidate.FCStd') and nm['visible_objects']==667 and nm['native_visibility_equals_mesh'],'native display audit incomplete')
+    req(digest(pkg/'candidate.FCStd') == mh and digest(pkg/'candidate.step') == sh,
+        'comparison package CAD differs from the formal delivery')
+    render_dir = cad/'renders'
+    preview = read(render_dir/'render-manifest.json')
+    req(preview['fcstd_sha256'] == mh and preview['cad_geometry_features'] == rb['visible_objects'],
+        'preview model binding differs')
+    req({item['view'] for item in preview['images']} ==
+        {'hero', 'front', 'right', 'rear', 'closeup', 'top', 'underside', 'armour-detail', 'nozzle-detail'},
+        'missing formal preview views')
+    req(preview['turntable']['unique_angles'] >= 8, 'insufficient turntable coverage')
+    for item in [*preview['images'], preview['turntable'], preview['review_board']]:
+        path = render_dir/item['path']
+        req(path.is_file() and digest(path) == item['sha256'], f'preview differs: {path.name}')
+    reference_dir = Path(root)/'references/alexander-shevchuk-drone'
+    video_hash = digest(reference_dir/'video-cam.mp4')
+    reference_images = {path.relative_to(root).as_posix() for path in reference_dir.iterdir()
+                        if path.suffix.lower() in {'.jpg', '.jpeg', '.png'}}
+    used_images = set()
     scores={}
     for group,expected in (('video',10),('stills',7),('sheet',10)):
         rep=read(pkg/f'{group}-comparison/comparison-report.json'); vals=[x['silhouette_iou'] for x in rep['views']]; req(rep['fcstd_sha256']==mh,f'stale {group} comparison'); req(len(vals)==expected,f'wrong {group} view count'); req(math.isclose(sum(vals)/len(vals),rep['mean_silhouette_iou'],abs_tol=1e-12),f'bad {group} mean'); scores[group]={'views':len(vals),'mean_silhouette_iou':sum(vals)/len(vals)}
+        folder = pkg/f'{group}-comparison'
+        camera_path = folder/'cameras.json'
+        cameras = read(camera_path)
+        req(rep['camera_config_sha256'] == digest(camera_path), f'{group} camera file differs')
+        req(rep['reference_video_sha256'] == cameras['reference_video_sha256'] == video_hash,
+            f'{group} reference video differs')
+        req(rep['excluded_from_cad'] == ['SupportShaft', 'SupportFoot', 'SupportSocket', 'CentralSupportSeat'],
+            f'{group} silhouette exclusion differs')
+        req([(view['view'], view.get('source_image'), view.get('source_frame')) for view in rep['views']]
+            == [(pose['name'], pose.get('source_image'), pose.get('source_frame')) for pose in cameras['views']],
+            f'{group} source views differ')
+        for pose in cameras['views']:
+            if 'source_image' in pose:
+                source = Path(root)/pose['source_image']
+                req(source.is_file() and digest(source) == pose['source_sha256'],
+                    f'{group} source image differs: {source.name}')
+                used_images.add(pose['source_image'])
+            for suffix in ('overlay', 'edges', 'difference'):
+                req((folder/f"{pose['name']}-{suffix}.png").is_file(),
+                    f"{group} missing {pose['name']} {suffix}")
+    req(used_images == reference_images, 'reference image coverage differs')
     return {'passed':not errors,'errors':errors,'revision':manifest['revision'],'fcstd_sha256':mh,'step_sha256':sh,'visible_features':667,'step_solids':1045,'step_diffuse_colors':colors['distinct_diffuse_rgb'],'comparisons':scores,'physical_validation':False,'limitations':['measured planar screen is retained','reference may use curved screen','no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance']}
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]; result=verify(root); (root/'cad/drone-concept/delivery-verification-current.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8'); print(json.dumps(result,indent=2,ensure_ascii=False)); raise SystemExit(0 if result['passed'] else 1)
