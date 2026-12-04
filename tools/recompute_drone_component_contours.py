@@ -9,6 +9,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
+from study_drone_source_registration import initial_pose
+from study_drone_still_focal import project
 
 
 def digest(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -64,10 +66,7 @@ def main():
             pose=next(p for p in cameras['views'] if p['name']==view)
             size=pose.get('resolution',cameras['resolution'])
             focal=pose['lens_mm']/pose['sensor_width_mm']*size[0]
-            eye=np.asarray(pose['eye_mm']); target=np.asarray(pose['target_mm']); forward=target-eye; forward/=np.linalg.norm(forward)
-            right=np.cross(forward,[0,0,1]); right/=np.linalg.norm(right); up=np.cross(right,forward)
-            delta=screen-eye; depth=delta@forward
-            projected=np.column_stack([size[0]/2+focal*(delta@right)/depth,size[1]/2-focal*(delta@up)/depth])
+            projected = project(screen, initial_pose(pose), focal, size)
             span=float(np.ptp(projected[:,0]))
             nearest=points[indices]
             records.append({
@@ -81,7 +80,7 @@ def main():
             })
     output={'fcstd_sha256':model_hash,'mesh_sha256':digest(work/'meshes.json'),
             'script_sha256':digest(Path(__file__)),
-            'method':'One-way distance from archived reference annotations to opaque visible CAD family edges using current v452 saved triangles.',
+            'method':'One-way distance from archived reference annotations to opaque visible CAD family edges using saved CAD triangles. Projected screen width uses the calibrated camera roll.',
             'views':records,
             'annotation_source':'v449 visible-components.json reference pixels and component labels only',
             'registration':'fixed calibrated camera projection only; no image warp, stretch, per-part alignment, or omitted visible parts',

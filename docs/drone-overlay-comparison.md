@@ -37,13 +37,13 @@ v476 和 v477 从 v455 的保存模型与网格运行 `tools/experiment_drone_pe
 
 ```sh
 python3 tools/recompute_drone_component_contours.py \
-  --package cad/drone-concept/comparison/v452-petal-tangential-0p90 \
+  --package cad/drone-concept/comparison/v455-lower-pod-rib-tangent \
   --annotations cad/drone-concept/comparison/v449-utility-legend/visible-components.json \
   --work-dir "$work" \
-  --output /tmp/v452-current-component-contours.json
+  --output /tmp/v455-current-component-contours.json
 ```
 
-交付包的 `current-component-contours.json` 汇总 v452 当前保存模型的原始像点、最近可见边缘距离和按投影屏宽计算的容差。报告绑定当前 FCStd、网格、固定相机和对象 ID 图哈希。每组所有取点达标才计入达标组数，超差组保留方位、零件、坐标、偏差和容差。
+交付包的 `current-component-contours.json` 汇总 v455 保存模型的参考像点、最近可见边缘距离和按投影屏宽计算的容差。投影采用固定相机的滚转角。报告绑定当前 FCStd、网格、固定相机和对象 ID 图哈希。每组所有取点达标才计入达标组数，超差组保留方位、零件、坐标、偏差和容差。
 
 完整证据位于 [v455 正式比较包](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/README.md)。四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
