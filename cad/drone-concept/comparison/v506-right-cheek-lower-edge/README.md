@@ -14,3 +14,5 @@
 FreeCAD 原生显示核对了 667 个可见对象。彩色 STEP 核对了 888 个有效闭合实体与 74 种漫反射颜色。从 v505 的保存 FCStd 运行本包的 `rebuild.py`，将仓库的 `tools` 与 FreeCAD 库加入 `PYTHONPATH`，传入 FCStd 和新输出目录。保存模型的网格独立导出两次，哈希一致。使用本包的 `verify.py` 核对独立 STEP 读回，传入基线、候选 FCStd、候选 STEP 和报告路径。[保存读回](readback-verification.json) · [原生显示](native-display/v506-isometric.png) · [STEP 颜色](step-colors.json) · [渲染流程](../../../../docs/drone-overlay-comparison.md)
 
 独立从 v505 重建 v506 后，保存的几何、形状映射、原生显示 XML 和 667 条网格记录一致。27 个固定参考视角的逐图评分与解码后的 RGBA 像素一致。[独立重建核对](reproduction-check.json)
+
+v507 发布后保留本版 FCStd、原始参考帧、相机、对照总图、评分及重建记录。旧 STEP 和重复逐视角图可从 v506 发布提交 `7c8392c` 取回。
