@@ -2,6 +2,8 @@
 
 当前正式模型为 v491。右回环保留名义接合位置，沿 X 缩至原宽的 86%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.82730%、82.97915% 和 90.92383%，另十个中间视频方位为 86.70109%。前罩、翼板和喷口叶片 17 组取点全部在投影屏宽的 5% 内，最大偏差 4.83%。第 60 帧左回环仍有一处 7.94% 超差。第 150 帧仍是视频十方位最低分，可与第 135、165 帧的暗区证据交叉核对。[正式比较包](../cad/drone-concept/comparison/v491-right-loop-refinement/README.md) [后侧暗区试作](../cad/drone-concept/comparison/v490-left-loop-width-study/README.md)
 
+整圈 60 方位均值为 86.74111%，最低七个方位集中在第 140 至 170 帧。第 160 帧最低，为 82.12353%。后侧六方位归因记录显示右回环仍在外缘出现差异，侧圆环和后格栅暗面的判读使用邻帧近景。[60 方位复核](../cad/drone-concept/comparison/v491-right-loop-refinement/dense-video-audit/README.md)
+
 v486 右回环沿 X 缩至 92% 后，第 150 帧右回环最大偏差为 1.55%，第 120 帧为 4.00%。独立重建已复现 27 个正式比较视角，另十个视频中间方位的均值从 86.68578% 升至 86.69489%。前罩 R5 圆角、提手内收 1° 和四组叶片缩窄 2% 的试作已归档，后一项使部件达标组数跌至 13/17。[复现](../cad/drone-concept/comparison/v486-right-loop-width/reproduction-check.json) · [叶片试作](../cad/drone-concept/comparison/v489-petal-width-study/README.md)
 
 第 135、150、165 帧近景确认侧圆环和格栅有可见暗面。左回环缩窄与抬高试作均未改善第 60 帧超差。后侧五方位已保存同位置裁图、对象 ID 归因及候选对照。[v490 试作](../cad/drone-concept/comparison/v490-left-loop-width-study/README.md)
