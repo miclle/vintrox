@@ -13,3 +13,5 @@
 独立导出与保存读回核对了 667 个可见对象、888 个闭合实体和 74 种颜色。右回环与腹板的搭接为 518.53 mm³，与中央支撑座和右后支柱的交叠体积均为零。保留实测 210 × 160 × 2 mm 平面屏、单侧外挂筒、屏幕侧控件和格栅。参考曲面屏和遮挡细节仍限制比较。打印、整机装配和声学仍待实物验证。[几何读回](readback-verification.json) · [原生显示](native-display/native-display-verification.json) · [STEP 颜色](step-colors.json)
 
 从仓库根目录运行 v486 比较包的 `rebuild.py`，将仓库的 `tools` 和 FreeCAD 的 Python 库加入 `PYTHONPATH`，依次传入 v485 的 `candidate.FCStd`、新输出目录及比例 `0.86`。用 `tools/restore_candidate_display.py` 恢复保存显示资源，再按现行流程从保存模型重建网格和比较。独立网格导出与候选比较使用的网格 SHA-256 相同。[构建脚本](../v486-right-loop-width/rebuild.py) · [v485 输入](../v485-small-pod-pose/candidate.FCStd) · [对照复现](../../../../docs/drone-overlay-comparison.md)
+
+第 60 帧 (651, 693) 的 5% 容差圆有 18 条射线穿过左回环，均先碰到左小喷口外罩。将参考视频邻帧估计的三组位置与 v491 保存实体计算最小距离，距外罩 0.26–0.93 mm，距左回环 53.25–55.23 mm。两项证据支持复核标注归属。正式报告继续纳入原始 96 点及 7.94% 偏差。[像素射线](loop-occlusion-neighborhoods.json) · [实体距离](loop-reference-distances.json) · [参考邻帧深度](../v484-petal-profile-repair/loop-reference-depth.json)
