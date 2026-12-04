@@ -15,3 +15,9 @@
 FreeCAD 原生保存模型和 STEP 均读回 667 个可见零件对应的 888 个有效闭合实体与 74 种颜色。四根支柱、外挂筒、屏幕侧控件和格栅可见。模型用于外观评审，实际装配待验证。[FCStd](candidate.FCStd) · [彩色 STEP](candidate.step) · [读回预览](step-isometric.png)
 
 从仓库根目录运行 `rebuild.py` 时，将仓库的 `tools` 和 FreeCAD 的 Python 库加入 `PYTHONPATH`，依次传入 v485 的 `candidate.FCStd`、新输出目录和比例 `0.92`。用 `tools/restore_candidate_display.py` 恢复 v485 的保存显示资源，再从保存模型重建三组固定相机对照。[复现流程](../../../../docs/drone-overlay-comparison.md)
+
+从发布的 FCStd 重建网格并核对哈希。十个视频方位、七张静态图和十格接触表的逐视角前景计数、IoU 和边缘距离均与归档一致。[独立复现记录](reproduction-check.json)
+
+第 60 帧左回环超差点的 5% 容差圆内，仍有 18 条射线穿过回环，且均先遇到小喷口壳体。邻帧视差提示该参考点可能落在小喷口肋条附近。原标注与 7.94% 的偏差继续计入报告。[v486 遮挡复测](loop-occlusion-neighborhoods.json) · [参考邻帧深度](../v484-petal-profile-repair/loop-reference-depth.json)
+
+在当前各方位的参考与 CAD 前景面积固定时，即使取各方位最大可能重合，视频平均 IoU 上限也只有 89.73%。后侧视频 05 的面积比上限为 85.91%。提高视频均值还需要调整投影面积及边界。参考暗材质和真实开口在黑色背景下有重叠表现。[逐方位评分和前景面积](video-comparison/comparison-report.json)
