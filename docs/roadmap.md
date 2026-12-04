@@ -144,3 +144,5 @@ v500 分别将左侧方向盘内收 1 mm 和 0.5 mm。两档三组整机均值�
 v501 缩短两侧小喷口叶片末段约 1.14 mm。16 个端面取点的均方根偏差从 5.38 px 降到 4.76 px。三组固定相机均值及整圈 60 方位均值提高，静态图 05 的纹理复核得分小幅下降。[v501 正式比较包](../cad/drone-concept/comparison/v501-small-pod-terminal/README.md)
 
 v502 镜像裁切两侧提手支臂、嵌面和端箍。第 150、160 帧端缘平均偏差分别降到 8.58 px 和 8.25 px，整圈 60 方位平均 IoU 为 86.79053%。[v502 正式比较包](../cad/drone-concept/comparison/v502-handle-end-profile/README.md)
+
+v503 试作将两侧侧圆环轴颈中段半径由 27 mm 收至 24 mm。视频十方位均值小幅增加，接触表和后侧六方位小幅回退。正式模型采用 v502。[v503 轴颈试作](../cad/drone-concept/comparison/v503-hub-neck-study/README.md)
