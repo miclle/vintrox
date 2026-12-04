@@ -1,4 +1,4 @@
-"""Check which saved CAD surface is visible at independent still-03 texture tracks."""
+"""Check which saved CAD surface is visible at held-out still texture tracks."""
 import argparse
 import json
 import math
@@ -31,10 +31,14 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     registration = json.loads(args.registration.read_bytes())
     still = registration['camera']
-    if still['name'] != 'still-03':
-        raise ValueError('Expected the front photo registered to the orbit around frame 240')
+    anchors = {'still-03': 240, 'still-04': 150, 'still-05': 60}
+    if still['name'] not in anchors:
+        raise ValueError(f"Unsupported texture registration: {still['name']}")
+    orbit_hash = digest(args.orbit)
+    if orbit_hash != registration['orbit_sha256']:
+        raise ValueError('Orbit cameras differ from those used for texture registration')
     orbit = json.loads(args.orbit.read_bytes())
-    anchor = next(view for view in orbit['views'] if view['source_frame'] == 240)
+    anchor = next(view for view in orbit['views'] if view['source_frame'] == anchors[still['name']])
     mesh = json.loads(args.meshes.read_bytes())
     model_hash = digest(args.model)
     if mesh['fcstd_sha256'] != model_hash:
@@ -72,7 +76,7 @@ def main():
             consistent += 1
             sample['median_depth_residual_mm'] = median(hit['depth_residual_mm'] for hit in sample['hits'])
     report = dict(fcstd_sha256=model_hash, meshes_sha256=digest(args.meshes),
-                  registration_sha256=digest(args.registration), orbit_sha256=digest(args.orbit),
+                  registration_sha256=digest(args.registration), orbit_sha256=orbit_hash,
                   selected=len(samples), same_part_in_four_views=consistent, tracks=samples)
     args.output.write_text(json.dumps(report, indent=2) + '\n')
 

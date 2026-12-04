@@ -9,3 +9,5 @@
 使用装有 OpenCV、NumPy、SciPy 和 Pillow 的 Python 运行 `tools/fit_drone_still_texture.py --view still-05 --output <临时目录>`。对输出的 `cameras.json` 采用[保存模型渲染流程](../../../../../docs/drone-overlay-comparison.md)。
 
 在同一纹理复核相机下，前罩扩宽的 v493 为 82.50021%，宽度与深度组合的 v494 为 82.51318%，v491 为 82.54743%。这两档在复核相机下仍出现静态图 05 的小幅回退，正式交付采用 v491。[v493 复核](v493/comparison-report.json) · [v494 复核](v494/comparison-report.json)
+
+对复核误差不超过 2 px、视频轨迹重投影 RMS 不超过 1 px 的九个留出点，从照片与三个视频方位向保存模型投射射线。七个点在四个方位先命中同一零件。翼板、提手嵌面和屏框对应点的深度残差中位数绝对值为 0.01–2.60 mm。左侧方向盘有一个点的中位残差为 −5.32 mm，即 CAD 表面更靠近相机。该点仍受参考对应关系和遮挡影响。[逐点射线](texture-surface-hits.json)
