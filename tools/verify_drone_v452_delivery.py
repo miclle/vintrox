@@ -90,6 +90,7 @@ def verify(root):
     video_hash = digest(reference_dir/'video-cam.mp4')
     reference_images = {path.relative_to(root).as_posix() for path in reference_dir.iterdir()
                         if path.suffix.lower() in {'.jpg', '.jpeg', '.png'}}
+    excluded_supports = ['SupportShaft', 'SupportFoot', 'SupportSocket', 'CentralSupportSeat']
     used_images = set()
     scores={}
     for group,expected in (('video',10),('stills',7),('sheet',10)):
@@ -100,7 +101,7 @@ def verify(root):
         req(rep['camera_config_sha256'] == digest(camera_path), f'{group} camera file differs')
         req(rep['reference_video_sha256'] == cameras['reference_video_sha256'] == video_hash,
             f'{group} reference video differs')
-        req(rep['excluded_from_cad'] == ['SupportShaft', 'SupportFoot', 'SupportSocket', 'CentralSupportSeat'],
+        req(rep['excluded_from_cad'] == excluded_supports,
             f'{group} silhouette exclusion differs')
         req([(view['view'], view.get('source_image'), view.get('source_frame')) for view in rep['views']]
             == [(pose['name'], pose.get('source_image'), pose.get('source_frame')) for pose in cameras['views']],
@@ -115,6 +116,41 @@ def verify(root):
                 req((folder/f"{pose['name']}-{suffix}.png").is_file(),
                     f"{group} missing {pose['name']} {suffix}")
     req(used_images == reference_images, 'reference image coverage differs')
+    orbit = pkg / 'dense-video-audit'
+    expected_orbit_views = manifest.get('dense_video_views')
+    if expected_orbit_views is not None:
+        req(entry_manifest.get('dense_video_views') == expected_orbit_views,
+            'entry model orbit coverage differs')
+        req(orbit.is_dir(), 'missing dense video audit')
+    if orbit.is_dir():
+        camera_path = orbit / 'cameras.json'
+        render_path = orbit / 'render-manifest.json'
+        cameras = read(camera_path)
+        renders = read(render_path)
+        report = read(orbit / 'comparison-report.json')
+        req(report['fcstd_sha256'] == renders['fcstd_sha256'] == mh,
+            'stale dense video comparison')
+        req(report['camera_config_sha256'] == renders['camera_config_sha256']
+            == digest(camera_path), 'dense video camera file differs')
+        req(report['render_manifest_sha256'] == digest(render_path),
+            'dense video render manifest differs')
+        req(report['reference_video_sha256'] == cameras['reference_video_sha256'] == video_hash,
+            'dense video reference differs')
+        req(report['excluded_from_cad'] == renders['excluded_added_support_prefixes']
+            == excluded_supports,
+            'dense video silhouette exclusion differs')
+        frames = [(pose['name'], pose['source_frame']) for pose in cameras['views']]
+        req(frames == [(view['view'], view['source_frame']) for view in report['views']]
+            and [name for name, _ in frames] == [image['view'] for image in renders['images']]
+            and len({frame for _, frame in frames}) == len(frames) >= 8,
+            'dense video orbit coverage differs')
+        if expected_orbit_views is not None:
+            req(len(frames) == expected_orbit_views, 'wrong dense video view count')
+        values = [view['silhouette_iou'] for view in report['views']]
+        mean = sum(values) / len(values) if values else 0
+        req(math.isclose(mean, report['mean_silhouette_iou'], abs_tol=1e-12),
+            'bad dense video mean')
+        scores['dense_video'] = {'views': len(values), 'mean_silhouette_iou': mean}
     contours = read(pkg/'current-component-contours.json')
     rows = contours['views']
     summary = {'observations': len(rows),
