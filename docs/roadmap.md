@@ -96,3 +96,5 @@ v474/v475 叶片 7/9 细步长候选完成保存读回和三组固定相机复�
 v476 和 v477 分别验证了两种喷口叶片凹槽窗口。两种候选均通过保存读回及彩色 STEP 逐实体检查，三组固定相机平均 IoU 均低于 v455。[v476](../cad/drone-concept/comparison/v476-petal-inner-window-b-study/README.md) · [v477](../cad/drone-concept/comparison/v477-petal-inner-window-a-study/README.md)
 
 v478 验证喷口绕安装点的 −1° 和 +1° 俯仰。两种姿态均通过 11 处后壳连接检查和 1045 个彩色 STEP 实体读回。视频十方位 IoU 均下降，v455 继续作为正式模型。[v478 研究包](../cad/drone-concept/comparison/v478-nozzle-pitch-study/README.md)
+
+v479 将前罩内衬高度分别缩至 96% 和 92%。两个候选均保持与前罩接触，静态图和接触表平均 IoU 均回退，继续采用 v455。[v479 研究包](../cad/drone-concept/comparison/v479-brow-liner-height-study/README.md)
