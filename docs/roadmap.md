@@ -136,3 +136,5 @@ v496 将右回环横向缩至原宽的 84%。三组平均 IoU 小幅上升，第
 v497 试作右回环底段纵向剪切 2 mm 和 4 mm。两档通过保存几何和接合检查，视频和接触表均值下降，正式版采用 v491。[v497 试作](../cad/drone-concept/comparison/v497-right-loop-shear-study/README.md)
 
 v498 复测两侧小喷口的保存端面和口环，用视频口环拟合结果的一半作镜像姿态试验。三组平均 IoU 下降，正式版采用 v491。[v498 试作](../cad/drone-concept/comparison/v498-small-pod-residual-pose-study/README.md)
+
+v499 复测提手下方两条亮边并试作将后排顶筋降低 1.2 mm。后侧六帧均值略升，三组正式固定相机比较均下降，采用 v491。[v499 试作](../cad/drone-concept/comparison/v499-rear-roof-rib-study/README.md)
