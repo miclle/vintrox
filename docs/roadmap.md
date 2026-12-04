@@ -130,3 +130,5 @@ v493 将前罩和内衬横向扩至 102%。第 270 帧及视频均值改善，�
 v494 将前罩总成宽度扩至 101%、深度缩至 98%，视频和接触表均值高于 v491，静态七图均值仍低 0.02114 个百分点。正式模型采用 v491。[v494 试作](../cad/drone-concept/comparison/v494-brow-proportion-study/README.md)
 
 v495 将两套小喷口总成各下移 2 mm。保存模型与腹板的搭接仍为正，三组固定相机 IoU 均下降，正式版采用 v491。[v495 试作](../cad/drone-concept/comparison/v495-small-pod-height-study/README.md)
+
+v496 将右回环横向缩至原宽的 84%。三组平均 IoU 小幅上升，第 120 帧右回环偏差升至 4.57%，采用 v491。[v496 试作](../cad/drone-concept/comparison/v496-right-loop-width-study/README.md)
