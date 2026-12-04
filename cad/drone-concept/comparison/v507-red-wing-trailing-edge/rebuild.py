@@ -62,7 +62,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('base', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--inset', type=float, default=4, choices=(2, 4))
+    parser.add_argument('--inset', type=float, default=.75, choices=(.75, 2, 4))
     parser.add_argument('--direct-cut', action='store_true', help='Reproduce the rejected trim trials')
     args = parser.parse_args()
     args.output.mkdir()
