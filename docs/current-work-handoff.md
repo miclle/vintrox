@@ -1,6 +1,6 @@
 # VINTROX Drone 外观迭代交接
 
-当前正式模型为 v507。红翼后缘中段内收最多 0.75 mm。四个方位的 56 个口沿取点均在屏宽 5% 以内。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.88696%、83.00680% 和 90.97338%。前罩、翼板和大喷口叶片 17 组取点的最大偏差为投影屏宽的 4.83%。第 60 帧左回环仍有一处 7.94% 超差，其像点的遮挡证据指向左小喷口外罩。[正式比较包](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/README.md)
+当前正式模型为 v507。红翼后缘中段内收最多 0.75 mm。四个方位的 56 个口沿取点均在屏宽 5% 以内。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.88696%、83.00680% 和 90.97338%。前罩、翼板和大喷口叶片 17 组取点的最大偏差为投影屏宽的 4.83%。第 60 帧左回环仍有一处 7.94% 超差，其像点落在左小喷口外罩边缘。v507 的 18 条穿过回环的邻域射线全部先遇到外罩。第 60 帧其余 17 个原取点的最大偏差为 4.80%。[正式比较包](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/README.md) · [第 60 帧归属复核](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/left-loop-frame60/README.md)
 
 整圈 60 方位均值为 86.80342%，第 160 帧最低，为 82.21810%。第 150、160 帧的提手端部横向边缘偏差分别降至 8.58 px 和 8.25 px。第 110、140 帧对大喷口端缘的邻帧复测中，11 个稳定取点的最近实体均属于大喷口叶片或其附件，轴向偏差方向随取点变化。按现有前景面积计算，60 个方位的平均 IoU 上限为 89.70%。[60 方位评分](../cad/drone-concept/comparison/v507-red-wing-trailing-edge/dense-video-audit/comparison-report.json) · [后侧端缘复核](../cad/drone-concept/comparison/v502-handle-end-profile/dense-video-audit/nozzle-parallax/README.md)
 

@@ -9,7 +9,7 @@
 | 十格接触表 | 90.96425% | 90.97338% |
 | 视频整圈 60 方位 | 86.79212% | 86.80342% |
 
-前罩、翼板和大喷口 140 个取点最大偏差为 4.83%，侧圆环口沿 56 个取点最大偏差为 4.69%。第 60 帧左回环的历史取点仍为 7.94%，原取点的遮挡和深度记录指向左小喷口外罩。整圈平均 IoU 距 90% 还有 3.20 个百分点。[主要部件](current-component-contours.json) · [侧圆环口沿](side-lip/visible-lip.json) · [回环](visible-loop-edges.json) · [整圈评分](dense-video-audit/comparison-report.json)
+前罩、翼板和大喷口 140 个取点最大偏差为 4.83%，侧圆环口沿 56 个取点最大偏差为 4.69%。第 60 帧左回环的历史取点仍为 7.94%，原取点的遮挡和深度记录指向左小喷口外罩。整圈平均 IoU 距 90% 还有 3.20 个百分点。[主要部件](current-component-contours.json) · [侧圆环口沿](side-lip/visible-lip.json) · [回环](visible-loop-edges.json) · [第 60 帧归属复核](left-loop-frame60/README.md) · [整圈评分](dense-video-audit/comparison-report.json)
 
 五件变更对象共有 25 条接合记录，最大间隙小于 0.000001 mm。FreeCAD 核对了 667 个可见对象，彩色 STEP 读回 888 个闭合实体和 74 种漫反射颜色。独立重建核对了 1,040 份 BRep 与形状映射、FreeCAD 原生显示 XML 和 667 条网格记录。[保存读回](readback-verification.json) · [STEP 颜色](step-colors.json) · [FreeCAD 原生显示](native-display/v507-isometric.png) · [独立重建](reproduction-check.json)
 
