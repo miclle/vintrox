@@ -17,3 +17,5 @@
 第 60 帧的 5% 容差圆内仍有 18 条射线穿过左回环，这些射线均先遇到小喷口壳体。参考点中心的首个 CAD 命中深度约为 1099.79 mm。该遮挡复测沿用 v484 的参考标注与相机。[v485 像素射线](loop-occlusion-neighborhoods.json) · [v484 邻帧深度](../v484-petal-profile-repair/loop-reference-depth.json)
 
 使用 `tools/fit_drone_small_pod_pose.py` 计算两组姿态，输入 `--package` 为 v484 比较包，`--observations` 为 `v407-lower-pod-rim/joint-projection.json`。已复算并核对两组参数与逐点估计。
+
+从发布的 FCStd 重新导出网格，SHA-256 与交付清单一致。使用原参考素材和固定相机重渲染 27 个视角后，逐视角的前景像素数、IoU 和边缘距离均与归档一致。[复现记录](reproduction-check.json)
