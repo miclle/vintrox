@@ -16,3 +16,5 @@
 保留四根支柱、实测 210 × 160 × 2 mm 平面屏、外挂筒、屏幕侧控件和格栅。FreeCAD 核对了 667 个可见对象，彩色 STEP 核对了 888 个有效闭合实体和 74 种漫反射颜色。参考曲面屏、受遮挡细节和实际装配仍有限制。[几何读回](readback-verification.json) · [原生显示](native-display/v502-isometric.png) · [STEP 颜色](step-colors.json)
 
 将仓库 `tools` 与 FreeCAD 库加入 `PYTHONPATH`，运行本包的 `rebuild.py`，依次传入 v501 的 `candidate.FCStd`、从该模型导出的网格和新输出目录。从保存模型独立导出的网格与试作网格哈希一致。沿用三个正式相机文件或本包整圈相机重建比较。用本包的 `verify.py` 读回实体，依次传入基线、候选 FCStd、候选 STEP 和报告路径。[视频十方位](video-comparison/comparison-board.png) · [静态七图](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png) · [整圈 60 方位](dense-video-audit/comparison-report.json) · [重建流程](../../../../docs/drone-overlay-comparison.md)
+
+第 110、140 帧的叶片、回环和托壳投影接缝处另取 18 点复核邻帧深度。11 点通过窗口一致性筛选，最近的保存实体均属于大喷口叶片或其附件。[后侧端缘复核](dense-video-audit/nozzle-parallax/README.md)
