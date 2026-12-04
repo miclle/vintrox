@@ -1,8 +1,8 @@
 # VINTROX Drone 外观迭代交接
 
-当前正式模型为 v501。两侧小喷口叶片末段内收约 1.14 mm。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.85094%、82.98762% 和 90.93034%。前罩、翼板和大喷口叶片 17 组取点的最大偏差为投影屏宽的 4.83%。第 60 帧左回环仍有一处 7.94% 超差，其像点的遮挡证据指向左小喷口外罩。[正式比较包](../cad/drone-concept/comparison/v501-small-pod-terminal/README.md)
+当前正式模型为 v502。两侧提手支臂、嵌面和端箍经过镜像裁切。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.87527%、83.00168% 和 90.96241%。前罩、翼板和大喷口叶片 17 组取点的最大偏差为投影屏宽的 4.83%。第 60 帧左回环仍有一处 7.94% 超差，其像点的遮挡证据指向左小喷口外罩。[正式比较包](../cad/drone-concept/comparison/v502-handle-end-profile/README.md)
 
-整圈 60 方位均值为 86.76078%，第 160 帧最低，为 82.13005%。相较 v491，第 110 帧回退最多，为 0.05413 个百分点。后侧六方位的历史归因见 v491，其中侧圆环与后格栅暗面需结合邻帧辨认。[60 方位评分](../cad/drone-concept/comparison/v501-small-pod-terminal/dense-video-audit/comparison-report.json) · [后侧归因](../cad/drone-concept/comparison/v491-right-loop-refinement/dense-video-audit/README.md)
+整圈 60 方位均值为 86.79053%，第 160 帧最低，为 82.18555%。第 150、160 帧的提手端部横向边缘偏差分别降至 8.58 px 和 8.25 px。v501 的后侧五方位归因显示大喷口与相邻底部结构之间仍有可定位的轮廓偏差。[60 方位评分](../cad/drone-concept/comparison/v502-handle-end-profile/dense-video-audit/comparison-report.json) · [后侧归因](../cad/drone-concept/comparison/v501-small-pod-terminal/dense-video-audit/rear-edged-audit/README.md)
 
 v486 右回环沿 X 缩至 92% 后，第 150 帧右回环最大偏差为 1.55%，第 120 帧为 4.00%。独立重建已复现 27 个正式比较视角，另十个视频中间方位的均值从 86.68578% 升至 86.69489%。前罩 R5 圆角、提手内收 1° 和四组叶片缩窄 2% 的试作已归档，后一项使部件达标组数跌至 13/17。[复现](../cad/drone-concept/comparison/v486-right-loop-width/reproduction-check.json) · [叶片试作](../cad/drone-concept/comparison/v489-petal-width-study/README.md)
 

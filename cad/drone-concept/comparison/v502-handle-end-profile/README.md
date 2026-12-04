@@ -1,0 +1,18 @@
+# v502 提手端部
+
+第 150、160 帧显示提手侧支臂的后缘伸出参考轮廓。以 v501 保存模型为基线，按同一斜面镜像裁切两侧支臂、嵌面和端箍。六个实体完成保存读回，无新增高级几何错误。支臂与握把每侧仍搭接约 6,556 mm³，原有 16 对接合的最小间隙一致。[三帧近景](handle-ends/handle-compare.png) · [取点记录](handle-ends/handle-edges.json) · [保存实体与接合](candidate-check.json)
+
+以参考原图最大 RGB 通道大于 10 的像素定位外缘，第 150 帧的 12 条扫描线平均偏差由 11.92 px 降至 8.58 px，第 160 帧由 12.42 px 降至 8.25 px。第 170 帧有 3 条扫描线可比较，平均偏差为 12.33 px。试作保留握把芯和包带。端部圆角与参考仍有差异。[五方位对照](handle-ends/comparison-board.png)
+
+| 固定参考 | v501 | v502 |
+| --- | ---: | ---: |
+| 视频十方位 | 86.85094% | 86.87527% |
+| 静态七图 | 82.98762% | 83.00168% |
+| 接触表十格 | 90.93034% | 90.96241% |
+| 视频整圈六十方位 | 86.76078% | 86.79053% |
+
+前罩、翼板和大喷口的 17 组、140 个取点均在投影屏宽 5% 内，最大偏差 4.83%。底部回环 6 组中 5 组达标。第 60 帧的左回环取点 (651, 693) 仍为 7.94%。上一版的遮挡复核显示这处边界与左小喷口外罩对应。原取点继续纳入评分。[部件轮廓](current-component-contours.json) · [回环轮廓](visible-loop-edges.json) · [遮挡复核](../v501-small-pod-terminal/loop-occlusion-neighborhoods.json)
+
+保留四根支柱、实测 210 × 160 × 2 mm 平面屏、外挂筒、屏幕侧控件和格栅。FreeCAD 核对了 667 个可见对象，彩色 STEP 核对了 888 个有效闭合实体和 74 种漫反射颜色。参考曲面屏、受遮挡细节和实际装配仍有限制。[几何读回](readback-verification.json) · [原生显示](native-display/v502-isometric.png) · [STEP 颜色](step-colors.json)
+
+将仓库 `tools` 与 FreeCAD 库加入 `PYTHONPATH`，运行本包的 `rebuild.py`，依次传入 v501 的 `candidate.FCStd`、从该模型导出的网格和新输出目录。从保存模型独立导出的网格与试作网格哈希一致。沿用三个正式相机文件或本包整圈相机重建比较。用本包的 `verify.py` 读回实体，依次传入基线、候选 FCStd、候选 STEP 和报告路径。[视频十方位](video-comparison/comparison-board.png) · [静态七图](stills-comparison/comparison-board.png) · [接触表](sheet-comparison/comparison-board.png) · [整圈 60 方位](dense-video-audit/comparison-report.json) · [重建流程](../../../../docs/drone-overlay-comparison.md)

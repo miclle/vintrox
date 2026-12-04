@@ -1,0 +1,43 @@
+{
+  "revision": "v502-handle-end-profile",
+  "status": "candidate promoted after fixed-camera screening",
+  "baseline_revision": "v501-small-pod-terminal",
+  "fcstd_sha256": "11596874ea933c7c801dc8b0b2344998635af0c2837f45f6e34e5d319aec0adb",
+  "step_sha256": "e5620bb6154e117b9284a934766bbaf0c45e490848f896fbd7580d26e0aeca5f",
+  "visible_features": 667,
+  "step_solids": 888,
+  "color_resources": 669,
+  "screen_panel_mm": [
+    210,
+    160,
+    2
+  ],
+  "active_area_mm": [
+    200,
+    150
+  ],
+  "supports": 4,
+  "restored_reference_modules": [
+    "single-side utility barrel",
+    "screen-side controls",
+    "grilles"
+  ],
+  "change": {
+    "objects": [
+      "HandleArm",
+      "HandleInset",
+      "HandleGripCuff"
+    ],
+    "cut_shift_mm": 5,
+    "symmetry": "mirror"
+  },
+  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "physical_validation": false,
+  "limitations": [
+    "measured screen remains planar 210 x 160 x 2 mm",
+    "reference surface may be curved",
+    "unobservable interior details are not asserted",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ],
+  "comparison_baseline_revision": "v501-small-pod-terminal"
+}

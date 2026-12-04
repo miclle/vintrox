@@ -1,9 +1,9 @@
 {
-  "revision": "v501-small-pod-terminal",
+  "revision": "v502-handle-end-profile",
   "status": "candidate promoted after fixed-camera screening",
-  "baseline_revision": "v491-right-loop-refinement",
-  "fcstd_sha256": "a19fe8ad0016e668c8c92f91927d5ebaad21a47295a62fc1a660393a2e9f0589",
-  "step_sha256": "22c16dec8fe9954a90c99931eea6fdfad1b95d0de3452d3f4da6da671216d564",
+  "baseline_revision": "v501-small-pod-terminal",
+  "fcstd_sha256": "11596874ea933c7c801dc8b0b2344998635af0c2837f45f6e34e5d319aec0adb",
+  "step_sha256": "e5620bb6154e117b9284a934766bbaf0c45e490848f896fbd7580d26e0aeca5f",
   "visible_features": 667,
   "step_solids": 888,
   "color_resources": 669,
@@ -24,12 +24,12 @@
   ],
   "change": {
     "objects": [
-      "LowerPodRib",
-      "LowerPodPetalRidge",
-      "LowerPodEdgeRail"
+      "HandleArm",
+      "HandleInset",
+      "HandleGripCuff"
     ],
-    "fixed_axial_station_mm": 37,
-    "downstream_axial_scale": 0.925
+    "cut_shift_mm": 5,
+    "symmetry": "mirror"
   },
   "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
   "physical_validation": false,
@@ -39,7 +39,7 @@
     "unobservable interior details are not asserted",
     "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
   ],
-  "comparison_baseline_revision": "v491-right-loop-refinement",
+  "comparison_baseline_revision": "v501-small-pod-terminal",
   "features": [
     {
       "name": "MainEnclosureShell",
