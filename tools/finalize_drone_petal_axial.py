@@ -92,8 +92,8 @@ def main():
                   changed_mesh_geometry='retessellated from final reopened FCStd')
     (args.output/'candidate-check.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps({'fcstd_sha256': digest(model), 'changed': len(changed),
-                      'new_advanced_failures': len(report['new_advanced_check_failures']),
-                      'contact_regressions': len(report['contact_regressions'])}))
+                      'new_advanced_failures': len(report.get('new_advanced_check_failures', [])),
+                      'contact_regressions': len(report.get('contact_regressions', []))}))
 
 
 if __name__ == '__main__':

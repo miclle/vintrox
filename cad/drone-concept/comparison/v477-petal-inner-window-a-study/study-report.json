@@ -1,0 +1,33 @@
+{
+  "revision": "v477-petal-inner-window-a-study",
+  "status": "rejected study; saved geometry and colored STEP verified",
+  "variant": "a",
+  "baseline_fcstd_sha256": "6b66dd15d0b8346dbc9a4f668b2ae5c6c4dcf5b6fe6915043abde7299ff398c6",
+  "fcstd_sha256": "3431da617b282db8a0f95eddbc26d88c362f9e538e752d97b14743a19e5143ab",
+  "step_sha256": "003886e2227ec6f9e11899b39696c6f24bf2e187e4050b1f07c298871b3faab7",
+  "comparison_groups": {
+    "video": {
+      "views": 10,
+      "baseline_iou": 0.8687544348584165,
+      "candidate_iou": 0.8661506728873407,
+      "comparison_report_sha256": "0f106065b9bd578a00453027beb3ace74ea43375a23facb81b8d058d745661d8"
+    },
+    "stills": {
+      "views": 7,
+      "baseline_iou": 0.8303635807316746,
+      "candidate_iou": 0.8285878213718731,
+      "comparison_report_sha256": "86d66576d51420be09207f33c43cfa6c4bc73c9b7c8240c7733c6953632b1682"
+    },
+    "sheet": {
+      "views": 10,
+      "baseline_iou": 0.9092498412709444,
+      "candidate_iou": 0.9069978588826745,
+      "comparison_report_sha256": "0ca80aaa63bc4d7667ea69fe7455119f9e2e266d3a77f8598adb9ae789983565"
+    }
+  },
+  "changed_objects": 24,
+  "mesh_sha256": "19cfc310fc7a3edbd62b6225d69ffcd1ee675a1710a3fdcbd3bf21057dc06165",
+  "render_cache_retention": "raw frames and tessellation regenerated from the saved model with the original cameras",
+  "readback_sha256": "38c9b25cfafb5f20779341ac8bbf7d26f88cd385ea4a43b53ad22a323c983eb4",
+  "color_readback_sha256": "821c25c8b528026931023c941d199bd2417d3c4e9e4526ce8da28f3d86d9f7c5"
+}

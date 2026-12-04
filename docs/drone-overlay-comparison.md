@@ -31,6 +31,8 @@ v456 前罩横向比例 `0.98` 研究候选只改善静态七图，视频十方�
 
 回环候选脚本 `tools/experiment_drone_loop_path.py` 使用 `--cameras` 指定复测相机，默认读取当前仓库的 `cad/drone-concept/comparison/cameras.json`。候选报告会记录相机文件 SHA-256，避免依赖已清理的历史候选目录。候选必须再经过完整视频、静态图和接触表比较后才可进入正式模型。
 
+v476 和 v477 从 v455 的保存模型与网格运行 `tools/experiment_drone_petal_inner_edge_v455.py`，分别选择 `--variant b` 和 `--variant a`。在临时目录中使用 `tools/finalize_drone_petal_axial.py`，将 v455 同时作为 `--base` 和 `--appearance-source`，恢复候选的原生显示资源并从重新打开的 FCStd 重新网格化变更零件。彩色 STEP 使用 `tools/export_drone_colored_step.FCMacro` 导出和逐实体读回。逐组比较复用正式包的 `cameras.json`。候选包保留对应的渲染清单、比较总图和逐视角评分，临时网格和原始渲染可按上述步骤重建。
+
 当前部件轮廓报告的可复现入口如下，命令中的 `work` 需要包含由 `tools/render_drone_object_ids.py` 生成的 `meshes.json`、`video-ids/` 和 `stills-ids/`。
 
 ```sh

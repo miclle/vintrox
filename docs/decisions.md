@@ -27,7 +27,7 @@
 - **v473 叶片 7/9 轻量结论**：视频略升但静态和接触表未共同改善，保留为拒绝研究包，不替换 v455。证据见 `cad/drone-concept/comparison/v473-petal-pair79-axial108-study/`。
 - **v473 叶片 7/9 轻量结论**：根据 opaque ID 边界将末端轴向因子缩至 1.08，视频平均 IoU 升至 86.87625%，静态图和接触表分别为 83.03527% 和 90.92795%，未形成三组共同改善，因此保留为拒绝研究包，不替换 v455。证据见 `cad/drone-concept/comparison/v473-petal-pair79-axial108-study/`。
 - **v474/v475 叶片 7/9 细步长结论**：1.06 和 1.04 倍末端轴向候选均未形成三组共同改善，作为拒绝研究记录保留，不替换 v455。证据见 `cad/drone-concept/comparison/v475-petal-pair79-axial104-study/`。
-- **v476 喷口叶片内缘凹槽窗口结论**：从 v455 保存模型派生 variant-b，重建 12 个 `NozzlePetal*` 叶片和 12 个 `NozzlePetalInset*` 内缘窗口。候选保存读回、闭合实体、插接接触和 STEP 导出均通过，但视频十方位、静态七图和接触表十格分别为 86.61583%、82.85897% 和 90.70128%，均低于 v455，因此保留为拒绝研究包，不替换正式模型。证据见 `cad/drone-concept/comparison/v476-petal-inner-window-b-study/`。
+- **v476/v477 喷口叶片凹槽窗口**。两种候选均通过保存读回及彩色 STEP 逐实体检查，三组固定相机平均 IoU 均低于 v455。[v476](../cad/drone-concept/comparison/v476-petal-inner-window-b-study/README.md) · [v477](../cad/drone-concept/comparison/v477-petal-inner-window-a-study/README.md)
 - **v450 回环筛选结论**：2.8 mm 和 3.2 mm 的底部回环半径候选均未超过 v449 的固定视频 IoU，作为 v449 历史筛选记录保留。候选只改变装饰线束，未改变四根支柱、实测屏幕、外挂筒、侧控件和格栅。
 - **v451 喷口深度筛选结论**：2–4 mm 的中段深度候选均改善视频平均 IoU，却使静态七图平均 IoU 回退，作为 v449 历史筛选记录保留。视频与静态参考的相机和观察条件不同，不能用单组指标替换正式模型。
 - **v453 喷口切向 0.88 筛选结论**：从 v452 保存模型派生的 0.88 候选使视频和静态平均 IoU 分别升至 86.91514% 和 83.07828%，但接触表十格降至 90.87112%，因此保留为研究包，不替换 v452。候选 FCStd、STEP、固定相机报告和淘汰依据见 `cad/drone-concept/comparison/v453-petal-tangential-0p88-study/`。
@@ -38,7 +38,7 @@
 
 ## 当前证据
 
-v452 的视频十方位、静态七图和接触表十格平均轮廓 IoU 分别为 **86.87399%**、**83.03301%** 和 **90.92213%**。v452 当前保存模型的 17 组主要部件观测共 140 个取点，其中 13/17 组的最大取点偏差在投影屏幕宽度 5% 内，四组视频喷口叶片观测及静态图 05 的喷口叶片观测超出该阈值。完整结果见正式比较包中的 `current-component-contours.json`。当前三组整机评分仍未达到视频 90% 目标。物理打印、装配、声学、电气、热和承力验证仍未完成。
+v455 的视频十方位、静态七图和接触表十格平均轮廓 IoU 分别为 **86.87544%**、**83.03636%** 和 **90.92498%**。17 组主要部件观测共 140 个取点，13 组的最大取点偏差在投影屏幕宽度 5% 内。视频 02、03、06 和静态图 05 的喷口叶片观测超过 5%。视频整圈平均 IoU 仍低于 90%。物理打印、装配、声学、电气、热和承力验证尚未完成。[部件轮廓报告](../cad/drone-concept/comparison/v455-lower-pod-rib-tangent/current-component-contours.json)
 
 运行 `python3 tools/verify_drone_current_delivery.py` 可复核模型、STEP、比较包、参考素材、颜色、预览和转台的一致性。
 
