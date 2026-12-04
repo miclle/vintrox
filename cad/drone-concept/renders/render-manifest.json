@@ -1,7 +1,7 @@
 {
   "renderer": "Blender 5.1.1",
   "method": "saved CAD tessellation; Cycles",
-  "renderer_script_sha256": "49f9c38ff7c3166231da73e5443f88f3219f542d3aef546493b6c2f92c4f78e8",
+  "renderer_script_sha256": "d8af826417b09789f6c235cf8987b6c65144f25933dcba79fa36157e26b19504",
   "compute_device": "METAL",
   "mesh_validation_repairs": [],
   "fcstd_sha256": "3783af9b373e3d2d20c0e0bf86bf75d3829073e41b6a912e826cdbd24f2756f3",
@@ -16,57 +16,59 @@
     {
       "view": "hero",
       "path": "hero.png",
-      "sha256": "abbbb6299fe31f1924e8d673d9f25cac4c903b33ab9515623ef936d4e66b6011"
+      "sha256": "79c507229415f026888b609d7d728428df9d30737e3885231dbb51571b6bd363"
     },
     {
       "view": "rear",
       "path": "rear.png",
-      "sha256": "fb6e27485e8c152fbb754f9535e13e8ca7c13a3b1d0bd710a06de215e5154cb3"
+      "sha256": "4b253d7566a72b1cd565a7854ae76a7862cc94110324f597263abc99140891d4"
     },
     {
       "view": "front",
       "path": "front.png",
-      "sha256": "5a8cfcc4eeb7f2bf5a250c368a8689c614c36fcfd0c5b4672df6f4b5f8106371"
+      "sha256": "4b696e9eca479c96761abc2187c375fe88708075d9df27e3615233370ed9523e"
     },
     {
       "view": "right",
       "path": "right.png",
-      "sha256": "9afd7de794deb97af090c2ff5d6f3ef72c33ea772debdd18ca4be1e40059b5da"
+      "sha256": "e56efcb77bc1898ed9d60deef38b3e13678895d86a7d3f01e61e01c75a747cbd"
     },
     {
       "view": "armour-detail",
       "path": "armour-detail.png",
-      "sha256": "9b1c8242f9e08c60f24cc253c67c2d6f1a9efb6760f5873355418767517722cd"
+      "sha256": "312ee297f4f30ce7c766743460d54e37f4ea727da1e7b079311a2dd519015178"
     },
     {
       "view": "nozzle-detail",
       "path": "nozzle-detail.png",
-      "sha256": "86061fec2bd82a98f7e684c345e91713c0763075e9201f5fff3fe3e8a0d16bc3"
+      "sha256": "75ca27556495e70c62830dabb5c23af30734ca5a0e3b24d1beb1a824d7716de0"
     },
     {
       "view": "closeup",
       "path": "closeup.png",
-      "sha256": "82319fb0ce632580d25b4d2badcbc07e2c83c5a51a24e89549059ab2964f74ff"
+      "sha256": "f754ecac447237e51cace0653f6e66884d73d6c06cacd0f675d9b55274bb8074"
     },
     {
       "view": "top",
       "path": "top.png",
-      "sha256": "29cab6026ddac8f3d0f28346de2c4821e546df1fdd9504b82eea227cccf6309f"
+      "sha256": "31202b1586e7988e92c6399446271e7fabc5eff65df9f57b23f86e285152d7c0"
     },
     {
       "view": "underside",
       "path": "underside.png",
-      "sha256": "723725da78e9b63bfb6223feea673bb912acbc9d8114ece4a07790d3e290c6e2"
+      "sha256": "5e404e03fbc20176ebbb12db64847f95bed5b4693a76f56ffea7da7394d50011"
     }
   ],
   "turntable": {
     "path": "turntable.mp4",
-    "sha256": "06647fb9a08e0d91f0854c3f11e90fd3bce68fcd9e72a7531c0e8a0177f174ea",
+    "sha256": "59bad478af34153df0d8c70115308f200ef494d4305b4be8ee862b0f03418c64",
     "duration_seconds": 12,
-    "unique_angles": 96
+    "unique_angles": 96,
+    "ortho_scale_mm": 694.6945786476135,
+    "min_cad_margin_fraction": 0.05000000371053692
   },
   "review_board": {
     "path": "orbit-board.png",
-    "sha256": "16cab803ee9ecab1884c254357c92706f9a8b4c3bbfa8db8c1afb8d2ca45bbde"
+    "sha256": "38afe509b7bdbccbc367855a26691de2f425087c6ccd01ba5092a5ec8f09ea67"
   }
 }

@@ -6,13 +6,13 @@ v450 回环半径筛选只改变两根装饰性底部线束的截面，候选 `2
 
 v451 喷口中段深度筛选减少 `2 mm`、`3 mm`、`4 mm` 的视频 IoU 均略有提升，但静态七图均回退，未替换 v449。逐视角结果见 [v451 筛选包](../cad/drone-concept/comparison/v451-nozzle-depth-study/README.md)。
 
-视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.82730%、82.97915% 和 90.92383%。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频整圈平均 IoU 距离 90% 还有 3.18 个百分点。 [回环复测](../cad/drone-concept/comparison/v491-right-loop-refinement/visible-loop-edges.json)
+视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.82730%、82.97915% 和 90.92383%。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频整圈平均 IoU 距离 90% 还有 3.17 个百分点。 [回环复测](../cad/drone-concept/comparison/v491-right-loop-refinement/visible-loop-edges.json)
 
 ## 当前交付
 
 - FreeCAD 模型 [vintrox-drone-concept.FCStd](../cad/drone-concept/vintrox-drone-concept.FCStd)
 - STEP 导出 [vintrox-drone-concept.step](../cad/drone-concept/vintrox-drone-concept.step)
-- 九张展示图和 12 秒转台，见 [渲染清单](../cad/drone-concept/renders/render-manifest.json)
+- 九张展示图和 12 秒转台。转台按保存几何的投影包络统一取景，96 个方位均留出至少 5% 的画面边距，见 [渲染清单](../cad/drone-concept/renders/render-manifest.json)
 - 667 个可见对象、888 个 STEP 闭合实体、74 种颜色和 4 个保存显示方位
 - 实测平面屏 `210 × 160 × 2 mm`，可视区 `200 × 150 mm`
 

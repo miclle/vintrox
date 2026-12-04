@@ -192,6 +192,7 @@ def main():
         # Keep the saved CAD silhouette. Render-only bevels can also crash on
         # trimmed B-spline tessellation after affine proportion adjustments.
     bpy.context.view_layer.update()
+    cad_objects = tuple(bpy.context.collection.objects)
     cream = (.85, .83, .65)
     for side,suffix in ((-1,'Left'),(1,'Right')):
         plaque=bpy.data.objects.get('CheekUtilityLabel'+suffix)
@@ -313,15 +314,30 @@ def main():
         ground.hide_render = False
         scene.world.color = (.065, .065, .065)
         camera.data.type = 'ORTHO'
-        camera.data.ortho_scale = .63
         frames = Path(tempfile.mkdtemp(prefix='vintrox-drone-orbit-'))
         scene.render.resolution_x = 900
         scene.render.resolution_y = 900
         scene.cycles.samples = 12
+        corners = [obj.matrix_world @ Vector(corner)
+                   for obj in cad_objects for corner in obj.bound_box]
+        target = Vector((0, .085, .155))
+        orbit = []
+        max_half_span = 0.0
         for i in range(96):
             angle = math.radians(-121+i*360/96)
-            camera.location = Vector((960*math.cos(angle), 85+960*math.sin(angle), 365))/1000
-            camera.rotation_euler = (Vector((0, 85, 142))/1000-camera.location).to_track_quat('-Z', 'Y').to_euler()
+            eye = Vector((960*math.cos(angle), 85+960*math.sin(angle), 365))/1000
+            rotation = (target - eye).to_track_quat('-Z', 'Y')
+            orbit.append((eye, rotation.to_euler()))
+            right = rotation @ Vector((1, 0, 0))
+            up = rotation @ Vector((0, 1, 0))
+            for corner in corners:
+                delta = corner - target
+                max_half_span = max(max_half_span, abs(delta.dot(right)), abs(delta.dot(up)))
+        # A fixed scale across the orbit leaves at least 5% padding on each edge.
+        camera.data.ortho_scale = max(.63, 2 * max_half_span / .90)
+        for i, (eye, rotation) in enumerate(orbit):
+            camera.location = eye
+            camera.rotation_euler = rotation
             scene.render.filepath = str(frames/f'{i:03}.png')
             bpy.ops.render.render(write_still=True)
         path = args.output/'turntable.mp4'
@@ -333,7 +349,9 @@ def main():
                         '-vf', "select='not(mod(n,12))',scale=450:450,tile=4x2", '-frames:v', '1',
                         str(args.output/'orbit-board.png')], check=True)
         video = {'path': path.name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
-                 'duration_seconds': 12, 'unique_angles': 96}
+                 'duration_seconds': 12, 'unique_angles': len(orbit),
+                 'ortho_scale_mm': camera.data.ortho_scale * 1000,
+                 'min_cad_margin_fraction': .5 - max_half_span / camera.data.ortho_scale}
         for frame in frames.glob('*.png'):
             frame.unlink()
         frames.rmdir()
