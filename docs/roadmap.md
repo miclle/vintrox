@@ -124,3 +124,5 @@ v490 用后侧五帧区分侧圆环和格栅暗面与回环外缘。左回环缩
 v491 将右回环由 92% 进一步缩至原宽的 86%。三组平均 IoU 均小幅提升，第 120 帧右回环最大偏差 4.38%，左回环的历史超差仍为 7.94%。[v491 比较包](../cad/drone-concept/comparison/v491-right-loop-refinement/README.md)
 
 v492 试作将两侧小喷口的 28 片叶片切向缩至 96%。三组平均 IoU 小幅上升，28 处端面边界改变且 60 对接合间隙扩大。正式模型采用 v491。[v492 试作](../cad/drone-concept/comparison/v492-small-pod-rib-width-study/README.md)
+
+v493 将前罩和内衬横向扩至 102%。第 270 帧及视频均值改善，静态七图平均 IoU 下降 0.05506 个百分点，正式模型采用 v491。[v493 试作](../cad/drone-concept/comparison/v493-brow-width-study/README.md)
