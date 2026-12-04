@@ -27,3 +27,5 @@
 第 60 帧邻帧深度已从原视频重新估算，逐窗口结果与 v484 的记录一致。整圈掩膜约束在 5% 容差圆内找到可与 60 个前景掩膜相容的三维采样位置。该检查只约束投影范围，像点归属仍以邻帧外观和保存模型的遮挡证据判断。 [复算输入](loop-depth-points.json) · [邻帧深度复算](recomputed-loop-reference-depth.json) · [整圈掩膜约束](left-loop-orbit-masks.json)
 
 侧插座和状态板的暗区像素已结合保存实体和原参考点复查。插座口沿最大偏差为投影屏宽的 3.16%，状态标记最大为 2.57%。[保存读回及接合](side-recess-readback/README.md)
+
+后喷口凹舱保存读回通过。六个空隙探针均无实体交叠，四个侧壁探针均命中内衬。青色框、后检修板和下斜面与内衬的测量间隙均为 0 mm。四根支柱与 v485 的保存实体体积对称差均为零。复现使用 `tools/measure_drone_rear_cavity.py`，以 v485 的保存 FCStd 作为 `--baseline-model`。[凹舱读回](rear-cavity-readback.json)
