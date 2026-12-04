@@ -105,6 +105,19 @@ def verify(root):
     req(contours['fcstd_sha256'] == mh
         and contours['mesh_sha256'] == read(pkg/'mesh-archive.json')['mesh_sha256']
         and contours['summary'] == summary, 'component contour report differs')
-    return {'passed':not errors,'errors':errors,'revision':manifest['revision'],'fcstd_sha256':mh,'step_sha256':sh,'visible_features':visible,'step_solids':solids,'step_diffuse_colors':colors['distinct_diffuse_rgb'],'comparisons':scores,'component_contours':summary,'physical_validation':False,'limitations':['measured planar screen is retained','reference may use curved screen','no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance']}
+    loop_path = pkg/'visible-loop-edges.json'
+    loop_summary = None
+    if loop_path.is_file():
+        loops = read(loop_path)
+        req(loops['fcstd_sha256'] == mh
+            and loops['camera_config_sha256'] == digest(pkg/'video-comparison/cameras.json'),
+            'underbody loop report differs')
+        fractions = [row['measurements'][-1]['max_fraction_projected_screen_width']
+                     for row in loops['views']]
+        loop_summary = {'observations': len(fractions),
+                        'reference_points': sum(len(row['reference_px']) for row in loops['views']),
+                        'within_5_percent': sum(value <= .05 for value in fractions),
+                        'max_screen_fraction': max(fractions)}
+    return {'passed':not errors,'errors':errors,'revision':manifest['revision'],'fcstd_sha256':mh,'step_sha256':sh,'visible_features':visible,'step_solids':solids,'step_diffuse_colors':colors['distinct_diffuse_rgb'],'comparisons':scores,'component_contours':summary,'underbody_loop_contours':loop_summary,'physical_validation':False,'limitations':['measured planar screen is retained','reference may use curved screen','no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance']}
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]; result=verify(root); (root/'cad/drone-concept/delivery-verification-current.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8'); print(json.dumps(result,indent=2,ensure_ascii=False)); raise SystemExit(0 if result['passed'] else 1)
