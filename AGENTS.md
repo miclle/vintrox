@@ -22,8 +22,7 @@
 | [docs/audio-system.md](docs/audio-system.md) | DAC、功放、扬声器与 RCA 输出 |
 | [docs/power-system.md](docs/power-system.md) | USB-C PD、电池、安全供电与功耗 |
 | [docs/enclosure.md](docs/enclosure.md) | 最小宽度、机箱和机械布局 |
-| [docs/terminal-model.md](docs/terminal-model.md) | 当前模块化终端分件模型、参数与假设 |
-| [docs/terminal-verification.md](docs/terminal-verification.md) | 新CAD包独立读回与分件验证 |
+| [docs/drone-concept.md](docs/drone-concept.md) | 当前 Drone 外形评审草模、交付清单与验证边界 |
 | [docs/validation.md](docs/validation.md) | 测量清单、验证步骤和记录格式 |
 | [docs/roadmap.md](docs/roadmap.md) | 分阶段实施计划 |
 | [docs/vision.md](docs/vision.md) | 品牌定位和体验目标 |
@@ -39,7 +38,7 @@
 - 复用 **Raspberry Pi 4B**、**MATSHITA DVD-R UJ-898**、已有 iPad 拆机显示屏及移动硬盘。屏幕已知支持 HDMI 输入，屏幕本体已有用户测量，具体型号、完整装配净空、供电、触摸和 Pi 联调仍待核对。
 - **光驱位于屏幕后、入口朝上、从顶部垂直插入 CD** 是优先验证的候选布局，**不是已验证的竖装方案**。先测试吸入、读盘与退盘可靠性，再设计槽口。
 - **科技、现代、个性**的外形，外壳及内部固定结构使用 **3D 打印**，不采用木制材料。按打印方向、分件、层间强度、公差、散热、隔振和可拆维护设计；壁厚、切角及连接尺寸仍按参数表区分假设和测量值。
-- 当前外形评审模型为 `cad/drone-concept/vintrox-drone-concept.FCStd`，见 [草模说明](docs/drone-concept.md)，背面喷口预留低音单元，未完成制造分件或内部硬件装配。原 `cad/terminal/vintrox-terminal.FCStd` 保留作布局资料，不沿用其尺寸或报告宣称新方案通过；此前移除的木壳等旧设计不重新生成。参考图中的未知功能不自动成为已实现能力。
+- 当前外形评审模型为 `cad/drone-concept/vintrox-drone-concept.FCStd`，见 [草模说明](docs/drone-concept.md)，背面喷口预留低音单元，未完成制造分件或内部硬件装配。此前移除的 `cad/terminal`、木壳等旧设计不再重新生成，也不沿用其历史尺寸或报告宣称新方案通过。参考图中的未知功能不自动成为已实现能力。
 - Drone 模型零件直接位于模型树顶层，不建立零件分组；所有对象使用中文显示名。2026-10-23 用户要求除新增四根支柱外尽量完整还原参考，覆盖此前删除屏幕侧控件、格栅和外挂筒的外观取舍；恢复这些可见结构时仍只表示外观示意。逐图及参考视频整圈对齐真实 CAD 渲染，保存叠加差异，避免侧/背壳大片缺面。
 - 2026-10-24 用户要求优先优化侧后方后壳与喷口；四支柱不变，每轮沿用固定角度叠加。容纳喷口的凹舱存在阴影，不将暗边自动视为喷口筒壁；结合旋转视频区分实体边界、遮挡边界与明暗变化。
 - **禁止复用已撤销的约 270 × 210 × 170mm 外形草案作为加工尺寸**。未测绘之前，不冻结整机宽、高、深或开孔尺寸。
