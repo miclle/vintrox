@@ -10,27 +10,18 @@ from xml.etree import ElementTree
 def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read(path): return json.loads(Path(path).read_text(encoding='utf-8'))
 def verify(root):
-    cad=Path(root)/'cad/drone-concept'; errors=[]
+    cad = Path(root) / 'cad'; errors = []
     def req(condition,message):
         if not condition: errors.append(message)
-    model=cad/'vintrox-drone-concept.FCStd'; step=cad/'vintrox-drone-concept.step'; mh=digest(model); sh=digest(step)
-    manifests = [path for path in cad.glob('comparison/*/concept-manifest.json')
-                 if read(path).get('status', '').startswith('candidate promoted')
-                 and read(path).get('fcstd_sha256') == mh]
-    if len(manifests) != 1:
-        raise ValueError(f'expected one promoted appearance manifest, found {len(manifests)}')
-    pkg = manifests[0].parent
-    manifest=read(pkg/'concept-manifest.json'); rb=read(pkg/'readback-verification.json'); colors=read(pkg/'step-colors.json')
-    entry_manifest = read(cad/'concept-manifest.json')
-    req(all(entry_manifest.get(key) == manifest[key]
-            for key in ('revision', 'fcstd_sha256', 'step_sha256', 'visible_features')),
-        'entry model manifest differs from the formal package')
-    req(read(cad/'readback-verification.json') == rb,
-        'entry readback differs from the formal package')
-    req(entry_manifest['screen_panel_mm'] == manifest['screen_panel_mm'] == [210, 160, 2]
-        and entry_manifest['active_area_mm'] == manifest['active_area_mm'] == [200, 150],
+    model = cad / 'vintrox.FCStd'; step = cad / 'vintrox.step'; mh = digest(model); sh = digest(step)
+    pkg = cad / 'comparison'
+    manifest = read(cad / 'concept-manifest.json'); rb = read(cad / 'readback-verification.json'); colors = read(pkg / 'step-colors.json')
+    req(manifest.get('status', '').startswith('candidate promoted'),
+        'manifest is not a promoted formal appearance delivery')
+    req(manifest['screen_panel_mm'] == [210, 160, 2]
+        and manifest['active_area_mm'] == [200, 150],
         'measured display dimensions differ')
-    req(manifest['revision']==pkg.name,'wrong package revision'); req(manifest['fcstd_sha256']==mh and manifest['step_sha256']==sh,'manifest hashes differ'); req(rb['fcstd_sha256']==mh and rb['step_sha256']==sh,'readback hashes differ')
+    req(bool(manifest.get('revision')), 'missing manifest revision'); req(manifest['fcstd_sha256']==mh and manifest['step_sha256']==sh,'manifest hashes differ'); req(rb['fcstd_sha256']==mh and rb['step_sha256']==sh,'readback hashes differ')
     visible = manifest['visible_features']
     solids = manifest['step_solids']
     req(rb['all_shapes_valid'] and rb['all_shapes_closed'] and rb['step_valid'] and rb['step_closed'],'invalid or open saved geometry')
@@ -73,8 +64,6 @@ def verify(root):
     for item in nm.get('views', []):
         path = pkg/'native-display'/item['path']
         req(path.is_file() and digest(path) == item['sha256'], f'native preview differs: {path.name}')
-    req(digest(pkg/'candidate.FCStd') == mh and digest(pkg/'candidate.step') == sh,
-        'comparison package CAD differs from the formal delivery')
     render_dir = cad/'renders'
     preview = read(render_dir/'render-manifest.json')
     req(preview['fcstd_sha256'] == mh and preview['cad_geometry_features'] == rb['visible_objects'],
@@ -112,15 +101,11 @@ def verify(root):
                 req(source.is_file() and digest(source) == pose['source_sha256'],
                     f'{group} source image differs: {source.name}')
                 used_images.add(pose['source_image'])
-            for suffix in ('overlay', 'edges', 'difference'):
-                req((folder/f"{pose['name']}-{suffix}.png").is_file(),
-                    f"{group} missing {pose['name']} {suffix}")
+        req((folder/'comparison-board.png').is_file(), f'{group} missing comparison board')
     req(used_images == reference_images, 'reference image coverage differs')
     orbit = pkg / 'dense-video-audit'
     expected_orbit_views = manifest.get('dense_video_views')
     if expected_orbit_views is not None:
-        req(entry_manifest.get('dense_video_views') == expected_orbit_views,
-            'entry model orbit coverage differs')
         req(orbit.is_dir(), 'missing dense video audit')
     if orbit.is_dir():
         camera_path = orbit / 'cameras.json'
@@ -175,9 +160,8 @@ def verify(root):
                         'max_screen_fraction': max(fractions)}
     result = {'passed':not errors,'errors':errors,'revision':manifest['revision'],'fcstd_sha256':mh,'step_sha256':sh,'visible_features':visible,'step_solids':solids,'step_diffuse_colors':colors['distinct_diffuse_rgb'],'comparisons':scores,'component_contours':summary,'underbody_loop_contours':loop_summary,'physical_validation':False,'limitations':['measured planar screen is retained','reference may use curved screen','no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance']}
     lip = manifest.get('side_lip_contour_report')
-    req(entry_manifest.get('side_lip_contour_report') == lip, 'entry model side lip report differs')
     if lip:
-        annotations_path = pkg.parent / 'side-ring-fit.json'
+        annotations_path = pkg / 'side-ring-fit.json'
         annotations = read(annotations_path)['observations']
         lip_path = pkg / lip
         report = read(lip_path)
@@ -221,4 +205,4 @@ def verify(root):
     result['passed'] = not errors
     return result
 if __name__=='__main__':
-    root=Path(__file__).resolve().parents[1]; result=verify(root); (root/'cad/drone-concept/delivery-verification-current.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8'); print(json.dumps(result,indent=2,ensure_ascii=False)); raise SystemExit(0 if result['passed'] else 1)
+    root=Path(__file__).resolve().parents[1]; result=verify(root); (root/'cad/delivery-verification.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8'); print(json.dumps(result,indent=2,ensure_ascii=False)); raise SystemExit(0 if result['passed'] else 1)

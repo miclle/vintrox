@@ -1476,7 +1476,7 @@ def reproject_side_cladding(study):
 def build(root, frame_view=True):
     """Create and save a separate appearance concept without changing terminal."""
     root = Path(root)
-    out = root/'cad/drone-concept'
+    out = root/'cad'
     out.mkdir(parents=True, exist_ok=True)
     if 'vintrox_drone_refined' in App.listDocuments():
         raise RuntimeError('Concept document already open; close it before rebuilding.')
@@ -2200,11 +2200,11 @@ def build(root, frame_view=True):
 
 def save_outputs(doc, items, out):
     """Save GUI state and refresh STEP, manifest and render meshes together."""
-    path = out/'vintrox-drone-concept.FCStd'
+    path = out/'vintrox.FCStd'
     doc.saveAs(str(path))
     visible = [o for o in items if o.Visibility]
     import ImportGui
-    ImportGui.export(visible, str(out/'vintrox-drone-concept.step'))
+    ImportGui.export(visible, str(out/'vintrox.step'))
     # Trimmed affine B-splines can have distant control poles; measure surfaces.
     bbox = Part.makeCompound([o.Shape for o in visible]).optimalBoundingBox(False, False)
     nozzle_axis=App.Vector(0,.574,-.819);nozzle_axis.normalize()

@@ -1,6 +1,8 @@
 # Drone 模型与历史产物清理
 
-当前发布快照保留 v508 正式 FCStd、彩色 STEP、预览、转台、三组固定相机对照、颜色及可见性证据。当前完整比较包覆盖 10 个视频方位、7 张静态图和 10 格接触表。[正式比较包](../cad/drone-concept/comparison/v508-brow-rear-deck/README.md)
+当前发布快照仅维护 `cad/` 下一套模型，保留 v508 正式 [vintrox.FCStd](../cad/vintrox.FCStd)、彩色 [vintrox.step](../cad/vintrox.step)、`cad/renders/` 预览与转台，以及精简平铺在 `cad/comparison/` 的固定相机、定量评分报告、三组对比总图、原生显示和 STEP 颜色证据。当前完整比较包覆盖 10 个视频方位、7 张静态图和 10 格接触表。[正式比较包](../cad/comparison/README.md)
+
+2026-12-05 目录简化：取消 `cad/drone-concept/` 冗余子目录并将主模型重命名为 `cad/vintrox.FCStd` / `cad/vintrox.step`；将当前 v508 比较证据平铺至 `cad/comparison/` 并精简为固定相机、结构化报告、原生/STEP 证据和对比总图（移除重复的 `candidate.*`、`reference-frames/`、逐视角散图、v508 单轮过程文件，以及早期 `delivery-verification-v53..v61.json` 与 `v407`–`v509` 历史迭代比较目录；`cad/` 由约 3.6 GB / 5,464 个文件缩减至约 113 MB / 47 个文件）。完整历史比较目录与逐视角散图可从简化前提交 `6ebe78b` 追溯。
 
 v431、v430、v429、v428、v427、v426、v425、v424、v423、v422、v421、v420、v419、v418、v417、v416、v415、v414、v413、v412、v411、v410 和 v407 基线保留三组比较总图、逐图评分和重建参数。旧基线的 FCStd、STEP 与重复逐图媒体已从当前工作树和可达 Git 历史移除。此前记录的本机临时恢复目录已不存在。详细记录见 [Git 历史清理](history-cleanup.md)。
 

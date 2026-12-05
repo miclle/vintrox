@@ -1,7 +1,7 @@
 """Render exported CAD tessellation in Blender; no generated image geometry.
 
 Usage: Blender --background --python tools/render_drone_concept.py --
-  --meshes /tmp/vintrox-drone-render-meshes.json --output cad/drone-concept/renders
+  --meshes /tmp/vintrox-drone-render-meshes.json --output cad/renders
 The mesh export is made by build-drone-concept.FCMacro in the OS temp folder.
 """
 from pathlib import Path
@@ -167,7 +167,7 @@ def main():
             device.use = device.type == 'METAL'
     data = json.loads(args.meshes.read_text())
     root = Path(__file__).resolve().parents[1]
-    model = args.model or root/'cad/drone-concept/vintrox-drone-concept.FCStd'
+    model = args.model or root/'cad/vintrox.FCStd'
     digest = hashlib.sha256(model.read_bytes()).hexdigest()
     if digest != data['fcstd_sha256']:
         raise RuntimeError('Render meshes do not match saved FCStd; rebuild the concept.')

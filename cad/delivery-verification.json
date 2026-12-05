@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "errors": [],
+  "revision": "v508-brow-rear-deck",
+  "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+  "step_sha256": "3e792a21a9e231788bb5c83bb7499bfc53d9be5d1be291a5bc5a375004d5748a",
+  "visible_features": 667,
+  "step_solids": 888,
+  "step_diffuse_colors": 74,
+  "comparisons": {
+    "video": {
+      "views": 10,
+      "mean_silhouette_iou": 0.8689936522320665
+    },
+    "stills": {
+      "views": 7,
+      "mean_silhouette_iou": 0.8300909926460412
+    },
+    "sheet": {
+      "views": 10,
+      "mean_silhouette_iou": 0.9099347718018507
+    },
+    "dense_video": {
+      "views": 60,
+      "mean_silhouette_iou": 0.8682082969761565
+    }
+  },
+  "component_contours": {
+    "observations": 17,
+    "reference_points": 140,
+    "within_5_percent": 17,
+    "max_screen_fraction": 0.048291245735563704
+  },
+  "underbody_loop_contours": {
+    "observations": 6,
+    "reference_points": 96,
+    "within_5_percent": 5,
+    "max_screen_fraction": 0.07939031894640827
+  },
+  "physical_validation": false,
+  "limitations": [
+    "measured planar screen is retained",
+    "reference may use curved screen",
+    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+  ],
+  "side_lip_contours": {
+    "observations": 4,
+    "reference_points": 56,
+    "within_5_percent": 4,
+    "max_screen_fraction": 0.04691899383374377
+  }
+}

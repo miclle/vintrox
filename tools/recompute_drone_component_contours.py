@@ -26,6 +26,7 @@ def belongs(name, component):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--package',type=Path,required=True)
+    ap.add_argument('--model',type=Path,default=None)
     ap.add_argument('--annotations',type=Path,required=True)
     ap.add_argument('--work-dir',type=Path,required=True)
     ap.add_argument('--output',type=Path,required=True)
@@ -33,7 +34,8 @@ def main():
     package=a.package; work=a.work_dir
     annotations=json.loads(a.annotations.read_text())
     mesh=json.loads((work/'meshes.json').read_text())
-    model_hash=digest(package/'candidate.FCStd')
+    model_path = a.model or (package/'candidate.FCStd' if (package/'candidate.FCStd').is_file() else package.parent/'vintrox.FCStd')
+    model_hash=digest(model_path)
     if mesh['fcstd_sha256'] != model_hash: raise ValueError('mesh/model mismatch')
     screen=np.asarray(next(o['vertices'] for o in mesh['objects'] if o['name']=='ScreenPanel210x160x2'))
     records=[]

@@ -48,7 +48,7 @@ def main() -> None:
                         help="Feature manifest matching --model. Defaults beside the formal model.")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    cad = (args.model or root / "cad/drone-concept/vintrox-drone-concept.FCStd").resolve()
+    cad = (args.model or root / "cad/vintrox.FCStd").resolve()
     manifest_path = (args.manifest or cad.parent / "concept-manifest.json").resolve()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     digest = hashlib.sha256(cad.read_bytes()).hexdigest()

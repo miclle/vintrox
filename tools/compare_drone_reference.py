@@ -92,7 +92,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--renders',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--cameras',type=Path,default=Path('cad/drone-concept/comparison/cameras.json'))
+    parser.add_argument('--cameras',type=Path,default=Path('cad/comparison/video-comparison/cameras.json'))
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     video=root/'references/alexander-shevchuk-drone/video-cam.mp4'

@@ -17,9 +17,9 @@ import Part
 
 def verify(root):
     """Validate saved solids, screen inputs, bass reservation, and STEP parity."""
-    out = Path(root)/'cad/drone-concept'
-    cad = out/'vintrox-drone-concept.FCStd'
-    step = out/'vintrox-drone-concept.step'
+    out = Path(root)/'cad'
+    cad = out/'vintrox.FCStd'
+    step = out/'vintrox.step'
     manifest = json.loads((out/'concept-manifest.json').read_text(encoding='utf-8'))
     errors = []
     digest = hashlib.sha256(cad.read_bytes()).hexdigest()

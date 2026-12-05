@@ -8,13 +8,13 @@ VINTROX 是一台带实体 CD 光驱、iPad 改装屏、树莓派、移动硬盘
 
 已建立独立的 [Drone 外形评审草模](docs/drone-concept.md)，包含前罩、提手、翼板、侧面模块及背面喷口低音占位，并输出真实 CAD 几何渲染。**未打印、未实物装配，低音单元/功放未选型**。此前旧款 `vintrox-terminal` 终端模型及木壳等旧设计已移除，不再作为当前交付或布局资料。
 
-当前外观评审模型为 **v508**。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.89937%、83.00910% 和 90.99348%。四根支柱、实测平面屏、外挂筒、屏幕侧控件和格栅均保留。[正式模型与固定相机对照](cad/drone-concept/comparison/v508-brow-rear-deck/README.md) [回环复测](cad/drone-concept/comparison/v508-brow-rear-deck/visible-loop-edges.json)
+当前外观评审模型为 **v508**（项目仅维护 `cad/` 下一套模型，主文件为 [vintrox.FCStd](cad/vintrox.FCStd) / [vintrox.step](cad/vintrox.step)）。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.89937%、83.00910% 和 90.99348%。四根支柱、实测平面屏、外挂筒、屏幕侧控件和格栅均保留。[正式模型与固定相机对照](cad/comparison/README.md) · [回环复测](cad/comparison/visible-loop-edges.json)
 
-v476 和 v477 分别验证了两种喷口叶片凹槽窗口。两种候选均通过保存读回及彩色 STEP 逐实体检查，三组固定相机平均 IoU 均低于 v455。[v476](cad/drone-concept/comparison/v476-petal-inner-window-b-study/README.md) · [v477](cad/drone-concept/comparison/v477-petal-inner-window-a-study/README.md)
+v476 和 v477 分别验证了两种喷口叶片凹槽窗口。两种候选均通过保存读回及彩色 STEP 逐实体检查，三组固定相机平均 IoU 均低于 v455（历史对照目录已从工作树归档清理，可从提交 `6ebe78b` 追溯）。
 
 底部支撑按 2026-10-22 用户要求改为从中央向四角斜下伸出的四根细光轴，抬高机身；Ø6mm 轴径与高度为外观假设，固定和稳定性未实测，见 [支撑方案](docs/enclosure.md#底部中央四光轴支撑2026-10-22)。
 
-![Drone 外形评审草模](cad/drone-concept/renders/hero.png)
+![Drone 外形评审草模](cad/renders/hero.png)
 
 > 外观方向更新：2026-10-23；USB 光驱现场观察补充：2026-10-17。文档区分用户确认、候选方案和待实测项；当前没有完成整机集成验证。
 

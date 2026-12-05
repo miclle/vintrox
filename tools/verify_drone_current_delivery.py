@@ -11,7 +11,7 @@ from verify_drone_v452_delivery import verify
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
     result = verify(root)
-    output = root / 'cad/drone-concept/delivery-verification-current.json'
+    output = root / 'cad/delivery-verification.json'
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps(result, indent=2, ensure_ascii=False))
     if not result['passed']:
