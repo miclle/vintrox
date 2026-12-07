@@ -1,8 +1,8 @@
-# VINTROX Drone v508 外观基线
+# VINTROX Drone 外观对照
 
-v508 是独立外观迭代的收口版本。保留真实 CAD 渲染、固定相机、50% 透明叠加和轮廓差异作为后续原型的外观对照。十格接触表的分数不替代原视频整圈结果。
+这里保存当前外观的真实 CAD 渲染、固定相机、50% 透明叠加和轮廓差异，供原型调整时参考。十格接触表的分数不替代原视频整圈结果，轮廓评分不代表制造验收。
 
-| 固定参考 | v508 平均 IoU | 对比总图与报告 |
+| 固定参考 | 平均 IoU | 对比总图与报告 |
 | --- | ---: | --- |
 | 视频十方位 | 86.89937% | [总图](video-comparison/comparison-board.png) · [报告](video-comparison/comparison-report.json) |
 | 静态七图 | 83.00910% | [总图](stills-comparison/comparison-board.png) · [报告](stills-comparison/comparison-report.json) |

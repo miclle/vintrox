@@ -1,8 +1,6 @@
-# Drone 外形评审草模
+# Drone 当前外观模型
 
-**v508 是 VINTROX Drone 的外观基线**，不再为了提高参考评分单独迭代。它保留四根支柱、外挂筒、屏幕侧控件和格栅，是后续原型布局的外形参考，尚非可制造外壳。[正式比较包](../cad/comparison/README.md)
-
-视频十方位、静态七图和接触表十格的平均轮廓 IoU 分别为 86.89937%、83.00910% 和 90.99348%。前罩、翼板和喷口叶片的 17 组观测共 140 个取点，全部在投影屏宽 5% 内，最大偏差为 4.83%。另测底部回环 6 组，其中第 60 帧左回环有一处偏差达 7.94%。视频整圈 60 方位均值为 86.82083%，距 90% 还有 3.18 个百分点。[回环复测](../cad/comparison/visible-loop-edges.json)
+当前模型保留四根支柱、外挂筒、屏幕侧控件和格栅，用于外观和原型布局评审，尚非可制造外壳。后续按实物测绘、装配及使用需求调整。[八方位总览](../cad/renders/orbit-board.png) · [固定相机对照](../cad/comparison/README.md)
 
 ## 当前交付
 
@@ -13,7 +11,7 @@
 - 667 个可见对象、888 个 STEP 闭合实体、74 种颜色和 4 个保存显示方位
 - 实测平面屏 `210 × 160 × 2 mm`，可视区 `200 × 150 mm`
 
-从仓库根目录运行 `python3 tools/verify_drone_current_delivery.py` 可复核保存读回、实体、导出、颜色、预览、固定相机和参考输入哈希。校验输出 JSON，不写入仓库。如需保存报告，可运行 `python3 tools/verify_drone_current_delivery.py > /tmp/vintrox-v508-delivery-verification.json`。物理打印、装配、声学、电气和热验证仍未完成，曲面屏效果及不可观察细节不宣称完全一致。
+从仓库根目录运行 `python3 tools/verify_drone_current_delivery.py` 可复核保存读回、实体、导出、颜色、预览、固定相机和参考输入哈希。校验输出 JSON，不写入仓库。如需保存报告，可运行 `python3 tools/verify_drone_current_delivery.py > /tmp/vintrox-delivery-verification.json`。物理打印、装配、声学、电气和热验证仍未完成，曲面屏效果及不可观察细节不宣称完全一致。
 
 ## 复现与限制
 

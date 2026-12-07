@@ -9,8 +9,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
-from study_drone_source_registration import initial_pose
-from study_drone_still_focal import project
+from drone_camera_projection import initial_pose, project
 
 
 def digest(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()

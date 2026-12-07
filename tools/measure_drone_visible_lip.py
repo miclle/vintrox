@@ -9,8 +9,7 @@ from PIL import Image
 from scipy.ndimage import binary_erosion
 from scipy.spatial import cKDTree
 
-from study_drone_source_registration import initial_pose
-from study_drone_still_focal import project
+from drone_camera_projection import initial_pose, project
 
 
 def digest(path: Path) -> str:
