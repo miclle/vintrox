@@ -36,7 +36,7 @@ bash scripts/usb-optical-drive.sh status
 bash scripts/usb-optical-drive.sh logs
 ```
 
-不连接光驱也可以运行安全的基础检查：
+在装有 Bash 和 `findmnt`（util-linux）的 Debian/Linux 环境中，从仓库根目录运行基础检查即可，无需连接光驱。
 
 ```bash
 bash tests/usb-optical-drive-smoke.sh

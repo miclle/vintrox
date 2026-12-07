@@ -28,7 +28,7 @@ v456 前罩横向比例 `0.98` 研究候选只改善静态七图，视频十方�
 ## 可复现流程
 
 1. 使用 `cad/comparison/video-comparison/cameras.json`、`stills-comparison/cameras.json` 和 `sheet-comparison/cameras.json` 固定相机与参考帧。
-2. 从保存的 `cad/vintrox.FCStd` 生成真实 CAD 三角网格和渲染，不使用非刚性图像变形，也不省略参与评分的部件。
+2. 从保存的 `cad/vintrox.FCStd` 生成真实 CAD 三角网格和渲染，不使用非刚性图像变形。四根新增支柱保留在交付模型中。为与原参考比较，轮廓评分排除支柱轴、脚垫、套座和中央支座，具体前缀见[视频评分报告](../cad/comparison/video-comparison/comparison-report.json)。
 3. 将 CAD 渲染与对应参考帧生成 50% 透明叠加、边缘图、差异图和逐视角轮廓 IoU。
 4. 用 `python3 tools/verify_drone_current_delivery.py` 校验 FCStd、STEP、颜色、可见性、参考输入哈希、媒体、相机和比较报告的一致性。
 
@@ -99,7 +99,11 @@ done
 
 ### 复测整圈与侧圆环口沿
 
-用上文的 Blender 和比较命令，将整圈相机设为正式包中的 `dense-video-audit/cameras.json`，输出到独立的 `dense-renders/` 与 `dense-comparison/`。侧圆环用同一模型网格与 `side-lip/cameras.json` 生成对象 ID 图，将相机文件、对象 ID 目录、网格、`cad/comparison/side-ring-fit.json` 和输出文件依次传给 `tools/measure_drone_visible_lip.py`。如需用 `tools/compare_drone_visible_loop_edges.py` 复测底部回环，请从提交 `6ebe78b` 检出包含 `candidate.FCStd`、`path-fit.json` 与 `video-comparison/reference-frames/` 的完整历史比较包并传入 `--candidate`。
+用上文的 Blender 和比较命令，将整圈相机设为正式包中的 `dense-video-audit/cameras.json`，输出到独立的 `dense-renders/` 与 `dense-comparison/`。侧圆环用同一模型网格与 `side-lip/cameras.json` 生成对象 ID 图，将相机文件、对象 ID 目录、网格、`cad/comparison/side-ring-fit.json` 和输出文件依次传给 `tools/measure_drone_visible_lip.py`。
+
+### 复测底部回环
+
+如需用 `tools/compare_drone_visible_loop_edges.py` 复测底部回环，请从提交 `6ebe78b` 检出包含 `candidate.FCStd`、`path-fit.json` 与 `video-comparison/reference-frames/` 的完整历史比较包并传入 `--candidate`。
 
 ### 历史回环遮挡记录
 
