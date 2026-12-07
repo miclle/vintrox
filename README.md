@@ -6,7 +6,7 @@ VINTROX One 是一台正在设计的一体式媒体电脑。计划用 Raspberry 
 
 ## 项目进展
 
-- **外观**已完成 v508 评审草模。以屏幕尺寸为基准还原 Alexander Shevchuk 的 Drone 造型，保留参考中的提手、翼板和侧面圆环，另设四根支柱。整圈 60 方位的平均轮廓交并比（IoU）为 86.82%，目标为 90%。[造型参考](references/alexander-shevchuk-drone/README.md) · [模型与渲染](docs/drone-concept.md) · [固定相机对照](cad/comparison/README.md)
+- **外观**以 v508 评审草模为基线，结束独立外观迭代。以屏幕尺寸为基准还原 Alexander Shevchuk 的 Drone 造型，保留参考中的提手、翼板和侧面圆环，另设四根支柱。整圈 60 方位的平均轮廓交并比（IoU）为 86.82%，未达到 90% 目标。后续工作转向实物测绘、台架验证和内部布局。[造型参考](references/alexander-shevchuk-drone/README.md) · [模型与渲染](docs/drone-concept.md) · [固定相机对照](cad/comparison/README.md)
 - **硬件**已记录屏幕本体、SSK 外接存储和光驱的部分尺寸。用户在 Pi 4B 上为 USB 光驱补充辅助供电后恢复读盘。该次记录缺少光驱与桥接器型号，UJ-898 顶部竖直进退盘、CD-DA 播放和硬盘并发访问仍待台架验证。[测绘记录](docs/validation.md) · [光驱现场记录](docs/usb-optical-drive.md)
 - **软件与整机**已有 Debian 光驱命令行工具。整机媒体界面仍在规划，内部布局、打印分件和整机联调尚未完成。[光驱工具用法](docs/usb-optical-drive.md) · [实施路线图](docs/roadmap.md)
 
@@ -39,7 +39,7 @@ VINTROX One 是一台正在设计的一体式媒体电脑。计划用 Raspberry 
 - Type-C 是外部接口要求，不要求整机只用 5V；PD 档位、电池和转换电路必须匹配。
 - 插拔外部电源时不中断运行是设计目标；普通“边充边放”充电宝不等于已验证的 UPS。
 
-当前 v508 可随普通 Git 检出。旧版本数据的保留与清理见[存储说明](docs/storage-cleanup.md)。当前交付使用普通 Git，不依赖 GitHub LFS。
+v508 可随普通 Git 检出，不依赖 GitHub LFS。历史试作不在当前工作树维护，查阅入口见[存储说明](docs/storage-cleanup.md)。
 
 ## 文档导航
 
