@@ -8,12 +8,12 @@
 
 - FreeCAD 模型 [vintrox.FCStd](../cad/vintrox.FCStd)
 - STEP 导出 [vintrox.step](../cad/vintrox.step)
-- [当前模型清单](../cad/concept-manifest.json)、[保存读回报告](../cad/readback-verification.json)和[交付核验结果](../cad/delivery-verification.json)
-- 九张展示图和 12 秒转台。转台按保存几何的投影包络统一取景，96 个方位均留出至少 5% 的画面边距，见 [渲染清单](../cad/renders/render-manifest.json)
+- [当前模型清单](../cad/concept-manifest.json)和[保存读回报告](../cad/readback-verification.json)
+- [主图](../cad/renders/hero.png)和[八方位总览](../cad/renders/orbit-board.png)，校验信息见[展示清单](../cad/renders/render-manifest.json)
 - 667 个可见对象、888 个 STEP 闭合实体、74 种颜色和 4 个保存显示方位
 - 实测平面屏 `210 × 160 × 2 mm`，可视区 `200 × 150 mm`
 
-从仓库根目录运行 `python3 tools/verify_drone_current_delivery.py` 可复核保存读回、实体、导出、颜色、媒体、固定相机和参考输入哈希。物理打印、装配、声学、电气和热验证仍未完成，曲面屏效果及不可观察细节不宣称完全一致。
+从仓库根目录运行 `python3 tools/verify_drone_current_delivery.py` 可复核保存读回、实体、导出、颜色、预览、固定相机和参考输入哈希。校验输出 JSON，不写入仓库。如需保存报告，可运行 `python3 tools/verify_drone_current_delivery.py > /tmp/vintrox-v508-delivery-verification.json`。物理打印、装配、声学、电气和热验证仍未完成，曲面屏效果及不可观察细节不宣称完全一致。
 
 ## 复现与限制
 

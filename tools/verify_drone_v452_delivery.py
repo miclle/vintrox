@@ -68,13 +68,19 @@ def verify(root):
     preview = read(render_dir/'render-manifest.json')
     req(preview['fcstd_sha256'] == mh and preview['cad_geometry_features'] == rb['visible_objects'],
         'preview model binding differs')
-    req({item['view'] for item in preview['images']} ==
-        {'hero', 'front', 'right', 'rear', 'closeup', 'top', 'underside', 'armour-detail', 'nozzle-detail'},
-        'missing formal preview views')
-    req(preview['turntable']['unique_angles'] >= 8, 'insufficient turntable coverage')
-    for item in [*preview['images'], preview['turntable'], preview['review_board']]:
-        path = render_dir/item['path']
-        req(path.is_file() and digest(path) == item['sha256'], f'preview differs: {path.name}')
+    images = preview.get('images')
+    single_hero = (isinstance(images, list) and len(images) == 1
+                   and isinstance(images[0], dict) and images[0].get('view') == 'hero')
+    req(single_hero, 'preview manifest must declare only the hero image in images')
+    req('turntable' not in preview, 'preview manifest must not declare a turntable')
+    retained_previews = [('orbit-board.png', preview.get('review_board'))]
+    if single_hero:
+        retained_previews.append(('hero.png', images[0]))
+    for name, item in retained_previews:
+        path = render_dir/name
+        req(isinstance(item, dict) and item.get('path') == name
+            and path.is_file() and digest(path) == item.get('sha256'),
+            f'preview differs: {name}')
     reference_dir = Path(root)/'references/alexander-shevchuk-drone'
     video_hash = digest(reference_dir/'video-cam.mp4')
     reference_images = {path.relative_to(root).as_posix() for path in reference_dir.iterdir()
@@ -204,5 +210,3 @@ def verify(root):
         }
     result['passed'] = not errors
     return result
-if __name__=='__main__':
-    root=Path(__file__).resolve().parents[1]; result=verify(root); (root/'cad/delivery-verification.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8'); print(json.dumps(result,indent=2,ensure_ascii=False)); raise SystemExit(0 if result['passed'] else 1)

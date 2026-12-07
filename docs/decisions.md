@@ -18,11 +18,11 @@ D-029 / D-030 确定以屏幕尺寸调整 Drone 造型比例，侧向 L/R 保留
 
 ## 当前证据
 
-v508 的 17 组前罩、翼板和大喷口观测共 140 个取点，最大偏差为投影屏宽的 4.83%。底部回环单独计分，6 组中有 5 组满足 5% 容差。整圈 60 方位轮廓 IoU 均值为 86.82083%，低于 90% 目标。[交付核验报告](../cad/delivery-verification.json)
+v508 的 17 组前罩、翼板和大喷口观测共 140 个取点，最大偏差为投影屏宽的 4.83%。底部回环单独计分，6 组中有 5 组满足 5% 容差。整圈 60 方位轮廓 IoU 均值为 86.82083%，低于 90% 目标。[基线比较证据](../cad/comparison/README.md)
 
 v509 试作将小喷口外罩中段偏移 3 mm，整圈均值升至 86.83158%，但第 60 帧左回环原标注的最大偏差由 7.94% 升至 10.80%。改为偏移 1 mm 后，该点仍达 8.98%。两种试作均未采用。试作报告可用 `git show 6ebe78b:cad/drone-concept/comparison/v509-small-pod-shell-profile-study/README.md` 查阅。
 
-运行 `python3 tools/verify_drone_current_delivery.py` 可复核模型、STEP、比较包、参考素材、颜色、预览和转台的一致性。
+运行 `python3 tools/verify_drone_current_delivery.py` 可复核模型、STEP、比较包、参考素材、颜色和两张展示图的一致性。
 
 ## 工程边界
 
