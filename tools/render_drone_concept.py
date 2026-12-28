@@ -216,7 +216,8 @@ def main():
         text_decal('RearWarning', 'WARNING', tuple(label_pos), data.get('bass_warning_text_size_mm',6.2), (.035, .035, .025), label_rotation)
     alert_local = data.get('bass_alert_local_mm', (1, -66.3, 25) if 'bass_axis' in data else (1, -71.3, 78))
     alert_pos = bass_origin + rotation @ Vector(alert_local)
-    text_decal('RearAlert', '!', tuple(alert_pos), data.get('bass_alert_text_size_mm',7), cream, label_rotation)
+    if not data.get('native_warning_mark'):
+        text_decal('RearAlert', '!', tuple(alert_pos), data.get('bass_alert_text_size_mm',7), cream, label_rotation)
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'GPU' if args.device == 'METAL' else 'CPU'

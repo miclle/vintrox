@@ -73,6 +73,8 @@ def main() -> None:
         if len(objects) != len(colors):
             raise ValueError("Saved visible geometry differs from the GUI display state")
         data = {"fcstd_sha256": digest, "objects": objects}
+        if getattr(doc.getObject("BassWarningTriangleInset"), "AlertAperture", False):
+            data["native_warning_mark"] = True
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.output.parent,
                                 delete=False) as stream:

@@ -96,3 +96,48 @@ def fit_lower_pods(doc, params, changes):
             update("LowerPodPetalRidge_1_"+suffix, ridge, angle)
             update(f"LowerPodEdgeRail_1_{i}_{rail_a}", edge_a, angle)
             update(f"LowerPodEdgeRail_1_{i}_{rail_b}", edge_b, angle)
+
+
+def nozzle_cuff(params):
+    """Roll a smooth oval return between the fairing and the offset steel throat."""
+    x, y = params["outer_radii_mm"]
+    cy, z = params["offset_y_mm"], params["end_z_mm"]
+
+    def volume(rows):
+        wires = [Part.Wire([Part.Ellipse(V(0, center, level), a, b).toShape()])
+                 for level, a, b, center in rows]
+        return Part.makeLoft(wires, True, False, False, 3)
+
+    outside = volume([(84.4, 55.92, 55.1, .2), (86.2, 57, 56.5, 1.4),
+                      (89.8, x-.45, y-.45, cy-.75), (z-1.9, x, y, cy),
+                      (z-.65, x-.55, y-.55, cy), (z, x-1.55, y-1.55, cy)])
+    bore = volume([(83, 53.3, 52.2, 1), (86, 51.6, 51.4, 3.8), (90, 50.3, 50.2, 6.8),
+                   (z-.7, 50.9, 50.8, 7.15), (z+.2, 51.8, 51.7, 6.8),
+                   (z+1, 52.5, 52.3, 6.6)])
+    return outside.cut(bore)
+
+
+def fit_rear_nozzle(doc, params, changes):
+    """Keep the mouth open and expose the cream backing through the red triangle."""
+    obj = doc.BassNozzleRolledLip
+    cuff = nozzle_cuff(params)
+    cuff.Placement = obj.Placement.multiply(cuff.Placement)
+    obj.Shape = cuff
+    changes.add(obj.Name)
+
+    obj = doc.BassWarningTriangleInset
+    local = obj.Shape.copy()
+    pose = local.Placement
+    local.Placement = App.Placement()
+    stem = [V(x, -70, z) for x, z in [(-1.4, 41), (1.7, 41), (1.05, 50),
+                                      (-.75, 50), (-1.4, 41)]]
+    slot = Part.Face(Part.makePolygon(stem)).extrude(V(0, 22, 0))
+    dot = Part.makeCylinder(1.5, 22, V(.15, -70, 53.3), V(0, 1, 0))
+    mask = local.cut(slot).cut(dot)
+    if len(mask.Faces) <= len(local.Faces) or mask.Volume >= local.Volume:
+        raise ValueError("Missing warning mark in the saved geometry")
+    mask.Placement = pose.multiply(mask.Placement)
+    obj.Shape = mask
+    obj.addProperty("App::PropertyBool", "AlertAperture", "Appearance")
+    obj.AlertAperture = True
+    changes.add(obj.Name)

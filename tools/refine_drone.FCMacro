@@ -18,7 +18,7 @@ import Part
 from PySide import QtCore
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from drone_fairings import fit_lower_pods
+from drone_fairings import fit_lower_pods, fit_rear_nozzle
 
 V = App.Vector
 
@@ -44,19 +44,43 @@ def adjust_group(doc, names, center, settings, changes):
         changes.add(name)
 
 
+def wing_chord(doc, names, center, scale):
+    """Change chord across the span in model space, keeping the axle centre."""
+    axis = V(0, .83, -.56)
+    axis.normalize()
+    matrix = App.Matrix()
+    for j, v in enumerate((V(1, 0, 0), V(0, 1, 0), V(0, 0, 1))):
+        column = v + axis*(axis.dot(v)*(scale-1))
+        for k, value in enumerate(column):
+            setattr(matrix, f"A{k+1}{j+1}", value)
+    matrix.A14, matrix.A24, matrix.A34 = center - matrix.multVec(center)
+    for name in names:
+        obj = doc.getObject(name)
+        obj.Shape = obj.Shape.transformGeometry(matrix)
+
+
 def fittings(doc, params, changes):
     """Retain both different control styles and the one-sided accessory."""
     for side, sign in (("Left", -1), ("Right", 1)):
         names = [o.Name for o in doc.Objects if o.Name.startswith("Wing") and side in o.Name]
         if len(names) != (10 if sign < 0 else 8):
             raise ValueError(f"Unexpected {side} wing assembly")
-        adjust_group(doc, names, V(sign*135, 126, 151), params["wings"][side], changes)
+        center = V(sign*135, 126, 151)
+        wing = params["wings"][side]
+        if "chord_scale" in wing:
+            wing_chord(doc, names, center, wing["chord_scale"])
+        adjust_group(doc, names, center, wing, changes)
 
     # The mounting block and cable strain relief are fixed to the shell.
     barrel = [o.Name for o in doc.Objects if o.Name.startswith("Utility") and "Left" in o.Name
               and o.Name not in ("UtilityMountLeft", "UtilityCableBootLeft")]
     if len(barrel) != 20:
         raise ValueError(f"Unexpected barrel assembly: {barrel}")
+    if "tail_collar_scale" in params["barrel"]:
+        collar = doc.UtilityCollarLeft3.Shape.copy()
+        collar.scale(params["barrel"]["tail_collar_scale"],
+                     collar.optimalBoundingBox(False, False).Center)
+        doc.UtilityCollarLeft3.Shape = collar
     adjust_group(doc, barrel, V(-133.2, 155.5, 77), params["barrel"], changes)
 
     pad = [o.Name for o in doc.Objects if o.Name.startswith(("CheekDialLeft", "CheekButtonLeft",
@@ -123,6 +147,8 @@ def build():
         fit_lower_pods(doc, params["lower_pods"], changed)
     if "handle" in params:
         handle(doc, params["handle"], changed)
+    if "rear_nozzle" in params:
+        fit_rear_nozzle(doc, params["rear_nozzle"], changed)
     doc.recompute()
     for name in sorted(changed):
         obj = doc.getObject(name)
