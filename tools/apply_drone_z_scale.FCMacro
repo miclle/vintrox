@@ -1,0 +1,88 @@
+"""Apply a measured Z proportion candidate to saved Drone CAD.
+
+The macro is intentionally parameterized through the environment so a candidate
+can be reproduced without editing the source FCStd in place.  It changes only
+the named main-body solids with z' = scale*z + offset.  Supports and restored
+reference modules remain untouched.
+
+Required environment variables
+  VINTROX_INPUT_FCSTD   source saved model
+  VINTROX_OUTPUT_FCSTD  output saved model
+
+Optional variables
+  VINTROX_Z_SCALE       default 0.98
+  VINTROX_Z_OFFSET      default 3.4 mm
+"""
+
+import os
+import FreeCAD as App
+
+
+OBJECTS = (
+    "ProjectingBrow",
+    "SlopedUpperArmour",
+    "RoofSideClosure_1",
+    "MainEnclosureShell",
+    "RoofSideClosure_001",
+    "RearUpperClosure",
+    "BottomChassis",
+    "ClosedBellyPan",
+    "RearServicePanel",
+    "RearStructuralFrame",
+    "BrowUnderside",
+    "RearArmourCheekLeft",
+    "RearArmourCheekRight",
+    "FrontCheekLeft",
+    "FrontCheekBridgeLeft",
+    "VentBackingLeft",
+    "CheekPerforatedPanelLeft",
+    "FrontCheekRight",
+    "FrontCheekBridgeRight",
+    "VentBackingRight",
+    "CheekPerforatedPanelRight",
+)
+
+
+def main():
+    source = os.environ.get("VINTROX_INPUT_FCSTD", "cad/vintrox.FCStd")
+    output = os.environ.get("VINTROX_OUTPUT_FCSTD")
+    if not output:
+        raise RuntimeError("VINTROX_OUTPUT_FCSTD is required")
+    scale = float(os.environ.get("VINTROX_Z_SCALE", "0.98"))
+    offset = float(os.environ.get("VINTROX_Z_OFFSET", "3.4"))
+    if scale <= 0:
+        raise ValueError("VINTROX_Z_SCALE must be positive")
+
+    doc = App.openDocument(source)
+    matrix = App.Matrix()
+    matrix.A11 = 1.0
+    matrix.A22 = 1.0
+    matrix.A33 = scale
+    matrix.A34 = offset
+    changed = []
+    for name in OBJECTS:
+        obj = doc.getObject(name)
+        if obj is None or not hasattr(obj, "Shape") or obj.Shape.isNull():
+            raise RuntimeError("Missing non-empty CAD object: {}".format(name))
+        shape = obj.Shape.transformGeometry(matrix)
+        if shape.isNull() or not shape.isValid() or not shape.Solids:
+            raise RuntimeError("Invalid transformed shape: {}".format(name))
+        obj.Shape = shape
+        changed.append({
+            "name": name,
+            "solids": len(shape.Solids),
+            "faces": len(shape.Faces),
+            "volume_mm3": shape.Volume,
+        })
+
+    doc.recompute()
+    os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
+    doc.saveAs(output)
+    print("saved {}".format(output))
+    print("z_scale={} z_offset_mm={} changed_objects={}".format(scale, offset, len(changed)))
+    for row in changed:
+        print("{name} solids={solids} faces={faces} volume_mm3={volume_mm3:.6f}".format(**row))
+    App.closeDocument(doc.Name)
+
+
+main()

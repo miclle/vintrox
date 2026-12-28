@@ -1,0 +1,102 @@
+{
+  "status": "diagnostic candidate screening; no promotion",
+  "source_revision": "v508-brow-rear-deck",
+  "source_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+  "camera_config": "cameras.json",
+  "camera_config_sha256": "7f04ab3ce5cbaf697284af3a71853b6d472de8a63ab46178f6818b8a3179294d",
+  "camera_views": 10,
+  "resolution": [
+    940,
+    800
+  ],
+  "registration": "fixed camera projection only; no image warp, stretch, per-part alignment or omitted parts",
+  "support_policy": "four supports remain in the CAD model and are excluded from the primary silhouette metric by the existing prefix rule",
+  "candidate_geometry": {
+    "body_x96": "x scale 0.96 about origin on 21 main-body objects",
+    "body_y94": "y scale 0.94 about origin on 21 main-body objects",
+    "body_y96": "y scale 0.96 about origin on 21 main-body objects",
+    "body_z98": "z scale 0.98 plus 3.4 mm on 21 main-body objects",
+    "body_xy96": "x and y scale 0.96 on 21 main-body objects",
+    "body_front_shorten": "front section shortening diagnostic mesh candidate",
+    "body_rear_shorten": "rear section shortening diagnostic mesh candidate"
+  },
+  "results": [
+    {
+      "candidate": "baseline",
+      "mean_silhouette_iou": 0.8592129232895676,
+      "mean_silhouette_iou_percent": 85.921292,
+      "worst_view": "orbit-160",
+      "worst_silhouette_iou": 0.8220365630309583,
+      "views": 10,
+      "comparison_report_sha256": "89205eb6b3dfd0361a6cdb37d3278e4509e7a2eebedb946b2782f24a56dc7036"
+    },
+    {
+      "candidate": "body_x96",
+      "mean_silhouette_iou": 0.8579664088221305,
+      "mean_silhouette_iou_percent": 85.796641,
+      "worst_view": "orbit-160",
+      "worst_silhouette_iou": 0.8197992524417109,
+      "views": 10,
+      "comparison_report_sha256": "5d932dc567102b061b86c021923607fb8d3990ed436b9085c189102946018528"
+    },
+    {
+      "candidate": "body_y94",
+      "mean_silhouette_iou": 0.8566868888894431,
+      "mean_silhouette_iou_percent": 85.668689,
+      "worst_view": "orbit-160",
+      "worst_silhouette_iou": 0.8177748936875242,
+      "views": 10,
+      "comparison_report_sha256": "0e65c62f62dcd37e19ebc18b36298e2c0df3f0844716058c36f5525ddf5400d3"
+    },
+    {
+      "candidate": "body_y96",
+      "mean_silhouette_iou": 0.8573570330601864,
+      "mean_silhouette_iou_percent": 85.735703,
+      "worst_view": "orbit-160",
+      "worst_silhouette_iou": 0.8189010940472017,
+      "views": 10,
+      "comparison_report_sha256": "3592f630b9375c46d916a70b3772f9804d71922d31c47071fb9d15a8556f38ca"
+    },
+    {
+      "candidate": "body_z98",
+      "mean_silhouette_iou": 0.8597526921008496,
+      "mean_silhouette_iou_percent": 85.975269,
+      "worst_view": "orbit-160",
+      "worst_silhouette_iou": 0.8229827065423042,
+      "views": 10,
+      "comparison_report_sha256": "bfabb1c715c6317457f4a4235c79c2f9dce83ae3ad8b6bdd757c8ae6951a4902"
+    },
+    {
+      "candidate": "body_xy96",
+      "mean_silhouette_iou": 0.8567429518540708,
+      "mean_silhouette_iou_percent": 85.674295,
+      "worst_view": "orbit-160",
+      "worst_silhouette_iou": 0.8176426880571,
+      "views": 10,
+      "comparison_report_sha256": "4954c1b2af2789e1a2ae9e7257af6e1283c74a68d1dbf267872d654c7f65f3e5"
+    },
+    {
+      "candidate": "body_front_shorten",
+      "mean_silhouette_iou": 0.8587832614407939,
+      "mean_silhouette_iou_percent": 85.878326,
+      "worst_view": "orbit-160",
+      "worst_silhouette_iou": 0.821267411661777,
+      "views": 10,
+      "comparison_report_sha256": "46f5aa2cd6bf6f29abada73805d4f1528302a784d1273d7336808b4913ce4818"
+    },
+    {
+      "candidate": "body_rear_shorten",
+      "mean_silhouette_iou": 0.8572703970955631,
+      "mean_silhouette_iou_percent": 85.72704,
+      "worst_view": "orbit-160",
+      "worst_silhouette_iou": 0.8185535267923654,
+      "views": 10,
+      "comparison_report_sha256": "75290ad9f0c20de041ac97de5d839db397a0a1d2ff4c7ca818333e3863129a2a"
+    }
+  ],
+  "z98_temp_fcstd_sha256": "28d82c2a39c0241c4102fc11bcf286f98570eb6b2edb905572d18525f2b63c55",
+  "z98_temp_fcstd_size_bytes": 18730132,
+  "z98_step_export_sha256": "8dffc0789d7eace1f349a3111f0af05f2af1910a4c43caa3c3c0bd343a00d18d",
+  "z98_step_readback": "failed existing strict export check at 0.035034 mm center delta for 顶部斜面外罩; strict threshold is 0.02 mm",
+  "decision": "retain v508 formal baseline until a candidate passes the existing FCStd, colored STEP and full 87-view verification gates"
+}
