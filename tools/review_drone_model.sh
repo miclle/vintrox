@@ -3,7 +3,7 @@
 # Supply a saved FCStd and a new/empty scratch directory outside the delivery.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-model=${1:?Usage: review_drone_model.sh model.FCStd empty-output-dir}
+model=${1:?Usage: review_drone_model.sh model.FCStd empty-output-dir [order-from.FCStd]}
 work=${2:?Missing empty output directory}
 pkg=cad/comparison
 fc=${FREECAD_RESOURCES:-/Applications/FreeCAD.app/Contents/Resources}
@@ -15,8 +15,10 @@ if [[ -n "$(ls -A "$work")" ]]; then
     exit 1
 fi
 export PYTHONDONTWRITEBYTECODE=1
+args=(--model "$model" --output "$work/meshes.json")
+if [[ -n "${3:-}" ]]; then args+=(--order-from "$3"); fi
 PYTHONPATH="$fc/lib" "$py" tools/export_candidate_drone_meshes.py \
-    --model "$model" --output "$work/meshes.json"
+    "${args[@]}"
 for group in video stills sheet dense; do
     cameras="$pkg/$group-comparison/cameras.json"
     if [[ "$group" == dense ]]; then cameras="$pkg/dense-video-audit/cameras.json"; fi

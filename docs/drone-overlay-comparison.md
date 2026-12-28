@@ -33,6 +33,15 @@
 - 第 90、240 帧的九条新增轨迹单列用于交叉检查，均在 5% 内。这两个方位在原评分中存在。不能据此声称做了独立盲测或全表面都合格。
 - 第 60、180 帧的[亮边诊断](../cad/comparison/shell-boundaries.png)标出参考线、CAD 可见边界和最大偏差连线。参考线落在两侧后护板投影内部。光照、材质和分件边界的贡献尚无法唯一确定。保留原误差，不以移动标注、忽略遮挡或挖空实体降低读数。
 
+### 两处背壳的实体复核
+
+从两处最大误差像素的中心向 656 个可见非支撑零件的精确实体发射视线，沿水平方向逐像素检查到 5% 容差向上取整的位置。每处检查 19 条视线。第 60 帧的 19 条视线均先碰到左后护板同一曲面。第 180 帧，水平偏移 −9 至 +5 px 的 15 条视线先碰到右后护板同一曲面，+6 至 +8 px 先碰到后框，+9 px 先碰到接口承接面。[逐条交点与法向](../cad/comparison/shell-rays.json)只说明此 CAD 的可见表面。对参考实物是否有缝、反射来自何种材料，不作推断。
+
+```sh
+fc=/Applications/FreeCAD.app/Contents/Resources
+PYTHONPATH="$fc/lib" "$fc/bin/python" tools/probe_drone_shell.py
+```
+
 ## 从保存模型重建与复测
 
 先在仓库根目录使用 Python 3.11 或更高版本检查现有记录。以下两条只需要标准库，第二条在临时副本上测试内容缺失和错误数据。
@@ -57,7 +66,11 @@ tools/render_drone_previews.sh cad/vintrox.FCStd "$work/review" "$work/finished"
 
 ## 从基线重建整套交付
 
-须能读取提交 `4e9bba4`。下列命令从原件重新生成参数化候选、独立导入彩色 STEP、检查接合与实体，再收集展示和评分记录。执行时使用新目录，保留正式文件。
+须能读取提交 `4e9bba4`。精确复现已交付模型时，给 `review_drone_model.sh` 提供第三个参数 `cad/vintrox.FCStd`。它只提供可见名称的排列，要求集合与数量完全一致。三角面、顶点、材质和颜色来自重新生成的模型。比较不同零件集合的候选时省略第三个参数，按各自保存顺序渲染。
+
+FreeCAD 每次保存时，`GuiDocument.xml` 中的显示项顺序可能改变。按序分配的零件 ID 颜色随之变化。首次空目录重建时，整圈评分和各组最大值都相同，但侧口沿一个等距最近点坐标变化，右侧穿孔法兰一处辅助距离由 18.4391 变为 19.0000 px。保留原计分和原像点，用固定名称顺序消除这种不确定性。
+
+下列命令从原件重新生成参数化候选、独立导入彩色 STEP、检查接合与实体，再收集展示和评分记录。执行时使用新目录，保留正式文件。
 
 ```sh
 set -eu
@@ -69,7 +82,7 @@ recipe=cad/comparison/iterations/hubs/parameters.json
 t="$work/trial"
 tools/build_drone_candidate.sh "$work/base.FCStd" "$recipe" "$t"
 cp "$t/model/candidate.FCStd" "$t/vintrox.FCStd"
-tools/review_drone_model.sh "$t/vintrox.FCStd" "$t/review"
+tools/review_drone_model.sh "$t/vintrox.FCStd" "$t/review" cad/vintrox.FCStd
 tools/check_drone_display.sh "$t/vintrox.FCStd" "$t/review/meshes.json" "$t/capture"
 tools/render_drone_previews.sh "$t/vintrox.FCStd" "$t/review" "$t/finished"
 "$py" tools/explain_drone_differences.py "$t/vintrox.FCStd" "$t/review" "$t/finished"
@@ -77,6 +90,9 @@ mkdir "$work/hubs"
 cp "$recipe" "$work/hubs/parameters.json"
 "$py" tools/archive_drone_iteration.py "$t" "$work/hubs"
 PYTHONPATH="$fc/lib" "$py" tools/collect_drone_delivery.py "$t" "$work/hubs" "$work/out"
+"$py" tools/verify_drone_replay.py "$work"
 ```
 
 `$work/out` 包含本轮模型与 37 份检查、图像和渲染文件，供独立复核。固定相机、历史标注、基线和试作归档另存于 `cad/comparison/`。收集脚本不覆盖仓库。FCStd 和 STEP 含保存元数据，哈希用于约束同一次生成的文件。跨次重建需对比可见对象、几何、颜色、接合、逐帧读数和局部测量，不能以哈希变化推断外形变化。
+
+[同机重建记录](../cad/comparison/replay.json)来自独立保存和导出。验证器先分别检查两套文件的哈希关联，再对照全部三角网格、零件顺序、材质、RGB 和 14 份报告的非哈希字段。网格只归一化文件首部的源模型哈希。原生截图、STEP 重导入截图和 Metal 预览按实际 RGB 统计差异。相同环境下这次测得的差异见[验证记录](validation.md#cad-验证工具与回归)，跨平台图像仍可能不同。

@@ -1,6 +1,6 @@
 # VINTROX Drone 外观对照
 
-[整机展示](../renders/hero.png) · [带支柱的八方向预览](../renders/orbit-board.png) · [改模前基线](baseline/README.md) · [八轮试作与取舍](iterations/README.md) · [复现步骤](../../docs/drone-overlay-comparison.md)
+[整机展示](../renders/hero.png) · [带支柱的八方向预览](../renders/orbit-board.png) · [改模前基线](baseline/README.md) · [八轮试作与取舍](iterations/README.md) · [复现步骤](../../docs/drone-overlay-comparison.md) · [独立重建结果](replay.json)
 
 整圈 60 方位平均 IoU 从 **91.24054%** 升至 **91.53863%**，距 95% 还差 3.46137 个百分点。55 帧改善，230、235、240、250、255 帧下降，最大降幅 0.09514 个百分点。固定相机、原始参考和评分规则不变。对照图从左到右为原参考、真实 CAD、50% 叠加与轮廓差异。评分只排除四支柱的 13 个对象，保留单侧外挂筒、侧控、格栅等全部外观件。
 
@@ -20,7 +20,7 @@
 | [底部回环 96 点](visible-loop-edges.json) | 6/6 | 4.63% |
 | [新增 436 点、42 条轨迹](visible-details.json) | 40/42 | 19.09% |
 
-[局部对照](detail-board.png)包含八个方位，11 条闭合轨迹双向计量。第 60、180 帧的[后护板亮边](shell-boundaries.png)落在实体投影内，距该组零件可见边界分别为 34.00、32.20 px，仍按 19.09% 和 19.03% 计入超差。[边界归属](shell-boundaries.json)可用于复查。材质版[叠加图](studio-comparison/comparison-board.png)用于观察明暗和表面效果，评分沿用原渲染设置。
+[局部对照](detail-board.png)包含八个方位，11 条闭合轨迹双向计量。第 60、180 帧的[后护板亮边](shell-boundaries.png)落在实体投影内，距该组零件可见边界分别为 34.00、32.20 px，仍按 19.09% 和 19.03% 计入超差。可复查[边界归属](shell-boundaries.json)和[实体交点](shell-rays.json)。材质版[叠加图](studio-comparison/comparison-board.png)用于观察明暗和表面效果，评分沿用原渲染设置。
 
 [原生 FreeCAD](native-display/vintrox-isometric.png)重开核对了 669 个可见对象及中文名。[彩色 STEP](step-isometric.png)独立导入核对 895 个闭合实体、74 种漫反射色。[保存读回](../readback-verification.json) · [原生五视图记录](native-display/native-display-verification.json) · [STEP 颜色](step-colors.json)
 

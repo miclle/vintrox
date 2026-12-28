@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "scope": "Same saved inputs, recipe, software and machine. No physical acceptance.",
+  "script_sha256": "01556bf032da449c9e6cec28f458a958b2481fe200ec5ee493a68c17e7bd6520",
+  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+  "step_sha256": "114c5ec58b4ef3b21f4cb56b68c76f4f8e423fa614b8ac71493f874ec7068869",
+  "replay_fcstd_sha256": "d36a85231b1712dc331719e0a25ede8a7d60df3909fa8fbb4ca5fe671fe0b384",
+  "replay_step_sha256": "f8c80ca1bab5505f5d9814503e6d15504071c7b62d0582706f55508cef7566fa",
+  "presentation_sha256": "1ce9a17f8ce0cb77751df37a7d5a2ab3617c08e51e353f4a4a715f0ffaf9217e",
+  "identical_mesh_except_source_hash": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+  "compared_reports_excluding_hash_fields": [
+    "concept-manifest.json",
+    "readback-verification.json",
+    "comparison/step-colors.json",
+    "comparison/formal-87-audit.json",
+    "comparison/orbit-diagnostics.json",
+    "comparison/native-display/native-display-verification.json",
+    "comparison/current-component-contours.json",
+    "comparison/side-lip/visible-lip.json",
+    "comparison/visible-loop-edges.json",
+    "comparison/visible-details.json",
+    "comparison/video-comparison/comparison-report.json",
+    "comparison/stills-comparison/comparison-report.json",
+    "comparison/sheet-comparison/comparison-report.json",
+    "comparison/dense-video-audit/comparison-report.json"
+  ],
+  "identical_fixed_views": 87,
+  "identical_original_marks": 292,
+  "identical_supplementary_traces": 42,
+  "display_differences_rgb8": {
+    "vintrox-front.png": {
+      "changed_pixels": 0,
+      "pixels": 1540000,
+      "mean_abs_channel_error": 0.0,
+      "max_channel_error": 0
+    },
+    "vintrox-isometric.png": {
+      "changed_pixels": 0,
+      "pixels": 1540000,
+      "mean_abs_channel_error": 0.0,
+      "max_channel_error": 0
+    },
+    "vintrox-left.png": {
+      "changed_pixels": 0,
+      "pixels": 1540000,
+      "mean_abs_channel_error": 0.0,
+      "max_channel_error": 0
+    },
+    "vintrox-rear.png": {
+      "changed_pixels": 0,
+      "pixels": 1540000,
+      "mean_abs_channel_error": 0.0,
+      "max_channel_error": 0
+    },
+    "vintrox-right.png": {
+      "changed_pixels": 0,
+      "pixels": 1540000,
+      "mean_abs_channel_error": 0.0,
+      "max_channel_error": 0
+    },
+    "step-isometric.png": {
+      "changed_pixels": 1,
+      "pixels": 800000,
+      "mean_abs_channel_error": 7.083333333333334e-06,
+      "max_channel_error": 7
+    },
+    "hero.png": {
+      "changed_pixels": 379,
+      "pixels": 4194304,
+      "mean_abs_channel_error": 3.0120213826497395e-05,
+      "max_channel_error": 1
+    },
+    "orbit-board.png": {
+      "changed_pixels": 522,
+      "pixels": 2880000,
+      "mean_abs_channel_error": 6.0879629629629634e-05,
+      "max_channel_error": 1
+    }
+  }
+}

@@ -94,6 +94,18 @@ class DeliveryTest(unittest.TestCase):
         self.edit('comparison/iterations/rim/parameters.json', lambda d: d['barrel'].update(scale=1))
         self.rejected('trial binding')
 
+    def test_missing_shell_hit(self):
+        self.edit('comparison/shell-rays.json', lambda d: d['samples'][0]['hits'].pop())
+        self.rejected('shell ray coverage')
+
+    def test_reused_cad_is_not_a_rebuild(self):
+        self.edit('comparison/replay.json', lambda d: d.update(replay_step_sha256=d['step_sha256']))
+        self.rejected('separate save')
+
+    def test_stale_replay_presentation(self):
+        self.edit('comparison/replay.json', lambda d: d.update(presentation_sha256=''))
+        self.rejected('Stale replay')
+
 
 if __name__ == '__main__':
     unittest.main()

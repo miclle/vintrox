@@ -24,6 +24,14 @@ PINS = {
 }
 SUPPORTS = ["SupportShaft", "SupportFoot", "SupportSocket", "CentralSupportSeat"]
 TRIALS = ("fittings", "seat", "pods", "rim", "trim", "loops", "panel", "hubs")
+REPLAY_REPORTS = [
+    'concept-manifest.json', 'readback-verification.json', 'comparison/step-colors.json',
+    'comparison/formal-87-audit.json', 'comparison/orbit-diagnostics.json',
+    'comparison/native-display/native-display-verification.json',
+    'comparison/current-component-contours.json', 'comparison/side-lip/visible-lip.json',
+    'comparison/visible-loop-edges.json', 'comparison/visible-details.json',
+] + ['comparison/'+name+'/comparison-report.json' for name in
+     ('video-comparison', 'stills-comparison', 'sheet-comparison', 'dense-video-audit')]
 
 
 def digest(path):
@@ -494,10 +502,69 @@ def check_delivery(root):
                 physical_validation=False, limitations=info['limitations'])
 
 
+def check_replay(root, result):
+    """Check the independent rebuild record without requiring its temporary workspace."""
+    cad = root/'cad'
+    pkg = cad/'comparison'
+    replay = read(pkg/'replay.json')
+    for key in ('fcstd_sha256', 'step_sha256'):
+        rebuilt = replay['replay_'+key]
+        require(replay[key] == result[key] != rebuilt and re.fullmatch('[0-9a-f]{64}', rebuilt),
+                'Replay must use a separate save and export')
+    require(replay['passed'] and replay['script_sha256'] == digest(root/'tools/verify_drone_replay.py')
+            and replay['presentation_sha256'] == digest(cad/'renders/render-manifest.json')
+            and replay['identical_mesh_except_source_hash'] == read(pkg/'mesh-archive.json')['mesh_sha256']
+            and replay['compared_reports_excluding_hash_fields'] == REPLAY_REPORTS
+            and replay['identical_fixed_views'] == 87 and replay['identical_original_marks'] == 292
+            and replay['identical_supplementary_traces'] == 42, 'Stale replay report')
+    images = list((pkg/'native-display').glob('vintrox-*.png'))
+    images.extend([pkg/'step-isometric.png', cad/'renders/hero.png', cad/'renders/orbit-board.png'])
+    changes = replay['display_differences_rgb8']
+    require({p.name for p in images} == changes.keys() and len(images) == 8, 'Missing replay captures')
+    for path in images:
+        row = changes[path.name]
+        with path.open('rb') as f:
+            f.seek(16)
+            size = struct.unpack('>II', f.read(8))
+        n, maximum = row['changed_pixels'], row['max_channel_error']
+        total = row['mean_abs_channel_error']*row['pixels']*3
+        require(row['pixels'] == math.prod(size) and 0 <= n <= row['pixels'] and 0 <= maximum <= 255
+                and (n == 0) == (maximum == 0) and n-1e-6 <= total <= 3*n*maximum+1e-6,
+                'Invalid replay RGB difference: '+path.name)
+
+
+def check_shell_rays(root, result):
+    pkg = root/'cad/comparison'
+    rays = read(pkg/'shell-rays.json')
+    observations = read(pkg/'shell-boundaries.json')['observations']
+    camera = pkg/'video-comparison/cameras.json'
+    views = {v['source_frame']: v for v in read(camera)['views']}
+    require(rays['fcstd_sha256'] == result['fcstd_sha256'] and rays['camera_sha256'] == digest(camera)
+            and rays['script_sha256'] == digest(root/'tools/probe_drone_shell.py')
+            and rays['features'] == result['visible_features']-13, 'Stale shell ray inputs')
+    for row, mark in zip(rays['samples'], observations, strict=True):
+        tol = .05*mark['screen_width_px']
+        radius = math.ceil(tol)
+        hits = row['hits']
+        require(row['frame'] == mark['frame'] and row['reference_xy'] == mark['reference_xy']
+                and same(row['original_fraction'], mark['fraction']) and same(row['tolerance_px'], tol)
+                and [h['dx_px'] for h in hits] == list(range(-radius, radius+1))
+                and hits[radius]['name'] == mark['owner'], 'Incorrect shell ray coverage')
+        eye = views[row['frame']]['eye_mm']
+        for h in hits:
+            require(h['face'] > 0 and len(h['normal']) == 3 and abs(math.hypot(*h['normal'])-1) < 1e-6
+                    and abs(math.dist(eye, h['point_mm'])-h['distance_mm']) < 2e-6,
+                    'Invalid shell ray intersection')
+
+
 def verify(root):
     """Always return machine-readable diagnostics for missing or inconsistent files."""
     try:
-        return check_delivery(Path(root))
+        root = Path(root)
+        result = check_delivery(root)
+        check_replay(root, result)
+        check_shell_rays(root, result)
+        return result
     except (OSError, KeyError, ValueError, TypeError, AttributeError, IndexError, ArithmeticError,
             BadZipFile, ElementTree.ParseError, struct.error) as exc:
         return dict(passed=False, errors=[f'{type(exc).__name__}: {exc}'])

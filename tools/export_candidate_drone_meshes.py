@@ -48,6 +48,8 @@ def main() -> None:
     parser = _argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--color-source", type=Path)
+    parser.add_argument("--order-from", type=Path,
+                        help="Reuse only the order of visible names in a published FCStd on replay")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     model = args.model.resolve()
@@ -55,6 +57,17 @@ def main() -> None:
     color_source = (args.color_source or model).resolve()
     with ZipFile(color_source) as archive:
         colors = saved_colors(archive)
+    # FreeCAD need not serialize ViewProviders in the same order on two saves.
+    # Blender assigns diagnostic RGB IDs by index. Do not let this reorder
+    # change colour quantization or tie-breaking on coincident edges.
+    if args.order_from:
+        with ZipFile(args.order_from) as archive:
+            gui = ElementTree.fromstring(archive.read("GuiDocument.xml"))
+        order = [node.attrib["name"] for node in gui.findall(".//ViewProvider")
+                 if node.find('./Properties/Property[@name="Visibility"]/Bool[@value="true"]') is not None]
+        if len(order) != len(colors) or set(order) != colors.keys():
+            raise ValueError("Visible names differ from the requested replay order")
+        colors = {name: colors[name] for name in order}
     doc = App.openDocument(str(model))
     try:
         objects = []
