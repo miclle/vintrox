@@ -177,3 +177,23 @@ def fit_rear_nozzle(doc, params, changes):
     obj.addProperty("App::PropertyBool", "AlertAperture", "Appearance")
     obj.AlertAperture = True
     changes.add(obj.Name)
+
+
+def fit_rear_panel(doc, values, changes):
+    """Narrow both flares about the rear jamb and turn the lower plate corners."""
+    scale = values['cheek_width_scale']
+    for side, sign in [('Left', -1), ('Right', 1)]:
+        cheek = doc.getObject('RearArmourCheek'+side)
+        origin = sign*89
+        mat = App.Matrix()
+        mat.A11 = scale
+        mat.A14 = origin*(1-scale)
+        cheek.Shape = cheek.Shape.transformGeometry(mat)
+        changes.add(cheek.Name)
+    plate = doc.RearLowerSlope.Shape.copy()
+    ends = [e for e in plate.Edges if e.BoundBox.YMax < 150.001
+            and e.BoundBox.ZMax < 61.81 and abs(e.CenterOfMass.x) > 100.79]
+    if len(ends) != 2:
+        raise ValueError('Could not identify both lower corners')
+    doc.RearLowerSlope.Shape = plate.makeFillet(values['plate_radius_mm'], ends)
+    changes.add('RearLowerSlope')

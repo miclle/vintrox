@@ -18,8 +18,8 @@ import Part
 from PySide import QtCore
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from drone_fairings import fit_lower_pods, fit_rear_nozzle, fit_sweeps
-from drone_front import cap_length, screen_trim, shoulder_screws, switch_legend
+from drone_fairings import fit_lower_pods, fit_rear_nozzle, fit_rear_panel, fit_sweeps
+from drone_front import cap_length, fit_side_detail, screen_trim, shoulder_screws, switch_legend
 
 V = App.Vector
 
@@ -149,6 +149,10 @@ def build():
     if "front" in params:
         screen_trim(doc, params["front"], changed)
         shoulder_screws(doc, params["front"], changed)
+    if "side_detail" in params:
+        fit_side_detail(doc, params["side_detail"], changed)
+    if "rear_panel" in params:
+        fit_rear_panel(doc, params["rear_panel"], changed)
     if "legend_angle_deg" in params["barrel"]:
         additions = switch_legend(doc, params["barrel"]["legend_angle_deg"])
         original.update(additions)

@@ -119,3 +119,47 @@ def switch_legend(doc, angle):
         obj.ViewObject.Visibility = True
         additions[key] = (label, len(shape.Solids), list(obj.ViewObject.ShapeColor[:3]))
     return additions
+
+
+def slotted_louver(sign, z, thickness, radius):
+    """Round only the outer edges of the ten apertures, retaining the backing."""
+    x = 114.85 if sign == 1 else -114.85-thickness
+    cover = Part.makeBox(thickness, 44.2, 4.256, V(x, -11.98, z-2.128))
+    slot = Part.makeBox(thickness+2, 42.12, 2.48, V(x-1, -10.94, z-1.24))
+    slot = slot.makeFillet(1.225, [e for e in slot.Edges if e.BoundBox.XLength > thickness+1])
+    cover = cover.cut(slot)
+    face = max(cover.Faces, key=lambda f: sign*f.CenterOfMass.x)
+    inside = min(face.Wires, key=lambda w: w.BoundBox.ZLength)
+    return cover.makeFillet(radius, inside.Edges)
+
+
+def speaker_neck(sign, cuts):
+    """Leave full diameter at the root and wing mounting face."""
+    axis = V(sign, 0, 0)
+    base = V(107*sign, 126, 151)
+    shank = Part.makeCylinder(27, 30, base, axis)
+    grooves = []
+    for j in range(cuts):
+        angle = math.tau*j/cuts
+        point = base+axis*9.2+V(0, 28.1*math.sin(angle), 28.1*math.cos(angle))
+        grooves.append(Part.makeCylinder(3.35, 13.6, point, axis))
+    grooved = shank.cut(Part.makeCompound(grooves))
+    ring = Part.makeTorus(27, .64, base+axis*7.65, axis)
+    return grooved.cut(ring)
+
+
+def fit_side_detail(doc, values, changes):
+    """Machine visible openings and the left pushbutton, keeping both controls."""
+    for side, sign in [('Left', -1), ('Right', 1)]:
+        for index in range(10):
+            part = doc.getObject('CheekVentRib'+side+str(index))
+            z = part.Shape.optimalBoundingBox(False, False).Center.z
+            part.Shape = slotted_louver(sign, z, values['rib_depth_mm'], values['edge_radius_mm'])
+            changes.add(part.Name)
+        neck = doc.getObject('SpeakerHubNeck'+side)
+        neck.Shape = speaker_neck(sign, values['neck_grooves'])
+        changes.add(neck.Name)
+    button = doc.CheekButtonLeft.Shape.copy()
+    rim = min(button.Edges, key=lambda edge: edge.CenterOfMass.x)
+    doc.CheekButtonLeft.Shape = button.makeFillet(values['button_radius_mm'], [rim])
+    changes.add('CheekButtonLeft')
