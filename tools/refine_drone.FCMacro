@@ -18,7 +18,7 @@ import Part
 from PySide import QtCore
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from drone_fairings import fit_lower_pods, fit_rear_nozzle
+from drone_fairings import fit_lower_pods, fit_rear_nozzle, fit_sweeps
 from drone_front import cap_length, screen_trim, shoulder_screws, switch_legend
 
 V = App.Vector
@@ -159,6 +159,8 @@ def build():
         handle(doc, params["handle"], changed)
     if "rear_nozzle" in params:
         fit_rear_nozzle(doc, params["rear_nozzle"], changed)
+    if "sweeps" in params:
+        fit_sweeps(doc, params["sweeps"], changed)
     doc.recompute()
     for name in sorted(changed):
         obj = doc.getObject(name)

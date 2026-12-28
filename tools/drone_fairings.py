@@ -1,10 +1,46 @@
-"""Parametric fairings and terminal metalwork in the saved pod coordinate frames."""
+"""Parametric fairings, nozzle metalwork and swept external cables."""
 import FreeCAD as App
 import Part
 
 import math
 
 V = App.Vector
+
+
+def round_sweep(stations, degree):
+    """Loft circular profiles normal to the centre line with a continuous seam."""
+    path = [V(*row[:3]) for row in stations]
+    seam = V(1, 0, 0)
+    wires = []
+    for i, (center, row) in enumerate(zip(path, stations)):
+        direction = V(0, 0, 0)
+        if i:
+            direction = direction + (center-path[i-1]).normalize()
+        if i+1 < len(path):
+            direction = direction + (path[i+1]-center).normalize()
+        direction.normalize()
+        seam = seam - direction*seam.dot(direction)
+        seam.normalize()
+        circle = Part.Circle(center, direction, row[3])
+        circle.XAxis = seam
+        wires.append(Part.Wire([circle.toShape()]))
+    return Part.makeLoft(wires, True, False, False, degree)
+
+
+def fit_sweeps(doc, profiles, changes):
+    """Keep each original root and expose all three solid sweeps to inspection."""
+    roots = {'Antenna': [(0, 243.86088, 236)],
+             'UnderbodyLoop0': [(-44.5, 72.8, 57), (-44.5, 126.6, 57)],
+             'UnderbodyLoop1': [(44.5, 72.8, 57), (44.5, 126.6, 57)]}
+    if profiles.keys() != roots.keys():
+        raise ValueError('Expected the antenna and both return loops')
+    for name, ends in roots.items():
+        rows = profiles[name]['stations_xyz_radius_mm']
+        if any((V(*row[:3])-V(*point)).Length > .001
+               for row, point in zip((rows[0], rows[-1]), ends)):
+            raise ValueError('Changed cable mounting point in '+name)
+        doc.getObject(name).Shape = round_sweep(rows, profiles[name]['max_degree'])
+        changes.add(name)
 
 
 def pod_cowl(stations, root):
