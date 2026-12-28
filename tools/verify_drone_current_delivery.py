@@ -557,6 +557,33 @@ def check_shell_rays(root, result):
                     'Invalid shell ray intersection')
 
 
+def check_finishes(root, result):
+    pkg = root/'cad/comparison'
+    folder = pkg/'studio-comparison'
+    report = read(folder/'finishes.json')
+    studies = read(folder/'light-studies.json')
+    require(report['fcstd_sha256'] == result['fcstd_sha256']
+            and report['camera_sha256'] == studies['source_camera_sha256'] == digest(pkg/'video-comparison/cameras.json')
+            and report['video_sha256'] == read(pkg/'video-comparison/cameras.json')['reference_video_sha256']
+            and report['script_sha256'] == digest(root/'tools/compare_drone_finishes.py')
+            and report['material_sha256'] == digest(root/'tools/drone_materials.py')
+            and report['render_manifest_sha256'] == digest(folder/'render-manifest.json')
+            and report['board_sha256'] == digest(folder/'finishes.png'), 'Stale finish comparison')
+    views = report['views']
+    require([r['frame'] for r in views] == list(range(0, 300, 30))
+            and all(same(mean(r[k] for r in views), report['mean_'+k])
+                    and all(0 <= r[k] <= 255 for r in views) for k in ('before','after')),
+            'Incorrect full-frame RGB difference')
+    runs = studies['runs']
+    require(studies['board_sha256'] == digest(folder/'light-studies.png')
+            and studies['fcstd_sha256'] == read(pkg/'iterations/hubs/audit.json')['build']['fcstd_sha256']
+            and len(runs) == 10 and studies['common_frames'] == [0,60,90,120,150,180]
+            and runs[0]['material_sha256'] == report['previous_material_sha256']
+            and runs[-1]['material_sha256'] == report['material_sha256']
+            and all(same(mean(run['full_frame_rgb8_mae'][str(f)] for f in studies['common_frames']),
+                         run['six_common_views_mean']) for run in runs), 'Lighting trials differ')
+
+
 def verify(root):
     """Always return machine-readable diagnostics for missing or inconsistent files."""
     try:
@@ -564,6 +591,7 @@ def verify(root):
         result = check_delivery(root)
         check_replay(root, result)
         check_shell_rays(root, result)
+        check_finishes(root, result)
         return result
     except (OSError, KeyError, ValueError, TypeError, AttributeError, IndexError, ArithmeticError,
             BadZipFile, ElementTree.ParseError, struct.error) as exc:

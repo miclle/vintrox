@@ -64,6 +64,27 @@ tools/render_drone_previews.sh cad/vintrox.FCStd "$work/review" "$work/finished"
 
 无 Metal 设备时，可为展示脚本设置 `DRONE_DEVICE=CPU`。正式评分固定为 CPU。查看整圈第 160 帧可打开 `$work/review/dense-comparison/orbit-160-comparison.png`。十个重合视角沿用 `video-00` 至 `video-09` 名称。脚本使用空输出目录，避免旧文件混入。
 
+## 材质与布光
+
+[原尺寸局部对照](../cad/comparison/studio-comparison/finishes.png)依次显示视频、调整前和选定的表面效果。[十方位数据](../cad/comparison/studio-comparison/finishes.json)按每个完整的 940 × 800 画幅计算。将 CAD 的透明背景按原始 alpha 合成到黑底，与视频 RGB8 每通道作绝对差，再对所有通道、像素和十帧等权平均。黑色背景、暗部、轮廓错位和视频压缩都影响这个值。没有调节相机、修改原图或按视角单独设灯。在相同参考上选材和报告读数，不能用来证明实物色准、几何精度或未知材质。
+
+[布光试验](../cad/comparison/studio-comparison/light-studies.png)保留 `hubs` 试作上的原展示设置和九次试调。[数据](../cad/comparison/studio-comparison/light-studies.json)只在共同的第 0、60、90、120、150、180 帧上横向比较全部试调。低位补光会让喷口过亮，过强的侧灯使黄翼发白。选定一套共享灯光，以后侧窄条光照亮曲面，抬高右侧反光板对应的面光源。屏幕斜纹、涂层、织带和金属反射仅在展示渲染中出现。之后的正式重渲与试调可能有量化差异。
+
+使用前述“从保存模型重建与复测”产生的 `$work/review` 与 `$work/finished`，在同一网格上重放调整前的材质。旧着色脚本仅从 Git 临时提取，不替换工作区文件。
+
+```sh
+mkdir "$work/previous"
+git show 212e679:tools/drone_materials.py > "$work/previous/drone_materials.py"
+cp tools/render_drone_concept.py "$work/previous/"
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup \
+  --python-exit-code 1 --python "$work/previous/render_drone_concept.py" -- \
+  --studio --model cad/vintrox.FCStd --meshes "$work/review/meshes.json" \
+  --comparison cad/comparison/video-comparison/cameras.json --device METAL \
+  --output "$work/previous/renders"
+/Applications/FreeCAD.app/Contents/Resources/bin/python tools/compare_drone_finishes.py \
+  "$work/previous/renders" "$work/finished/studio-renders" "$work/colour-study"
+```
+
 ## 从基线重建整套交付
 
 须能读取提交 `4e9bba4`。精确复现已交付模型时，给 `review_drone_model.sh` 提供第三个参数 `cad/vintrox.FCStd`。它只提供可见名称的排列，要求集合与数量完全一致。三角面、顶点、材质和颜色来自重新生成的模型。比较不同零件集合的候选时省略第三个参数，按各自保存顺序渲染。

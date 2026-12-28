@@ -22,6 +22,8 @@
 
 [局部对照](detail-board.png)包含八个方位，11 条闭合轨迹双向计量。第 60、180 帧的[后护板亮边](shell-boundaries.png)落在实体投影内，距该组零件可见边界分别为 34.00、32.20 px，仍按 19.09% 和 19.03% 计入超差。可复查[边界归属](shell-boundaries.json)和[实体交点](shell-rays.json)。材质版[叠加图](studio-comparison/comparison-board.png)用于观察明暗和表面效果，评分沿用原渲染设置。
 
+[展示材质对照](studio-comparison/finishes.png)采用同一套真实 CAD 和十个原相机。整幅 RGB 通道平均绝对差由 21.3474 降至 18.4750，十帧均降低。[逐帧记录](studio-comparison/finishes.json) · [布光试调](studio-comparison/light-studies.png) · [计算方法](../../docs/drone-overlay-comparison.md#材质与布光)。此项含黑色背景，只供图片比较。
+
 [原生 FreeCAD](native-display/vintrox-isometric.png)重开核对了 669 个可见对象及中文名。[彩色 STEP](step-isometric.png)独立导入核对 895 个闭合实体、74 种漫反射色。[保存读回](../readback-verification.json) · [原生五视图记录](native-display/native-display-verification.json) · [STEP 颜色](step-colors.json)
 
 实测 210 × 160 × 2 mm 平面屏和 200 × 150 mm 可视区保持不变。参考可能采用曲面屏。遮挡内部、玻璃光学、装配与制造仍未验证。

@@ -106,6 +106,10 @@ class DeliveryTest(unittest.TestCase):
         self.edit('comparison/replay.json', lambda d: d.update(presentation_sha256=''))
         self.rejected('Stale replay')
 
+    def test_removed_colour_view(self):
+        self.edit('comparison/studio-comparison/finishes.json', lambda d: d['views'].pop())
+        self.rejected('full-frame RGB')
+
 
 if __name__ == '__main__':
     unittest.main()
