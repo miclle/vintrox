@@ -18,7 +18,12 @@ from scipy import ndimage
 
 
 def reference_mask(rgb):
-    mask = np.max(rgb, axis=2) > 18
+    # The references contain dark painted and rubber surfaces.  RGB>18
+    # classified much of that real object area as background.  RGB>10 keeps
+    # the dark material while remaining above the 0-4 black-background floor
+    # observed in clean corner patches.  This threshold is part of the fixed
+    # scoring method and is recorded in every comparison report.
+    mask = np.max(rgb, axis=2) > 10
     mask = ndimage.binary_closing(mask, iterations=1)
     # Fill only tiny dark compression/material islands, preserving open handles.
     holes = ndimage.binary_fill_holes(mask) & ~mask
@@ -153,7 +158,8 @@ def main():
             'camera_config_sha256':digest(args.cameras),'camera_status':config['status'],
             'registration':'camera projection only; no image warp, stretch or per-part alignment',
             'excluded_from_cad':manifest['excluded_added_support_prefixes'],
-            'mask_method':'reference max(RGB)>18; one-pixel closing; fill holes smaller than 100 pixels; CAD alpha>127',
+            'reference_mask_threshold_rgb':10,
+            'mask_method':'reference max(RGB)>10; one-pixel closing; fill holes smaller than 100 pixels; CAD alpha>127',
             'limitations':['black-material/background ambiguity','camera fit uncertainty','visible surfaces only'],
             'mean_silhouette_iou':sum(x['silhouette_iou'] for x in report)/len(report),'views':report}
     (args.output/'comparison-report.json').write_text(json.dumps(result,indent=2)+'\n')

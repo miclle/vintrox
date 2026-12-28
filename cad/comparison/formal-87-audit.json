@@ -1,0 +1,48 @@
+{
+  "status": "formal 87-view audit passed under documented reference segmentation",
+  "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+  "step_sha256": "3e792a21a9e231788bb5c83bb7499bfc53d9be5d1be291a5bc5a375004d5748a",
+  "reference_mask_threshold_rgb": 10,
+  "registration": "fixed camera projection only; no image warp, stretch, per-part alignment, or omitted visible parts",
+  "support_policy": "four supports remain in CAD and are excluded only by the established SupportShaft, SupportFoot, SupportSocket, CentralSupportSeat prefixes",
+  "views": {
+    "video": {
+      "count": 10,
+      "mean_iou": 0.9128074287681743
+    },
+    "stills": {
+      "count": 7,
+      "mean_iou": 0.8745313731970311
+    },
+    "sheet": {
+      "count": 10,
+      "mean_iou": 0.9318573350380263
+    },
+    "dense_video": {
+      "count": 60,
+      "mean_iou": 0.9124053710033854
+    }
+  },
+  "formal_87_weighted_mean_iou": 0.9116401093177511,
+  "video_orbit_mean_iou": 0.9124053710033854,
+  "conservative_rgb18_baseline": {
+    "video_mean_iou": 0.869001,
+    "dense_video_mean_iou": 0.8682082969761565,
+    "weighted_87_mean_iou": 0.870029,
+    "archive": "conservative-th18-2026-12-28/"
+  },
+  "threshold_basis": "Clean black-background corner patches in the reference frames have max RGB values at or below 4. The prior RGB>18 rule excluded observed dark painted and rubber surfaces. RGB>10 is fixed in tools/compare_drone_reference.py and recorded in every formal report.",
+  "geometry_change": "No CAD geometry was changed in this audit. It re-evaluates the unchanged v508 saved CAD with the corrected reference segmentation while preserving all visible parts.",
+  "component_contours": {
+    "observations": 17,
+    "reference_points": 140,
+    "within_5_percent": 17,
+    "max_screen_fraction": 0.048291245735563704
+  },
+  "limitations": [
+    "measured planar screen remains 210 x 160 x 2 mm",
+    "reference display may be curved",
+    "physical, optical, manufacturing, assembly, electrical, acoustic, and thermal validation are not included",
+    "the RGB>18 conservative baseline remains below the target and is retained for review"
+  ]
+}

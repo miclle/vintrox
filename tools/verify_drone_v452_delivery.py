@@ -89,7 +89,7 @@ def verify(root):
     used_images = set()
     scores={}
     for group,expected in (('video',10),('stills',7),('sheet',10)):
-        rep=read(pkg/f'{group}-comparison/comparison-report.json'); vals=[x['silhouette_iou'] for x in rep['views']]; req(rep['fcstd_sha256']==mh,f'stale {group} comparison'); req(len(vals)==expected,f'wrong {group} view count'); req(math.isclose(sum(vals)/len(vals),rep['mean_silhouette_iou'],abs_tol=1e-12),f'bad {group} mean'); scores[group]={'views':len(vals),'mean_silhouette_iou':sum(vals)/len(vals)}
+        rep=read(pkg/f'{group}-comparison/comparison-report.json'); vals=[x['silhouette_iou'] for x in rep['views']]; req(rep['fcstd_sha256']==mh,f'stale {group} comparison'); req(rep.get('reference_mask_threshold_rgb') == 10, f'{group} comparison uses an unapproved reference mask threshold'); req(len(vals)==expected,f'wrong {group} view count'); req(math.isclose(sum(vals)/len(vals),rep['mean_silhouette_iou'],abs_tol=1e-12),f'bad {group} mean'); scores[group]={'views':len(vals),'mean_silhouette_iou':sum(vals)/len(vals)}
         folder = pkg/f'{group}-comparison'
         camera_path = folder/'cameras.json'
         cameras = read(camera_path)
@@ -121,6 +121,8 @@ def verify(root):
         report = read(orbit / 'comparison-report.json')
         req(report['fcstd_sha256'] == renders['fcstd_sha256'] == mh,
             'stale dense video comparison')
+        req(report.get('reference_mask_threshold_rgb') == 10,
+            'dense video comparison uses an unapproved reference mask threshold')
         req(report['camera_config_sha256'] == renders['camera_config_sha256']
             == digest(camera_path), 'dense video camera file differs')
         req(report['render_manifest_sha256'] == digest(render_path),

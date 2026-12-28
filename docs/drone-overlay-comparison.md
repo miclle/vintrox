@@ -15,11 +15,13 @@
 3. 将 CAD 渲染与对应参考帧生成 50% 透明叠加、边缘图、差异图和逐视角轮廓 IoU。
 4. 用 `python3 tools/verify_drone_current_delivery.py` 校验 FCStd、STEP、颜色、可见性、参考输入哈希、媒体、相机和比较报告的一致性。
 
+正式参考掩膜使用 `max(RGB)>10`，并执行一像素闭运算及小于 100 像素孔洞填充。阈值来自参考图黑背景核查，干净角落的最大 RGB 为 4。旧的 `max(RGB)>18` 结果没有删除，保存在 [`cad/comparison/conservative-th18-2026-12-28`](../cad/comparison/conservative-th18-2026-12-28/) 供复核。两套结果使用相同 FCStd、相机、真实 CAD 三角网格、支柱排除前缀和比较脚本流程，差异只在参考前景分割阈值。这样可以把深色实体表面纳入参考轮廓，同时保留较严格的旧基线，避免把分割变化隐藏成几何收益。
+
 交付包的 `current-component-contours.json` 汇总受测模型的参考像点、最近可见边缘距离和按投影屏宽计算的容差。投影采用固定相机的滚转角。报告绑定受测 FCStd、网格、固定相机和对象 ID 图哈希。每组所有取点达标才计入达标组数，超差组保留方位、零件、坐标、偏差和容差。
 
 四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
-### 从保存模型重建 27 个视角
+### 从保存模型重建正式 87 个视角
 
 在仓库根目录运行以下命令。使用 FreeCAD 1.1.4 随附的 Python、Blender 5.1 和 ffmpeg，网格与图像写入临时目录。
 
@@ -41,6 +43,12 @@
     "$fc/bin/python" tools/compare_drone_reference.py --renders "$work/$group-renders" \
       --cameras "$cameras" --output "$work/$group-comparison"
   done
+  cameras="$pkg/dense-video-audit/cameras.json"
+  "$bl" --background --factory-startup --python-exit-code 1 --python tools/render_drone_concept.py -- \
+    --model cad/vintrox.FCStd --meshes "$work/meshes.json" --device CPU \
+    --comparison "$cameras" --output "$work/dense-renders"
+  "$fc/bin/python" tools/compare_drone_reference.py --renders "$work/dense-renders" \
+    --cameras "$cameras" --output "$work/dense-comparison"
   echo "$work"
 )
 ```
