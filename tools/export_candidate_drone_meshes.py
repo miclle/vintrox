@@ -3,9 +3,10 @@
 The candidate's saved GUI document supplies visibility and colors. The source
 FCStd is read only and is never rewritten by this exporter.
 """
-from __future__ import annotations
+import FreeCAD as App
 
-import argparse
+# FreeCAD's embedded module mutates names imported before it.  Keep all standard
+# library imports after FreeCAD for reliable CLI execution.
 import hashlib
 import json
 import struct
@@ -13,8 +14,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from xml.etree import ElementTree
 from zipfile import ZipFile
-
-import FreeCAD as App
+import argparse as _argparse
 
 
 def saved_colors(archive: ZipFile) -> dict[str, list[float]]:
@@ -45,7 +45,7 @@ def saved_colors(archive: ZipFile) -> dict[str, list[float]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--color-source", type=Path)
     parser.add_argument("--output", type=Path, required=True)

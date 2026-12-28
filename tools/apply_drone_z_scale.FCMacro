@@ -64,10 +64,18 @@ def main():
         obj = doc.getObject(name)
         if obj is None or not hasattr(obj, "Shape") or obj.Shape.isNull():
             raise RuntimeError("Missing non-empty CAD object: {}".format(name))
-        shape = obj.Shape.transformGeometry(matrix)
-        if shape.isNull() or not shape.isValid() or not shape.Solids:
-            raise RuntimeError("Invalid transformed shape: {}".format(name))
-        obj.Shape = shape
+        if abs(scale - 1.0) < 1e-12:
+            # Keep rigid candidates as placements.  Rebuilding the B-rep with
+            # transformGeometry needlessly changes STEP tessellation tolerances.
+            placement = obj.Placement
+            placement.Base.z += offset
+            obj.Placement = placement
+            shape = obj.Shape
+        else:
+            shape = obj.Shape.transformGeometry(matrix)
+            if shape.isNull() or not shape.isValid() or not shape.Solids:
+                raise RuntimeError("Invalid transformed shape: {}".format(name))
+            obj.Shape = shape
         changed.append({
             "name": name,
             "solids": len(shape.Solids),
