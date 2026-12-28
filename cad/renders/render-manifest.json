@@ -1,26 +1,58 @@
 {
+  "surface_pass": "studio",
+  "material_script_sha256": "bad19f06c656acdcf6f0b05ae8e6c048921be77e331bed36485189ce4b027d20",
+  "rendered_cad_objects": 669,
+  "excluded_cad_objects": [],
+  "added_artwork": [],
+  "review_board": {
+    "path": "orbit-board.png",
+    "sha256": "512618977e5f5858ac1157dd8289f4638e74e12421425fb42f3dbd1dd200b25d",
+    "azimuth_degrees": [
+      239.0,
+      284.0,
+      329.0,
+      14.0,
+      59.0,
+      104.0,
+      149.0,
+      194.0
+    ],
+    "ortho_scale_mm": 695.0563192367554,
+    "samples": 36,
+    "min_cad_margin_fraction": 0.05000000649549047
+  },
   "renderer": "Blender 5.1.1",
   "method": "saved CAD tessellation; Cycles",
-  "renderer_script_sha256": "d8af826417b09789f6c235cf8987b6c65144f25933dcba79fa36157e26b19504",
+  "renderer_script_sha256": "6c22f2383985521570d10e3f215fff16371e424c51033ec539f94974ace2432a",
   "compute_device": "METAL",
   "mesh_validation_repairs": [],
-  "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-  "cad_geometry_features": 667,
+  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+  "cad_geometry_features": 669,
   "render_only": [
     "studio lighting",
-    "procedural enamel texture",
-    "surface lettering"
+    "surface shaders",
+    "ground"
   ],
   "physical_validation": false,
   "images": [
     {
       "view": "hero",
       "path": "hero.png",
-      "sha256": "79875cb3089d3f9db67443ed1f1065b8b80789381c1b9231c64105cbceded4dc"
+      "eye_mm": [
+        -704,
+        -995,
+        300
+      ],
+      "target_mm": [
+        0,
+        110,
+        136
+      ],
+      "projection": "PERSP",
+      "lens_mm": 72.19999694824219,
+      "size_px": 2048,
+      "samples": 96,
+      "sha256": "38da1e9762fd29d2eb056ece9b7db0396dd57f00b5f7a20fd53d24803517188b"
     }
-  ],
-  "review_board": {
-    "path": "orbit-board.png",
-    "sha256": "6024091ef9eacb5cbe0f4fb13d3e83a24448e5cdc09ac530d2949900b6518723"
-  }
+  ]
 }

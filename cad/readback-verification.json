@@ -1,21 +1,108 @@
 {
-  "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-  "step_sha256": "3e792a21a9e231788bb5c83bb7499bfc53d9be5d1be291a5bc5a375004d5748a",
-  "baseline_fcstd_sha256": "e3eda8de5f9101521a287abf2788ab9eaf9f9ffb7104a59ccc3a13b62ac945bb",
-  "saved_objects": 671,
-  "visible_objects": 667,
-  "visible_solids": 888,
-  "step_solids": 888,
+  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+  "step_sha256": "114c5ec58b4ef3b21f4cb56b68c76f4f8e423fa614b8ac71493f874ec7068869",
+  "baseline_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+  "saved_objects": 673,
+  "visible_objects": 669,
+  "visible_solids": 895,
+  "step_solids": 895,
   "all_shapes_valid": true,
   "all_shapes_closed": true,
   "invalid_objects": [],
   "open_objects": [],
   "step_valid": true,
   "step_closed": true,
-  "visible_volume_mm3": 4954212.119484306,
-  "step_volume_mm3": 4954213.950914802,
-  "relative_volume_error": 3.69671393058412e-07,
-  "bbox_delta_mm": 7.256062417582143e-11,
-  "preserved_archive_geometry": 1039,
-  "new_advanced_check_failures": []
+  "visible_volume_mm3": 5000438.099171664,
+  "step_volume_mm3": 5000430.460953823,
+  "relative_volume_error": 1.5275097279194407e-06,
+  "bbox_delta_mm": 2.5011104298755527e-11,
+  "bbox_min_mm": [
+    -156.50587697689937,
+    -62.68552454842416,
+    -100.0
+  ],
+  "bbox_max_mm": [
+    142.1959407257415,
+    355.4755137689039,
+    416.0022990761258
+  ],
+  "panel_bounds_mm": [
+    -105.0,
+    -1.0,
+    70.0,
+    105.0,
+    1.0,
+    230.0
+  ],
+  "active_area_bounds_mm": [
+    -100.0,
+    -9.0,
+    75.0,
+    100.0,
+    -8.2,
+    225.0
+  ],
+  "palette": {
+    "baseline_matched": 667,
+    "current_features": 669,
+    "distinct_rgb": 74,
+    "changed_native_rgb": []
+  },
+  "changed_objects": 224,
+  "unexpected_shape_changes": [],
+  "changed_labels": [],
+  "new_advanced_check_failures": [],
+  "interfaces": {
+    "original_contacts": 403,
+    "max_gap_mm": 1.5526631847645666e-11,
+    "opened": [],
+    "scope": "Prior touching or intersecting surfaces of edited parts, not fit or print clearance",
+    "hub_seats": [
+      {
+        "pair": [
+          "SpeakerHubNeckLeft",
+          "SpeakerCentreLeft"
+        ],
+        "before_common_mm3": 5089.380098815466,
+        "common_mm3": 0.0,
+        "gap_mm": 0.0
+      },
+      {
+        "pair": [
+          "SpeakerHubNeckLeft",
+          "SpeakerVisualConeLeft"
+        ],
+        "before_common_mm3": 69.34999989586345,
+        "common_mm3": 0.0,
+        "gap_mm": 0.0
+      },
+      {
+        "pair": [
+          "SpeakerHubNeckRight",
+          "SpeakerCentreRight"
+        ],
+        "before_common_mm3": 5089.380098815466,
+        "common_mm3": 0.0,
+        "gap_mm": 0.0
+      },
+      {
+        "pair": [
+          "SpeakerHubNeckRight",
+          "SpeakerVisualConeRight"
+        ],
+        "before_common_mm3": 69.35002562261273,
+        "common_mm3": 0.0,
+        "gap_mm": 0.0
+      }
+    ],
+    "added_contact_gaps_mm": [
+      0.0,
+      0.0,
+      1.4210854715202004e-14,
+      3.1776437161565096e-14,
+      0.0,
+      4.0194366942304644e-14,
+      3.1776437161565096e-14
+    ]
+  }
 }

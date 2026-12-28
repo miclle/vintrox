@@ -1,16 +1,509 @@
-"""Verify the current VINTROX Drone appearance delivery and print its report."""
-from pathlib import Path
+"""Check a published CAD package without starting a GUI or writing to it.
+
+The result describes evidence integrity. The two visual goals are reported
+independently, including missed observations.
+"""
+import hashlib
 import json
-from verify_drone_v452_delivery import verify
+import math
+from pathlib import Path
+import re
+from statistics import mean
+import struct
+from xml.etree import ElementTree
+from zipfile import BadZipFile, ZipFile
 
 
-def main() -> None:
-    root = Path(__file__).resolve().parents[1]
-    result = verify(root)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
-    if not result['passed']:
-        raise SystemExit(1)
+BASE = "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde"
+PINS = {
+    "baseline/orbit-diagnostics.json": "dc8e813be9741ed393d11abba9c5b0a4695abcefedc115cffcf9df32355e4754",
+    "landmarks/loops.json": "6e94954f6eadd60276b2ddce38b03ef15bc86fa8b37d19a448cfac0666d3e981",
+    "landmarks/details.json": "cf222dab967061d5f83b72a359d0a873b6090fbb36646d3e1b8a53f66b232f7c",
+    "landmarks/components.json": "db5de86b6eec79b83a30b706f646d915cc6144eb3c5f2a5b72ccb8f6670408c2",
+    "side-ring-fit.json": "0a08b231da85b7508fa38800766a92b8b51dc418c114da6874ac2c32167cfb60",
+}
+SUPPORTS = ["SupportShaft", "SupportFoot", "SupportSocket", "CentralSupportSeat"]
+TRIALS = ("fittings", "seat", "pods", "rim", "trim", "loops", "panel", "hubs")
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def same(x, y):
+    return math.isclose(x, y, rel_tol=0, abs_tol=1e-12)
+
+
+def native_colors(path):
+    """Recover the actual visible RGB triples from the FreeCAD archive."""
+    result = {}
+    with ZipFile(path) as z:
+        gui = ElementTree.fromstring(z.read('GuiDocument.xml'))
+        tree = ElementTree.fromstring(z.read('Document.xml'))
+        labels = {o.get('name'): o.find('./Properties/Property[@name="Label"]/String').get('value')
+                  for o in tree.findall('./ObjectData/Object')}
+        for provider in gui.findall('.//ViewProvider'):
+            props = provider.find('./Properties')
+            if props.find('./Property[@name="Visibility"]/Bool[@value="true"]') is None:
+                continue
+            name = provider.attrib['name']
+            material = props.find('./Property[@name="ShapeAppearance"]/MaterialList')
+            payload = z.read(material.attrib['file'])
+            require(material.get('version') == '3' and len(payload) == 40
+                    and struct.unpack_from('<I', payload)[0] == 1, f"Unexpected material on {name}")
+            rgba = struct.unpack_from('<I', payload, 8)[0]
+            result[name] = [(rgba >> shift) & 255 for shift in (24, 16, 8)]
+    return result, labels
+
+
+def check_solids(cad, info, mesh, rb, colors, archive):
+    model, step = cad/'vintrox.FCStd', cad/'vintrox.step'
+    mh, sh = digest(model), digest(step)
+    for obj in (info, rb, colors):
+        require(obj['fcstd_sha256'] == mh and obj['step_sha256'] == sh, 'CAD pair hash mismatch')
+    require(info['status'].startswith('candidate promoted') and not info['physical_validation'],
+            'Expected an appearance study')
+    require(info['screen_panel_mm'] == [210, 160, 2] and info['active_area_mm'] == [200, 150]
+            and rb['panel_bounds_mm'] == [-105, -1, 70, 105, 1, 230]
+            and rb['active_area_bounds_mm'] == [-100, -9, 75, 100, -8.2, 225],
+            'Measured screen or active area changed')
+    require(info['baseline_fcstd_sha256'] == rb['baseline_fcstd_sha256'] == BASE,
+            'Wrong source model')
+    require(all(rb[key] for key in ('all_shapes_closed', 'all_shapes_valid', 'step_valid', 'step_closed'))
+            and not any(rb[key] for key in ('invalid_objects', 'open_objects', 'unexpected_shape_changes',
+                                            'changed_labels', 'new_advanced_check_failures')),
+            'Failed CAD readback')
+    require(rb['relative_volume_error'] < .001 and rb['bbox_delta_mm'] < .01
+            and same(rb['relative_volume_error'], abs(rb['step_volume_mm3']-rb['visible_volume_mm3'])
+                     / rb['visible_volume_mm3']), 'STEP geometric discrepancy')
+    require(all(info[k] == rb[k] for k in ('bbox_min_mm', 'bbox_max_mm'))
+            and info['bbox_mm'] == [round(b-a, 8) for a, b in zip(rb['bbox_min_mm'], rb['bbox_max_mm'])],
+            'Stale model bounds')
+    contacts = rb['interfaces']
+    require(not contacts['opened'] and contacts['original_contacts'] >= 403
+            and contacts['max_gap_mm'] <= 1e-5 and len(contacts['added_contact_gaps_mm']) == 7
+            and max(contacts['added_contact_gaps_mm']) <= 1e-5, 'Contacts opened')
+    hub_pairs = {('SpeakerHubNeck'+side, 'Speaker'+part+side)
+                 for side in ('Left', 'Right') for part in ('Centre', 'VisualCone')}
+    seats = contacts['hub_seats']
+    require({tuple(r['pair']) for r in seats} == hub_pairs and len(seats) == 4
+            and all(r['gap_mm'] <= 1e-5 and abs(r['common_mm3']) <= 1e-5
+                    and r['before_common_mm3'] > 0 for r in seats), 'Speaker seat discrepancy')
+    saved, labels = native_colors(model)
+    table = info['features']
+    visible = [r for r in table if r['visible']]
+    require(len(labels) == rb['saved_objects'] and len(table) == info['color_resources']
+            and len({r['name'] for r in table}) == len(table)
+            and all(r['valid'] and r['solids'] > 0 and labels[r['name']] == r['label'] for r in table),
+            'Saved labels or feature records differ')
+    require({r['name'] for r in table if not r['visible']} == {'WooferEnvelope_D88_Depth40', 'CDInsertionStudy_D120'},
+            'Unexpected hidden features')
+    require(len(saved) == len(visible) == info['visible_features'] == rb['visible_objects']
+            == mesh['visible_features'] and saved == {r['name']: r['rgb8'] for r in visible},
+            'Native RGB or visibility differs')
+    require(len({labels[k] for k in saved}) == len(saved)
+            and all(re.search('[一-鿿]', labels[k]) and not re.search('[?�]', labels[k]) for k in saved),
+            'Visible Chinese labels missing, duplicated or corrupted')
+    supports = sorted(k for k in saved if k.startswith(tuple(SUPPORTS)))
+    expected = ['CentralSupportSeat']+[prefix+end+side for prefix in SUPPORTS[:3]
+                                      for end in ('Front', 'Rear') for side in ('Left', 'Right')]
+    require(supports == sorted(expected) and info['supports'] == 4, 'Four complete supports required')
+    required = {'UtilityBarrelLeft', 'UtilitySwitchPlateLeft', 'UtilitySwitchTextLeft',
+                'ScreenPanel210x160x2', 'ActiveArea200x150', 'ScreenCurvedCover',
+                'Antenna', 'UnderbodyLoop0', 'UnderbodyLoop1', 'CheekButtonLeft', 'CheekKnobRight'}
+    for side in ('Left', 'Right'):
+        required.update({'CheekDial'+side, 'CheekPerforatedPanel'+side, 'VentBacking'+side})
+        required.update(f'CheekVentRib{side}{i}' for i in range(10))
+    require(required <= saved.keys() and sum(k.startswith("UtilityBarrel") for k in saved) == 1,
+            'Missing or duplicated controls, grille, screen, barrel or antenna')
+    require(not set(info['change']['objects']) & set(supports+['ScreenPanel210x160x2', 'ActiveArea200x150',
+                                                               'ScreenCurvedCover']),
+            'Edits to preserved geometry')
+    count = sum(r['solids'] for r in visible)
+    require(count == info['step_solids'] == rb['visible_solids'] == rb['step_solids']
+            == colors['checked_solids'] == colors['expected_solids']
+            and count >= 895 and colors['checked_faces'] >= count and not colors['unmatched_solids'] and colors['max_center_delta_mm'] <= .02,
+            'STEP solid count, colours or centroid verification differs')
+    step_bytes = step.read_bytes()
+    for key in (b'STYLED_ITEM', b'MANIFOLD_SOLID_BREP'):
+        require(len(re.findall(rb'^#\d+\s*=\s*'+key+rb'\s*\(', step_bytes, re.M)) == count,
+                f'Wrong STEP count for {key!r}')
+    require(re.search(rb'^#\d+\s*=\s*COLOUR_RGB\s*\(', step_bytes, re.M)
+            and colors['screenshot_sha256'] == digest(cad/'comparison/step-isometric.png'),
+            'Missing STEP styles or import preview')
+    palette = len({tuple(c) for c in saved.values()})
+    require(palette == mesh['color_triples'] == colors['distinct_diffuse_rgb'] == 74
+            and rb['palette'] == dict(baseline_matched=667, current_features=len(saved),
+                                      distinct_rgb=palette, changed_native_rgb=[]), 'Palette changed')
+    require(archive['saved_readback'] == rb and archive['step_colors'] == colors
+            and archive['build']['fcstd_sha256'] == mh and archive['build']['recessed_hubs']
+            and archive['build']['changed'] == info['change']['objects']
+            and len(set(info['change']['objects'])) == rb['changed_objects']
+            and archive['build']['added'] == info['change']['added'], 'Selected trial differs')
+    return supports
+
+
+def check_display(cad, mesh, info):
+    folder = cad/'comparison/native-display'
+    audit = read(folder/'native-display-verification.json')
+    native, = audit['models']
+    count = info['visible_features']
+    tools = mesh['tool_sha256']
+    require(native['model'] == 'vintrox.FCStd' and audit['macro_sha256'] == tools['verify_drone_native_display.FCMacro']
+            and native['fcstd_sha256'] == native['mesh_fcstd_sha256'] == info['fcstd_sha256']
+            and native['native_visibility_equals_mesh'] and native['file_unchanged_after_native_close']
+            and native['unique_chinese_labels'] == native['visible_objects'] == count
+            and native['native_color_triples'] == native['mesh_color_triples'] == mesh['color_triples']
+            and native['max_native_vs_mesh_channel_difference'] < .5/255+1e-6
+            and native['palette_contract_sha256'] == mesh['mesh_sha256'], 'Native display mismatch')
+    require({r['view'] for r in native['views']} == {'front','rear','left','right','isometric'}
+            and all(digest(folder/r['path']) == r['sha256'] for r in native['views']),
+            'Incomplete native captures')
+    renders = cad/'renders'
+    preview = read(renders/'render-manifest.json')
+    hero, = preview['images']
+    board = preview['review_board']
+    require(preview['fcstd_sha256'] == info['fcstd_sha256'] and preview['surface_pass'] == 'studio'
+            and preview['renderer_script_sha256'] == tools['render_drone_concept.py']
+            and preview['material_script_sha256'] == tools['drone_materials.py']
+            and preview['rendered_cad_objects'] == preview['cad_geometry_features'] == count
+            and not any(preview[k] for k in ('added_artwork', 'excluded_cad_objects', 'mesh_validation_repairs'))
+            and 'turntable' not in preview and hero['view'] == 'hero'
+            and board['azimuth_degrees'] == [(-121+45*i)%360 for i in range(8)]
+            and board['min_cad_margin_fraction'] >= .04999, 'Stale or incomplete studio presentation')
+    for record, name in [(hero, 'hero.png'), (board, 'orbit-board.png')]:
+        require(record['path'] == name and digest(renders/name) == record['sha256'], 'Stale '+name)
+
+
+def check_trials(pkg, info, original):
+    start = pkg/'baseline'
+    index = read(start/'board.json')
+    require(index['fcstd_sha256'] == original['fcstd_sha256'] == BASE
+            and [r['frame'] for r in index['frames']] == [0, 30, 60, 90, 120, 150, 160, 180, 210, 270]
+            and all(r['iou'] == original['orbit'][r['frame']//5]['iou'] for r in index['frames'])
+            and index['board_sha256'] == digest(start/'comparison.png')
+            and read(start/'visible-details.json')['board_sha256'] == digest(start/'detail-board.png'),
+            'Baseline board mismatch')
+    for name in TRIALS:
+        folder = pkg/'iterations'/name
+        audit = read(folder/'audit.json')
+        build = audit['build']
+        require(build['baseline_fcstd_sha256'] == BASE and build['recipe_sha256'] == digest(folder/'parameters.json')
+                and audit['board_sha256'] == digest(folder/'comparison.png')
+                and audit['step_colors']['fcstd_sha256'] == audit['saved_readback']['fcstd_sha256']
+                == build['fcstd_sha256'] and audit['saved_readback']['step_sha256'] == audit['step_colors']['step_sha256']
+                and audit['marks_sha256'] == PINS['landmarks/details.json'], f'Invalid trial binding: {name}')
+        groups = audit['fixed_camera_groups']
+        require(all(groups[g]['camera_sha256'] == row['camera_sha256'] and groups[g]['views'] == row['views']
+                    for g, row in original['groups'].items()), 'Trial camera mismatch: '+name)
+        require([r[0] for r in audit['orbit']] == list(range(0, 300, 5))
+                and same(mean(r[1] for r in audit['orbit']), groups['dense']['mean_iou'])
+                and same(sum(g['views']*g['mean_iou'] for g in groups.values())/87, audit['weighted_87'])
+                and [r['frame'] for r in audit['frames']] == [r['frame'] for r in index['frames']]
+                and all(r['iou'] == audit['orbit'][r['frame']//5][1] for r in audit['frames']),
+                f'Invalid orbit: {name}')
+    chosen = pkg/'iterations'/info['revision']
+    require(info['revision'] in TRIALS and info['audit_sha256'] == digest(chosen/'audit.json')
+            and info['recipe'] == 'comparison/iterations/'+info['revision']+'/parameters.json'
+            and info['recipe_sha256'] == digest(chosen/'parameters.json'), 'Wrong selected trial')
+    return read(chosen/'audit.json')
+
+
+def check_comparisons(root, info, mesh, original, supports, chosen, summary):
+    pkg = root/'cad/comparison'
+    sources = root/'references/alexander-shevchuk-drone'
+    video_sha = digest(sources/'video-cam.mp4')
+    images = {p.relative_to(root).as_posix(): digest(p) for p in sources.iterdir()
+              if p.suffix.lower() in ('.jpg', '.jpeg', '.png')}
+    orbit = read(pkg/'orbit-diagnostics.json')
+    tools = mesh['tool_sha256']
+    require(orbit['fcstd_sha256'] == mesh['fcstd_sha256'] == summary['fcstd_sha256'] == info['fcstd_sha256']
+            and summary['step_sha256'] == info['step_sha256']
+            and orbit['mesh_sha256'] == mesh['mesh_sha256'] == chosen['mesh_sha256']
+            and orbit['method'] == original['method'] and orbit['primary_group'] == 'dense'
+            and orbit['reference_mask_threshold_rgb'] == summary['reference_mask_threshold_rgb']
+            == info['reference_mask_threshold_rgb'] == 10
+            and orbit['excluded_supports'] == summary['excluded_prefixes'] == SUPPORTS,
+            'Inconsistent geometry or scoring protocol')
+    used, groups, records, scores = set(), {}, {}, []
+    for group, count in [('video', 10), ('stills', 7), ('sheet', 10), ('dense', 60), ('studio', 10)]:
+        folder = pkg/('dense-video-audit' if group == 'dense' else group+'-comparison')
+        studio = group == 'studio'
+        camera = (pkg/'video-comparison' if studio else folder)/'cameras.json'
+        poses = read(camera)
+        report = read(folder/'comparison-report.json')
+        render = read(folder/'render-manifest.json')
+        pinned = original['groups']['video' if studio else group]['camera_sha256']
+        require(digest(camera) == pinned == render['camera_config_sha256'] == report['camera_config_sha256']
+                and poses['reference_video_sha256'] == report['reference_video_sha256'] == video_sha
+                and report['render_manifest_sha256'] == digest(folder/'render-manifest.json')
+                and report['fcstd_sha256'] == render['fcstd_sha256'] == info['fcstd_sha256']
+                and render['renderer_script_sha256'] == tools['render_drone_concept.py']
+                and report['comparison_script_sha256'] == tools['compare_drone_reference.py'],
+                'Camera, source, script or model mismatch: '+group)
+        require(render['surface_pass'] == ('studio' if studio else 'original')
+                and (render.get('material_script_sha256') == tools['drone_materials.py']
+                     if studio else render['compute_device'] == 'CPU')
+                and report['excluded_from_cad'] == render['excluded_added_support_prefixes'] == SUPPORTS
+                and sorted(render['excluded_cad_objects']) == supports
+                and render['rendered_cad_objects'] == info['visible_features']-len(supports)
+                and not render['added_artwork'] and not render['mesh_validation_repairs']
+                and report['registration'] == 'camera projection only; no image warp, stretch or per-part alignment'
+                and report['reference_mask_threshold_rgb'] == 10
+                and report['mask_method'] == ('reference max(RGB)>10; one-pixel closing; '
+                                               'fill holes smaller than 100 pixels; CAD alpha>127'),
+                'Changed renderer, omissions or masks: '+group)
+        rows = records[group] = report['views']
+        require(len(rows) == len(poses['views']) == len(render['images']) == count, 'Missing views: '+group)
+        for pose, row, image in zip(poses['views'], rows, render['images']):
+            keys = ('source_frame', 'source_image', 'source_crop', 'matched_video_frame', 'time_seconds')
+            require(row['view'] == pose['name'] == image['view']
+                    and all(row.get(k) == pose.get(k) for k in keys), 'View alignment: '+group)
+            if 'source_image' in pose:
+                src = pose['source_image']
+                require(images[src] == pose['source_sha256'], 'Reference changed: '+src)
+                used.add(src)
+            # The sum of both mask areas equals union plus intersection.
+            areas = row['reference_foreground_px'], row['cad_foreground_px']
+            iou = row['silhouette_iou']
+            union = round(sum(areas)/(1+iou))
+            require(0 < min(areas) <= max(areas) <= union and 0 <= iou <= 1
+                    and same((sum(areas)-union)/union, iou), 'Inconsistent pixel counts: '+row['view'])
+        values = [r['silhouette_iou'] for r in rows]
+        require(same(mean(values), report['mean_silhouette_iou']), 'Wrong mean: '+group)
+        worst = rows[values.index(min(values))]['view']
+        board = worst+'-comparison.png' if group == 'dense' else 'comparison-board.png'
+        require((folder/board).relative_to(root/'cad').as_posix() in info['evidence_sha256'],
+                'Board not bound: '+group)
+        if not studio:
+            groups[group] = dict(camera_sha256=pinned, views=count, mean_iou=mean(values),
+                                 min_iou=min(values), max_iou=max(values), worst=worst,
+                                 views_at_95_percent=sum(s >= .95 for s in values))
+            scores.extend(values)
+    require(used == images.keys() and len(used) == 8, 'Incomplete source image coverage')
+    require(groups == orbit['groups'] == chosen['fixed_camera_groups']
+            and records['video'] == records['dense'][::6] and info['dense_video_views'] == 60,
+            'Overlapping views or fixed-camera summaries differ')
+    require(all(same(mean(scores), v) for v in (info['formal_87_weighted_iou'], chosen['weighted_87'],
+                orbit['weighted_87_mean_iou'], summary['formal_87_weighted_mean_iou'])),
+            'Weighted 87 mean differs')
+    frames = orbit['orbit']
+    require([[r['frame'], r['iou']] for r in frames] == chosen['orbit'], 'Dense archive differs')
+    for row, frame in zip(records['dense'], frames, strict=True):
+        u, c, r = frame['union_px'], frame['cad_only_px'], frame['reference_only_px']
+        require(row['source_frame'] == frame['frame'] and row['reference_foreground_px'] == u-c
+                and row['cad_foreground_px'] == u-r and 0 <= frame['cad_only_in_enclosed_dark_regions_px'] <= c
+                and r >= 0 and row['silhouette_iou'] == frame['iou'] == (u-c-r)/u,
+                'Broken orbit mask accounting at frame '+str(frame['frame']))
+    dense = groups['dense']
+    require(summary['video_orbit_mean_iou'] == info['dense_video_mean_iou'] == dense['mean_iou']
+            and summary['orbit_goal'] == .95 and summary['orbit_goal_met'] is (dense['mean_iou'] >= .95)
+            and summary['views_at_95_percent'] == dense['views_at_95_percent']
+            and summary['worst_frame'] == min(frames, key=lambda f: f['iou'])['frame']
+            and summary['cad_only_px'] == sum(f['cad_only_px'] for f in frames)
+            and summary['reference_only_px'] == sum(f['reference_only_px'] for f in frames)
+            and summary['inside_dark_regions_px'] == sum(f['cad_only_in_enclosed_dark_regions_px'] for f in frames)
+            and same(summary['mean_dark_fraction_of_union'],
+                     mean(f['cad_only_in_enclosed_dark_regions_px']/f['union_px'] for f in frames)),
+            'Orbit diagnostics or goal differs')
+    expected = {('dense_video' if k == 'dense' else k): dict(count=g['views'], mean_iou=g['mean_iou'])
+                for k, g in groups.items()}
+    require(summary['views'] == expected, 'Inconsistent score summaries')
+    return {k: dict(views=r['count'], mean_silhouette_iou=r['mean_iou']) for k, r in expected.items()}
+
+
+def panel_span(pose, resolution):
+    """Independently project the eight corners of the measured panel with camera roll."""
+    eye = pose['eye_mm']
+    delta = [a-b for a, b in zip(eye, pose['target_mm'])]
+    x, y, z = [v/math.hypot(*delta) for v in delta]
+    xy = math.hypot(x, y)
+    roll = math.radians(pose.get('roll_degrees', 0))
+    right = [a*math.cos(roll)+b*math.sin(roll)
+             for a, b in zip((-y/xy, x/xy, 0), (-z*x/xy, -z*y/xy, xy))]
+    focal = pose['lens_mm']*pose.get('resolution', resolution)[0]/pose['sensor_width_mm']
+    pixels = []
+    for u in (-105, 105):
+        for v in (-1, 1):
+            for h in (70, 230):
+                dx, dy, dz = u-eye[0], v-eye[1], h-eye[2]
+                pixels.append(focal*(dx*right[0]+dy*right[1]+dz*right[2])/(-dx*x-dy*y-dz*z))
+    return max(pixels)-min(pixels)
+
+
+def check_points(ref, nearest, distances, width, projected, fraction):
+    require(len(ref) == len(nearest) == len(distances) > 0 and same(width, projected)
+            and all(same(math.dist(p, q), d) for p, q, d in zip(ref, nearest, distances))
+            and same(max(distances)/width, fraction), 'Incorrect point distances or projected panel width')
+
+
+def stats(rows, results, count, marks):
+    fractions = [r[-1] for r in results]
+    require(len(fractions) == count and sum(len(row['reference_px']) for row in rows) == marks,
+            'Changed local sample count')
+    return dict(observations=count, reference_points=marks, within_5_percent=sum(f <= .05 for f in fractions),
+                max_screen_fraction=max(fractions))
+
+
+def check_measurements(pkg, mesh, chosen, summary):
+    ids, tools = mesh['id_manifests'], mesh['tool_sha256']
+    widths, frames, cameras = {}, {}, {}
+    for group in ('video', 'stills'):
+        path = pkg/(group+'-comparison/cameras.json')
+        cameras[group] = digest(path)
+        config = read(path)
+        for p in config['views']:
+            widths[p['name']] = panel_span(p, config['resolution'])
+            if group == 'video':
+                frames[p['source_frame']] = p['name']
+    video = cameras['video']
+    model = mesh['fcstd_sha256']
+    binding = dict(fcstd_sha256=model, mesh_sha256=mesh['mesh_sha256'],
+                   camera_config_sha256=video, id_manifest_sha256=ids['video'])
+    main = read(pkg/'current-component-contours.json')
+    lip = read(pkg/'side-lip/visible-lip.json')
+    loops = read(pkg/'visible-loop-edges.json')
+    traces = read(pkg/'visible-details.json')
+    shell = read(pkg/'shell-boundaries.json')
+    require(main['fcstd_sha256'] == lip['fcstd_sha256'] == model
+            and main['mesh_sha256'] == mesh['mesh_sha256']
+            and main['script_sha256'] == tools['recompute_drone_component_contours.py']
+            and lip['source_annotations_sha256'] == PINS['side-ring-fit.json']
+            and lip['camera_sha256'] == digest(pkg/'side-lip/cameras.json') == video
+            and lip['id_manifest_sha256'] == ids['lip']
+            and loops['script_sha256'] == traces['script_sha256'] == tools['measure_drone_details.py']
+            and loops['source_annotations_sha256'] == PINS['landmarks/loops.json']
+            and traces['source_annotations_sha256'] == PINS['landmarks/details.json']
+            and traces['board_sha256'] == digest(pkg/'detail-board.png')
+            and shell['board_sha256'] == digest(pkg/'shell-boundaries.png')
+            and shell['script_sha256'] == tools['explain_drone_differences.py']
+            and all(binding.items() <= doc.items() for doc in (loops, traces, shell)),
+            'Unbound contour evidence')
+
+    components, rims, returns = [], [], []
+    for r, mark in zip(main['views'], read(pkg/'landmarks/components.json')['views'], strict=True):
+        name = r['view']
+        group = 'video' if name.startswith('video-') else 'stills'
+        require(mark.items() <= r.items() and r['source_annotations_sha256'] == PINS['landmarks/components.json']
+                and r['camera_sha256'] == cameras[group] and r['id_manifest_sha256'] == ids[group],
+                'Component marks, camera or object IDs differ')
+        check_points(r['reference_px'], r['nearest_visible_edge_px'], r['distance_px'],
+                     r['projected_screen_width_px'], widths[name], r['max_screen_fraction'])
+        components.append([name, r['component'], r['max_screen_fraction']])
+    for r, mark in zip(lip['views'], read(pkg/'side-ring-fit.json')['observations'], strict=True):
+        name = r['view']
+        require(name == frames[mark['source_frame']] == frames[r['source_frame']]
+                and r['side'] == ('Left' if mark['side'] == -1 else 'Right')
+                and r['reference_px'] == mark['reference_px'], 'Side lip annotations differ')
+        for edge in r['objects'].values():
+            check_points(r['reference_px'], edge['nearest_px'], edge['distance_px'],
+                         r['screen_width_px'], widths[name], edge['max_screen_fraction'])
+        rims.append([name, r['objects']['SpeakerOuterLip'+r['side']]['max_screen_fraction']])
+    for r, mark in zip(loops['views'], read(pkg/'landmarks/loops.json')['views'], strict=True):
+        m, = r['measurements']
+        require(mark.items() <= r.items() and binding.items() <= m.items()
+                and same(m['max_px'], max(m['distance_px'])), 'Loop marks or maxima differ')
+        check_points(r['reference_px'], m['nearest_visible_boundary_px'], m['distance_px'],
+                     r['projected_screen_horizontal_span_px'], widths[frames[r['source_frame']]],
+                     m['max_fraction_projected_screen_width'])
+        returns.append([r['source_frame'], r['side'], m['max_fraction_projected_screen_width']])
+    parts = stats(main['views'], components, 17, 140)
+    lips = stats(lip['views'], rims, 4, 56)
+    bends = stats(loops['views'], returns, 6, 96)
+    require(components == chosen['component_maxima'] and rims == chosen['lip_maxima']
+            and returns == chosen['loop_maxima'] and parts == main['summary'] == chosen['components']
+            == summary['component_contours'] and lips['max_screen_fraction'] == summary['lip_max_fraction']
+            and bends['max_screen_fraction'] == summary['loop_max_fraction'], 'Contour summary differs')
+
+    results, misses = [], []
+    rows = traces['views']
+    for row, mark in zip(rows, read(pkg/'landmarks/details.json')['views'], strict=True):
+        frame, part = mark['frame'], mark['part']
+        closed = bool(mark.get('closed'))
+        points = mark['xy'] + mark['xy'][:int(closed)]
+        n = sum(max(2, math.ceil(math.dist(a, b))+1) for a, b in zip(points, points[1:]))
+        require((frame, part) == (row['frame'], row['part']) and row['closed'] == closed
+                and row['check'] == bool(mark.get('check')) and row['marks'] == len(mark['xy'])
+                and row['samples'] == n and 0 <= row['max_mark_px'] <= row['max_trace_px']
+                and 0 <= row['trace_p95_px'] <= row['max_trace_px']
+                and ('max_reverse_px' in row) == closed
+                and (not closed or 0 <= row['reverse_p95_px'] <= row['max_reverse_px']),
+                'Missing trace, marks, samples or reverse measurement')
+        width = row['screen_width_px']
+        maximum = max(row['max_trace_px'], row.get('max_reverse_px', 0))
+        fraction = row['max_screen_fraction']
+        require(same(width, widths[frames[frame]]) and same(fraction, maximum/width),
+                'Invalid detail error or projected panel width')
+        results.append([frame, part, fraction])
+        if fraction > .05:
+            misses.append(row)
+    details = dict(traces=len(rows), marks=sum(r['marks'] for r in rows), closed=sum(r['closed'] for r in rows),
+                   within_5_percent=len(rows)-len(misses), max_screen_fraction=max(r[-1] for r in results))
+    require(details == traces['summary'] == chosen['details'] == summary['supplementary_traces']
+            and chosen['detail_maxima'] == results and len({r['frame'] for r in rows}) == 8,
+            'Supplementary summary differs')
+    for r, miss in zip(shell['observations'], misses, strict=True):
+        require(miss['part'] == 'shell' and miss['frame'] == r['frame']
+                and miss['worst_reference_xy'] == r['reference_xy']
+                and same(math.dist(r['reference_xy'], r['nearest_xy']), r['max_px'])
+                and r['max_px'] == miss['max_trace_px'] and r['screen_width_px'] == miss['screen_width_px']
+                and r['fraction'] == miss['max_screen_fraction'], 'Unexplained shell discrepancy')
+    return dict(component_contours=parts, side_lip_contours=lips, underbody_loop_contours=bends,
+                supplementary_traces=details,
+                missed_traces=[[r['frame'], r['part'], r['max_screen_fraction']] for r in misses],
+                local_goal_met=not misses and all(s['observations'] == s['within_5_percent']
+                                                  for s in (parts, lips, bends)))
+
+
+def check_delivery(root):
+    cad = root/'cad'
+    pkg = cad/'comparison'
+    info = read(cad/'concept-manifest.json')
+    mesh = read(pkg/'mesh-archive.json')
+    summary = read(pkg/'formal-87-audit.json')
+    for rel, expected in PINS.items():
+        require(digest(pkg/rel) == expected, 'Baseline or annotation changed: '+rel)
+    for folder, hashes, count in [(cad, info['evidence_sha256'], 37),
+                                  (root/'tools', mesh['tool_sha256'], 17)]:
+        require(len(hashes) == count, 'Incomplete evidence or tool inventory')
+        for rel, expected in hashes.items():
+            require(not Path(rel).is_absolute() and '..' not in Path(rel).parts
+                    and digest(folder/rel) == expected, 'Hash mismatch: '+rel)
+    original = read(pkg/'baseline/orbit-diagnostics.json')
+    chosen = check_trials(pkg, info, original)
+    supports = check_solids(cad, info, mesh, read(cad/'readback-verification.json'),
+                            read(pkg/'step-colors.json'), chosen)
+    check_display(cad, mesh, info)
+    groups = check_comparisons(root, info, mesh, original, supports, chosen, summary)
+    details = check_measurements(pkg, mesh, chosen, summary)
+    return dict(passed=True, errors=[], scope='saved package integrity, not visual acceptance',
+                revision=info['revision'], fcstd_sha256=info['fcstd_sha256'], step_sha256=info['step_sha256'],
+                visible_features=info['visible_features'], step_solids=info['step_solids'],
+                step_diffuse_colors=mesh['color_triples'], comparisons=groups,
+                orbit_goal_met=summary['orbit_goal_met'], **details,
+                physical_validation=False, limitations=info['limitations'])
+
+
+def verify(root):
+    """Always return machine-readable diagnostics for missing or inconsistent files."""
+    try:
+        return check_delivery(Path(root))
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, IndexError, ArithmeticError,
+            BadZipFile, ElementTree.ParseError, struct.error) as exc:
+        return dict(passed=False, errors=[f'{type(exc).__name__}: {exc}'])
 
 
 if __name__ == '__main__':
-    main()
+    result = verify(Path(__file__).resolve().parents[1])
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    raise SystemExit(0 if result['passed'] else 1)

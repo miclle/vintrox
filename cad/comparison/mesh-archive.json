@@ -1,8 +1,33 @@
 {
   "method": "rebuild-from-saved-fcstd",
-  "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-  "visible_features": 667,
-  "mesh_sha256": "46235b60027fa562ab1a848aeb7555e549c6d0b4e1d1e22c0e5d0308088b6940",
+  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+  "visible_features": 669,
+  "mesh_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
   "color_triples": 74,
-  "exporter": "tools/export_candidate_drone_meshes.py"
+  "deflection_mm": 0.12,
+  "exporter": "tools/export_candidate_drone_meshes.py",
+  "tool_sha256": {
+    "export_candidate_drone_meshes.py": "e725f07083622e429ed62acfecb6fb5c80d2807a77bbaf285c4e62a297d7cd64",
+    "refine_drone.FCMacro": "c1c58ae6f5d86b29f547b381bb708ce780cdbf4eb4574d4d8eb95a25d560ef9d",
+    "drone_fairings.py": "b4e5e94e6ec01d1c81b5e6a727c725956fcbec95c42a9dfd27ef0d25563589c7",
+    "drone_front.py": "d5643ad2f0e0df3f01e7838c8b59aa50ee3cf6112972fe1553840023e9e76b8c",
+    "check_drone_solids.py": "9e3ef0c20c99319341fe47650bea1b741b758664310b6cbfb8e016893e6d45df",
+    "export_drone_colored_step.FCMacro": "627f489000f5c8557039de7e15e6f487170be47df3273e08bc89dc05602cbb35",
+    "verify_drone_native_display.FCMacro": "4ea732e85d1d45b15b8153d654689f0d072faf91a3797e32819f7b05206fe3ec",
+    "drone_camera_projection.py": "44aab83fc202682a130a978f50da042f770b627a7a6c9897eec0dc6615012719",
+    "render_drone_object_ids.py": "8f6d133f52086d21fc242a4517c476765cc933c58f003c9ba35f32280b49f84d",
+    "measure_drone_visible_lip.py": "e320a69fc5548caad8ef7d64f294501c235bafeca6f1474271e319ed57fc74b9",
+    "recompute_drone_component_contours.py": "26d541dacb3d357aa1a0dbb4ca83df49374b12f9714a034f1d3517aebe1744ce",
+    "measure_drone_details.py": "22ab3c4688c08a89c9212c94f0fad341d75fc4a4c4ac291f6a3c00256c60b7c0",
+    "audit_drone_silhouettes.py": "1b9d27dcb67f9c41d0461bf836d44310d1c8472ad161b3d905698ca071eb7775",
+    "render_drone_concept.py": "6c22f2383985521570d10e3f215fff16371e424c51033ec539f94974ace2432a",
+    "drone_materials.py": "bad19f06c656acdcf6f0b05ae8e6c048921be77e331bed36485189ce4b027d20",
+    "compare_drone_reference.py": "cc340bf921f3232b90e6c62189437b30aaf663d9734154a2eee264c75c177e34",
+    "explain_drone_differences.py": "85872ffecd0e4987614f929186b8b8943d3cc1ac17b8ff1e182d95d81e0438ef"
+  },
+  "id_manifests": {
+    "video": "b555f61e4a3a5cb11e35ba245e6267dd63a436a07e8b1544bd02d1227e576e7b",
+    "stills": "0a14a7efa921a5a15c50a6814a04826c300927f520b66d52f92e368565725242",
+    "lip": "d72903dd913a96044a1c36416747c698fe54bea6d9199d3d3c9198f5cdf7c6a3"
+  }
 }

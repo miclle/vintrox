@@ -1,48 +1,61 @@
 {
-  "status": "formal 87-view audit passed under documented reference segmentation",
-  "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-  "step_sha256": "3e792a21a9e231788bb5c83bb7499bfc53d9be5d1be291a5bc5a375004d5748a",
+  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+  "step_sha256": "114c5ec58b4ef3b21f4cb56b68c76f4f8e423fa614b8ac71493f874ec7068869",
   "reference_mask_threshold_rgb": 10,
-  "registration": "fixed camera projection only; no image warp, stretch, per-part alignment, or omitted visible parts",
-  "support_policy": "four supports remain in CAD and are excluded only by the established SupportShaft, SupportFoot, SupportSocket, CentralSupportSeat prefixes",
   "views": {
     "video": {
       "count": 10,
-      "mean_iou": 0.9128074287681743
+      "mean_iou": 0.9161494458680617
     },
     "stills": {
       "count": 7,
-      "mean_iou": 0.8745313731970311
+      "mean_iou": 0.8740199517527152
     },
     "sheet": {
       "count": 10,
-      "mean_iou": 0.9318573350380263
+      "mean_iou": 0.9342607762815923
     },
     "dense_video": {
       "count": 60,
-      "mean_iou": 0.9124053710033854
+      "mean_iou": 0.9153863188599001
     }
   },
-  "formal_87_weighted_mean_iou": 0.9116401093177511,
-  "video_orbit_mean_iou": 0.9124053710033854,
-  "conservative_rgb18_baseline": {
-    "video_mean_iou": 0.869001,
-    "dense_video_mean_iou": 0.8682082969761565,
-    "weighted_87_mean_iou": 0.870029,
-    "archive": "conservative-th18-2026-12-28/"
-  },
-  "threshold_basis": "Clean black-background corner patches in the reference frames have max RGB values at or below 4. The prior RGB>18 rule excluded observed dark painted and rubber surfaces. RGB>10 is fixed in tools/compare_drone_reference.py and recorded in every formal report.",
-  "geometry_change": "No CAD geometry was changed in this audit. It re-evaluates the unchanged v508 saved CAD with the corrected reference segmentation while preserving all visible parts.",
+  "registration": "Fixed cameras with no image warp, per-part registration or silhouette retouch",
+  "excluded_prefixes": [
+    "SupportShaft",
+    "SupportFoot",
+    "SupportSocket",
+    "CentralSupportSeat"
+  ],
+  "formal_87_weighted_mean_iou": 0.9143151840845926,
+  "video_orbit_mean_iou": 0.9153863188599001,
+  "orbit_goal": 0.95,
+  "orbit_goal_met": false,
+  "views_at_95_percent": 0,
+  "worst_frame": 160,
+  "cad_only_px": 1439092,
+  "reference_only_px": 359932,
+  "inside_dark_regions_px": 893945,
+  "mean_dark_fraction_of_union": 0.04193478962547907,
   "component_contours": {
     "observations": 17,
     "reference_points": 140,
     "within_5_percent": 17,
     "max_screen_fraction": 0.048291245735563704
   },
+  "supplementary_traces": {
+    "traces": 42,
+    "marks": 436,
+    "closed": 11,
+    "within_5_percent": 40,
+    "max_screen_fraction": 0.19086727181773164
+  },
+  "loop_max_fraction": 0.046292113069293206,
+  "lip_max_fraction": 0.04691899383374377,
   "limitations": [
-    "measured planar screen remains 210 x 160 x 2 mm",
-    "reference display may be curved",
-    "physical, optical, manufacturing, assembly, electrical, acoustic, and thermal validation are not included",
-    "the RGB>18 conservative baseline remains below the target and is retained for review"
+    "The 10 video frames are repeated within the 60-view orbit.",
+    "Dark areas can include holes and shadows. All are scored.",
+    "The flat measured panel is retained. The external cover is a styling assumption.",
+    "This is a visual study only. No physical or manufacturing acceptance."
   ]
 }

@@ -1,8 +1,10 @@
 {
-  "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-  "fit_sha256": "77e417e332af4bbf8ff58ccdb82b2e7cf95b3d6a89c6b22fa859e1293611dee9",
+  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
   "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
-  "script_sha256": "74d28b1f1fe5d67367d6280b1043ccd4b827b0a5faa8567a13cece760adbd28b",
+  "id_manifest_sha256": "b555f61e4a3a5cb11e35ba245e6267dd63a436a07e8b1544bd02d1227e576e7b",
+  "mesh_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+  "source_annotations_sha256": "6e94954f6eadd60276b2ddce38b03ef15bc86fa8b37d19a448cfac0666d3e981",
+  "script_sha256": "22ab3c4688c08a89c9212c94f0fad341d75fc4a4c4ac291f6a3c00256c60b7c0",
   "views": [
     {
       "source_frame": 90,
@@ -73,47 +75,49 @@
           701
         ]
       ],
-      "projected_screen_horizontal_span_px": 326.0433503948875,
+      "projected_screen_horizontal_span_px": 326.0433503948876,
       "measurements": [
         {
-          "model": "candidate",
-          "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-          "id_manifest_sha256": "414c81f0ad4ad93f63a19c1a921c7d1e23bb6dfa31285202a38cf3150d13b8c1",
-          "rms_px": 4.9749371855331,
-          "max_px": 12.0,
+          "model": "saved",
+          "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+          "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+          "id_manifest_sha256": "b555f61e4a3a5cb11e35ba245e6267dd63a436a07e8b1544bd02d1227e576e7b",
+          "mesh_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+          "rms_px": 5.062114182829147,
+          "max_px": 12.041594578792296,
           "distance_px": [
+            4.0,
+            1.0,
+            10.0,
+            1.0,
+            2.0,
             4.47213595499958,
-            2.8284271247461903,
-            8.0,
-            5.656854249492381,
-            5.0990195135927845,
             1.4142135623730951,
-            2.8284271247461903,
-            5.0,
-            0.0,
-            12.0,
-            3.1622776601683795,
-            2.23606797749979,
+            2.0,
+            1.0,
+            12.041594578792296,
             3.0,
             5.0,
-            2.23606797749979,
-            3.605551275463989
+            4.0,
+            1.0,
+            3.605551275463989,
+            7.211102550927978
           ],
-          "max_fraction_projected_screen_width": 0.036804921754932884,
+          "max_fraction_projected_screen_width": 0.036932495523089526,
           "visible_object_at_observation": [
             "ClosedBellyPan",
             "UnderbodyLoop0",
             "background",
             "background",
+            "UnderbodyLoop0",
+            "UnderbodyLoop0",
+            "UnderbodyLoop0",
+            "UnderbodyLoop0",
+            "UnderbodyLoop0",
+            "background",
             "background",
             "UnderbodyLoop0",
-            "UnderbodyLoop0",
-            "UnderbodyLoop0",
-            "UnderbodyLoop0",
             "background",
-            "background",
-            "UnderbodyLoop0",
-            "UnderbodyLoop0",
             "UnderbodyLoop0",
             "UnderbodyLoop0",
             "UnderbodyLoop0"
@@ -121,67 +125,67 @@
           "nearest_visible_boundary_px": [
             [
               569,
-              648
+              646
             ],
             [
-              551,
-              668
+              552,
+              670
             ],
             [
-              540,
+              542,
               701
             ],
             [
-              544,
-              720
-            ],
-            [
-              566,
-              732
-            ],
-            [
-              595,
-              736
-            ],
-            [
-              621,
+              541,
               724
             ],
             [
-              645,
-              694
+              565,
+              739
             ],
             [
-              645,
+              596,
+              739
+            ],
+            [
+              620,
+              723
+            ],
+            [
+              643,
+              691
+            ],
+            [
+              646,
               670
             ],
             [
               569,
-              650
+              649
             ],
             [
               566,
-              669
+              670
             ],
             [
-              556,
-              700
+              559,
+              699
             ],
             [
               563,
-              714
+              721
             ],
             [
               584,
-              718
+              722
             ],
             [
-              605,
-              716
+              604,
+              715
             ],
             [
-              625,
-              699
+              622,
+              697
             ]
           ]
         }
@@ -260,46 +264,48 @@
           690
         ]
       ],
-      "projected_screen_horizontal_span_px": 371.60215226938243,
+      "projected_screen_horizontal_span_px": 371.6021522693825,
       "measurements": [
         {
-          "model": "candidate",
-          "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-          "id_manifest_sha256": "414c81f0ad4ad93f63a19c1a921c7d1e23bb6dfa31285202a38cf3150d13b8c1",
-          "rms_px": 7.650451735989574,
-          "max_px": 16.278820596099706,
+          "model": "saved",
+          "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+          "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+          "id_manifest_sha256": "b555f61e4a3a5cb11e35ba245e6267dd63a436a07e8b1544bd02d1227e576e7b",
+          "mesh_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+          "rms_px": 8.313702367707394,
+          "max_px": 16.55294535724685,
           "distance_px": [
-            5.0,
-            0.0,
-            2.8284271247461903,
-            0.0,
-            4.242640687119285,
-            5.0,
-            2.8284271247461903,
-            1.0,
-            5.0990195135927845,
             4.0,
+            1.4142135623730951,
+            2.8284271247461903,
+            0.0,
             4.242640687119285,
-            3.0,
-            4.47213595499958,
-            11.661903789690601,
-            16.278820596099706,
-            16.1245154965971,
-            12.649110640673518
+            5.385164807134504,
+            4.0,
+            2.23606797749979,
+            6.082762530298219,
+            12.0,
+            1.0,
+            2.23606797749979,
+            5.0,
+            11.40175425099138,
+            16.401219466856727,
+            16.55294535724685,
+            14.0
           ],
-          "max_fraction_projected_screen_width": 0.04380712139766843,
+          "max_fraction_projected_screen_width": 0.04454480485690852,
           "visible_object_at_observation": [
             "UnderbodyLoop1",
-            "UnderbodyLoop1",
-            "UnderbodyLoop1",
-            "UnderbodyLoop1",
-            "background",
-            "background",
-            "background",
-            "background",
-            "background",
             "background",
             "UnderbodyLoop1",
+            "UnderbodyLoop1",
+            "background",
+            "background",
+            "background",
+            "background",
+            "background",
+            "background",
+            "background",
             "UnderbodyLoop1",
             "background",
             "background",
@@ -310,11 +316,11 @@
           "nearest_visible_boundary_px": [
             [
               355,
-              667
+              670
             ],
             [
-              364,
-              685
+              363,
+              686
             ],
             [
               368,
@@ -329,52 +335,52 @@
               701
             ],
             [
-              353,
-              696
-            ],
-            [
-              350,
-              686
-            ],
-            [
-              351,
-              678
-            ],
-            [
-              366,
-              668
-            ],
-            [
-              379,
-              684
-            ],
-            [
-              373,
-              696
-            ],
-            [
-              372,
-              711
-            ],
-            [
-              367,
-              709
-            ],
-            [
-              360,
-              704
-            ],
-            [
-              355,
-              699
+              354,
+              697
             ],
             [
               352,
-              694
+              688
             ],
             [
-              350,
-              686
+              352,
+              679
+            ],
+            [
+              365,
+              668
+            ],
+            [
+              387,
+              684
+            ],
+            [
+              375,
+              699
+            ],
+            [
+              371,
+              710
+            ],
+            [
+              368,
+              709
+            ],
+            [
+              361,
+              705
+            ],
+            [
+              356,
+              700
+            ],
+            [
+              353,
+              695
+            ],
+            [
+              352,
+              690
             ]
           ]
         }
@@ -457,43 +463,42 @@
           692
         ]
       ],
-      "projected_screen_horizontal_span_px": 371.60215226938243,
+      "projected_screen_horizontal_span_px": 371.6021522693825,
       "measurements": [
         {
-          "model": "candidate",
-          "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-          "id_manifest_sha256": "414c81f0ad4ad93f63a19c1a921c7d1e23bb6dfa31285202a38cf3150d13b8c1",
-          "rms_px": 5.233439489369194,
-          "max_px": 7.615773105863909,
+          "model": "saved",
+          "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+          "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+          "id_manifest_sha256": "b555f61e4a3a5cb11e35ba245e6267dd63a436a07e8b1544bd02d1227e576e7b",
+          "mesh_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+          "rms_px": 5.259911279353167,
+          "max_px": 10.770329614269007,
           "distance_px": [
-            1.0,
-            7.0,
-            5.0,
-            4.0,
-            7.0710678118654755,
-            7.615773105863909,
-            4.123105625617661,
+            0.0,
             3.0,
+            1.4142135623730951,
             1.0,
-            7.0,
-            7.0,
-            5.0,
-            2.23606797749979,
-            5.0,
-            6.324555320336759,
-            4.0,
             2.8284271247461903,
-            7.0710678118654755
+            6.324555320336759,
+            1.0,
+            1.0,
+            2.0,
+            9.0,
+            10.44030650891055,
+            10.770329614269007,
+            6.708203932499369,
+            1.4142135623730951,
+            1.0,
+            5.385164807134504,
+            6.0,
+            3.605551275463989
           ],
-          "max_fraction_projected_screen_width": 0.020494426793155576,
+          "max_fraction_projected_screen_width": 0.028983496323943144,
           "visible_object_at_observation": [
             "UnderbodyLoop0",
             "background",
             "background",
-            "UnderbodyLoop0",
-            "UnderbodyLoop0",
-            "UnderbodyLoop0",
-            "UnderbodyLoop0",
+            "background",
             "UnderbodyLoop0",
             "UnderbodyLoop0",
             "background",
@@ -503,81 +508,84 @@
             "background",
             "background",
             "background",
+            "background",
+            "UnderbodyLoop0",
+            "UnderbodyLoop0",
             "UnderbodyLoop0",
             "UnderbodyLoop0"
           ],
           "nearest_visible_boundary_px": [
             [
-              574,
+              575,
               665
             ],
             [
-              576,
+              572,
               680
             ],
             [
-              562,
-              699
+              561,
+              693
             ],
             [
-              558,
-              699
-            ],
-            [
-              564,
-              700
-            ],
-            [
-              570,
-              700
-            ],
-            [
-              588,
-              699
-            ],
-            [
-              590,
-              686
-            ],
-            [
-              591,
-              675
-            ],
-            [
-              591,
-              669
-            ],
-            [
-              590,
-              687
-            ],
-            [
-              588,
+              557,
               703
             ],
             [
-              582,
-              714
-            ],
-            [
-              571,
-              717
-            ],
-            [
               561,
-              716
+              705
             ],
             [
-              549,
+              579,
+              709
+            ],
+            [
+              583,
+              698
+            ],
+            [
+              586,
+              686
+            ],
+            [
+              588,
+              675
+            ],
+            [
+              589,
+              669
+            ],
+            [
+              587,
+              684
+            ],
+            [
+              583,
+              699
+            ],
+            [
+              578,
               712
             ],
             [
-              544,
-              708
+              570,
+              721
             ],
             [
-              555,
-              693
+              559,
+              723
+            ],
+            [
+              547,
+              721
+            ],
+            [
+              540,
+              706
+            ],
+            [
+              545,
+              690
             ]
           ]
         }
@@ -663,32 +671,34 @@
       "projected_screen_horizontal_span_px": 169.20602047595082,
       "measurements": [
         {
-          "model": "candidate",
-          "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-          "id_manifest_sha256": "414c81f0ad4ad93f63a19c1a921c7d1e23bb6dfa31285202a38cf3150d13b8c1",
-          "rms_px": 4.2946995755750415,
-          "max_px": 6.4031242374328485,
+          "model": "saved",
+          "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+          "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+          "id_manifest_sha256": "b555f61e4a3a5cb11e35ba245e6267dd63a436a07e8b1544bd02d1227e576e7b",
+          "mesh_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+          "rms_px": 4.465920335658088,
+          "max_px": 7.0,
           "distance_px": [
-            4.0,
-            2.0,
-            2.8284271247461903,
-            1.4142135623730951,
-            0.0,
-            6.4031242374328485,
-            6.4031242374328485,
-            5.0,
+            4.123105625617661,
             3.0,
+            3.1622776601683795,
+            1.0,
+            2.0,
+            5.656854249492381,
+            5.385164807134504,
+            3.0,
+            1.4142135623730951,
             5.0990195135927845,
             1.0,
-            2.23606797749979,
-            3.605551275463989,
-            3.1622776601683795,
-            5.656854249492381,
-            5.830951894845301,
-            5.0,
-            6.324555320336759
+            0.0,
+            1.0,
+            6.708203932499369,
+            6.708203932499369,
+            6.708203932499369,
+            7.0,
+            5.830951894845301
           ],
-          "max_fraction_projected_screen_width": 0.03784217736119456,
+          "max_fraction_projected_screen_width": 0.04136968637587518,
           "visible_object_at_observation": [
             "BottomChassis",
             "background",
@@ -698,11 +708,11 @@
             "UnderbodyLoop1",
             "UnderbodyLoop1",
             "UnderbodyLoop1",
-            "RearLowerSlope",
+            "ClosedBellyPan",
             "BottomChassis",
             "UnderbodyLoop1",
             "UnderbodyLoop1",
-            "UnderbodyLoop1",
+            "background",
             "background",
             "background",
             "background",
@@ -711,76 +721,76 @@
           ],
           "nearest_visible_boundary_px": [
             [
-              311,
+              312,
               661
             ],
             [
-              313,
+              314,
               684
             ],
             [
-              324,
-              714
+              325,
+              715
             ],
             [
-              347,
+              346,
               737
             ],
             [
               375,
-              743
+              745
             ],
             [
               396,
-              729
+              730
             ],
             [
               412,
-              708
+              710
             ],
             [
-              418,
+              420,
               685
             ],
             [
-              423,
-              660
+              424,
+              658
             ],
             [
               321,
               662
             ],
             [
-              323,
-              681
+              322,
+              680
             ],
             [
-              334,
-              706
+              333,
+              708
             ],
             [
-              356,
-              723
+              354,
+              727
             ],
             [
-              376,
-              730
+              374,
+              733
             ],
             [
-              399,
-              725
-            ],
-            [
-              412,
-              707
-            ],
-            [
-              416,
-              677
+              401,
+              724
             ],
             [
               413,
-              663
+              707
+            ],
+            [
+              419,
+              680
+            ],
+            [
+              414,
+              662
             ]
           ]
         }
@@ -866,124 +876,126 @@
       "projected_screen_horizontal_span_px": 178.13425882918386,
       "measurements": [
         {
-          "model": "candidate",
-          "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-          "id_manifest_sha256": "414c81f0ad4ad93f63a19c1a921c7d1e23bb6dfa31285202a38cf3150d13b8c1",
-          "rms_px": 4.801620096962645,
-          "max_px": 14.142135623730951,
+          "model": "saved",
+          "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+          "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+          "id_manifest_sha256": "b555f61e4a3a5cb11e35ba245e6267dd63a436a07e8b1544bd02d1227e576e7b",
+          "mesh_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+          "rms_px": 5.461989869391313,
+          "max_px": 8.246211251235321,
           "distance_px": [
-            2.0,
-            3.0,
-            5.0990195135927845,
             2.8284271247461903,
-            2.0,
-            1.0,
-            1.0,
-            3.0,
-            14.142135623730951,
-            8.54400374531753,
-            3.605551275463989,
-            7.0,
-            3.605551275463989,
-            1.0,
-            1.0,
             0.0,
+            7.0,
+            8.06225774829855,
+            6.0,
             1.4142135623730951,
-            1.0
+            2.8284271247461903,
+            6.0,
+            8.06225774829855,
+            8.246211251235321,
+            1.0,
+            8.246211251235321,
+            8.0,
+            3.0,
+            1.0,
+            2.8284271247461903,
+            3.605551275463989,
+            6.0
           ],
-          "max_fraction_projected_screen_width": 0.07939031894640827,
+          "max_fraction_projected_screen_width": 0.046292113069293206,
           "visible_object_at_observation": [
             "UnderbodyLoop0",
-            "background",
             "UnderbodyLoop0",
             "UnderbodyLoop0",
             "UnderbodyLoop0",
+            "UnderbodyLoop0",
+            "UnderbodyLoop0",
             "background",
-            "background",
-            "LowerPodRim_1",
             "LowerPod_1",
+            "LowerPodRib_1_3",
             "UtilityCollarLeft3",
-            "UnderbodyLoop0",
             "background",
             "background",
             "background",
+            "background",
             "UnderbodyLoop0",
             "UnderbodyLoop0",
             "UnderbodyLoop0",
-            "LowerPod_1"
+            "UnderbodyLoop0"
           ],
           "nearest_visible_boundary_px": [
             [
-              518,
-              666
+              522,
+              664
             ],
             [
-              512,
+              509,
               691
             ],
             [
-              510,
-              724
+              508,
+              723
             ],
             [
-              536,
-              747
+              534,
+              752
             ],
             [
               564,
-              756
+              760
             ],
             [
-              594,
-              751
+              595,
+              753
             ],
             [
-              622,
-              738
+              620,
+              737
             ],
             [
-              641,
+              638,
               717
             ],
             [
-              637,
-              695
+              643,
+              692
             ],
             [
               525,
-              672
+              671
             ],
             [
-              527,
-              694
+              523,
+              692
             ],
             [
-              525,
-              713
+              524,
+              715
             ],
             [
-              548,
-              733
-            ],
-            [
-              571,
+              550,
               738
             ],
             [
-              591,
-              736
+              571,
+              740
             ],
             [
-              614,
-              724
+              592,
+              735
             ],
             [
-              629,
-              706
+              612,
+              722
             ],
             [
-              636,
-              689
+              627,
+              705
+            ],
+            [
+              637,
+              683
             ]
           ]
         }
@@ -1030,36 +1042,38 @@
           669
         ]
       ],
-      "projected_screen_horizontal_span_px": 321.59017880195285,
+      "projected_screen_horizontal_span_px": 321.59017880195296,
       "measurements": [
         {
-          "model": "candidate",
-          "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-          "id_manifest_sha256": "414c81f0ad4ad93f63a19c1a921c7d1e23bb6dfa31285202a38cf3150d13b8c1",
-          "rms_px": 3.265986323710904,
-          "max_px": 5.0,
+          "model": "saved",
+          "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+          "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+          "id_manifest_sha256": "b555f61e4a3a5cb11e35ba245e6267dd63a436a07e8b1544bd02d1227e576e7b",
+          "mesh_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+          "rms_px": 2.3333333333333335,
+          "max_px": 4.0,
           "distance_px": [
             4.0,
-            3.1622776601683795,
             2.8284271247461903,
+            4.0,
+            2.0,
             1.0,
+            1.4142135623730951,
             1.0,
-            5.0,
-            5.0,
-            3.0,
+            0.0,
             1.0
           ],
-          "max_fraction_projected_screen_width": 0.015547738486998962,
+          "max_fraction_projected_screen_width": 0.012438190789599166,
           "visible_object_at_observation": [
             "background",
             "UnderbodyLoop1",
             "UnderbodyLoop1",
             "UnderbodyLoop1",
+            "UnderbodyLoop1",
             "background",
             "background",
-            "background",
-            "background",
-            "background"
+            "UnderbodyLoop1",
+            "UnderbodyLoop1"
           ],
           "nearest_visible_boundary_px": [
             [
@@ -1067,35 +1081,35 @@
               685
             ],
             [
-              317,
-              706
+              318,
+              707
             ],
             [
-              338,
-              722
+              340,
+              724
             ],
             [
               360,
-              728
+              729
             ],
             [
               380,
-              725
+              727
             ],
             [
-              392,
-              711
+              394,
+              714
             ],
             [
-              396,
+              400,
               701
             ],
             [
-              398,
+              401,
               686
             ],
             [
-              396,
+              398,
               669
             ]
           ]
@@ -1103,12 +1117,11 @@
       ]
     }
   ],
-  "method": "nearest observed pixels to per-loop opaque visible mask boundary; fixed cameras",
+  "method": "Original manual marks to visible opaque loop edges, including occlusions",
   "limitations": [
-    "manual uncertain dark-material edge observations, same data as fitting",
-    "opaque ID boundaries include occlusion edges and hidden-root boundaries",
-    "observation-to-CAD distances only; no complete contour or held-out acceptance",
-    "mask attribution is approximate at antialiasing and transparency",
-    "original whole-model IoU and segmentation remain unchanged"
+    "manual edges and opaque ID occlusions",
+    "visible portions only",
+    "projected panel width varies with view",
+    "no physical acceptance"
   ]
 }

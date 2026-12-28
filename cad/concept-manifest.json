@@ -1,12 +1,21 @@
 {
-  "revision": "v508-brow-rear-deck",
+  "revision": "hubs",
   "status": "candidate promoted after fixed-camera screening",
-  "baseline_revision": "v507-red-wing-trailing-edge",
-  "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-  "step_sha256": "3e792a21a9e231788bb5c83bb7499bfc53d9be5d1be291a5bc5a375004d5748a",
-  "visible_features": 667,
-  "step_solids": 888,
-  "color_resources": 669,
+  "baseline_revision": "4e9bba4b4a963f8a145e8e6688d718e727a4292c",
+  "baseline_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+  "recipe": "comparison/iterations/hubs/parameters.json",
+  "recipe_sha256": "60c77d63dcb22a045a09e9ccc9bc1325ddee361416e482f6ad8708e9ce29d60d",
+  "audit_sha256": "eb0b41dcd7947b2fcc8d0576a2384bf3816bb076a38ca7abbbd694810aa290c6",
+  "freecad_version": [
+    "26",
+    "3",
+    "0"
+  ],
+  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+  "step_sha256": "114c5ec58b4ef3b21f4cb56b68c76f4f8e423fa614b8ac71493f874ec7068869",
+  "visible_features": 669,
+  "step_solids": 895,
+  "color_resources": 671,
   "screen_panel_mm": [
     210,
     160,
@@ -24,4113 +33,8351 @@
   ],
   "change": {
     "objects": [
-      "ProjectingBrow"
+      "Antenna",
+      "BassNozzleRolledLip",
+      "BassWarningTriangleInset",
+      "BezelLip",
+      "CheekArrowLeft0",
+      "CheekArrowLeft1",
+      "CheekArrowLeft2",
+      "CheekArrowLeft3",
+      "CheekButtonLeft",
+      "CheekDialLeft",
+      "CheekDialRight",
+      "CheekKnobIndicatorRight",
+      "CheekKnobRight",
+      "CheekVentRibLeft0",
+      "CheekVentRibLeft1",
+      "CheekVentRibLeft2",
+      "CheekVentRibLeft3",
+      "CheekVentRibLeft4",
+      "CheekVentRibLeft5",
+      "CheekVentRibLeft6",
+      "CheekVentRibLeft7",
+      "CheekVentRibLeft8",
+      "CheekVentRibLeft9",
+      "CheekVentRibRight0",
+      "CheekVentRibRight1",
+      "CheekVentRibRight2",
+      "CheekVentRibRight3",
+      "CheekVentRibRight4",
+      "CheekVentRibRight5",
+      "CheekVentRibRight6",
+      "CheekVentRibRight7",
+      "CheekVentRibRight8",
+      "CheekVentRibRight9",
+      "GripBand0",
+      "GripBand1",
+      "GripBand2",
+      "GripBand3",
+      "GripBand4",
+      "GripBand5",
+      "GripBand6",
+      "GripBand7",
+      "GripBand8",
+      "GripBand9",
+      "HandleArmLeft",
+      "HandleArmRight",
+      "HandleGrip",
+      "HandleGripCuffLeft",
+      "HandleGripCuffRight",
+      "HandleInsetLeft",
+      "HandleInsetRight",
+      "HandleMarkLeft0",
+      "HandleMarkLeft1",
+      "HandleMarkLeft2",
+      "HandleMarkRight0",
+      "HandleMarkRight1",
+      "HandleMarkRight2",
+      "HoodShoulderBoltLeft",
+      "HoodShoulderBoltRight",
+      "LowerPodDiaphragm_001",
+      "LowerPodDiaphragm_1",
+      "LowerPodEdgeRail_1_0_001",
+      "LowerPodEdgeRail_1_0_002",
+      "LowerPodEdgeRail_1_0_17",
+      "LowerPodEdgeRail_1_0_2",
+      "LowerPodEdgeRail_1_10_001",
+      "LowerPodEdgeRail_1_10_002",
+      "LowerPodEdgeRail_1_10_17",
+      "LowerPodEdgeRail_1_10_2",
+      "LowerPodEdgeRail_1_11_001",
+      "LowerPodEdgeRail_1_11_002",
+      "LowerPodEdgeRail_1_11_17",
+      "LowerPodEdgeRail_1_11_2",
+      "LowerPodEdgeRail_1_12_001",
+      "LowerPodEdgeRail_1_12_002",
+      "LowerPodEdgeRail_1_12_17",
+      "LowerPodEdgeRail_1_12_2",
+      "LowerPodEdgeRail_1_13_001",
+      "LowerPodEdgeRail_1_13_002",
+      "LowerPodEdgeRail_1_13_17",
+      "LowerPodEdgeRail_1_13_2",
+      "LowerPodEdgeRail_1_1_001",
+      "LowerPodEdgeRail_1_1_002",
+      "LowerPodEdgeRail_1_1_17",
+      "LowerPodEdgeRail_1_1_2",
+      "LowerPodEdgeRail_1_2_001",
+      "LowerPodEdgeRail_1_2_002",
+      "LowerPodEdgeRail_1_2_17",
+      "LowerPodEdgeRail_1_2_2",
+      "LowerPodEdgeRail_1_3_001",
+      "LowerPodEdgeRail_1_3_002",
+      "LowerPodEdgeRail_1_3_17",
+      "LowerPodEdgeRail_1_3_2",
+      "LowerPodEdgeRail_1_4_001",
+      "LowerPodEdgeRail_1_4_002",
+      "LowerPodEdgeRail_1_4_17",
+      "LowerPodEdgeRail_1_4_2",
+      "LowerPodEdgeRail_1_5_001",
+      "LowerPodEdgeRail_1_5_002",
+      "LowerPodEdgeRail_1_5_17",
+      "LowerPodEdgeRail_1_5_2",
+      "LowerPodEdgeRail_1_6_001",
+      "LowerPodEdgeRail_1_6_002",
+      "LowerPodEdgeRail_1_6_17",
+      "LowerPodEdgeRail_1_6_2",
+      "LowerPodEdgeRail_1_7_001",
+      "LowerPodEdgeRail_1_7_002",
+      "LowerPodEdgeRail_1_7_17",
+      "LowerPodEdgeRail_1_7_2",
+      "LowerPodEdgeRail_1_8_001",
+      "LowerPodEdgeRail_1_8_002",
+      "LowerPodEdgeRail_1_8_17",
+      "LowerPodEdgeRail_1_8_2",
+      "LowerPodEdgeRail_1_9_001",
+      "LowerPodEdgeRail_1_9_002",
+      "LowerPodEdgeRail_1_9_17",
+      "LowerPodEdgeRail_1_9_2",
+      "LowerPodPetalRidge_1_0",
+      "LowerPodPetalRidge_1_001",
+      "LowerPodPetalRidge_1_002",
+      "LowerPodPetalRidge_1_003",
+      "LowerPodPetalRidge_1_004",
+      "LowerPodPetalRidge_1_005",
+      "LowerPodPetalRidge_1_006",
+      "LowerPodPetalRidge_1_007",
+      "LowerPodPetalRidge_1_008",
+      "LowerPodPetalRidge_1_009",
+      "LowerPodPetalRidge_1_010",
+      "LowerPodPetalRidge_1_011",
+      "LowerPodPetalRidge_1_012",
+      "LowerPodPetalRidge_1_013",
+      "LowerPodPetalRidge_1_014",
+      "LowerPodPetalRidge_1_1",
+      "LowerPodPetalRidge_1_10",
+      "LowerPodPetalRidge_1_11",
+      "LowerPodPetalRidge_1_12",
+      "LowerPodPetalRidge_1_13",
+      "LowerPodPetalRidge_1_2",
+      "LowerPodPetalRidge_1_3",
+      "LowerPodPetalRidge_1_4",
+      "LowerPodPetalRidge_1_5",
+      "LowerPodPetalRidge_1_6",
+      "LowerPodPetalRidge_1_7",
+      "LowerPodPetalRidge_1_8",
+      "LowerPodPetalRidge_1_9",
+      "LowerPodRib_1_0",
+      "LowerPodRib_1_001",
+      "LowerPodRib_1_002",
+      "LowerPodRib_1_003",
+      "LowerPodRib_1_004",
+      "LowerPodRib_1_005",
+      "LowerPodRib_1_006",
+      "LowerPodRib_1_007",
+      "LowerPodRib_1_008",
+      "LowerPodRib_1_009",
+      "LowerPodRib_1_010",
+      "LowerPodRib_1_011",
+      "LowerPodRib_1_012",
+      "LowerPodRib_1_013",
+      "LowerPodRib_1_014",
+      "LowerPodRib_1_1",
+      "LowerPodRib_1_10",
+      "LowerPodRib_1_11",
+      "LowerPodRib_1_12",
+      "LowerPodRib_1_13",
+      "LowerPodRib_1_2",
+      "LowerPodRib_1_3",
+      "LowerPodRib_1_4",
+      "LowerPodRib_1_5",
+      "LowerPodRib_1_6",
+      "LowerPodRib_1_7",
+      "LowerPodRib_1_8",
+      "LowerPodRib_1_9",
+      "LowerPodRim_001",
+      "LowerPodRim_1",
+      "LowerPod_001",
+      "LowerPod_1",
+      "RearArmourCheekLeft",
+      "RearArmourCheekRight",
+      "RearLowerSlope",
+      "ScreenBezel",
+      "SpeakerHubNeckLeft",
+      "SpeakerHubNeckRight",
+      "UnderbodyLoop0",
+      "UnderbodyLoop1",
+      "UtilityBarrelLeft",
+      "UtilityCapLeft",
+      "UtilityCapRibLeft0",
+      "UtilityCapRibLeft1",
+      "UtilityCapRibLeft2",
+      "UtilityCapRibLeft3",
+      "UtilityCollarLeft0",
+      "UtilityCollarLeft1",
+      "UtilityCollarLeft2",
+      "UtilityCollarLeft3",
+      "UtilityControlInsetLeft",
+      "UtilityControlLeft",
+      "UtilityFrontLensLeft",
+      "UtilityIndicatorLeft",
+      "UtilityLEDLeft0",
+      "UtilityLEDLeft1",
+      "UtilityLEDLeft2",
+      "UtilityLinerLeft",
+      "UtilitySwitchLeft",
+      "UtilitySwitchPlateLeft",
+      "UtilitySwitchRedLeft",
+      "UtilitySwitchTextLeft",
+      "WingEdgeLeft",
+      "WingEdgeRight",
+      "WingFoldFacetLeft",
+      "WingFoldFacetRight",
+      "WingHubMarkLeft",
+      "WingHubMarkRight",
+      "WingHubSeatLeft",
+      "WingHubSeatRight",
+      "WingInnerPaintLeft",
+      "WingInnerPaintRight",
+      "WingPaintLeft",
+      "WingPaintRight",
+      "WingRaisedFaceLeft",
+      "WingRaisedFaceRight",
+      "WingSpineLeft",
+      "WingSpineRight",
+      "WingStripeLeft0",
+      "WingStripeLeft1"
     ],
-    "rear_deck_cut_max_mm": 2,
-    "profile_yz_mm": [
-      [
-        -25,
-        253.2
-      ],
-      [
-        7,
-        251.2
-      ],
-      [
-        40,
-        251.2
-      ],
-      [
-        40,
-        280
-      ],
-      [
-        -25,
-        280
-      ]
+    "added": [
+      "UtilitySwitchPlateLeft",
+      "UtilitySwitchTextLeft"
     ]
   },
-  "registration": "fixed calibrated camera projection only, no image warp, stretch, per-part alignment, or omitted visible parts",
+  "registration": "Fixed cameras with no image warp, per-part registration or silhouette retouch",
   "physical_validation": false,
   "limitations": [
-    "measured screen remains planar 210 x 160 x 2 mm",
-    "reference surface may be curved",
-    "unobservable interior details are not asserted",
-    "no physical, optical, manufacturing, assembly, electrical, acoustic or thermal acceptance"
+    "The 10 video frames are repeated within the 60-view orbit.",
+    "Dark areas can include holes and shadows. All are scored.",
+    "The flat measured panel is retained. The external cover is a styling assumption.",
+    "This is a visual study only. No physical or manufacturing acceptance.",
+    "Occluded internal details cannot be recovered from the images."
   ],
-  "comparison_baseline_revision": "v507-red-wing-trailing-edge",
   "features": [
     {
       "name": "MainEnclosureShell",
       "label": "主机连续外壳",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "SlopedUpperArmour",
       "label": "顶部斜面外罩",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "RoofSideClosure_1",
       "label": "顶罩侧封板 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "RoofSideClosure_001",
       "label": "顶罩侧封板 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "RearUpperClosure",
       "label": "后部上封板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "BottomChassis",
       "label": "底盘",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "ClosedBellyPan",
       "label": "底部封闭托壳",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "RearServicePanel",
       "label": "后部检修盖板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "RearStructuralFrame",
       "label": "后盖外框",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "ProjectingBrow",
       "label": "前伸屏幕罩",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "HoodShoulderCrownLeft",
       "label": "前罩侧肩弧面内罩 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        153,
+        120,
+        61
+      ]
     },
     {
       "name": "HoodShoulderPlateLeft",
       "label": "前罩侧肩叠层甲片 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "HoodShoulderSlotLinerLeft",
       "label": "前罩侧肩滑槽内衬 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "HoodShoulderBoltLeft",
       "label": "前罩侧肩沉槽螺钉 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "HoodTopInsetLeft",
       "label": "前罩顶面凹槽衬片 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "HoodShoulderCrownRight",
       "label": "前罩侧肩弧面内罩 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        153,
+        120,
+        61
+      ]
     },
     {
       "name": "HoodShoulderPlateRight",
       "label": "前罩侧肩叠层甲片 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "HoodShoulderSlotLinerRight",
       "label": "前罩侧肩滑槽内衬 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "HoodShoulderBoltRight",
       "label": "前罩侧肩沉槽螺钉 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "HoodTopInsetRight",
       "label": "前罩顶面凹槽衬片 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "BrowUnderside",
       "label": "屏幕罩内衬",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "HoodEdge",
       "label": "前罩金属细包边",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        194,
+        171,
+        102
+      ]
     },
     {
       "name": "ScreenBezel",
       "label": "屏幕内框",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "BezelLip",
       "label": "屏框金属压边",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "ScreenPanel210x160x2",
       "label": "显示屏本体（210×160×2 毫米）",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "ActiveArea200x150",
       "label": "屏幕可视区（200×150 毫米）",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        171,
+        48
+      ]
     },
     {
       "name": "PixelEye_39",
       "label": "屏幕表情眼睛 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        70,
+        8
+      ]
     },
     {
       "name": "PixelEyeTop_39",
       "label": "屏幕表情眼睛上缘 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        70,
+        8
+      ]
     },
     {
       "name": "PixelEye27",
       "label": "屏幕表情眼睛 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        70,
+        8
+      ]
     },
     {
       "name": "PixelEyeTop27",
       "label": "屏幕表情眼睛上缘 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        70,
+        8
+      ]
     },
     {
       "name": "PixelMouth",
       "label": "屏幕表情嘴部",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        70,
+        8
+      ]
     },
     {
       "name": "PixelSmileHighlight",
       "label": "屏幕表情嘴部高光",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "ScreenCurvedCover",
       "label": "曲面透明屏幕罩（外观与光学假设）",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        204,
+        240,
+        189
+      ]
     },
     {
       "name": "ControlRail",
       "label": "下部控制条外壳",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        41,
+        48,
+        28
+      ]
     },
     {
       "name": "ControlInset",
       "label": "控制条内衬",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        41,
+        48,
+        28
+      ]
     },
     {
       "name": "ControlRailLip",
       "label": "控制条阶梯压边",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        82,
+        77,
+        56
+      ]
     },
     {
       "name": "ControlKeyBed",
       "label": "按键区凹入底板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "ControlRailEndLeft",
       "label": "控制条端部护块 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "ControlEndBoltLeft",
       "label": "控制条端部螺钉 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "ControlRailEndRight",
       "label": "控制条端部护块 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "ControlEndBoltRight",
       "label": "控制条端部螺钉 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "KeySocket0",
       "label": "按键嵌入底座 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "RedKey0",
       "label": "红色按键帽 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        5,
+        7
+      ]
     },
     {
       "name": "KeyGlyph0",
       "label": "按键标记 — ·01",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        148,
+        107
+      ]
     },
     {
       "name": "KeySocket1",
       "label": "按键嵌入底座 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "RedKey1",
       "label": "红色按键帽 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        5,
+        7
+      ]
     },
     {
       "name": "KeyGlyph1",
       "label": "按键标记 — ·02",
       "solids": 2,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        148,
+        107
+      ]
     },
     {
       "name": "KeySocket2",
       "label": "按键嵌入底座 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "RedKey2",
       "label": "红色按键帽 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        5,
+        7
+      ]
     },
     {
       "name": "KeyGlyph2",
       "label": "按键标记 — ·03",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        148,
+        107
+      ]
     },
     {
       "name": "KeySocket3",
       "label": "按键嵌入底座 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "RedKey3",
       "label": "红色按键帽 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        5,
+        7
+      ]
     },
     {
       "name": "KeyGlyph3",
       "label": "按键标记 — ·04",
       "solids": 2,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        148,
+        107
+      ]
     },
     {
       "name": "StatusKeyFrame",
       "label": "小红灯方形压框",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "StatusKeyLens",
       "label": "小红灯透镜",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        71,
+        1,
+        2
+      ]
     },
     {
       "name": "KnobBase0",
       "label": "旋钮底座 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "KnobRing0",
       "label": "旋钮装饰圈 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        20,
+        82,
+        79
+      ]
     },
     {
       "name": "ControlKnob0",
       "label": "控制旋钮 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "KnobFace0",
       "label": "旋钮内凹端面 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        17,
+        22,
+        19
+      ]
     },
     {
       "name": "KnobFlute0",
       "label": "旋钮防滑细齿 — ·01",
       "solids": 24,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "KnobPointer0",
       "label": "旋钮指示线 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        156,
+        120
+      ]
     },
     {
       "name": "KnobBase1",
       "label": "旋钮底座 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "KnobRing1",
       "label": "旋钮装饰圈 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        20,
+        82,
+        79
+      ]
     },
     {
       "name": "ControlKnob1",
       "label": "控制旋钮 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "KnobFace1",
       "label": "旋钮内凹端面 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        17,
+        22,
+        19
+      ]
     },
     {
       "name": "KnobFlute1",
       "label": "旋钮防滑细齿 — ·02",
       "solids": 24,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "KnobPointer1",
       "label": "旋钮指示线 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        156,
+        120
+      ]
     },
     {
       "name": "KnobBase2",
       "label": "旋钮底座 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "KnobRing2",
       "label": "旋钮装饰圈 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        20,
+        82,
+        79
+      ]
     },
     {
       "name": "ControlKnob2",
       "label": "控制旋钮 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "KnobFace2",
       "label": "旋钮内凹端面 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        17,
+        22,
+        19
+      ]
     },
     {
       "name": "KnobFlute2",
       "label": "旋钮防滑细齿 — ·03",
       "solids": 24,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        9,
+        11,
+        9
+      ]
     },
     {
       "name": "KnobPointer2",
       "label": "旋钮指示线 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        156,
+        120
+      ]
     },
     {
       "name": "SideClosureLeft",
       "label": "侧面封闭壳板 — 左侧",
       "solids": 2,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "SideMechanicalBackingLeft",
       "label": "侧面机械区内衬 — 左侧",
       "solids": 4,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SideGuardLeft",
       "label": "侧面保护边框 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "SideFrameShoeLeft",
       "label": "侧装甲分段护脚 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        107,
+        82,
+        38
+      ]
     },
     {
       "name": "SideFrameBoltLeft0",
       "label": "侧装甲连接螺钉 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        31,
+        33,
+        31
+      ]
     },
     {
       "name": "SideFrameBoltLeft1",
       "label": "侧装甲连接螺钉 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        31,
+        33,
+        31
+      ]
     },
     {
       "name": "SideFrameBoltLeft2",
       "label": "侧装甲连接螺钉 — 左侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "SideFrameBoltLeft3",
       "label": "侧装甲连接螺钉 — 左侧·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "CyanSideTubeLeft",
       "label": "青色侧灯带 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "SpeakerBarrelLeft",
       "label": "侧音箱筒体 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerScallopCollarLeft",
       "label": "侧圆环分瓣过渡环 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "SpeakerRearSealLeft",
       "label": "侧音箱背部封片 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "PerforatedSpeakerFlangeLeft",
       "label": "侧音箱穿孔法兰 — 左侧",
       "solids": 2,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "SpeakerBridgeWireLeft0",
       "label": "侧圆环分瓣间红色连接线示意 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "SpeakerBridgeWireLeft1",
       "label": "侧圆环分瓣间红色连接线示意 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "SpeakerVisualConeLeft",
       "label": "侧圆环内凹盆体示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerOuterLipLeft",
       "label": "侧圆环外口压圈 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        26,
+        31,
+        31
+      ]
     },
     {
       "name": "SpeakerLipTrimLeft",
       "label": "侧圆环细压边 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        82,
+        92,
+        89
+      ]
     },
     {
       "name": "SpeakerSurroundLeft",
       "label": "侧扬声器悬边示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerCentreLeft",
       "label": "侧扬声器中心盖 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerHubNeckLeft",
       "label": "侧圆环前伸翼根轴颈 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerRetainerLeft0",
       "label": "侧圆环独立扣片 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerLeft1",
       "label": "侧圆环独立扣片 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerLeft2",
       "label": "侧圆环独立扣片 — 左侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerLeft3",
       "label": "侧圆环独立扣片 — 左侧·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerLeft4",
       "label": "侧圆环独立扣片 — 左侧·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerLeft5",
       "label": "侧圆环独立扣片 — 左侧·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "WingEdgeLeft",
       "label": "翼板金属包边 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "WingRaisedFaceLeft",
       "label": "翼板曲线抬高面 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "WingPaintLeft",
       "label": "翼板彩色面板 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "WingFoldFacetLeft",
       "label": "翼板后缘斜折面 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "WingInnerPaintLeft",
       "label": "翼板内侧彩色面板 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "WingSpineLeft",
       "label": "翼板折面纵脊 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "WingHubSeatLeft",
       "label": "翼板阶梯转接盘 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "WingStripeLeft0",
       "label": "翼板斜向色条 — 左侧·01",
       "solids": 12,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "WingStripeLeft1",
       "label": "翼板斜向色条 — 左侧·02",
       "solids": 12,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "WingHubMarkLeft",
       "label": "翼板圆心标记 — 左侧",
       "solids": 6,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HandleArmLeft",
       "label": "提手侧支臂 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        71,
+        74,
+        69
+      ]
     },
     {
       "name": "HandleInsetLeft",
       "label": "提手支臂内嵌面 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        79,
+        74
+      ]
     },
     {
       "name": "HandleMarkLeft0",
       "label": "提手嵌面斜向标记 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HandleMarkLeft1",
       "label": "提手嵌面斜向标记 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HandleMarkLeft2",
       "label": "提手嵌面斜向标记 — 左侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HandleGripCuffLeft",
       "label": "提手握把端箍 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "VisibleWireLeft105",
       "label": "侧面彩色线束示意 — 左侧·106",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "VisibleWireLeft218",
       "label": "侧面彩色线束示意 — 左侧·219",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "VisibleWireLeft230",
       "label": "侧面彩色线束示意 — 左侧·231",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        140,
+        179
+      ]
     },
     {
       "name": "SideClosureRight",
       "label": "侧面封闭壳板 — 右侧",
       "solids": 2,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "SideMechanicalBackingRight",
       "label": "侧面机械区内衬 — 右侧",
       "solids": 4,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SideGuardRight",
       "label": "侧面保护边框 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "SideFrameShoeRight",
       "label": "侧装甲分段护脚 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        107,
+        82,
+        38
+      ]
     },
     {
       "name": "SideFrameBoltRight0",
       "label": "侧装甲连接螺钉 — 右侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        31,
+        33,
+        31
+      ]
     },
     {
       "name": "SideFrameBoltRight1",
       "label": "侧装甲连接螺钉 — 右侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        31,
+        33,
+        31
+      ]
     },
     {
       "name": "SideFrameBoltRight2",
       "label": "侧装甲连接螺钉 — 右侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "SideFrameBoltRight3",
       "label": "侧装甲连接螺钉 — 右侧·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "CyanSideTubeRight",
       "label": "青色侧灯带 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "SpeakerBarrelRight",
       "label": "侧音箱筒体 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerScallopCollarRight",
       "label": "侧圆环分瓣过渡环 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "SpeakerRearSealRight",
       "label": "侧音箱背部封片 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "PerforatedSpeakerFlangeRight",
       "label": "侧音箱穿孔法兰 — 右侧",
       "solids": 2,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "SpeakerBridgeWireRight0",
       "label": "侧圆环分瓣间红色连接线示意 — 右侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "SpeakerBridgeWireRight1",
       "label": "侧圆环分瓣间红色连接线示意 — 右侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "SpeakerVisualConeRight",
       "label": "侧圆环内凹盆体示意 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerOuterLipRight",
       "label": "侧圆环外口压圈 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        26,
+        31,
+        31
+      ]
     },
     {
       "name": "SpeakerLipTrimRight",
       "label": "侧圆环细压边 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        82,
+        92,
+        89
+      ]
     },
     {
       "name": "SpeakerSurroundRight",
       "label": "侧扬声器悬边示意 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerCentreRight",
       "label": "侧扬声器中心盖 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerHubNeckRight",
       "label": "侧圆环前伸翼根轴颈 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SpeakerRetainerRight0",
       "label": "侧圆环独立扣片 — 右侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerRight1",
       "label": "侧圆环独立扣片 — 右侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerRight2",
       "label": "侧圆环独立扣片 — 右侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerRight3",
       "label": "侧圆环独立扣片 — 右侧·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerRight4",
       "label": "侧圆环独立扣片 — 右侧·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "SpeakerRetainerRight5",
       "label": "侧圆环独立扣片 — 右侧·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        61,
+        61
+      ]
     },
     {
       "name": "WingEdgeRight",
       "label": "翼板金属包边 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "WingRaisedFaceRight",
       "label": "翼板曲线抬高面 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "WingPaintRight",
       "label": "翼板彩色面板 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "WingFoldFacetRight",
       "label": "翼板后缘斜折面 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "WingInnerPaintRight",
       "label": "翼板内侧彩色面板 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "WingSpineRight",
       "label": "翼板折面纵脊 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "WingHubSeatRight",
       "label": "翼板阶梯转接盘 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "WingHubMarkRight",
       "label": "翼板圆心标记 — 右侧",
       "solids": 6,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HandleArmRight",
       "label": "提手侧支臂 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        71,
+        74,
+        69
+      ]
     },
     {
       "name": "HandleInsetRight",
       "label": "提手支臂内嵌面 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        79,
+        74
+      ]
     },
     {
       "name": "HandleMarkRight0",
       "label": "提手嵌面斜向标记 — 右侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HandleMarkRight1",
       "label": "提手嵌面斜向标记 — 右侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HandleMarkRight2",
       "label": "提手嵌面斜向标记 — 右侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HandleGripCuffRight",
       "label": "提手握把端箍 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "VisibleWireRight105",
       "label": "侧面彩色线束示意 — 右侧·106",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "VisibleWireRight218",
       "label": "侧面彩色线束示意 — 右侧·219",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "VisibleWireRight230",
       "label": "侧面彩色线束示意 — 右侧·231",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        140,
+        179
+      ]
     },
     {
       "name": "HandleGrip",
       "label": "提手握把",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        64,
+        59
+      ]
     },
     {
       "name": "GripBand0",
       "label": "握把包覆带 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        92,
+        97,
+        64
+      ]
     },
     {
       "name": "GripBand1",
       "label": "握把包覆带 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        93,
+        99,
+        65
+      ]
     },
     {
       "name": "GripBand2",
       "label": "握把包覆带 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        90,
+        94,
+        62
+      ]
     },
     {
       "name": "GripBand3",
       "label": "握把包覆带 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        94,
+        99,
+        65
+      ]
     },
     {
       "name": "GripBand4",
       "label": "握把包覆带 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        91,
+        96,
+        63
+      ]
     },
     {
       "name": "GripBand5",
       "label": "握把包覆带 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        91,
+        96,
+        63
+      ]
     },
     {
       "name": "GripBand6",
       "label": "握把包覆带 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        94,
+        99,
+        65
+      ]
     },
     {
       "name": "GripBand7",
       "label": "握把包覆带 — ·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        90,
+        95,
+        62
+      ]
     },
     {
       "name": "GripBand8",
       "label": "握把包覆带 — ·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        93,
+        98,
+        64
+      ]
     },
     {
       "name": "GripBand9",
       "label": "握把包覆带 — ·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        93,
+        98,
+        64
+      ]
     },
     {
       "name": "TopSlotTrim",
       "label": "顶部进碟口饰框",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "RoofAccessPanel",
       "label": "顶部阶梯检修甲板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "RoofAccessBolt0",
       "label": "顶部检修甲板螺钉 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "RoofAccessBolt1",
       "label": "顶部检修甲板螺钉 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "RoofAccessBolt2",
       "label": "顶部检修甲板螺钉 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "RoofAccessBolt3",
       "label": "顶部检修甲板螺钉 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "RoofRaisedRib0",
       "label": "顶部折面加强筋 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "RoofRaisedRib1",
       "label": "顶部折面加强筋 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "TopInstrumentPanel",
       "label": "顶部仪表装饰面板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "InstrumentRim",
       "label": "仪表斜面金属压框",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "InstrumentMount",
       "label": "仪表阶梯嵌框",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "TopMeterGrid0",
       "label": "顶部仪表纵向网格 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid1",
       "label": "顶部仪表纵向网格 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid2",
       "label": "顶部仪表纵向网格 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid3",
       "label": "顶部仪表纵向网格 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid4",
       "label": "顶部仪表纵向网格 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid5",
       "label": "顶部仪表纵向网格 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid6",
       "label": "顶部仪表纵向网格 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid7",
       "label": "顶部仪表纵向网格 — ·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid8",
       "label": "顶部仪表纵向网格 — ·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid9",
       "label": "顶部仪表纵向网格 — ·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid10",
       "label": "顶部仪表纵向网格 — ·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid11",
       "label": "顶部仪表纵向网格 — ·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterGrid12",
       "label": "顶部仪表纵向网格 — ·13",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterRule0",
       "label": "顶部仪表横向网格 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterRule1",
       "label": "顶部仪表横向网格 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterRule2",
       "label": "顶部仪表横向网格 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        64,
+        41,
+        59
+      ]
     },
     {
       "name": "TopMeterTrace0",
       "label": "顶部仪表波形曲线 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        46,
+        125
+      ]
     },
     {
       "name": "TopMeterTrace1",
       "label": "顶部仪表波形曲线 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        79,
+        168
+      ]
     },
     {
       "name": "TopMeterTick0",
       "label": "顶部仪表刻度 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "TopMeterTick1",
       "label": "顶部仪表刻度 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "TopMeterTick2",
       "label": "顶部仪表刻度 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "TopMeterTick3",
       "label": "顶部仪表刻度 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "TopMeterTick4",
       "label": "顶部仪表刻度 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "TopMeterTick5",
       "label": "顶部仪表刻度 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "TopMeterTick6",
       "label": "顶部仪表刻度 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "TopMeterLatch",
       "label": "顶部仪表红色拨片",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "RearCoolingFin0",
       "label": "后部散热鳍片示意 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin1",
       "label": "后部散热鳍片示意 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin2",
       "label": "后部散热鳍片示意 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin3",
       "label": "后部散热鳍片示意 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin4",
       "label": "后部散热鳍片示意 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin5",
       "label": "后部散热鳍片示意 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin6",
       "label": "后部散热鳍片示意 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin7",
       "label": "后部散热鳍片示意 — ·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin8",
       "label": "后部散热鳍片示意 — ·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin9",
       "label": "后部散热鳍片示意 — ·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin10",
       "label": "后部散热鳍片示意 — ·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin11",
       "label": "后部散热鳍片示意 — ·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin12",
       "label": "后部散热鳍片示意 — ·13",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin13",
       "label": "后部散热鳍片示意 — ·14",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingFin14",
       "label": "后部散热鳍片示意 — ·15",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        34,
+        31,
+        28
+      ]
     },
     {
       "name": "RearCoolingCore",
       "label": "后部鳍片内层暗色基座",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        20
+      ]
     },
     {
       "name": "RearCyanFrame",
       "label": "后部青色灯框",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "RearRecessLiner",
       "label": "后部内嵌封板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "RearRecessWire_1",
       "label": "后部凹舱弧形线束 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        140,
+        179
+      ]
     },
     {
       "name": "RearRecessCornerBoss_1",
       "label": "后部灯框角部压座 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "RearRecessWire_001",
       "label": "后部凹舱弧形线束 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "RearRecessCornerBoss_001",
       "label": "后部灯框角部压座 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "RearArmourCheekLeft",
       "label": "后部圆角护甲 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "RearArmourCheekRight",
       "label": "后部圆角护甲 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "RearRailAntennaSlot_1",
       "label": "天线两侧凹槽衬片 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        41,
+        33,
+        18
+      ]
     },
     {
       "name": "RearRailAntennaSlot_001",
       "label": "天线两侧凹槽衬片 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        41,
+        33,
+        18
+      ]
     },
     {
       "name": "RearRailCarrier",
       "label": "后部圆角接口承接面",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "RearRailVent0",
       "label": "后部竖槽底衬 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        6,
+        6,
+        6
+      ]
     },
     {
       "name": "RearRailVent1",
       "label": "后部竖槽底衬 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        6,
+        6,
+        6
+      ]
     },
     {
       "name": "RearRailVent2",
       "label": "后部竖槽底衬 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        6,
+        6,
+        6
+      ]
     },
     {
       "name": "RearRailVent3",
       "label": "后部竖槽底衬 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        6,
+        6,
+        6
+      ]
     },
     {
       "name": "RearRailVent4",
       "label": "后部竖槽底衬 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        6,
+        6,
+        6
+      ]
     },
     {
       "name": "RearRailVent5",
       "label": "后部竖槽底衬 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        6,
+        6,
+        6
+      ]
     },
     {
       "name": "RearRailVent6",
       "label": "后部竖槽底衬 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        6,
+        6,
+        6
+      ]
     },
     {
       "name": "RearPortRail",
       "label": "后部接口凹面板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        26,
+        27,
+        26
+      ]
     },
     {
       "name": "RearRailBezel",
       "label": "后部滑条嵌框",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        82,
+        69,
+        33
+      ]
     },
     {
       "name": "RearRedInsert",
       "label": "后部阶梯红色滑条",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        46,
+        46
+      ]
     },
     {
       "name": "RearRailIndex",
       "label": "后部滑条白色定位标记",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "RearRailLatch",
       "label": "后部接口条锁片",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        110,
+        92,
+        48
+      ]
     },
     {
       "name": "RearRailStatusBase_1",
       "label": "后部状态灯底座 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "RearRailStatusLens_1",
       "label": "后部状态灯透镜 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        242,
+        71,
+        82
+      ]
     },
     {
       "name": "RearRailStatusIndex_1",
       "label": "后部状态灯白色定位条 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "RearRailStatusBase_001",
       "label": "后部状态灯底座 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "RearRailStatusLens_001",
       "label": "后部状态灯透镜 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        242,
+        71,
+        82
+      ]
     },
     {
       "name": "RearRailStatusIndex_001",
       "label": "后部状态灯白色定位条 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "RearBeaconBase_1",
       "label": "后部指示灯底座 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "RearBeacon_1",
       "label": "后部红色指示灯 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        242,
+        51,
+        64
+      ]
     },
     {
       "name": "RearBeaconBand_1_0",
       "label": "后部指示灯环箍 — -1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        9,
+        9
+      ]
     },
     {
       "name": "RearBeaconBand_1_1",
       "label": "后部指示灯环箍 — -1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        9,
+        9
+      ]
     },
     {
       "name": "RearBeaconBand_1_2",
       "label": "后部指示灯环箍 — -1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        9,
+        9
+      ]
     },
     {
       "name": "RearBeaconLens_1",
       "label": "后部指示灯端透镜 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        252,
+        102,
+        112
+      ]
     },
     {
       "name": "RearBeaconBase_001",
       "label": "后部指示灯底座 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "RearBeacon_001",
       "label": "后部红色指示灯 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        242,
+        51,
+        64
+      ]
     },
     {
       "name": "RearBeaconBand_1_001",
       "label": "后部指示灯环箍 — +1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        9,
+        9
+      ]
     },
     {
       "name": "RearBeaconBand_1_002",
       "label": "后部指示灯环箍 — +1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        9,
+        9
+      ]
     },
     {
       "name": "RearBeaconBand_1_003",
       "label": "后部指示灯环箍 — +1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        9,
+        9
+      ]
     },
     {
       "name": "RearBeaconLens_001",
       "label": "后部指示灯端透镜 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        252,
+        102,
+        112
+      ]
     },
     {
       "name": "BassNozzleShell",
       "label": "低音喷口曲面外罩",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        133,
+        94,
+        54
+      ]
     },
     {
       "name": "BassNozzleRearCollar",
       "label": "低音喷口根部连接环",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "BassChamberBackplate",
       "label": "低音模块背部封片",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "BassNozzleMouthRing",
       "label": "低音喷口外口环",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "BassNozzleRolledLip",
       "label": "喷口金色卷边",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        133,
+        94,
+        54
+      ]
     },
     {
       "name": "NozzleRootClamp0",
       "label": "低音喷口根部夹块 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "NozzleRootClamp1",
       "label": "低音喷口根部夹块 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "NozzleRootClamp2",
       "label": "低音喷口根部夹块 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "NozzleRootClamp3",
       "label": "低音喷口根部夹块 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "NozzleRootClamp4",
       "label": "低音喷口根部夹块 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "NozzleRootClamp5",
       "label": "低音喷口根部夹块 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "BassSpeakerGasket",
       "label": "低音单元密封圈示意",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "BassVisualCone",
       "label": "低音单元锥盆示意",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "BassDustCap",
       "label": "低音单元防尘帽示意",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "BassInnerThroat",
       "label": "喷口内侧连续深色衬筒",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "NozzlePetal0",
       "label": "低音喷口曲面叶片 — ·01",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset0",
       "label": "喷口叶片凹槽衬片 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail0_1",
       "label": "喷口叶片圆边压条 — 0_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail0_20",
       "label": "喷口叶片圆边压条 — 0_·21",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem0",
       "label": "喷口叶片末端折边 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge0",
       "label": "低音喷口叶片加强条 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide0_0",
       "label": "喷口叶片凹槽导轨 — 0_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide0_1",
       "label": "喷口叶片凹槽导轨 — 0_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge0",
       "label": "低音喷口叶片根铰示意 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal1",
       "label": "低音喷口曲面叶片 — ·02",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset1",
       "label": "喷口叶片凹槽衬片 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail1_24",
       "label": "喷口叶片圆边压条 — 1_·25",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail1_43",
       "label": "喷口叶片圆边压条 — 1_·44",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem1",
       "label": "喷口叶片末端折边 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge1",
       "label": "低音喷口叶片加强条 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide1_0",
       "label": "喷口叶片凹槽导轨 — 1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide1_1",
       "label": "喷口叶片凹槽导轨 — 1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge1",
       "label": "低音喷口叶片根铰示意 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal2",
       "label": "低音喷口曲面叶片 — ·03",
       "solids": 8,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset2",
       "label": "喷口叶片凹槽衬片 — ·03",
       "solids": 3,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail2_46",
       "label": "喷口叶片圆边压条 — 2_·47",
       "solids": 3,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail2_65",
       "label": "喷口叶片圆边压条 — 2_·66",
       "solids": 3,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem2",
       "label": "喷口叶片末端折边 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge2",
       "label": "低音喷口叶片加强条 — ·03",
       "solids": 3,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide2_0",
       "label": "喷口叶片凹槽导轨 — 2_·01",
       "solids": 3,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide2_1",
       "label": "喷口叶片凹槽导轨 — 2_·02",
       "solids": 3,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge2",
       "label": "低音喷口叶片根铰示意 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal3",
       "label": "低音喷口曲面叶片 — ·04",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset3",
       "label": "喷口叶片凹槽衬片 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail3_69",
       "label": "喷口叶片圆边压条 — 3_·70",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail3_88",
       "label": "喷口叶片圆边压条 — 3_·89",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem3",
       "label": "喷口叶片末端折边 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge3",
       "label": "低音喷口叶片加强条 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide3_0",
       "label": "喷口叶片凹槽导轨 — 3_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide3_1",
       "label": "喷口叶片凹槽导轨 — 3_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge3",
       "label": "低音喷口叶片根铰示意 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal4",
       "label": "低音喷口曲面叶片 — ·05",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset4",
       "label": "喷口叶片凹槽衬片 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail4_91",
       "label": "喷口叶片圆边压条 — 4_·92",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail4_110",
       "label": "喷口叶片圆边压条 — 4_·111",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem4",
       "label": "喷口叶片末端折边 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge4",
       "label": "低音喷口叶片加强条 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide4_0",
       "label": "喷口叶片凹槽导轨 — 4_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide4_1",
       "label": "喷口叶片凹槽导轨 — 4_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge4",
       "label": "低音喷口叶片根铰示意 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal5",
       "label": "低音喷口曲面叶片 — ·06",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset5",
       "label": "喷口叶片凹槽衬片 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail5_114",
       "label": "喷口叶片圆边压条 — 5_·115",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail5_133",
       "label": "喷口叶片圆边压条 — 5_·134",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem5",
       "label": "喷口叶片末端折边 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge5",
       "label": "低音喷口叶片加强条 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide5_0",
       "label": "喷口叶片凹槽导轨 — 5_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide5_1",
       "label": "喷口叶片凹槽导轨 — 5_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge5",
       "label": "低音喷口叶片根铰示意 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal6",
       "label": "低音喷口曲面叶片 — ·07",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset6",
       "label": "喷口叶片凹槽衬片 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail6_136",
       "label": "喷口叶片圆边压条 — 6_·137",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail6_155",
       "label": "喷口叶片圆边压条 — 6_·156",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem6",
       "label": "喷口叶片末端折边 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge6",
       "label": "低音喷口叶片加强条 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide6_0",
       "label": "喷口叶片凹槽导轨 — 6_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide6_1",
       "label": "喷口叶片凹槽导轨 — 6_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge6",
       "label": "低音喷口叶片根铰示意 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal7",
       "label": "低音喷口曲面叶片 — ·08",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset7",
       "label": "喷口叶片凹槽衬片 — ·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail7_159",
       "label": "喷口叶片圆边压条 — 7_·160",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail7_178",
       "label": "喷口叶片圆边压条 — 7_·179",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem7",
       "label": "喷口叶片末端折边 — ·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge7",
       "label": "低音喷口叶片加强条 — ·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide7_0",
       "label": "喷口叶片凹槽导轨 — 7_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide7_1",
       "label": "喷口叶片凹槽导轨 — 7_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge7",
       "label": "低音喷口叶片根铰示意 — ·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal8",
       "label": "低音喷口曲面叶片 — ·09",
       "solids": 3,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset8",
       "label": "喷口叶片凹槽衬片 — ·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail8_181",
       "label": "喷口叶片圆边压条 — 8_·182",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail8_200",
       "label": "喷口叶片圆边压条 — 8_·201",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem8",
       "label": "喷口叶片末端折边 — ·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge8",
       "label": "低音喷口叶片加强条 — ·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide8_0",
       "label": "喷口叶片凹槽导轨 — 8_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide8_1",
       "label": "喷口叶片凹槽导轨 — 8_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge8",
       "label": "低音喷口叶片根铰示意 — ·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal9",
       "label": "低音喷口曲面叶片 — ·10",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset9",
       "label": "喷口叶片凹槽衬片 — ·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail9_204",
       "label": "喷口叶片圆边压条 — 9_·205",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail9_223",
       "label": "喷口叶片圆边压条 — 9_·224",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem9",
       "label": "喷口叶片末端折边 — ·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge9",
       "label": "低音喷口叶片加强条 — ·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide9_0",
       "label": "喷口叶片凹槽导轨 — 9_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide9_1",
       "label": "喷口叶片凹槽导轨 — 9_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge9",
       "label": "低音喷口叶片根铰示意 — ·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal10",
       "label": "低音喷口曲面叶片 — ·11",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset10",
       "label": "喷口叶片凹槽衬片 — ·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail10_226",
       "label": "喷口叶片圆边压条 — 10_·227",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail10_245",
       "label": "喷口叶片圆边压条 — 10_·246",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem10",
       "label": "喷口叶片末端折边 — ·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge10",
       "label": "低音喷口叶片加强条 — ·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide10_0",
       "label": "喷口叶片凹槽导轨 — 10_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide10_1",
       "label": "喷口叶片凹槽导轨 — 10_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge10",
       "label": "低音喷口叶片根铰示意 — ·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "NozzlePetal11",
       "label": "低音喷口曲面叶片 — ·12",
       "solids": 5,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        69,
+        71,
+        69
+      ]
     },
     {
       "name": "NozzlePetalInset11",
       "label": "喷口叶片凹槽衬片 — ·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        18,
+        20,
+        19
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail11_249",
       "label": "喷口叶片圆边压条 — 11_·250",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEdgeRail11_268",
       "label": "喷口叶片圆边压条 — 11_·269",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        135,
+        138,
+        128
+      ]
     },
     {
       "name": "NozzlePetalEndHem11",
       "label": "喷口叶片末端折边 — ·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        125,
+        128,
+        117
+      ]
     },
     {
       "name": "NozzlePetalRidge11",
       "label": "低音喷口叶片加强条 — ·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        99,
+        105,
+        97
+      ]
     },
     {
       "name": "NozzlePetalGuide11_0",
       "label": "喷口叶片凹槽导轨 — 11_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalGuide11_1",
       "label": "喷口叶片凹槽导轨 — 11_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        148,
+        150,
+        138
+      ]
     },
     {
       "name": "NozzlePetalHinge11",
       "label": "低音喷口叶片根铰示意 — ·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        77,
+        82,
+        74
+      ]
     },
     {
       "name": "BassSideStripe0_0",
       "label": "喷口两侧薄涂装条纹 — 0_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "BassSideStripe0_1",
       "label": "喷口两侧薄涂装条纹 — 0_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "BassSideStripe0_2",
       "label": "喷口两侧薄涂装条纹 — 0_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "BassSideStripe1_0",
       "label": "喷口两侧薄涂装条纹 — 1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "BassSideStripe1_1",
       "label": "喷口两侧薄涂装条纹 — 1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "BassSideStripe1_2",
       "label": "喷口两侧薄涂装条纹 — 1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "BassWarningPlaque",
       "label": "低音喷口警示标牌",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "BassWarningRedBand",
       "label": "喷口标牌红色侧条",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "BassWarningTriangle",
       "label": "低音喷口三角警示底片",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "BassWarningTriangleInset",
       "label": "低音喷口红色警示图案",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "BassNeckFastener0",
       "label": "低音喷口根部螺钉示意 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BassNeckFastener1",
       "label": "低音喷口根部螺钉示意 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BassNeckFastener2",
       "label": "低音喷口根部螺钉示意 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BassNeckFastener3",
       "label": "低音喷口根部螺钉示意 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BassNeckFastener4",
       "label": "低音喷口根部螺钉示意 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BassNeckFastener5",
       "label": "低音喷口根部螺钉示意 — ·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BassNeckFastener6",
       "label": "低音喷口根部螺钉示意 — ·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BassNeckFastener7",
       "label": "低音喷口根部螺钉示意 — ·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "WooferMountSeat",
       "label": "低音单元安装环示意",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "WooferEnvelope_D88_Depth40",
       "label": "低音单元占位（直径88×深40 毫米，隐藏）",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": false
     },
     {
       "name": "LowerPod_1",
       "label": "底部小喷口外罩 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        133,
+        87,
+        48
+      ]
     },
     {
       "name": "LowerPodClamp_1",
       "label": "底部小喷口根箍 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "LowerPodRim_1",
       "label": "底部小喷口口环 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        102,
+        94,
+        77
+      ]
     },
     {
       "name": "LowerPodDiaphragm_1",
       "label": "底部小喷口封片 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "LowerPodRib_1_0",
       "label": "底部小喷口叶片 — -1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_0",
       "label": "底部小喷口叶片加强筋 — -1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_0_2",
       "label": "底部小喷口叶片圆边压条 — -1_0_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_0_17",
       "label": "底部小喷口叶片圆边压条 — -1_0_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_1",
       "label": "底部小喷口叶片 — -1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_1",
       "label": "底部小喷口叶片加强筋 — -1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_1_2",
       "label": "底部小喷口叶片圆边压条 — -1_1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_1_17",
       "label": "底部小喷口叶片圆边压条 — -1_1_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_2",
       "label": "底部小喷口叶片 — -1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_2",
       "label": "底部小喷口叶片加强筋 — -1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_2_2",
       "label": "底部小喷口叶片圆边压条 — -1_2_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_2_17",
       "label": "底部小喷口叶片圆边压条 — -1_2_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_3",
       "label": "底部小喷口叶片 — -1_·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_3",
       "label": "底部小喷口叶片加强筋 — -1_·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_3_2",
       "label": "底部小喷口叶片圆边压条 — -1_3_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_3_17",
       "label": "底部小喷口叶片圆边压条 — -1_3_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_4",
       "label": "底部小喷口叶片 — -1_·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_4",
       "label": "底部小喷口叶片加强筋 — -1_·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_4_2",
       "label": "底部小喷口叶片圆边压条 — -1_4_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_4_17",
       "label": "底部小喷口叶片圆边压条 — -1_4_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_5",
       "label": "底部小喷口叶片 — -1_·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_5",
       "label": "底部小喷口叶片加强筋 — -1_·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_5_2",
       "label": "底部小喷口叶片圆边压条 — -1_5_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_5_17",
       "label": "底部小喷口叶片圆边压条 — -1_5_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_6",
       "label": "底部小喷口叶片 — -1_·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_6",
       "label": "底部小喷口叶片加强筋 — -1_·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_6_2",
       "label": "底部小喷口叶片圆边压条 — -1_6_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_6_17",
       "label": "底部小喷口叶片圆边压条 — -1_6_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_7",
       "label": "底部小喷口叶片 — -1_·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_7",
       "label": "底部小喷口叶片加强筋 — -1_·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_7_2",
       "label": "底部小喷口叶片圆边压条 — -1_7_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_7_17",
       "label": "底部小喷口叶片圆边压条 — -1_7_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_8",
       "label": "底部小喷口叶片 — -1_·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_8",
       "label": "底部小喷口叶片加强筋 — -1_·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_8_2",
       "label": "底部小喷口叶片圆边压条 — -1_8_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_8_17",
       "label": "底部小喷口叶片圆边压条 — -1_8_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_9",
       "label": "底部小喷口叶片 — -1_·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_9",
       "label": "底部小喷口叶片加强筋 — -1_·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_9_2",
       "label": "底部小喷口叶片圆边压条 — -1_9_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_9_17",
       "label": "底部小喷口叶片圆边压条 — -1_9_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_10",
       "label": "底部小喷口叶片 — -1_·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_10",
       "label": "底部小喷口叶片加强筋 — -1_·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_10_2",
       "label": "底部小喷口叶片圆边压条 — -1_10_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_10_17",
       "label": "底部小喷口叶片圆边压条 — -1_10_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_11",
       "label": "底部小喷口叶片 — -1_·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_11",
       "label": "底部小喷口叶片加强筋 — -1_·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_11_2",
       "label": "底部小喷口叶片圆边压条 — -1_11_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_11_17",
       "label": "底部小喷口叶片圆边压条 — -1_11_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_12",
       "label": "底部小喷口叶片 — -1_·13",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_12",
       "label": "底部小喷口叶片加强筋 — -1_·13",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_12_2",
       "label": "底部小喷口叶片圆边压条 — -1_12_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_12_17",
       "label": "底部小喷口叶片圆边压条 — -1_12_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_13",
       "label": "底部小喷口叶片 — -1_·14",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_13",
       "label": "底部小喷口叶片加强筋 — -1_·14",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_13_2",
       "label": "底部小喷口叶片圆边压条 — -1_13_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_13_17",
       "label": "底部小喷口叶片圆边压条 — -1_13_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPod_001",
       "label": "底部小喷口外罩 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        133,
+        87,
+        48
+      ]
     },
     {
       "name": "LowerPodClamp_001",
       "label": "底部小喷口根箍 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "LowerPodRim_001",
       "label": "底部小喷口口环 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        102,
+        94,
+        77
+      ]
     },
     {
       "name": "LowerPodDiaphragm_001",
       "label": "底部小喷口封片 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "LowerPodRib_1_001",
       "label": "底部小喷口叶片 — +1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_001",
       "label": "底部小喷口叶片加强筋 — +1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_0_001",
       "label": "底部小喷口叶片圆边压条 — +1_0_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_0_002",
       "label": "底部小喷口叶片圆边压条 — +1_0_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_002",
       "label": "底部小喷口叶片 — +1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_002",
       "label": "底部小喷口叶片加强筋 — +1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_1_001",
       "label": "底部小喷口叶片圆边压条 — +1_1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_1_002",
       "label": "底部小喷口叶片圆边压条 — +1_1_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_003",
       "label": "底部小喷口叶片 — +1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_003",
       "label": "底部小喷口叶片加强筋 — +1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_2_001",
       "label": "底部小喷口叶片圆边压条 — +1_2_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_2_002",
       "label": "底部小喷口叶片圆边压条 — +1_2_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_004",
       "label": "底部小喷口叶片 — +1_·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_004",
       "label": "底部小喷口叶片加强筋 — +1_·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_3_001",
       "label": "底部小喷口叶片圆边压条 — +1_3_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_3_002",
       "label": "底部小喷口叶片圆边压条 — +1_3_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_005",
       "label": "底部小喷口叶片 — +1_·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_005",
       "label": "底部小喷口叶片加强筋 — +1_·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_4_001",
       "label": "底部小喷口叶片圆边压条 — +1_4_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_4_002",
       "label": "底部小喷口叶片圆边压条 — +1_4_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_006",
       "label": "底部小喷口叶片 — +1_·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_006",
       "label": "底部小喷口叶片加强筋 — +1_·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_5_001",
       "label": "底部小喷口叶片圆边压条 — +1_5_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_5_002",
       "label": "底部小喷口叶片圆边压条 — +1_5_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_007",
       "label": "底部小喷口叶片 — +1_·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_007",
       "label": "底部小喷口叶片加强筋 — +1_·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_6_001",
       "label": "底部小喷口叶片圆边压条 — +1_6_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_6_002",
       "label": "底部小喷口叶片圆边压条 — +1_6_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_008",
       "label": "底部小喷口叶片 — +1_·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_008",
       "label": "底部小喷口叶片加强筋 — +1_·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_7_001",
       "label": "底部小喷口叶片圆边压条 — +1_7_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_7_002",
       "label": "底部小喷口叶片圆边压条 — +1_7_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_009",
       "label": "底部小喷口叶片 — +1_·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_009",
       "label": "底部小喷口叶片加强筋 — +1_·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_8_001",
       "label": "底部小喷口叶片圆边压条 — +1_8_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_8_002",
       "label": "底部小喷口叶片圆边压条 — +1_8_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_010",
       "label": "底部小喷口叶片 — +1_·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_010",
       "label": "底部小喷口叶片加强筋 — +1_·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_9_001",
       "label": "底部小喷口叶片圆边压条 — +1_9_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_9_002",
       "label": "底部小喷口叶片圆边压条 — +1_9_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_011",
       "label": "底部小喷口叶片 — +1_·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_011",
       "label": "底部小喷口叶片加强筋 — +1_·11",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_10_001",
       "label": "底部小喷口叶片圆边压条 — +1_10_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_10_002",
       "label": "底部小喷口叶片圆边压条 — +1_10_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_012",
       "label": "底部小喷口叶片 — +1_·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_012",
       "label": "底部小喷口叶片加强筋 — +1_·12",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_11_001",
       "label": "底部小喷口叶片圆边压条 — +1_11_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_11_002",
       "label": "底部小喷口叶片圆边压条 — +1_11_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_013",
       "label": "底部小喷口叶片 — +1_·13",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_013",
       "label": "底部小喷口叶片加强筋 — +1_·13",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_12_001",
       "label": "底部小喷口叶片圆边压条 — +1_12_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_12_002",
       "label": "底部小喷口叶片圆边压条 — +1_12_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodRib_1_014",
       "label": "底部小喷口叶片 — +1_·14",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        33,
+        31,
+        26
+      ]
     },
     {
       "name": "LowerPodPetalRidge_1_014",
       "label": "底部小喷口叶片加强筋 — +1_·14",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        89,
+        87,
+        77
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_13_001",
       "label": "底部小喷口叶片圆边压条 — +1_13_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "LowerPodEdgeRail_1_13_002",
       "label": "底部小喷口叶片圆边压条 — +1_13_·18",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        122,
+        120,
+        110
+      ]
     },
     {
       "name": "UnderbodyLoop0",
       "label": "底部回环线束示意 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "UnderbodyLoop1",
       "label": "底部回环线束示意 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "CentralSupportSeat",
       "label": "底部中央支撑座（打印结构示意）",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SupportShaftFrontLeft",
       "label": "底部斜向细光轴（直径6毫米假设） — 左前",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "SupportSocketFrontLeft",
       "label": "斜向光轴固定套示意 — 左前",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SupportFootFrontLeft",
       "label": "光轴防滑脚垫示意 — 左前",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SupportShaftRearLeft",
       "label": "底部斜向细光轴（直径6毫米假设） — 左后",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "SupportSocketRearLeft",
       "label": "斜向光轴固定套示意 — 左后",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SupportFootRearLeft",
       "label": "光轴防滑脚垫示意 — 左后",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SupportShaftFrontRight",
       "label": "底部斜向细光轴（直径6毫米假设） — 右前",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "SupportSocketFrontRight",
       "label": "斜向光轴固定套示意 — 右前",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SupportFootFrontRight",
       "label": "光轴防滑脚垫示意 — 右前",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SupportShaftRearRight",
       "label": "底部斜向细光轴（直径6毫米假设） — 右后",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "SupportSocketRearRight",
       "label": "斜向光轴固定套示意 — 右后",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SupportFootRearRight",
       "label": "光轴防滑脚垫示意 — 右后",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "BellyServicePlateLeft",
       "label": "底部独立检修甲板 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "BellyServiceBoltLeft0",
       "label": "底部检修甲板螺钉 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BellyServiceBoltLeft1",
       "label": "底部检修甲板螺钉 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BellyServicePlateRight",
       "label": "底部独立检修甲板 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "BellyServiceBoltRight0",
       "label": "底部检修甲板螺钉 — 右侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "BellyServiceBoltRight1",
       "label": "底部检修甲板螺钉 — 右侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "AntennaBase",
       "label": "天线底座示意",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "Antenna",
       "label": "天线外形示意",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "HoodMark_1_0",
       "label": "前罩斜向标记 — -1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HoodMark_1_1",
       "label": "前罩斜向标记 — -1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HoodMark_1_2",
       "label": "前罩斜向标记 — -1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HoodMark_1_3",
       "label": "前罩斜向标记 — -1_·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HoodMark_1_001",
       "label": "前罩斜向标记 — +1_·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HoodMark_1_002",
       "label": "前罩斜向标记 — +1_·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HoodMark_1_003",
       "label": "前罩斜向标记 — +1_·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "HoodMark_1_004",
       "label": "前罩斜向标记 — +1_·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "CDInsertionStudy_D120",
       "label": "光盘插入占位（直径120 毫米，隐藏）",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": false
     },
     {
       "name": "RearCyanUpperLeft",
       "label": "后凹舱左上灯角",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "RearCyanLowerRight",
       "label": "后凹舱右下灯角",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "RearCyanLowerLeft",
       "label": "后凹舱左下灯角",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "RearCavityEmitterLeft",
       "label": "左后凹舱圆头灯条",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "RearCavityReflectorLeft",
       "label": "左后凹舱金属反射背板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        107,
+        115,
+        110
+      ]
     },
     {
       "name": "RearCavityClipUpperLeft",
       "label": "左后凹舱上灯条压座",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        14,
+        17,
+        15
+      ]
     },
     {
       "name": "RearCavityClipLowerLeft",
       "label": "左后凹舱下灯条压座",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        14,
+        17,
+        15
+      ]
     },
     {
       "name": "RearCavityEmitterRight",
       "label": "右后凹舱圆头灯条",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "RearCavityReflectorRight",
       "label": "右后凹舱金属反射背板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        107,
+        115,
+        110
+      ]
     },
     {
       "name": "RearCavityClipUpperRight",
       "label": "右后凹舱上灯条压座",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        14,
+        17,
+        15
+      ]
     },
     {
       "name": "RearCavityClipLowerRight",
       "label": "右后凹舱下灯条压座",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        14,
+        17,
+        15
+      ]
     },
     {
       "name": "RearLowerSlope",
       "label": "后壳下部斜向收口封板",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "FrontCheekLeft",
       "label": "屏幕侧立体护壳 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "FrontCheekBridgeLeft",
       "label": "屏框侧面后衬连接板 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "VentBackingLeft",
       "label": "侧面格栅黑色衬板 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "CheekVentRibLeft0",
       "label": "侧面格栅独立横肋 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibLeft1",
       "label": "侧面格栅独立横肋 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibLeft2",
       "label": "侧面格栅独立横肋 — 左侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibLeft3",
       "label": "侧面格栅独立横肋 — 左侧·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibLeft4",
       "label": "侧面格栅独立横肋 — 左侧·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibLeft5",
       "label": "侧面格栅独立横肋 — 左侧·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibLeft6",
       "label": "侧面格栅独立横肋 — 左侧·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibLeft7",
       "label": "侧面格栅独立横肋 — 左侧·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibLeft8",
       "label": "侧面格栅独立横肋 — 左侧·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibLeft9",
       "label": "侧面格栅独立横肋 — 左侧·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekDialLeft",
       "label": "侧面方向控制盘示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "CheekButtonLeft",
       "label": "方向盘红色按键示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "CheekArrowLeft0",
       "label": "方向盘三角指示 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "CheekArrowLeft1",
       "label": "方向盘三角指示 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "CheekArrowLeft2",
       "label": "方向盘三角指示 — 左侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "CheekArrowLeft3",
       "label": "方向盘三角指示 — 左侧·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "CheekPerforatedPanelLeft",
       "label": "侧面穿孔下护板 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "SideFrontSpineLeft",
       "label": "侧前部开槽金属护板 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        102,
+        99,
+        82
+      ]
     },
     {
       "name": "SideFrontSpineLinerLeft",
       "label": "侧前部护板槽底衬片 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SideSocketBaseLeft",
       "label": "侧面圆形接口底座示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        43,
+        48,
+        46
+      ]
     },
     {
       "name": "SideSocketLipLeft",
       "label": "侧面圆形接口口沿 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        56,
+        51
+      ]
     },
     {
       "name": "SideSocketRecessLeft",
       "label": "侧面圆形接口内凹封片 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SideStatusMarkLeft0",
       "label": "侧面矩形接口标记示意 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "SideStatusMarkLeft1",
       "label": "侧面矩形接口标记示意 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        194,
+        171,
+        102
+      ]
     },
     {
       "name": "SideStatusMarkLeft2",
       "label": "侧面矩形接口标记示意 — 左侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "SideStatusSlotLeft",
       "label": "侧面下部窄槽边框 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        194,
+        171,
+        102
+      ]
     },
     {
       "name": "SideStatusBracketLeft",
       "label": "侧面接口连线标记 — 左侧",
       "solids": 4,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        166,
+        148,
+        92
+      ]
     },
     {
       "name": "SideStatusPlateLeft",
       "label": "侧面接口标记板示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        6,
+        6,
+        6
+      ]
     },
     {
       "name": "UtilityMountLeft",
       "label": "外挂筒连接座示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "UtilityLinerLeft",
       "label": "外挂筒深色内衬 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "UtilityBarrelLeft",
       "label": "外挂筒金属穿孔外罩 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        145,
+        158,
+        156
+      ]
     },
     {
       "name": "UtilityCollarLeft0",
       "label": "外挂筒环形端箍 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "UtilityCollarLeft1",
       "label": "外挂筒环形端箍 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "UtilityCollarLeft2",
       "label": "外挂筒环形端箍 — 左侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "UtilityCollarLeft3",
       "label": "外挂筒环形端箍 — 左侧·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "UtilityCapLeft",
       "label": "外挂筒圆顶端盖 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "UtilityCapRibLeft0",
       "label": "外挂筒端盖分瓣棱线 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "UtilityCapRibLeft1",
       "label": "外挂筒端盖分瓣棱线 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "UtilityCapRibLeft2",
       "label": "外挂筒端盖分瓣棱线 — 左侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "UtilityCapRibLeft3",
       "label": "外挂筒端盖分瓣棱线 — 左侧·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "UtilityIndicatorLeft",
       "label": "外挂筒红色环形指示灯 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "UtilityFrontLensLeft",
       "label": "外挂筒中心指示透镜 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "UtilityControlLeft",
       "label": "外挂筒上部控制盒示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "UtilityControlInsetLeft",
       "label": "外挂筒控制面板内衬 — 左侧",
       "solids": 2,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "UtilitySwitchLeft",
       "label": "外挂筒拨钮示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "UtilitySwitchRedLeft",
       "label": "外挂筒红色电源按钮示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "UtilityLEDLeft0",
       "label": "外挂筒青色指示灯 — 左侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "UtilityLEDLeft1",
       "label": "外挂筒青色指示灯 — 左侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "UtilityLEDLeft2",
       "label": "外挂筒青色指示灯 — 左侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        13,
+        230,
+        240
+      ]
     },
     {
       "name": "SideCableLeft",
       "label": "外挂筒螺旋线缆示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "UtilityCableBootLeft",
       "label": "外挂筒卷线护套示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SideCableTopBootLeft",
       "label": "侧面卷线连接护套示意 — 左侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "FrontCheekRight",
       "label": "屏幕侧立体护壳 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekUtilityLabelRight",
       "label": "侧面通用系统铭牌底片 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "CheekUtilityRedBandRight",
       "label": "侧面铭牌红色侧条 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "FrontCheekBridgeRight",
       "label": "屏框侧面后衬连接板 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "VentBackingRight",
       "label": "侧面格栅黑色衬板 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "CheekVentRibRight0",
       "label": "侧面格栅独立横肋 — 右侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibRight1",
       "label": "侧面格栅独立横肋 — 右侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibRight2",
       "label": "侧面格栅独立横肋 — 右侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibRight3",
       "label": "侧面格栅独立横肋 — 右侧·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibRight4",
       "label": "侧面格栅独立横肋 — 右侧·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibRight5",
       "label": "侧面格栅独立横肋 — 右侧·06",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibRight6",
       "label": "侧面格栅独立横肋 — 右侧·07",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibRight7",
       "label": "侧面格栅独立横肋 — 右侧·08",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibRight8",
       "label": "侧面格栅独立横肋 — 右侧·09",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekVentRibRight9",
       "label": "侧面格栅独立横肋 — 右侧·10",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        156,
+        133,
+        64
+      ]
     },
     {
       "name": "CheekDialRight",
       "label": "侧面方向控制盘示意 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "CheekKnobRight",
       "label": "侧面锥形旋钮示意 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        48,
+        43,
+        40
+      ]
     },
     {
       "name": "CheekPerforatedPanelRight",
       "label": "侧面穿孔下护板 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     },
     {
       "name": "SideFrontSpineRight",
       "label": "侧前部开槽金属护板 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        102,
+        99,
+        82
+      ]
     },
     {
       "name": "SideFrontSpineLinerRight",
       "label": "侧前部护板槽底衬片 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SideSocketBaseRight",
       "label": "侧面圆形接口底座示意 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        43,
+        48,
+        46
+      ]
     },
     {
       "name": "SideSocketLipRight",
       "label": "侧面圆形接口口沿 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        51,
+        56,
+        51
+      ]
     },
     {
       "name": "SideSocketRecessRight",
       "label": "侧面圆形接口内凹封片 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "SideStatusMarkRight0",
       "label": "侧面矩形接口标记示意 — 右侧·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "SideStatusMarkRight1",
       "label": "侧面矩形接口标记示意 — 右侧·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        194,
+        171,
+        102
+      ]
     },
     {
       "name": "SideStatusMarkRight2",
       "label": "侧面矩形接口标记示意 — 右侧·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "SideStatusSlotRight",
       "label": "侧面下部窄槽边框 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        194,
+        171,
+        102
+      ]
     },
     {
       "name": "SideStatusBracketRight",
       "label": "侧面接口连线标记 — 右侧",
       "solids": 4,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        166,
+        148,
+        92
+      ]
     },
     {
       "name": "SideStatusPlateRight",
       "label": "侧面接口标记板示意 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        6,
+        6,
+        6
+      ]
     },
     {
       "name": "UnderbodyHarness0",
       "label": "底部多芯线束外观示意 — ·01",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        163,
+        14,
+        9
+      ]
     },
     {
       "name": "UnderbodyHarness1",
       "label": "底部多芯线束外观示意 — ·02",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "UnderbodyHarness2",
       "label": "底部多芯线束外观示意 — ·03",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "UnderbodyHarness3",
       "label": "底部多芯线束外观示意 — ·04",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "UnderbodyHarness4",
       "label": "底部多芯线束外观示意 — ·05",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        11,
+        16,
+        17
+      ]
     },
     {
       "name": "CheekKnobIndicatorRight",
       "label": "侧面旋钮指示线 — 右侧",
       "solids": 1,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        201,
+        196,
+        179
+      ]
     },
     {
       "name": "BassWarningHeading",
       "label": "喷口警示标题",
       "solids": 7,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        25,
+        24,
+        20
+      ]
     },
     {
       "name": "BassWarningCaption",
       "label": "喷口警示副标",
       "solids": 9,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        25,
+        24,
+        20
+      ]
     },
     {
       "name": "UtilityInitialsRight",
       "label": "侧面铭牌首字母",
       "solids": 3,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
     },
     {
       "name": "UtilityLegendRight",
       "label": "侧面铭牌文字",
       "solids": 17,
-      "valid": true
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        25,
+        24,
+        20
+      ]
+    },
+    {
+      "name": "UtilitySwitchPlateLeft",
+      "label": "左侧外挂筒开关铭牌",
+      "solids": 1,
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        217,
+        212,
+        166
+      ]
+    },
+    {
+      "name": "UtilitySwitchTextLeft",
+      "label": "左侧外挂筒开关标字",
+      "solids": 6,
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        25,
+        24,
+        20
+      ]
     }
   ],
   "bbox_mm": [
-    298.0551999273958,
-    418.71714703447265,
-    515.7153407552687
+    298.7018177,
+    418.16103832,
+    516.00229908
   ],
   "bbox_min_mm": [
-    -155.6881324478357,
+    -156.50587697689937,
     -62.68552454842416,
     -100.0
   ],
   "bbox_max_mm": [
-    142.3670674795601,
-    356.0316224860485,
-    415.71534075526876
+    142.1959407257415,
+    355.4755137689039,
+    416.0022990761258
   ],
   "bounds_basis": "optimal bounds of visible saved BReps",
   "tree_structure": "flat",
   "group_count": 0,
   "nozzle_petals": 12,
   "lower_pod_petals_per_side": 14,
-  "bass_axis": [
-    0.0,
-    0.5668311112656655,
-    -0.8239778463656231
-  ],
-  "bass_origin_mm": [
-    0.0,
-    180.99127346450163,
-    172.00003807693582
-  ],
-  "bass_warning_label_local_mm": [
-    13.8986353827754,
-    -59.47771880361054,
-    76.68872555473642
-  ],
-  "bass_alert_local_mm": [
-    2.154186561239941,
-    -63.998496197959355,
-    55.93342740869312
-  ],
-  "bass_warning_text_size_mm": 6.2,
-  "bass_alert_text_size_mm": 18.5,
-  "side_profile_reprojection": {
-    "outer_x_mm": 108.0,
-    "scale": 1.0089049846660512,
-    "eye_mm": [
-      1100.478706826763,
-      481.9590609254328,
-      317.0386845391606
-    ]
-  },
   "dense_video_views": 60,
   "side_lip_contour_report": "side-lip/visible-lip.json",
   "reference_mask_threshold_rgb": 10,
-  "formal_87_weighted_iou": 0.9116401093177511,
-  "dense_video_mean_iou": 0.9124053710033854,
-  "conservative_rgb18_weighted_iou": 0.870029,
-  "conservative_audit_archive": "cad/comparison/conservative-th18-2026-12-28"
+  "formal_87_weighted_iou": 0.9143151840845926,
+  "dense_video_mean_iou": 0.9153863188599001,
+  "evidence_sha256": {
+    "comparison/current-component-contours.json": "e0304b430c051797d57fbe43a339bfd9bb18d0fc167c89c21270839f4b3d0171",
+    "comparison/dense-video-audit/comparison-report.json": "b55bc96382e120156fc2c48030c450da2b3da913f0b46b61a5f9e0a9ad450aea",
+    "comparison/dense-video-audit/orbit-160-comparison.png": "3a23522da7c85181311d0504e65cd5a753c0c027fb6699a27b578b41c8805ca9",
+    "comparison/dense-video-audit/render-manifest.json": "a9d44a963a0cb588a35e81f1e0839a102d6af490695e50f4df8ca4aa642a817a",
+    "comparison/detail-board.png": "0ff744ce3d3e2a2e8865d9be0167b46dd2cb44bd5a2064241ccd60cdcd576e81",
+    "comparison/formal-87-audit.json": "388ce4e18187e62392586ebcee90ea1ea007f10c4f0ed6f74d2aeef606a7d23e",
+    "comparison/mesh-archive.json": "f454c16d5c6a2375d454a8827a0fe91b157ad3ea2f125fd4743e733b9022d275",
+    "comparison/native-display/native-display-verification.json": "3c737973b9cc99321dc62ed392c457142d12073fc2a67d4ae77e088242e8bff3",
+    "comparison/native-display/vintrox-front.png": "2d7c90fa8dae680e99f9f18c582cdedcdff285be9c762cf06691b2a2b75c691e",
+    "comparison/native-display/vintrox-isometric.png": "36975cb1e9049cf4dfc0e2a3201208764e3cdf3a2b94503864f728a5a5a9e033",
+    "comparison/native-display/vintrox-left.png": "f57616dd731e45861f7584a0c7843bc7b18639085d7712e69930e662202af651",
+    "comparison/native-display/vintrox-rear.png": "0ecb87e0f390d8a5fe510b59c6a89769ac9eb6eb0f7305b7bd54e608c34cd8b4",
+    "comparison/native-display/vintrox-right.png": "429bd3a9a719e52e97833ad4c9cb878165024cdd579023ab13fe6f8508a2838c",
+    "comparison/orbit-diagnostics.json": "9448aec8fa618d5e3595d684005b0a662d7253430a434cfec82b5cf84e25a62d",
+    "comparison/sheet-comparison/comparison-board.png": "92c6c0122d95834ffc0cd6d819570c6341d7ac9fc359e440fe88d1f3599106aa",
+    "comparison/sheet-comparison/comparison-report.json": "216a09f9d8f6f7577519b80688e81552163b6339cf616ee99def2accd3c35150",
+    "comparison/sheet-comparison/render-manifest.json": "1a087d1bd4ad72661724e8b3ed0e55c9b792e321ab8736ce46ee16791d294089",
+    "comparison/shell-boundaries.json": "0bc0d5905d99207ff1a57d6a81c7d47e937bd744cd0bed2356e18c3ce8f8ed17",
+    "comparison/shell-boundaries.png": "2afbdd3eacc0455c828c72765b81d09f9685800dc6cc80e52dd8c9ad6c734c3e",
+    "comparison/side-lip/visible-lip.json": "0c59d1e5091f8b62f1d6bb4f7d37b478d0238364fb670456037c30d6641fbed6",
+    "comparison/step-colors.json": "fc765bace9b52aa7d6383952e3239a6c3c6258eb4b0651d4732e8e6c7d4e197e",
+    "comparison/step-isometric.png": "b83acde66e34c9c508d61de7306d525cd3f9249dd3b92afffa9ad2d8baef9cec",
+    "comparison/stills-comparison/comparison-board.png": "57d0042c942af4dff746b4b203ba817f7bfb80a26201ef9ca415a2fc7a658e1c",
+    "comparison/stills-comparison/comparison-report.json": "a14cb338b4b3498b9c6b94f781a2375193940e201adf70693b0f391d457e8a70",
+    "comparison/stills-comparison/render-manifest.json": "b8ff967c81246ceaec998c112f6de0bca41315ef4fa4e12423a0d1815fde200d",
+    "comparison/studio-comparison/comparison-board.png": "ae8bf9ba44241d79e9f6949a6d81645eaab5aaebce80067bc493ca3ff050d0b3",
+    "comparison/studio-comparison/comparison-report.json": "c4871ccc93013b712227097c13b93d05fd4b3c32a6d022a8198fb5a39f14955b",
+    "comparison/studio-comparison/render-manifest.json": "15493923757a8065ef7e71ed47bd14fedd59875781395882168807b0d5238de8",
+    "comparison/video-comparison/comparison-board.png": "5cd278d01d53e0c33e5265c53841153418323a30a92febeb55899d1959d0066c",
+    "comparison/video-comparison/comparison-report.json": "7a12ff11720df5b49c0104db9a4e06fb534954264739c3d5e4f0ffe1eb684222",
+    "comparison/video-comparison/render-manifest.json": "abe5e8cf1991dfc22cfe2a5c5a1e5015283512d72ee7038b89a45e9fd358eb60",
+    "comparison/visible-details.json": "28cdb252ebe561f7347e84e90ca46beb6b23e0e67a3918f59e62567aaeec84ca",
+    "comparison/visible-loop-edges.json": "6612893c93a0d1d379b91d35f3b3c43b46c5f724d1e46d1130da67963c2c2b7d",
+    "readback-verification.json": "6ecbb0dd1c7a16d6910fd911470ec6e66a6ece5a06e619676160d41f0f52c777",
+    "renders/hero.png": "38da1e9762fd29d2eb056ece9b7db0396dd57f00b5f7a20fd53d24803517188b",
+    "renders/orbit-board.png": "512618977e5f5858ac1157dd8289f4638e74e12421425fb42f3dbd1dd200b25d",
+    "renders/render-manifest.json": "1ce9a17f8ce0cb77751df37a7d5a2ab3617c08e51e353f4a4a715f0ffaf9217e"
+  }
 }

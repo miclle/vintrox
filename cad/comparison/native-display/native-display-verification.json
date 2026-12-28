@@ -1,24 +1,25 @@
 {
   "status": "native-open-and-view-capture-completed",
   "freecad_version": [
-    "1",
-    "1",
-    "4",
-    "20260928 (Git shallow)",
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)",
     "Unknown",
-    "2026/09/28 13:46:34",
-    "(HEAD detached at 4fd3bf320)",
-    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+    "2026/12/03 15:07:02",
+    "(HEAD detached at bdfd04f95)",
+    "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
   ],
-  "macro_sha256": "bdf7c971a7b359f498f859bf1bfc20604b9c8800962ef7334ef6900efb8a838d",
+  "macro_sha256": "4ea732e85d1d45b15b8153d654689f0d072faf91a3797e32819f7b05206fe3ec",
   "models": [
     {
-      "name": "v508",
-      "model": "/private/tmp/vintrox-v507-loop.72ctbr/brow-2/candidate.FCStd",
-      "fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-      "visible_objects": 667,
-      "mesh_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-      "palette_contract_sha256": "46235b60027fa562ab1a848aeb7555e549c6d0b4e1d1e22c0e5d0308088b6940",
+      "name": "vintrox",
+      "model": "vintrox.FCStd",
+      "unique_chinese_labels": 669,
+      "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+      "visible_objects": 669,
+      "mesh_fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+      "palette_contract_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
       "native_color_triples": 74,
       "mesh_color_triples": 74,
       "max_native_vs_mesh_channel_difference": 2.9685450542160652e-08,
@@ -26,23 +27,28 @@
       "views": [
         {
           "view": "isometric",
-          "path": "v508-isometric.png",
-          "sha256": "47569b553f230394c6d77c9fb35b4b89c651a51c1fe503355dc794015b990828"
+          "path": "vintrox-isometric.png",
+          "sha256": "36975cb1e9049cf4dfc0e2a3201208764e3cdf3a2b94503864f728a5a5a9e033"
         },
         {
           "view": "front",
-          "path": "v508-front.png",
-          "sha256": "cbe387ec36f93fc72b75ab76e2d3ab6dc0e9525d27ed2a057aa7f4127766a5d2"
+          "path": "vintrox-front.png",
+          "sha256": "2d7c90fa8dae680e99f9f18c582cdedcdff285be9c762cf06691b2a2b75c691e"
         },
         {
           "view": "rear",
-          "path": "v508-rear.png",
-          "sha256": "41de58fa401d7416b3ebec85bb801d2cea96b6b08a02223c880a9e86a571b86e"
+          "path": "vintrox-rear.png",
+          "sha256": "0ecb87e0f390d8a5fe510b59c6a89769ac9eb6eb0f7305b7bd54e608c34cd8b4"
         },
         {
           "view": "right",
-          "path": "v508-right.png",
-          "sha256": "6cb9ef6312ed555d69905b77775144414a4171f569ac366a73606c8bb2cad91f"
+          "path": "vintrox-right.png",
+          "sha256": "429bd3a9a719e52e97833ad4c9cb878165024cdd579023ab13fe6f8508a2838c"
+        },
+        {
+          "view": "left",
+          "path": "vintrox-left.png",
+          "sha256": "f57616dd731e45861f7584a0c7843bc7b18639085d7712e69930e662202af651"
         }
       ],
       "file_unchanged_after_native_close": true

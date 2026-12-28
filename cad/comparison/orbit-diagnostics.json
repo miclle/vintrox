@@ -1,0 +1,599 @@
+{
+  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
+  "mesh_sha256": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+  "groups": {
+    "video": {
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "views": 10,
+      "mean_iou": 0.9161494458680617,
+      "min_iou": 0.8800298716030245,
+      "max_iou": 0.9444906407441065,
+      "worst": "video-05",
+      "views_at_95_percent": 0
+    },
+    "stills": {
+      "camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb",
+      "views": 7,
+      "mean_iou": 0.8740199517527152,
+      "min_iou": 0.812583907634476,
+      "max_iou": 0.9197522639652379,
+      "worst": "still-06",
+      "views_at_95_percent": 0
+    },
+    "sheet": {
+      "camera_sha256": "fcaae951889ac59207fc04bbae5443623c50557ac082654668189a279f8c57cf",
+      "views": 10,
+      "mean_iou": 0.9342607762815923,
+      "min_iou": 0.9156517216772898,
+      "max_iou": 0.9492964201272798,
+      "worst": "sheet-05",
+      "views_at_95_percent": 0
+    },
+    "dense": {
+      "camera_sha256": "5b37f17186e9cda51d794350938acf5e5befb84fe6f6c357b0307a7e57d77020",
+      "views": 60,
+      "mean_iou": 0.9153863188599001,
+      "min_iou": 0.87868732577128,
+      "max_iou": 0.945159130703471,
+      "worst": "orbit-160",
+      "views_at_95_percent": 0
+    }
+  },
+  "weighted_87_mean_iou": 0.9143151840845926,
+  "primary_group": "dense",
+  "reference_mask_threshold_rgb": 10,
+  "excluded_supports": [
+    "SupportShaft",
+    "SupportFoot",
+    "SupportSocket",
+    "CentralSupportSeat"
+  ],
+  "method": "Unmodified fixed cameras; CAD alpha>127; reference max(RGB)>10 with original morphology",
+  "caveats": [
+    "10 video frames repeat within the 60-frame orbit",
+    "sheet is derived; still-06 is a wireframe",
+    "enclosed dark pixels may be openings or shadows; no score compensation"
+  ],
+  "orbit": [
+    {
+      "frame": 0,
+      "iou": 0.9281813352398258,
+      "union_px": 402834,
+      "cad_only_px": 23518,
+      "reference_only_px": 5413,
+      "cad_only_in_enclosed_dark_regions_px": 13309,
+      "reference_lost_at_rgb18_px": 26031
+    },
+    {
+      "frame": 5,
+      "iou": 0.9316361392359391,
+      "union_px": 401879,
+      "cad_only_px": 22270,
+      "reference_only_px": 5204,
+      "cad_only_in_enclosed_dark_regions_px": 11850,
+      "reference_lost_at_rgb18_px": 25386
+    },
+    {
+      "frame": 10,
+      "iou": 0.9308212973680238,
+      "union_px": 397420,
+      "cad_only_px": 22022,
+      "reference_only_px": 5471,
+      "cad_only_in_enclosed_dark_regions_px": 11709,
+      "reference_lost_at_rgb18_px": 24682
+    },
+    {
+      "frame": 15,
+      "iou": 0.928443043914146,
+      "union_px": 390011,
+      "cad_only_px": 22601,
+      "reference_only_px": 5307,
+      "cad_only_in_enclosed_dark_regions_px": 12324,
+      "reference_lost_at_rgb18_px": 25179
+    },
+    {
+      "frame": 20,
+      "iou": 0.926626677671526,
+      "union_px": 380438,
+      "cad_only_px": 22900,
+      "reference_only_px": 5014,
+      "cad_only_in_enclosed_dark_regions_px": 12588,
+      "reference_lost_at_rgb18_px": 25320
+    },
+    {
+      "frame": 25,
+      "iou": 0.9256964016428283,
+      "union_px": 369363,
+      "cad_only_px": 22884,
+      "reference_only_px": 4561,
+      "cad_only_in_enclosed_dark_regions_px": 12608,
+      "reference_lost_at_rgb18_px": 26009
+    },
+    {
+      "frame": 30,
+      "iou": 0.9218164846658194,
+      "union_px": 355676,
+      "cad_only_px": 23070,
+      "reference_only_px": 4738,
+      "cad_only_in_enclosed_dark_regions_px": 14022,
+      "reference_lost_at_rgb18_px": 26050
+    },
+    {
+      "frame": 35,
+      "iou": 0.9205465232908027,
+      "union_px": 342968,
+      "cad_only_px": 23076,
+      "reference_only_px": 4174,
+      "cad_only_in_enclosed_dark_regions_px": 15400,
+      "reference_lost_at_rgb18_px": 27053
+    },
+    {
+      "frame": 40,
+      "iou": 0.9158577095494566,
+      "union_px": 341077,
+      "cad_only_px": 23686,
+      "reference_only_px": 5013,
+      "cad_only_in_enclosed_dark_regions_px": 17279,
+      "reference_lost_at_rgb18_px": 26556
+    },
+    {
+      "frame": 45,
+      "iou": 0.9015949693915796,
+      "union_px": 336182,
+      "cad_only_px": 28067,
+      "reference_only_px": 5015,
+      "cad_only_in_enclosed_dark_regions_px": 18022,
+      "reference_lost_at_rgb18_px": 28927
+    },
+    {
+      "frame": 50,
+      "iou": 0.9055590426224849,
+      "union_px": 337756,
+      "cad_only_px": 27060,
+      "reference_only_px": 4838,
+      "cad_only_in_enclosed_dark_regions_px": 15569,
+      "reference_lost_at_rgb18_px": 30293
+    },
+    {
+      "frame": 55,
+      "iou": 0.9086277357711422,
+      "union_px": 351135,
+      "cad_only_px": 27418,
+      "reference_only_px": 4666,
+      "cad_only_in_enclosed_dark_regions_px": 18994,
+      "reference_lost_at_rgb18_px": 31658
+    },
+    {
+      "frame": 60,
+      "iou": 0.9117040155746196,
+      "union_px": 360073,
+      "cad_only_px": 26387,
+      "reference_only_px": 5406,
+      "cad_only_in_enclosed_dark_regions_px": 17833,
+      "reference_lost_at_rgb18_px": 32192
+    },
+    {
+      "frame": 65,
+      "iou": 0.91229954497261,
+      "union_px": 362176,
+      "cad_only_px": 26299,
+      "reference_only_px": 5464,
+      "cad_only_in_enclosed_dark_regions_px": 18160,
+      "reference_lost_at_rgb18_px": 34399
+    },
+    {
+      "frame": 70,
+      "iou": 0.9196352829785953,
+      "union_px": 365434,
+      "cad_only_px": 23123,
+      "reference_only_px": 6245,
+      "cad_only_in_enclosed_dark_regions_px": 16235,
+      "reference_lost_at_rgb18_px": 33827
+    },
+    {
+      "frame": 75,
+      "iou": 0.9103495886628186,
+      "union_px": 365029,
+      "cad_only_px": 26436,
+      "reference_only_px": 6289,
+      "cad_only_in_enclosed_dark_regions_px": 19537,
+      "reference_lost_at_rgb18_px": 34649
+    },
+    {
+      "frame": 80,
+      "iou": 0.9114030678472594,
+      "union_px": 362078,
+      "cad_only_px": 25131,
+      "reference_only_px": 6948,
+      "cad_only_in_enclosed_dark_regions_px": 18507,
+      "reference_lost_at_rgb18_px": 32984
+    },
+    {
+      "frame": 85,
+      "iou": 0.9103487079939796,
+      "union_px": 355455,
+      "cad_only_px": 24575,
+      "reference_only_px": 7292,
+      "cad_only_in_enclosed_dark_regions_px": 18260,
+      "reference_lost_at_rgb18_px": 31784
+    },
+    {
+      "frame": 90,
+      "iou": 0.9076329136137026,
+      "union_px": 347613,
+      "cad_only_px": 24320,
+      "reference_only_px": 7788,
+      "cad_only_in_enclosed_dark_regions_px": 17712,
+      "reference_lost_at_rgb18_px": 32327
+    },
+    {
+      "frame": 95,
+      "iou": 0.9074675420696182,
+      "union_px": 338130,
+      "cad_only_px": 23526,
+      "reference_only_px": 7762,
+      "cad_only_in_enclosed_dark_regions_px": 16081,
+      "reference_lost_at_rgb18_px": 32777
+    },
+    {
+      "frame": 100,
+      "iou": 0.9077237196970851,
+      "union_px": 328145,
+      "cad_only_px": 22522,
+      "reference_only_px": 7758,
+      "cad_only_in_enclosed_dark_regions_px": 13861,
+      "reference_lost_at_rgb18_px": 31362
+    },
+    {
+      "frame": 105,
+      "iou": 0.9094443630331961,
+      "union_px": 320731,
+      "cad_only_px": 21048,
+      "reference_only_px": 7996,
+      "cad_only_in_enclosed_dark_regions_px": 12624,
+      "reference_lost_at_rgb18_px": 27181
+    },
+    {
+      "frame": 110,
+      "iou": 0.9038079831839665,
+      "union_px": 315889,
+      "cad_only_px": 22529,
+      "reference_only_px": 7857,
+      "cad_only_in_enclosed_dark_regions_px": 13392,
+      "reference_lost_at_rgb18_px": 27623
+    },
+    {
+      "frame": 115,
+      "iou": 0.9013429116914216,
+      "union_px": 309030,
+      "cad_only_px": 21681,
+      "reference_only_px": 8807,
+      "cad_only_in_enclosed_dark_regions_px": 9895,
+      "reference_lost_at_rgb18_px": 25860
+    },
+    {
+      "frame": 120,
+      "iou": 0.9011812176629462,
+      "union_px": 307310,
+      "cad_only_px": 21552,
+      "reference_only_px": 8816,
+      "cad_only_in_enclosed_dark_regions_px": 9786,
+      "reference_lost_at_rgb18_px": 26370
+    },
+    {
+      "frame": 125,
+      "iou": 0.8979349070420374,
+      "union_px": 312722,
+      "cad_only_px": 23165,
+      "reference_only_px": 8753,
+      "cad_only_in_enclosed_dark_regions_px": 10731,
+      "reference_lost_at_rgb18_px": 29218
+    },
+    {
+      "frame": 130,
+      "iou": 0.898503279965818,
+      "union_px": 318296,
+      "cad_only_px": 25002,
+      "reference_only_px": 7304,
+      "cad_only_in_enclosed_dark_regions_px": 13178,
+      "reference_lost_at_rgb18_px": 31975
+    },
+    {
+      "frame": 135,
+      "iou": 0.900337983427115,
+      "union_px": 324868,
+      "cad_only_px": 24765,
+      "reference_only_px": 7612,
+      "cad_only_in_enclosed_dark_regions_px": 14591,
+      "reference_lost_at_rgb18_px": 29647
+    },
+    {
+      "frame": 140,
+      "iou": 0.8962643308384981,
+      "union_px": 334157,
+      "cad_only_px": 27488,
+      "reference_only_px": 7176,
+      "cad_only_in_enclosed_dark_regions_px": 17396,
+      "reference_lost_at_rgb18_px": 31054
+    },
+    {
+      "frame": 145,
+      "iou": 0.8872942511959783,
+      "union_px": 345324,
+      "cad_only_px": 30950,
+      "reference_only_px": 7970,
+      "cad_only_in_enclosed_dark_regions_px": 22967,
+      "reference_lost_at_rgb18_px": 30165
+    },
+    {
+      "frame": 150,
+      "iou": 0.8800298716030245,
+      "union_px": 353513,
+      "cad_only_px": 34877,
+      "reference_only_px": 7534,
+      "cad_only_in_enclosed_dark_regions_px": 24393,
+      "reference_lost_at_rgb18_px": 30485
+    },
+    {
+      "frame": 155,
+      "iou": 0.8822562416521114,
+      "union_px": 360121,
+      "cad_only_px": 34810,
+      "reference_only_px": 7592,
+      "cad_only_in_enclosed_dark_regions_px": 26002,
+      "reference_lost_at_rgb18_px": 30574
+    },
+    {
+      "frame": 160,
+      "iou": 0.87868732577128,
+      "union_px": 363746,
+      "cad_only_px": 37677,
+      "reference_only_px": 6450,
+      "cad_only_in_enclosed_dark_regions_px": 24992,
+      "reference_lost_at_rgb18_px": 31593
+    },
+    {
+      "frame": 165,
+      "iou": 0.8881897625225601,
+      "union_px": 364582,
+      "cad_only_px": 35163,
+      "reference_only_px": 5601,
+      "cad_only_in_enclosed_dark_regions_px": 23396,
+      "reference_lost_at_rgb18_px": 31655
+    },
+    {
+      "frame": 170,
+      "iou": 0.8833102483539905,
+      "union_px": 363151,
+      "cad_only_px": 37371,
+      "reference_only_px": 5005,
+      "cad_only_in_enclosed_dark_regions_px": 27028,
+      "reference_lost_at_rgb18_px": 30236
+    },
+    {
+      "frame": 175,
+      "iou": 0.890079892364914,
+      "union_px": 359734,
+      "cad_only_px": 33893,
+      "reference_only_px": 5649,
+      "cad_only_in_enclosed_dark_regions_px": 23528,
+      "reference_lost_at_rgb18_px": 28247
+    },
+    {
+      "frame": 180,
+      "iou": 0.8914843909949882,
+      "union_px": 356557,
+      "cad_only_px": 33462,
+      "reference_only_px": 5230,
+      "cad_only_in_enclosed_dark_regions_px": 19053,
+      "reference_lost_at_rgb18_px": 28423
+    },
+    {
+      "frame": 185,
+      "iou": 0.8936472650629853,
+      "union_px": 346827,
+      "cad_only_px": 31860,
+      "reference_only_px": 5026,
+      "cad_only_in_enclosed_dark_regions_px": 17833,
+      "reference_lost_at_rgb18_px": 26523
+    },
+    {
+      "frame": 190,
+      "iou": 0.8943469119027694,
+      "union_px": 333393,
+      "cad_only_px": 29581,
+      "reference_only_px": 5643,
+      "cad_only_in_enclosed_dark_regions_px": 16745,
+      "reference_lost_at_rgb18_px": 25409
+    },
+    {
+      "frame": 195,
+      "iou": 0.8978415767943474,
+      "union_px": 336125,
+      "cad_only_px": 29015,
+      "reference_only_px": 5323,
+      "cad_only_in_enclosed_dark_regions_px": 16116,
+      "reference_lost_at_rgb18_px": 23878
+    },
+    {
+      "frame": 200,
+      "iou": 0.9138998395225425,
+      "union_px": 337119,
+      "cad_only_px": 24311,
+      "reference_only_px": 4715,
+      "cad_only_in_enclosed_dark_regions_px": 12845,
+      "reference_lost_at_rgb18_px": 23300
+    },
+    {
+      "frame": 205,
+      "iou": 0.9307640540971316,
+      "union_px": 338798,
+      "cad_only_px": 18277,
+      "reference_only_px": 5180,
+      "cad_only_in_enclosed_dark_regions_px": 8402,
+      "reference_lost_at_rgb18_px": 22149
+    },
+    {
+      "frame": 210,
+      "iou": 0.935019985516915,
+      "union_px": 350754,
+      "cad_only_px": 17491,
+      "reference_only_px": 5301,
+      "cad_only_in_enclosed_dark_regions_px": 8838,
+      "reference_lost_at_rgb18_px": 20738
+    },
+    {
+      "frame": 215,
+      "iou": 0.9361858440564867,
+      "union_px": 362067,
+      "cad_only_px": 17976,
+      "reference_only_px": 5129,
+      "cad_only_in_enclosed_dark_regions_px": 8479,
+      "reference_lost_at_rgb18_px": 19478
+    },
+    {
+      "frame": 220,
+      "iou": 0.9408083153944181,
+      "union_px": 371167,
+      "cad_only_px": 17295,
+      "reference_only_px": 4675,
+      "cad_only_in_enclosed_dark_regions_px": 8232,
+      "reference_lost_at_rgb18_px": 19397
+    },
+    {
+      "frame": 225,
+      "iou": 0.9418693049235025,
+      "union_px": 378836,
+      "cad_only_px": 17356,
+      "reference_only_px": 4666,
+      "cad_only_in_enclosed_dark_regions_px": 8682,
+      "reference_lost_at_rgb18_px": 19949
+    },
+    {
+      "frame": 230,
+      "iou": 0.9432834036714414,
+      "union_px": 384808,
+      "cad_only_px": 17263,
+      "reference_only_px": 4562,
+      "cad_only_in_enclosed_dark_regions_px": 8426,
+      "reference_lost_at_rgb18_px": 20333
+    },
+    {
+      "frame": 235,
+      "iou": 0.945159130703471,
+      "union_px": 388360,
+      "cad_only_px": 16715,
+      "reference_only_px": 4583,
+      "cad_only_in_enclosed_dark_regions_px": 10026,
+      "reference_lost_at_rgb18_px": 20301
+    },
+    {
+      "frame": 240,
+      "iou": 0.9444906407441065,
+      "union_px": 388439,
+      "cad_only_px": 16764,
+      "reference_only_px": 4798,
+      "cad_only_in_enclosed_dark_regions_px": 9965,
+      "reference_lost_at_rgb18_px": 21572
+    },
+    {
+      "frame": 245,
+      "iou": 0.9402954176111956,
+      "union_px": 386436,
+      "cad_only_px": 18286,
+      "reference_only_px": 4786,
+      "cad_only_in_enclosed_dark_regions_px": 11742,
+      "reference_lost_at_rgb18_px": 22546
+    },
+    {
+      "frame": 250,
+      "iou": 0.9381273849503877,
+      "union_px": 380249,
+      "cad_only_px": 18579,
+      "reference_only_px": 4948,
+      "cad_only_in_enclosed_dark_regions_px": 11769,
+      "reference_lost_at_rgb18_px": 23042
+    },
+    {
+      "frame": 255,
+      "iou": 0.9347312423207269,
+      "union_px": 370315,
+      "cad_only_px": 18529,
+      "reference_only_px": 5641,
+      "cad_only_in_enclosed_dark_regions_px": 10651,
+      "reference_lost_at_rgb18_px": 21720
+    },
+    {
+      "frame": 260,
+      "iou": 0.9396146983383518,
+      "union_px": 358680,
+      "cad_only_px": 16681,
+      "reference_only_px": 4978,
+      "cad_only_in_enclosed_dark_regions_px": 8930,
+      "reference_lost_at_rgb18_px": 21463
+    },
+    {
+      "frame": 265,
+      "iou": 0.9364376045991155,
+      "union_px": 354329,
+      "cad_only_px": 16882,
+      "reference_only_px": 5640,
+      "cad_only_in_enclosed_dark_regions_px": 11855,
+      "reference_lost_at_rgb18_px": 21910
+    },
+    {
+      "frame": 270,
+      "iou": 0.9399536030646692,
+      "union_px": 356058,
+      "cad_only_px": 15031,
+      "reference_only_px": 6349,
+      "cad_only_in_enclosed_dark_regions_px": 12316,
+      "reference_lost_at_rgb18_px": 21763
+    },
+    {
+      "frame": 275,
+      "iou": 0.9293121833441073,
+      "union_px": 361986,
+      "cad_only_px": 19866,
+      "reference_only_px": 5722,
+      "cad_only_in_enclosed_dark_regions_px": 13346,
+      "reference_lost_at_rgb18_px": 21829
+    },
+    {
+      "frame": 280,
+      "iou": 0.9283404739051868,
+      "union_px": 372986,
+      "cad_only_px": 20321,
+      "reference_only_px": 6407,
+      "cad_only_in_enclosed_dark_regions_px": 14507,
+      "reference_lost_at_rgb18_px": 21520
+    },
+    {
+      "frame": 285,
+      "iou": 0.9252078637583424,
+      "union_px": 386431,
+      "cad_only_px": 21377,
+      "reference_only_px": 7525,
+      "cad_only_in_enclosed_dark_regions_px": 14463,
+      "reference_lost_at_rgb18_px": 22003
+    },
+    {
+      "frame": 290,
+      "iou": 0.9268240950226244,
+      "union_px": 396032,
+      "cad_only_px": 22385,
+      "reference_only_px": 6595,
+      "cad_only_in_enclosed_dark_regions_px": 15148,
+      "reference_lost_at_rgb18_px": 23958
+    },
+    {
+      "frame": 295,
+      "iou": 0.9328975872114739,
+      "union_px": 401610,
+      "cad_only_px": 20927,
+      "reference_only_px": 6022,
+      "cad_only_in_enclosed_dark_regions_px": 11817,
+      "reference_lost_at_rgb18_px": 24756
+    }
+  ]
+}
