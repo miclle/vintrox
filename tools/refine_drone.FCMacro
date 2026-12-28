@@ -181,6 +181,7 @@ def build():
         raise RuntimeError("Input model changed during generation")
     report = dict(baseline_fcstd_sha256=digest(source), fcstd_sha256=digest(target),
                   recipe_sha256=digest(recipe), changed=sorted(changed), added=sorted(additions),
+                  recessed_hubs=params.get("side_detail", {}).get("recess_hub", False),
                   freecad_version=App.Version()[:3])
     (output / "build.json").write_text(json.dumps(report, indent=2) + "\n")
 

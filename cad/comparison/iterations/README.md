@@ -12,6 +12,7 @@
 | [边框、螺钉、筒盖和标字](trim/comparison.png) | 91.36046% | 38/42 | [保留改动](trim/audit.json)，349 对原接触、铭牌及六个字符贴合，余下 4 条超差均在机壳 |
 | [天线和底部回环](loops/comparison.png) | 91.54258% | 38/42 | [保留改动](loops/audit.json)，358 对原接触保持，7 张静帧平均比上一轮低 0.099 个百分点 |
 | [背壳、侧控和格栅](panel/comparison.png) | 91.53863% | 40/42 | [未直接采用](panel/audit.json)，两处接触检查报错，实为中心件完全埋入连接筒 |
+| [扬声器连接筒凹座](hubs/comparison.png) | 91.53863% | 40/42 | [选定](hubs/audit.json)，403 对原接触均保持，四处复核无重叠 |
 
 第一轮将外挂筒等比加大 10%，左侧按键盘半径从 16 增至 18.8 mm，右侧旋钮底座半径从 18 增至 19.5 mm，减小突出量。两侧翼板各自绕安装座转动，翼板附属件随动。第 210 帧黄翼取点 (715,155) 达到 5.024%。筒内衬和线缆护套分离 0.597 mm，左翼骨架和音箱颈部分离 1.118 mm。两处中文名保存时正确，FreeCAD 26.3.0 重新打开后出现问号。后续保存把 XML 非 ASCII 字符写作等价字符引用，核对解析结果，逐件比对重开后的名称。首轮原始失败记录仍保留。
 
@@ -27,6 +28,8 @@
 
 两侧后护板绕后框外沿各收窄约 1.05 mm，底部斜板两角改为 R15。第 120 帧两侧最大偏差 4.85% 和 4.86%，第 210 帧降到 4.04%。第 60 和 180 帧的亮边落在壳体投影内部，维持原测量。保留每侧十条格栅的开口和深色背板，槽口和左按键端面倒圆。扬声器连接筒加 16 道凹槽后，OCCT 返回的单实体复合体与中心件间的边界距离为 2 mm，两侧都报错。对独立实体求交发现，原版和这次试作每侧中心件的全部 5,089.38 mm³ 都在筒内，另有约 69.35 mm³ 与锥面重叠。不能把边界距离直接解读为装配缝隙。
 
+连接筒按中心件和锥面切出开口凹座。四对复核间距和共同体积均为零。可见外轮廓没变，复测仍保留本轮完整数据。两侧原始中心件、锥面和翼板座均保留。这是局部重叠检查，整机仍是外观草模。
+
 ## 重建与复测
 
 在仓库根目录运行。工具依赖见[复现说明](../../../docs/drone-overlay-comparison.md)。使用本机独立 FreeCAD GUI 进程和空目录，不操作当前打开的设计。若改用首轮 fittings 参数，预期在接触读回处返回非零，仍可在检查读回 JSON 后执行复测。重放时中文名已受保护。原始归档不会被覆盖。
@@ -34,7 +37,7 @@
 ```sh
 work=$(mktemp -d)
 git show 4e9bba4:cad/vintrox.FCStd > "$work/base.FCStd"
-recipe=cad/comparison/iterations/pods/parameters.json
+recipe=cad/comparison/iterations/hubs/parameters.json
 tools/build_drone_candidate.sh "$work/base.FCStd" "$recipe" "$work/trial"
 tools/review_drone_model.sh "$work/trial/model/candidate.FCStd" "$work/trial/review"
 tools/check_drone_display.sh "$work/trial/model/candidate.FCStd" "$work/trial/review/meshes.json" "$work/capture"

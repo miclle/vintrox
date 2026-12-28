@@ -10,6 +10,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
+from export_candidate_drone_meshes import saved_colors
 
 LEGEND = {'UtilitySwitchPlateLeft': ('左侧外挂筒开关铭牌', 1),
           'UtilitySwitchTextLeft': ('左侧外挂筒开关标字', 6)}
@@ -47,6 +48,37 @@ def limits(shape: Part.Shape) -> list[float]:
 
 def compare_bounds(first: list, second: list) -> float:
     return max(abs(a-b) for a, b in zip(first, second, strict=True))
+
+
+def check_palette(base: Path, model: Path) -> dict:
+    """Match saved diffuse RGB by object name, including the two new labels."""
+    with ZipFile(base) as old_zip, ZipFile(model) as new_zip:
+        old = saved_colors(old_zip)
+        new = saved_colors(new_zip)
+    changed = sorted(n for n, rgb in old.items() if new.get(n) != rgb)
+    for name, source in [('UtilitySwitchPlateLeft', 'CheekUtilityLabelRight'),
+                         ('UtilitySwitchTextLeft', 'UtilityLegendRight')]:
+        if name in new and new[name] != old[source]:
+            changed.append(name)
+    if changed:
+        raise ValueError(f"Unexpected native colour changes: {changed}")
+    return dict(baseline_matched=len(old), current_features=len(new),
+                distinct_rgb=len({tuple(rgb) for rgb in new.values()}),
+                changed_native_rgb=changed)
+
+
+def check_hubs(old: dict, new: dict) -> list:
+    """A zero solid-to-solid distance alone does not exclude containment."""
+    checks = []
+    for side in ("Left", "Right"):
+        neck = "SpeakerHubNeck"+side
+        for other in ("SpeakerCentre"+side, "SpeakerVisualCone"+side):
+            old_volume = old[neck].common(old[other]).Volume
+            volume = new[neck].common(new[other]).Volume
+            gap = new[neck].distToShape(new[other])[0]
+            checks.append(dict(pair=[neck, other], before_common_mm3=old_volume,
+                               common_mm3=volume, gap_mm=gap))
+    return checks
 
 
 def interfaces(old: dict, new: dict, changed: set[str]) -> dict:
@@ -120,6 +152,8 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
                   or compare_bounds(limits(shape), limits(src)) > 1e-5):
                 unchanged.append(name)
         contacts = interfaces({k: old[k] for k in original}, new, changed-added)
+        if recipe.get("recessed_hubs"):
+            contacts["hub_seats"] = check_hubs(old, new)
         if added:
             plate = new["UtilitySwitchPlateLeft"]
             gaps = [plate.distToShape(new["UtilityBarrelLeft"])[0]]
@@ -132,6 +166,11 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
         source = Part.makeCompound(shown)
         exchange = Part.read(str(step.resolve()))
         a, b = limits(source), limits(exchange)
+        panel = limits(new['ScreenPanel210x160x2'])
+        active = limits(new['ActiveArea200x150'])
+        if (compare_bounds(panel, [-105, -1, 70, 105, 1, 230]) > 1e-5
+                or compare_bounds(active, [-100, -9, 75, 100, -8.2, 225]) > 1e-5):
+            raise ValueError("Saved panel or active area differs from the measured input")
         source_volume = sum(x.Volume for x in source.Solids)
         step_volume = sum(x.Volume for x in exchange.Solids)
         report = dict(fcstd_sha256=digest(model), step_sha256=digest(step),
@@ -144,7 +183,9 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
                       visible_volume_mm3=source_volume, step_volume_mm3=step_volume,
                       relative_volume_error=abs(source_volume-step_volume)/source_volume,
                       bbox_delta_mm=compare_bounds(a, b), bbox_min_mm=a[:3], bbox_max_mm=a[3:],
-                      changed_objects=len(changed), unexpected_shape_changes=unchanged,
+                      panel_bounds_mm=panel, active_area_bounds_mm=active,
+                      palette=check_palette(base, model), changed_objects=len(changed),
+                      unexpected_shape_changes=unchanged,
                       changed_labels=labels,
                       new_advanced_check_failures=regressions, interfaces=contacts)
     finally:
@@ -167,6 +208,8 @@ if __name__ == "__main__":
             or result["visible_solids"] != result["step_solids"]
             or result["bbox_delta_mm"] >= .01 or result["relative_volume_error"] >= .001
             or result["new_advanced_check_failures"] or result["unexpected_shape_changes"]
+            or any(row["gap_mm"] > 1e-5 or abs(row["common_mm3"]) > 1e-5
+                   for row in result["interfaces"].get("hub_seats", []))
             or result["interfaces"]["opened"] or result["changed_labels"]):
         raise SystemExit("Candidate readback failed. Inspect " + str(args.output))
     print("Verified", result["step_solids"], "solids")

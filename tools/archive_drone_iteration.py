@@ -17,6 +17,36 @@ def read(path: Path) -> dict:
     return json.loads(path.read_bytes())
 
 
+def comparison_board(review: Path, primary: dict, output: Path) -> tuple[Path, list]:
+    """Use identical frame selections and layout for baseline and trials."""
+    frames = []
+    board = Image.new("RGB", (940, 215*10))
+    for index, frame in enumerate((0, 30, 60, 90, 120, 150, 160, 180, 210, 270)):
+        row = primary["orbit"][frame//5]
+        name = f"video-{frame//30:02d}" if frame % 30 == 0 else f"orbit-{frame:03d}"
+        card = review / "dense-comparison" / f"{name}-comparison.png"
+        with Image.open(card) as image:
+            board.paste(image.resize((940, 215), Image.Resampling.LANCZOS), (0, index*215))
+        frames.append(dict(frame=frame, iou=row["iou"], comparison_sha256=digest(card)))
+    board_path = output / "comparison.png"
+    if board_path.exists():
+        raise FileExistsError(board_path)
+    board.save(board_path)
+    return board_path, frames
+
+
+def baseline(review: Path, output: Path) -> None:
+    """Archive a comparison board alongside the unmodified starting metrics."""
+    primary = read(review / "orbit-diagnostics.json")
+    start = read(output / "orbit-diagnostics.json")
+    if (primary["fcstd_sha256"] != start["fcstd_sha256"] or primary["orbit"] != start["orbit"]
+            or primary["groups"] != start["groups"]):
+        raise ValueError("Baseline geometry, masks or fixed cameras differ")
+    board, rows = comparison_board(review, primary, output)
+    report = dict(fcstd_sha256=primary["fcstd_sha256"], board_sha256=digest(board), frames=rows)
+    (output / "board.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
 def archive(work: Path, output: Path) -> None:
     """Collect original readings, including failures, without copying duplicate CAD."""
     recipe = output / "parameters.json"
@@ -40,17 +70,7 @@ def archive(work: Path, output: Path) -> None:
         raise ValueError("Inconsistent STEP in evidence")
     if (output / "audit.json").exists():
         raise FileExistsError("Use a separate directory for each iteration")
-    frames = []
-    board = Image.new("RGB", (940, 215*10))
-    for index, frame in enumerate((0, 30, 60, 90, 120, 150, 160, 180, 210, 270)):
-        row = primary["orbit"][frame//5]
-        name = f"video-{frame//30:02d}" if frame % 30 == 0 else f"orbit-{frame:03d}"
-        card = review / "dense-comparison" / f"{name}-comparison.png"
-        with Image.open(card) as image:
-            board.paste(image.resize((940, 215), Image.Resampling.LANCZOS), (0, index*215))
-        frames.append(dict(frame=frame, iou=row["iou"], comparison_sha256=digest(card)))
-    board_path = output / "comparison.png"
-    board.save(board_path)
+    board_path, frames = comparison_board(review, primary, output)
     summary = dict(build=build, saved_readback=shapes, step_colors=colors,
                    fixed_camera_groups=primary["groups"], weighted_87=primary["weighted_87_mean_iou"],
                    mesh_sha256=primary["mesh_sha256"], board_sha256=digest(board_path), frames=frames,
@@ -73,5 +93,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument("iteration", type=Path)
+    parser.add_argument("--baseline", action="store_true", help="Use a baseline review directory")
     args = parser.parse_args()
-    archive(args.work, args.iteration)
+    if args.baseline:
+        baseline(args.work, args.iteration)
+    else:
+        archive(args.work, args.iteration)

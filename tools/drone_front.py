@@ -148,6 +148,20 @@ def speaker_neck(sign, cuts):
     return grooved.cut(ring)
 
 
+def seat_neck(doc, side, sign, neck):
+    """Open the root of the neck up to the original centre piece and cone."""
+    center = doc.getObject('SpeakerCentre'+side).Shape
+    cone = doc.getObject('SpeakerVisualCone'+side).Shape
+    box = center.optimalBoundingBox(False, False)
+    root = V(sign*106, box.Center.y, box.Center.z)
+    reach = max(abs(box.XMax), abs(box.XMin)) - 106
+    bore = Part.makeCylinder(box.YLength/2, reach, root, V(sign, 0, 0))
+    seated = neck.cut(bore).cut(cone)
+    if len(seated.Solids) != 1 or len(seated.Shells) != 1:
+        raise ValueError('Expected a single open-backed hub')
+    return seated.Solids[0]
+
+
 def fit_side_detail(doc, values, changes):
     """Machine visible openings and the left pushbutton, keeping both controls."""
     for side, sign in [('Left', -1), ('Right', 1)]:
@@ -157,7 +171,10 @@ def fit_side_detail(doc, values, changes):
             part.Shape = slotted_louver(sign, z, values['rib_depth_mm'], values['edge_radius_mm'])
             changes.add(part.Name)
         neck = doc.getObject('SpeakerHubNeck'+side)
-        neck.Shape = speaker_neck(sign, values['neck_grooves'])
+        grooved = speaker_neck(sign, values['neck_grooves'])
+        if values.get('recess_hub'):
+            grooved = seat_neck(doc, side, sign, grooved)
+        neck.Shape = grooved
         changes.add(neck.Name)
     button = doc.CheekButtonLeft.Shape.copy()
     rim = min(button.Edges, key=lambda edge: edge.CenterOfMass.x)
