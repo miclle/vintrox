@@ -19,6 +19,7 @@ from PySide import QtCore
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drone_fairings import fit_lower_pods, fit_rear_nozzle
+from drone_front import cap_length, screen_trim, shoulder_screws, switch_legend
 
 V = App.Vector
 
@@ -59,7 +60,7 @@ def wing_chord(doc, names, center, scale):
         obj.Shape = obj.Shape.transformGeometry(matrix)
 
 
-def fittings(doc, params, changes):
+def fittings(doc, params, changes, additions):
     """Retain both different control styles and the one-sided accessory."""
     for side, sign in (("Left", -1), ("Right", 1)):
         names = [o.Name for o in doc.Objects if o.Name.startswith("Wing") and side in o.Name]
@@ -74,8 +75,10 @@ def fittings(doc, params, changes):
     # The mounting block and cable strain relief are fixed to the shell.
     barrel = [o.Name for o in doc.Objects if o.Name.startswith("Utility") and "Left" in o.Name
               and o.Name not in ("UtilityMountLeft", "UtilityCableBootLeft")]
-    if len(barrel) != 20:
+    if len(barrel) != 20 + len(additions):
         raise ValueError(f"Unexpected barrel assembly: {barrel}")
+    if "cap_length_scale" in params["barrel"]:
+        cap_length(doc, params["barrel"]["cap_length_scale"])
     if "tail_collar_scale" in params["barrel"]:
         collar = doc.UtilityCollarLeft3.Shape.copy()
         collar.scale(params["barrel"]["tail_collar_scale"],
@@ -142,7 +145,14 @@ def build():
     if len(original) != 667:
         raise ValueError("Unexpected visibility in source document")
     changed = set()
-    fittings(doc, params, changed)
+    additions = {}
+    if "front" in params:
+        screen_trim(doc, params["front"], changed)
+        shoulder_screws(doc, params["front"], changed)
+    if "legend_angle_deg" in params["barrel"]:
+        additions = switch_legend(doc, params["barrel"]["legend_angle_deg"])
+        original.update(additions)
+    fittings(doc, params, changed, additions)
     if "lower_pods" in params:
         fit_lower_pods(doc, params["lower_pods"], changed)
     if "handle" in params:
@@ -164,7 +174,7 @@ def build():
     if digest(source) != params["baseline_fcstd_sha256"]:
         raise RuntimeError("Input model changed during generation")
     report = dict(baseline_fcstd_sha256=digest(source), fcstd_sha256=digest(target),
-                  recipe_sha256=digest(recipe), changed=sorted(changed),
+                  recipe_sha256=digest(recipe), changed=sorted(changed), added=sorted(additions),
                   freecad_version=App.Version()[:3])
     (output / "build.json").write_text(json.dumps(report, indent=2) + "\n")
 

@@ -11,6 +11,10 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 
+LEGEND = {'UtilitySwitchPlateLeft': ('左侧外挂筒开关铭牌', 1),
+          'UtilitySwitchTextLeft': ('左侧外挂筒开关标字', 6)}
+
+
 def digest(path: Path) -> str:
     """Return the digest of a file as saved."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -72,10 +76,12 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
     if recipe["fcstd_sha256"] != digest(model) or recipe["baseline_fcstd_sha256"] != digest(base):
         raise ValueError("Stale build or source file")
     names = visible(model)
-    if visible(base) != names:
+    added = set(recipe.get("added", []))
+    original = visible(base)
+    if (added and added != LEGEND.keys()) or added & original or original | added != names:
         raise ValueError("Visible object set differs")
     changed = set(recipe["changed"])
-    if not changed <= names or any(n.startswith(("ScreenPanel", "ActiveArea", "Support",
+    if not added <= changed <= names or any(n.startswith(("ScreenPanel", "ActiveArea", "Support",
                                                 "CentralSupportSeat")) for n in changed):
         raise ValueError("Unexpected change to the measured panel, supports or hidden objects")
     before = App.openDocument(str(base.resolve()))
@@ -86,12 +92,19 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
                     if hasattr(o, "Shape") and not o.Shape.isNull()}
 
         old, new = shapes(before), shapes(doc)
-        if old.keys() != new.keys() or len(before.Objects) != len(doc.Objects):
+        if old.keys() | added != new.keys() or len(before.Objects)+len(added) != len(doc.Objects):
             raise ValueError("Object count or names differ")
         invalid = [n for n, s in new.items() if not s.isValid() or not s.Solids]
         opened = [n for n, s in new.items() if not s.isClosed() or not all(x.isClosed() for x in s.Solids)]
         unchanged, regressions, labels = [], [], []
         for name, shape in new.items():
+            if name in added:
+                label, count = LEGEND[name]
+                if doc.getObject(name).Label != label:
+                    labels.append(name)
+                if len(shape.Solids) != count or advanced(shape):
+                    regressions.append(name)
+                continue
             src = old[name]
             if doc.getObject(name).Label != before.getObject(name).Label:
                 labels.append(name)
@@ -106,7 +119,14 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
                          for a, b in zip(shape.Solids, src.Solids, strict=True))
                   or compare_bounds(limits(shape), limits(src)) > 1e-5):
                 unchanged.append(name)
-        contacts = interfaces({k: old[k] for k in names}, new, changed)
+        contacts = interfaces({k: old[k] for k in original}, new, changed-added)
+        if added:
+            plate = new["UtilitySwitchPlateLeft"]
+            gaps = [plate.distToShape(new["UtilityBarrelLeft"])[0]]
+            gaps.extend(plate.distToShape(letter)[0] for letter in new["UtilitySwitchTextLeft"].Solids)
+            contacts["added_contact_gaps_mm"] = gaps
+            if max(gaps) > 1e-5:
+                raise ValueError("Detached plate or lettering")
         print("Contacts", contacts, flush=True)
         shown = [new[n] for n in sorted(names)]
         source = Part.makeCompound(shown)
