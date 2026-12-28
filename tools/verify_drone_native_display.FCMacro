@@ -82,7 +82,7 @@ def next_model():
                   'max_native_vs_mesh_channel_difference': max(errors),
                   'native_visibility_equals_mesh': True, 'views': []}
         poses = iter([('isometric', 'viewAxonometric'), ('front', 'viewFront'),
-                      ('rear', 'viewRear'), ('right', 'viewRight')])
+                      ('rear', 'viewRear'), ('right', 'viewRight'), ('left', 'viewLeft')])
         def next_view():
             try:
                 name, method = next(poses)

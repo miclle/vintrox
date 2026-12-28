@@ -1,8 +1,7 @@
-"""Render exported CAD tessellation in Blender; no generated image geometry.
+"""Render saved CAD triangles via Blender Cycles without changing their outline.
 
-Usage: Blender --background --python tools/render_drone_concept.py --
-  --meshes /tmp/vintrox-drone-render-meshes.json --output cad/renders
-The mesh export is made by build-drone-concept.FCMacro in the OS temp folder.
+Use review_drone_model.sh for the original calibrated comparisons. For the
+presentation pass use --studio --views hero --review-board with the same mesh.
 """
 from pathlib import Path
 import argparse
@@ -151,12 +150,22 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--views', nargs='+', default=['hero', 'rear', 'front', 'right'])
     parser.add_argument('--turntable', action='store_true', help='Render a 12 second full camera orbit')
+    parser.add_argument('--review-board', action='store_true', help='Render only 8 of the 96 orbit poses')
+    parser.add_argument('--studio', action='store_true', help='Use the presentation surface finishes')
     parser.add_argument('--comparison', type=Path, help='Calibrated camera poses for reference comparison')
     parser.add_argument('--model', type=Path, help='Saved FCStd bound to the supplied meshes')
     parser.add_argument('--device', choices=('CPU', 'METAL'), default='CPU',
                         help='CPU for comparison reproducibility; optional Apple Metal for display renders')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     renderer_digest = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if args.comparison and (args.turntable or args.review_board):
+        parser.error('Select calibrated comparisons or the presentation orbit')
+    finish = {'surface_pass': 'original'}
+    if args.studio:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import drone_materials as studio
+        finish = {'surface_pass': 'studio', 'material_script_sha256': hashlib.sha256(
+            Path(studio.__file__).read_bytes()).hexdigest()}
     if args.device == 'METAL':
         preferences = bpy.context.preferences.addons['cycles'].preferences
         preferences.compute_device_type = 'METAL'
@@ -174,8 +183,10 @@ def main():
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
     validated_meshes = []
+    excluded = []
     for item in data['objects']:
         if args.comparison and item['name'].startswith(('SupportShaft','SupportFoot','SupportSocket','CentralSupportSeat')):
+            excluded.append(item['name'])
             continue
         mesh = bpy.data.meshes.new(item['name'])
         mesh.from_pydata([[c/1000 for c in p] for p in item['vertices']], [], item['faces'])
@@ -184,7 +195,9 @@ def main():
         mesh.update()
         obj = bpy.data.objects.new(item['name'], mesh)
         bpy.context.collection.objects.link(obj)
-        obj.data.materials.append(material(item['color'], item['material']))
+        appearance = (studio.material(item['color'], item['material'], item['name'])
+                      if args.studio else material(item['color'], item['material']))
+        obj.data.materials.append(appearance)
         # Preserve real CAD edges while smoothing cylindrical/lofted surfaces.
         for polygon in mesh.polygons:
             polygon.use_smooth = True
@@ -218,14 +231,19 @@ def main():
     alert_pos = bass_origin + rotation @ Vector(alert_local)
     if not data.get('native_warning_mark'):
         text_decal('RearAlert', '!', tuple(alert_pos), data.get('bass_alert_text_size_mm',7), cream, label_rotation)
+    extras = sorted(set(obj.name for obj in bpy.context.collection.objects)-set(o.name for o in cad_objects))
+    if data.get('native_warning_mark') and extras:
+        raise ValueError('Unexpected render-only lettering: '+str(extras))
+    finish.update(rendered_cad_objects=len(cad_objects), excluded_cad_objects=excluded,
+                  added_artwork=extras)
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'GPU' if args.device == 'METAL' else 'CPU'
-    scene.cycles.samples = 48
+    scene.cycles.samples = 96 if args.studio else 48
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 6
-    scene.render.resolution_x = 1600
-    scene.render.resolution_y = 1600
+    scene.render.resolution_x = 2048 if args.studio else 1600
+    scene.render.resolution_y = 2048 if args.studio else 1600
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'PNG'
     scene.render.film_transparent = False
@@ -234,16 +252,19 @@ def main():
     scene.view_settings.look = 'AgX - Medium High Contrast'
     scene.view_settings.exposure = -.6
     ground_z = min(p[2] for item in data['objects'] for p in item['vertices'])
-    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, ground_z/1000))
+    bpy.ops.mesh.primitive_plane_add(size=2000 if args.studio else 200, location=(0, 0, ground_z/1000))
     ground = bpy.context.object
     ground.name = 'StudioGround'
-    ground.data.materials.append(material((.075, .084, .092), 'rubber'))
-    area_light('KeySoftbox', (420, -470, 740), 24, .65, (1, .86, .65))
-    area_light('CoolFill', (-480, -150, 400), 14, .55, (.63, .81, 1))
-    area_light('RearRim', (100, 620, 620), 32, .45, (.63, .89, 1))
-    area_light('FrontFill', (0, -650, 250), 6, .45, (1, 1, 1))
-    area_light('ScreenReflection', (400, -800, 350), 2, .12, (1, 1, 1), target=(0,0,150))
-    area_light('LowerSoftbox', (0,-420,20),3,.45,(.8,.9,1),target=(0,100,30))
+    if args.studio:
+        studio.setup_studio(scene, ground, area_light)
+    else:
+        ground.data.materials.append(material((.075, .084, .092), 'rubber'))
+        area_light('KeySoftbox', (420, -470, 740), 24, .65, (1, .86, .65))
+        area_light('CoolFill', (-480, -150, 400), 14, .55, (.63, .81, 1))
+        area_light('RearRim', (100, 620, 620), 32, .45, (.63, .89, 1))
+        area_light('FrontFill', (0, -650, 250), 6, .45, (1, 1, 1))
+        area_light('ScreenReflection', (400, -800, 350), 2, .12, (1, 1, 1), target=(0,0,150))
+        area_light('LowerSoftbox', (0,-420,20),3,.45,(.8,.9,1),target=(0,100,30))
     area_light('UndersideInspection', (80, -220, -420), 14, .5, (.8, .9, 1), target=(0,90,15))
     underside_light = bpy.data.objects['UndersideInspection']
     underside_light.hide_render = True
@@ -257,7 +278,7 @@ def main():
         config = json.loads(args.comparison.read_text())
         scene.render.resolution_x, scene.render.resolution_y = config['resolution']
         scene.render.film_transparent = True
-        scene.cycles.samples = 16
+        scene.cycles.samples = 40 if args.studio else 16
         ground.hide_render = True
         args.output.mkdir(parents=True, exist_ok=True)
         outputs = []
@@ -275,7 +296,7 @@ def main():
             bpy.ops.render.render(write_still=True)
             outputs.append({'view':pose['name'],'path':path.name,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
         (args.output/'render-manifest.json').write_text(json.dumps({
-            'fcstd_sha256':digest,'camera_config_sha256':hashlib.sha256(args.comparison.read_bytes()).hexdigest(),
+            **finish, 'fcstd_sha256':digest,'camera_config_sha256':hashlib.sha256(args.comparison.read_bytes()).hexdigest(),
             'renderer_script_sha256':renderer_digest, 'compute_device':args.device,
             'mesh_validation_repairs':validated_meshes,
             'excluded_added_support_prefixes':['SupportShaft','SupportFoot','SupportSocket','CentralSupportSeat'],
@@ -291,6 +312,8 @@ def main():
              'nozzle-detail': ((380, 780, 280), (0, 205, 163)),
              'top': ((360, -480, 820), (0, 90, 270)),
              'underside': ((420, -560, -380), (0, 90, 5))}
+    if args.studio:
+        views['hero'] = ((-704, -995, 300), (0, 110, 136))
     args.output.mkdir(parents=True, exist_ok=True)
     outputs = []
     for name in args.views:
@@ -301,24 +324,24 @@ def main():
         ground.hide_render = name in ('closeup','underside')
         underside_light.hide_render = name != 'underside'
         scene.world.color = (.002, .002, .002) if name == 'closeup' else (.065, .065, .065)
-        camera.data.type = 'PERSP' if name == 'closeup' else 'ORTHO'
-        camera.data.lens = 88
+        hero = args.studio and name == 'hero'
+        camera.data.type = 'PERSP' if name == 'closeup' or hero else 'ORTHO'
+        camera.data.lens = 72.2 if hero else 88
         if name == 'closeup':
             camera.rotation_euler.rotate_axis('Z', math.radians(11))
         scene.render.filepath = str(args.output/(name+'.png'))
         bpy.ops.render.render(write_still=True)
-        outputs.append({'view': name, 'path': name+'.png',
+        outputs.append({'view': name, 'path': name+'.png', 'eye_mm': eye, 'target_mm': target,
+                        'projection': camera.data.type, 'lens_mm': camera.data.lens,
+                        'size_px': scene.render.resolution_x, 'samples': scene.cycles.samples,
                         'sha256': hashlib.sha256((args.output/(name+'.png')).read_bytes()).hexdigest()})
-    video = None
-    if args.turntable:
+    orbit_spec = {}
+    if args.turntable or args.review_board:
         underside_light.hide_render = True
         ground.hide_render = False
-        scene.world.color = (.065, .065, .065)
         camera.data.type = 'ORTHO'
-        frames = Path(tempfile.mkdtemp(prefix='vintrox-drone-orbit-'))
-        scene.render.resolution_x = 900
-        scene.render.resolution_y = 900
-        scene.cycles.samples = 12
+        scene.render.resolution_x = scene.render.resolution_y = 1080 if args.studio else 900
+        scene.cycles.samples = 36 if args.studio else 12
         corners = [obj.matrix_world @ Vector(corner)
                    for obj in cad_objects for corner in obj.bound_box]
         target = Vector((0, .085, .155))
@@ -336,35 +359,38 @@ def main():
                 max_half_span = max(max_half_span, abs(delta.dot(right)), abs(delta.dot(up)))
         # A fixed scale across the orbit leaves at least 5% padding on each edge.
         camera.data.ortho_scale = max(.63, 2 * max_half_span / .90)
-        for i, (eye, rotation) in enumerate(orbit):
-            camera.location = eye
-            camera.rotation_euler = rotation
-            scene.render.filepath = str(frames/f'{i:03}.png')
-            bpy.ops.render.render(write_still=True)
-        path = args.output/'turntable.mp4'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '8', '-i', str(frames/'%03d.png'),
-                        '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '30',
-                        '-movflags', '+faststart', str(path)], check=True)
-        # Eight orthogonal/diagonal views are also kept as one review board.
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '8', '-i', str(frames/'%03d.png'),
-                        '-vf', "select='not(mod(n,12))',scale=450:450,tile=4x2", '-frames:v', '1',
-                        str(args.output/'orbit-board.png')], check=True)
-        video = {'path': path.name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
-                 'duration_seconds': 12, 'unique_angles': len(orbit),
-                 'ortho_scale_mm': camera.data.ortho_scale * 1000,
-                 'min_cad_margin_fraction': .5 - max_half_span / camera.data.ortho_scale}
-        for frame in frames.glob('*.png'):
-            frame.unlink()
-        frames.rmdir()
-    board = args.output/'orbit-board.png'
+        indices = list(range(0, 96, 12))
+        with tempfile.TemporaryDirectory(prefix='vintrox-drone-orbit-') as tmp:
+            frames = Path(tmp)
+            for frame, index in enumerate(range(96) if args.turntable else indices):
+                camera.location, camera.rotation_euler = orbit[index]
+                scene.render.filepath = str(frames/f'{frame:03}.png')
+                bpy.ops.render.render(write_still=True)
+            pattern = str(frames/'%03d.png')
+            ffmpeg = ['ffmpeg', '-v', 'error', '-y', '-framerate', '8', '-i', pattern]
+            if args.turntable:
+                path = args.output/'turntable.mp4'
+                subprocess.run(ffmpeg + ['-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p',
+                               '-r', '30', '-movflags', '+faststart', str(path)], check=True)
+                orbit_spec['turntable'] = dict(path=path.name, duration_seconds=12, unique_angles=96,
+                                              sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+            board = args.output/'orbit-board.png'
+            select = "select='not(mod(n,12))'," if args.turntable else ''
+            size = 600 if args.studio else 450
+            vf = select + f'scale={size}:{size}:flags=lanczos,tile=4x2'
+            subprocess.run(ffmpeg + ['-vf', vf, '-frames:v', '1', str(board)], check=True)
+            orbit_spec['review_board'] = dict(
+                path=board.name, sha256=hashlib.sha256(board.read_bytes()).hexdigest(),
+                azimuth_degrees=[(-121+i*360/96) % 360 for i in indices],
+                ortho_scale_mm=camera.data.ortho_scale*1000, samples=scene.cycles.samples,
+                min_cad_margin_fraction=.5-max_half_span/camera.data.ortho_scale)
     (args.output/'render-manifest.json').write_text(json.dumps({
-        'renderer': 'Blender '+bpy.app.version_string, 'method': 'saved CAD tessellation; Cycles',
-        'renderer_script_sha256': renderer_digest, 'compute_device':args.device,
-        'mesh_validation_repairs': validated_meshes,
+        **finish, **orbit_spec, 'renderer': 'Blender '+bpy.app.version_string,
+        'method': 'saved CAD tessellation; Cycles', 'renderer_script_sha256': renderer_digest,
+        'compute_device': args.device, 'mesh_validation_repairs': validated_meshes,
         'fcstd_sha256': digest, 'cad_geometry_features': len(data['objects']),
-        'render_only': ['studio lighting', 'procedural enamel texture', 'surface lettering'],
-        'physical_validation': False, 'images': outputs, 'turntable': video,
-        'review_board': {'path': board.name, 'sha256': hashlib.sha256(board.read_bytes()).hexdigest()} if args.turntable else None,
+        'render_only': ['studio lighting', 'surface shaders', 'ground'],
+        'physical_validation': False, 'images': outputs,
     }, indent=2)+'\n')
 
 
