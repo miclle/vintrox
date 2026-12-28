@@ -1,0 +1,825 @@
+{
+  "build": {
+    "baseline_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+    "fcstd_sha256": "074a3d679088c15f397068d7f5f9975387a5864378a95798ffdb77d77d8f1275",
+    "recipe_sha256": "1fc0c56faada2a4017699c0c89d1b89ee3aa06392e1b8b5fbdafa92848c3938d",
+    "changed": [
+      "CheekArrowLeft0",
+      "CheekArrowLeft1",
+      "CheekArrowLeft2",
+      "CheekArrowLeft3",
+      "CheekButtonLeft",
+      "CheekDialLeft",
+      "CheekDialRight",
+      "CheekKnobIndicatorRight",
+      "CheekKnobRight",
+      "UtilityBarrelLeft",
+      "UtilityCapLeft",
+      "UtilityCapRibLeft0",
+      "UtilityCapRibLeft1",
+      "UtilityCapRibLeft2",
+      "UtilityCapRibLeft3",
+      "UtilityCollarLeft0",
+      "UtilityCollarLeft1",
+      "UtilityCollarLeft2",
+      "UtilityCollarLeft3",
+      "UtilityControlInsetLeft",
+      "UtilityControlLeft",
+      "UtilityFrontLensLeft",
+      "UtilityIndicatorLeft",
+      "UtilityLEDLeft0",
+      "UtilityLEDLeft1",
+      "UtilityLEDLeft2",
+      "UtilityLinerLeft",
+      "UtilitySwitchLeft",
+      "UtilitySwitchRedLeft",
+      "WingEdgeLeft",
+      "WingEdgeRight",
+      "WingFoldFacetLeft",
+      "WingFoldFacetRight",
+      "WingHubMarkLeft",
+      "WingHubMarkRight",
+      "WingHubSeatLeft",
+      "WingHubSeatRight",
+      "WingInnerPaintLeft",
+      "WingInnerPaintRight",
+      "WingPaintLeft",
+      "WingPaintRight",
+      "WingRaisedFaceLeft",
+      "WingRaisedFaceRight",
+      "WingSpineLeft",
+      "WingSpineRight",
+      "WingStripeLeft0",
+      "WingStripeLeft1"
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0"
+    ]
+  },
+  "saved_readback": {
+    "fcstd_sha256": "074a3d679088c15f397068d7f5f9975387a5864378a95798ffdb77d77d8f1275",
+    "step_sha256": "c74deb3e534860a8772583c90116767d9d97bd7f22e3ce43dd7e4dd71eb68fe1",
+    "baseline_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
+    "saved_objects": 671,
+    "visible_objects": 667,
+    "visible_solids": 888,
+    "step_solids": 888,
+    "all_shapes_valid": true,
+    "all_shapes_closed": true,
+    "invalid_objects": [],
+    "open_objects": [],
+    "step_valid": true,
+    "step_closed": true,
+    "visible_volume_mm3": 4993029.281230551,
+    "step_volume_mm3": 4993031.0549753355,
+    "relative_volume_error": 3.5524421836725395e-07,
+    "bbox_delta_mm": 6.434675015043467e-11,
+    "bbox_min_mm": [
+      -156.10955989231516,
+      -62.68552454842416,
+      -100.0
+    ],
+    "bbox_max_mm": [
+      142.21756720102982,
+      356.0316224860485,
+      415.71534075526876
+    ],
+    "changed_objects": 47,
+    "unexpected_shape_changes": [],
+    "changed_labels": [
+      "NozzlePetalHinge7",
+      "SideSocketRecessLeft"
+    ],
+    "new_advanced_check_failures": [],
+    "interfaces": {
+      "original_contacts": 78,
+      "max_gap_mm": 1.1176383403173056,
+      "opened": [
+        {
+          "pair": [
+            "UtilityLinerLeft",
+            "UtilityCableBootLeft"
+          ],
+          "gap_mm": 0.5965429663023232
+        },
+        {
+          "pair": [
+            "WingSpineLeft",
+            "SpeakerHubNeckLeft"
+          ],
+          "gap_mm": 1.1176383403173056
+        }
+      ],
+      "scope": "Prior touching or intersecting surfaces of edited parts, not fit or print clearance"
+    }
+  },
+  "step_colors": {
+    "fcstd_sha256": "074a3d679088c15f397068d7f5f9975387a5864378a95798ffdb77d77d8f1275",
+    "step_sha256": "c74deb3e534860a8772583c90116767d9d97bd7f22e3ce43dd7e4dd71eb68fe1",
+    "checked_solids": 888,
+    "checked_faces": 11574,
+    "distinct_diffuse_rgb": 74,
+    "max_center_delta_mm": 0.0063026570221388625,
+    "screenshot_sha256": "43d1f188364e0556548759b6fd06cd68d60cc2a225a0fd8619b65dffd4b8f09d"
+  },
+  "fixed_camera_groups": {
+    "video": {
+      "camera_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
+      "views": 10,
+      "mean_iou": 0.9137802871643623,
+      "min_iou": 0.8767005985654777,
+      "max_iou": 0.9452172680777604,
+      "worst": "video-05",
+      "views_at_95_percent": 0
+    },
+    "stills": {
+      "camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb",
+      "views": 7,
+      "mean_iou": 0.8748512848954154,
+      "min_iou": 0.8175898545442802,
+      "max_iou": 0.9181289690553326,
+      "worst": "still-06",
+      "views_at_95_percent": 0
+    },
+    "sheet": {
+      "camera_sha256": "fcaae951889ac59207fc04bbae5443623c50557ac082654668189a279f8c57cf",
+      "views": 10,
+      "mean_iou": 0.9326041384233139,
+      "min_iou": 0.9136754922911611,
+      "max_iou": 0.9500792227828044,
+      "worst": "sheet-05",
+      "views_at_95_percent": 1
+    },
+    "dense": {
+      "camera_sha256": "5b37f17186e9cda51d794350938acf5e5befb84fe6f6c357b0307a7e57d77020",
+      "views": 60,
+      "mean_iou": 0.9131612549289675,
+      "min_iou": 0.874302626954841,
+      "max_iou": 0.9461208396149832,
+      "worst": "orbit-160",
+      "views_at_95_percent": 0
+    }
+  },
+  "weighted_87": 0.9123848108722152,
+  "mesh_sha256": "8ebc3e297feab9ac3540967c69887dfa9d34e9c6e1a01d75186ebcfbc7521ab8",
+  "board_sha256": "531dc462da16ba81ad0df5c2ee78b16ed32dcba3f1be53582c2d1a5b7cb00819",
+  "frames": [
+    {
+      "frame": 0,
+      "iou": 0.9266781864315046,
+      "comparison_sha256": "2def471092b9a1a2102d68b9d8cf118cc918852effe0ad668cad7bcd296cc39a"
+    },
+    {
+      "frame": 30,
+      "iou": 0.9192296992364997,
+      "comparison_sha256": "665c781fd35d95a7e877780385b4cad235a77ac7febcdbb11064bdf0b40f4dd6"
+    },
+    {
+      "frame": 60,
+      "iou": 0.9060933110979373,
+      "comparison_sha256": "b1716cfa604634fb7efd10c64ffc07290b56f09445dccf27ef96a8a763303374"
+    },
+    {
+      "frame": 90,
+      "iou": 0.9045564307480021,
+      "comparison_sha256": "a4cf69ba5eac311f087a7b6480940d4fe12f67dd5b9cc85f140c57f00ee04dd2"
+    },
+    {
+      "frame": 120,
+      "iou": 0.898812544732904,
+      "comparison_sha256": "75b2f6f2525b773164180272e42a39755f1a262bf95786259a97c931078131bb"
+    },
+    {
+      "frame": 150,
+      "iou": 0.8767005985654777,
+      "comparison_sha256": "aaca35da1846041be491247811ed617935183108d02e6efbd36d916a746ff1f4"
+    },
+    {
+      "frame": 160,
+      "iou": 0.874302626954841,
+      "comparison_sha256": "a28fbabf2cc5fb03e00ba682daaa84456ff0c51a5364445e2c58e6eea239b321"
+    },
+    {
+      "frame": 180,
+      "iou": 0.8881600690107158,
+      "comparison_sha256": "87ae27fb35d526ba2670c05757c7ce4200b5cd9da8c08fc8abdc235cedfbeb76"
+    },
+    {
+      "frame": 210,
+      "iou": 0.9329968698643988,
+      "comparison_sha256": "d3c3e8ca7d4da4d1b03cf352d1b673038141cc94155a614d00a0cbad36130b6f"
+    },
+    {
+      "frame": 270,
+      "iou": 0.9393578938784233,
+      "comparison_sha256": "f0d0ba9e6d6a5de378d4703ec28c9b4748e4f990b065b4c6abbd53903ee7ef00"
+    }
+  ],
+  "orbit": [
+    [
+      0,
+      0.9266781864315046
+    ],
+    [
+      5,
+      0.9307083478520584
+    ],
+    [
+      10,
+      0.9306753949770252
+    ],
+    [
+      15,
+      0.9279484272147515
+    ],
+    [
+      20,
+      0.9251639895719451
+    ],
+    [
+      25,
+      0.9241022725734628
+    ],
+    [
+      30,
+      0.9192296992364997
+    ],
+    [
+      35,
+      0.9169526184248088
+    ],
+    [
+      40,
+      0.9131589515989552
+    ],
+    [
+      45,
+      0.8993636598927236
+    ],
+    [
+      50,
+      0.9022551496825275
+    ],
+    [
+      55,
+      0.9040519486427167
+    ],
+    [
+      60,
+      0.9060933110979373
+    ],
+    [
+      65,
+      0.9065994740248117
+    ],
+    [
+      70,
+      0.9141790433324412
+    ],
+    [
+      75,
+      0.9062570960355218
+    ],
+    [
+      80,
+      0.9076051583580624
+    ],
+    [
+      85,
+      0.9065878051040955
+    ],
+    [
+      90,
+      0.9045564307480021
+    ],
+    [
+      95,
+      0.9043947958619833
+    ],
+    [
+      100,
+      0.9038332785548211
+    ],
+    [
+      105,
+      0.9065323249390537
+    ],
+    [
+      110,
+      0.9005649717514125
+    ],
+    [
+      115,
+      0.897720107737924
+    ],
+    [
+      120,
+      0.898812544732904
+    ],
+    [
+      125,
+      0.8952896468033468
+    ],
+    [
+      130,
+      0.8954918739593557
+    ],
+    [
+      135,
+      0.8974140049140049
+    ],
+    [
+      140,
+      0.8927178929895688
+    ],
+    [
+      145,
+      0.8840149322352955
+    ],
+    [
+      150,
+      0.8767005985654777
+    ],
+    [
+      155,
+      0.8779183256990117
+    ],
+    [
+      160,
+      0.874302626954841
+    ],
+    [
+      165,
+      0.8831442703226761
+    ],
+    [
+      170,
+      0.8774182559436486
+    ],
+    [
+      175,
+      0.8845971517996002
+    ],
+    [
+      180,
+      0.8881600690107158
+    ],
+    [
+      185,
+      0.891985851789714
+    ],
+    [
+      190,
+      0.8932877554386123
+    ],
+    [
+      195,
+      0.8970955615564887
+    ],
+    [
+      200,
+      0.9129796746039275
+    ],
+    [
+      205,
+      0.928697380371065
+    ],
+    [
+      210,
+      0.9329968698643988
+    ],
+    [
+      215,
+      0.9359298875163895
+    ],
+    [
+      220,
+      0.9412738201126655
+    ],
+    [
+      225,
+      0.9420940176583534
+    ],
+    [
+      230,
+      0.9438969467832273
+    ],
+    [
+      235,
+      0.9461208396149832
+    ],
+    [
+      240,
+      0.9452172680777604
+    ],
+    [
+      245,
+      0.9404754812959571
+    ],
+    [
+      250,
+      0.938707282787813
+    ],
+    [
+      255,
+      0.9355532731499
+    ],
+    [
+      260,
+      0.9403764464216937
+    ],
+    [
+      265,
+      0.9370389839418038
+    ],
+    [
+      270,
+      0.9393578938784233
+    ],
+    [
+      275,
+      0.9287922956505384
+    ],
+    [
+      280,
+      0.9270375564070045
+    ],
+    [
+      285,
+      0.923515577093742
+    ],
+    [
+      290,
+      0.9249474260872639
+    ],
+    [
+      295,
+      0.9311025680608327
+    ]
+  ],
+  "components": {
+    "observations": 17,
+    "reference_points": 140,
+    "within_5_percent": 16,
+    "max_screen_fraction": 0.050235222991694035
+  },
+  "component_maxima": [
+    [
+      "video-00",
+      "liner",
+      0.01422550074023197
+    ],
+    [
+      "video-00",
+      "brow",
+      0.011730648425855725
+    ],
+    [
+      "video-01",
+      "liner",
+      0.03598522558242713
+    ],
+    [
+      "video-01",
+      "brow",
+      0.04691899383374377
+    ],
+    [
+      "video-07",
+      "liner",
+      0.020094089196677614
+    ],
+    [
+      "video-07",
+      "brow",
+      0.042626000198214255
+    ],
+    [
+      "video-01",
+      "wing Left",
+      0.04691899383374377
+    ],
+    [
+      "video-07",
+      "wing Right",
+      0.050235222991694035
+    ],
+    [
+      "video-06",
+      "wing Right",
+      0.039645184690415926
+    ],
+    [
+      "video-02",
+      "wing Left",
+      0.03414706733156304
+    ],
+    [
+      "video-04",
+      "petal",
+      0.04045535335725114
+    ],
+    [
+      "video-02",
+      "petal",
+      0.048291245735563704
+    ],
+    [
+      "video-06",
+      "petal",
+      0.04261729299373771
+    ],
+    [
+      "video-03",
+      "petal",
+      0.04293907538075503
+    ],
+    [
+      "video-05",
+      "petal",
+      0.04452194751909323
+    ],
+    [
+      "still-04",
+      "petal",
+      0.045492504795451416
+    ],
+    [
+      "still-05",
+      "petal",
+      0.04272846857129631
+    ]
+  ],
+  "lip_maxima": [
+    [
+      "video-00",
+      0.03218863372541529
+    ],
+    [
+      "video-01",
+      0.04691899383374377
+    ],
+    [
+      "video-06",
+      0.005909955196553598
+    ],
+    [
+      "video-08",
+      0.034322745532713625
+    ]
+  ],
+  "loop_maxima": [
+    [
+      90,
+      -1,
+      0.03680492175493287
+    ],
+    [
+      120,
+      1,
+      0.04380712139766842
+    ],
+    [
+      120,
+      -1,
+      0.02169593932398444
+    ],
+    [
+      180,
+      1,
+      0.03784217736119456
+    ],
+    [
+      60,
+      -1,
+      0.07939031894640827
+    ],
+    [
+      150,
+      1,
+      0.015547738486998957
+    ]
+  ],
+  "details": {
+    "traces": 42,
+    "marks": 436,
+    "closed": 11,
+    "within_5_percent": 30,
+    "max_screen_fraction": 0.19086727181773164
+  },
+  "marks_sha256": "cf222dab967061d5f83b72a359d0a873b6090fbb36646d3e1b8a53f66b232f7c",
+  "detail_maxima": [
+    [
+      0,
+      "barrel",
+      0.0483667025167887
+    ],
+    [
+      0,
+      "dial-left",
+      0.030128606437594244
+    ],
+    [
+      0,
+      "grille-left",
+      0.02166763719098115
+    ],
+    [
+      0,
+      "grip",
+      0.033487500916469334
+    ],
+    [
+      0,
+      "rail",
+      0.00786620509154481
+    ],
+    [
+      0,
+      "pod",
+      0.047158662610406146
+    ],
+    [
+      0,
+      "coil",
+      0.010889904312466113
+    ],
+    [
+      60,
+      "barrel",
+      0.04248671636040121
+    ],
+    [
+      60,
+      "dial-left",
+      0.02245497315502725
+    ],
+    [
+      60,
+      "grille-left",
+      0.01879855076040393
+    ],
+    [
+      60,
+      "shell",
+      0.19086727181773164
+    ],
+    [
+      60,
+      "pod",
+      0.07859240604259539
+    ],
+    [
+      60,
+      "beacon",
+      0.03175612757856331
+    ],
+    [
+      60,
+      "nozzle",
+      0.05052368959881132
+    ],
+    [
+      90,
+      "barrel",
+      0.03282966714672518
+    ],
+    [
+      90,
+      "pod",
+      0.05365193206163971
+    ],
+    [
+      90,
+      "nozzle",
+      0.02422559926050597
+    ],
+    [
+      90,
+      "coil",
+      0.03429096122941282
+    ],
+    [
+      120,
+      "grip",
+      0.011590593664771498
+    ],
+    [
+      120,
+      "grip",
+      0.010988765897936388
+    ],
+    [
+      120,
+      "shell",
+      0.051129951438565635
+    ],
+    [
+      120,
+      "shell",
+      0.0486213482771103
+    ],
+    [
+      120,
+      "nozzle",
+      0.05229784252353898
+    ],
+    [
+      120,
+      "beacon-right",
+      0.03298648389213828
+    ],
+    [
+      180,
+      "dial-right",
+      0.012867540703106218
+    ],
+    [
+      180,
+      "grille-right",
+      0.02363982078621439
+    ],
+    [
+      180,
+      "pod",
+      0.09455928314485756
+    ],
+    [
+      180,
+      "shell",
+      0.1903152398811138
+    ],
+    [
+      180,
+      "grip",
+      0.05851135500584113
+    ],
+    [
+      180,
+      "nozzle",
+      0.09040493061505764
+    ],
+    [
+      210,
+      "dial-right",
+      0.02177575146858966
+    ],
+    [
+      210,
+      "grille-right",
+      0.037685718914630364
+    ],
+    [
+      210,
+      "shell",
+      0.07888874708958638
+    ],
+    [
+      240,
+      "pod",
+      0.058337449743795455
+    ],
+    [
+      240,
+      "rail",
+      0.018368792670146843
+    ],
+    [
+      240,
+      "grille-right",
+      0.01607806261828859
+    ],
+    [
+      240,
+      "dial-right",
+      0.01989724378708029
+    ],
+    [
+      240,
+      "grip",
+      0.019693866365102772
+    ],
+    [
+      270,
+      "grip",
+      0.009239992964709667
+    ],
+    [
+      270,
+      "grip",
+      0.018872963528905235
+    ],
+    [
+      270,
+      "barrel",
+      0.018151435093020415
+    ],
+    [
+      270,
+      "rail",
+      0.008700006314780453
+    ]
+  ]
+}

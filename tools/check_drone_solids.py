@@ -1,0 +1,152 @@
+"""Read back an appearance candidate, its fixed interfaces and independent STEP."""
+import FreeCAD as App
+import Part
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+
+def digest(path: Path) -> str:
+    """Return the digest of a file as saved."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def visible(path: Path) -> set[str]:
+    """Use actual GUI state saved in the native file."""
+    with ZipFile(path) as archive:
+        root = ElementTree.fromstring(archive.read("GuiDocument.xml"))
+    return {node.attrib["name"] for node in root.findall(".//ViewProvider")
+            if node.find('./Properties/Property[@name="Visibility"]/Bool[@value="true"]')
+            is not None}
+
+
+def advanced(shape: Part.Shape) -> Counter:
+    """Only compare BOP diagnostics against the same baseline object."""
+    try:
+        shape.check(True)
+    except ValueError as error:
+        lines = [line.strip() for line in str(error).splitlines() if line.startswith("Error in ")]
+        return Counter(lines or [str(error)])
+    return Counter()
+
+
+def limits(shape: Part.Shape) -> list[float]:
+    """Tight bounds avoid including the distant control points of splines."""
+    box = shape.optimalBoundingBox(False, False)
+    return [box.XMin, box.YMin, box.ZMin, box.XMax, box.YMax, box.ZMax]
+
+
+def compare_bounds(first: list, second: list) -> float:
+    return max(abs(a-b) for a, b in zip(first, second, strict=True))
+
+
+def interfaces(old: dict, new: dict, changed: set[str]) -> dict:
+    """Recheck contacts incident to edited objects, with bounded surface distance."""
+    boxes = {key: obj.optimalBoundingBox(False, False) for key, obj in old.items()}
+    opened = []
+    count = 0
+    worst = 0.0
+    for a in sorted(changed):
+        for b in sorted(old):
+            if (b in changed and b <= a) or not boxes[a].intersect(boxes[b]):
+                continue
+            if old[a].distToShape(old[b])[0] > 1e-5:
+                continue
+            gap = new[a].distToShape(new[b])[0]
+            count += 1
+            worst = max(worst, gap)
+            if gap > 1e-5:
+                opened.append(dict(pair=[a, b], gap_mm=gap))
+    return dict(original_contacts=count, max_gap_mm=worst, opened=opened,
+                scope="Prior touching or intersecting surfaces of edited parts, not fit or print clearance")
+
+
+def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
+    """Validate independently reopened solids and unchanged physical inputs."""
+    recipe = json.loads(build.read_bytes())
+    if recipe["fcstd_sha256"] != digest(model) or recipe["baseline_fcstd_sha256"] != digest(base):
+        raise ValueError("Stale build or source file")
+    names = visible(model)
+    if visible(base) != names:
+        raise ValueError("Visible object set differs")
+    changed = set(recipe["changed"])
+    if not changed <= names or any(n.startswith(("ScreenPanel", "ActiveArea", "Support",
+                                                "CentralSupportSeat")) for n in changed):
+        raise ValueError("Unexpected change to the measured panel, supports or hidden objects")
+    before = App.openDocument(str(base.resolve()))
+    doc = App.openDocument(str(model.resolve()))
+    try:
+        def shapes(document):
+            return {o.Name: o.Shape for o in document.Objects
+                    if hasattr(o, "Shape") and not o.Shape.isNull()}
+
+        old, new = shapes(before), shapes(doc)
+        if old.keys() != new.keys() or len(before.Objects) != len(doc.Objects):
+            raise ValueError("Object count or names differ")
+        invalid = [n for n, s in new.items() if not s.isValid() or not s.Solids]
+        opened = [n for n, s in new.items() if not s.isClosed() or not all(x.isClosed() for x in s.Solids)]
+        unchanged, regressions, labels = [], [], []
+        for name, shape in new.items():
+            src = old[name]
+            if doc.getObject(name).Label != before.getObject(name).Label:
+                labels.append(name)
+            if len(src.Solids) != len(shape.Solids):
+                raise ValueError(f"Solid count changed for {name}")
+            if name in changed:
+                if advanced(shape) - advanced(src):
+                    regressions.append(name)
+            elif (len(src.Faces) != len(shape.Faces)
+                  or abs(shape.Volume-src.Volume) > max(1e-6, abs(src.Volume)*1e-8)
+                  or any((a.CenterOfMass-b.CenterOfMass).Length > 1e-6
+                         for a, b in zip(shape.Solids, src.Solids, strict=True))
+                  or compare_bounds(limits(shape), limits(src)) > 1e-5):
+                unchanged.append(name)
+        contacts = interfaces({k: old[k] for k in names}, new, changed)
+        print("Contacts", contacts, flush=True)
+        shown = [new[n] for n in sorted(names)]
+        source = Part.makeCompound(shown)
+        exchange = Part.read(str(step.resolve()))
+        a, b = limits(source), limits(exchange)
+        source_volume = sum(x.Volume for x in source.Solids)
+        step_volume = sum(x.Volume for x in exchange.Solids)
+        report = dict(fcstd_sha256=digest(model), step_sha256=digest(step),
+                      baseline_fcstd_sha256=digest(base), saved_objects=len(doc.Objects),
+                      visible_objects=len(shown), visible_solids=len(source.Solids),
+                      step_solids=len(exchange.Solids), all_shapes_valid=not invalid,
+                      all_shapes_closed=not opened, invalid_objects=invalid, open_objects=opened,
+                      step_valid=all(x.isValid() for x in exchange.Solids),
+                      step_closed=all(x.isClosed() for x in exchange.Solids),
+                      visible_volume_mm3=source_volume, step_volume_mm3=step_volume,
+                      relative_volume_error=abs(source_volume-step_volume)/source_volume,
+                      bbox_delta_mm=compare_bounds(a, b), bbox_min_mm=a[:3], bbox_max_mm=a[3:],
+                      changed_objects=len(changed), unexpected_shape_changes=unchanged,
+                      changed_labels=labels,
+                      new_advanced_check_failures=regressions, interfaces=contacts)
+    finally:
+        App.closeDocument(doc.Name)
+        App.closeDocument(before.Name)
+    if recipe["fcstd_sha256"] != digest(model) or recipe["baseline_fcstd_sha256"] != digest(base):
+        raise ValueError("A native file changed during readback")
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("base", "model", "step", "build", "output"):
+        parser.add_argument(key, type=Path)
+    args = parser.parse_args()
+    result = verify(args.base, args.model, args.step, args.build)
+    args.output.write_text(json.dumps(result, indent=2) + "\n")
+    if (not all(result[key] for key in ("all_shapes_valid", "all_shapes_closed",
+                                        "step_valid", "step_closed"))
+            or result["visible_solids"] != result["step_solids"]
+            or result["bbox_delta_mm"] >= .01 or result["relative_volume_error"] >= .001
+            or result["new_advanced_check_failures"] or result["unexpected_shape_changes"]
+            or result["interfaces"]["opened"] or result["changed_labels"]):
+        raise SystemExit("Candidate readback failed. Inspect " + str(args.output))
+    print("Verified", result["step_solids"], "solids")

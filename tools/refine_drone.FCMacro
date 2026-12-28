@@ -1,0 +1,137 @@
+"""Build an external appearance candidate from the pinned, saved FCStd.
+
+Launch in a separate FreeCAD GUI. Keep view providers and colours native.
+Never reapply a recipe to the result of an earlier run.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import traceback
+from xml.etree import ElementTree
+from zipfile import ZipFile, ZIP_DEFLATED
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+from PySide import QtCore
+
+V = App.Vector
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def adjust_group(doc, names, center, settings, changes):
+    """Scale uniformly about the mounting point, then orient the rigid assembly."""
+    scale = settings.get("scale", 1.0)
+    if not 0.80 <= scale <= 1.25:
+        raise ValueError("Scale outside the checked candidate range")
+    x, y, z = settings["angles_xyz_deg"]
+    placement = App.Placement(V(*settings["offset_mm"]), App.Rotation(z, y, x), center)
+    for name in names:
+        obj = doc.getObject(name)
+        if scale != 1:
+            shape = obj.Shape.copy()
+            shape.scale(scale, center)
+            obj.Shape = shape
+        obj.Placement = placement.multiply(obj.Placement)
+        changes.add(name)
+
+
+def fittings(doc, params, changes):
+    """Retain both different control styles and the one-sided accessory."""
+    for side, sign in (("Left", -1), ("Right", 1)):
+        names = [o.Name for o in doc.Objects if o.Name.startswith("Wing") and side in o.Name]
+        if len(names) != (10 if sign < 0 else 8):
+            raise ValueError(f"Unexpected {side} wing assembly")
+        adjust_group(doc, names, V(sign*135, 126, 151), params["wings"][side], changes)
+
+    # The mounting block and cable strain relief are fixed to the shell.
+    barrel = [o.Name for o in doc.Objects if o.Name.startswith("Utility") and "Left" in o.Name
+              and o.Name not in ("UtilityMountLeft", "UtilityCableBootLeft")]
+    if len(barrel) != 20:
+        raise ValueError(f"Unexpected barrel assembly: {barrel}")
+    adjust_group(doc, barrel, V(-133.2, 155.5, 77), params["barrel"], changes)
+
+    pad = [o.Name for o in doc.Objects if o.Name.startswith(("CheekDialLeft", "CheekButtonLeft",
+                                                             "CheekArrowLeft"))]
+    bounds = doc.CheekDialLeft.Shape.optimalBoundingBox(False, False)
+    origin = V(bounds.XMax, bounds.Center.y, bounds.Center.z)
+    adjust_group(doc, pad, origin, dict(scale=params["pad_radius_mm"]/16,
+                                      angles_xyz_deg=[0, 0, 0], offset_mm=[0, 0, 0]), changes)
+
+    seat = params["knob_seat"]
+    base = V(114.4, 10.59, seat["center_z_mm"])
+    doc.CheekDialRight.Shape = Part.makeCylinder(seat["radius_mm"], seat["height_mm"],
+                                                 base, V(1, 0, 0))
+    changes.add("CheekDialRight")
+    for name in ("CheekKnobRight", "CheekKnobIndicatorRight"):
+        doc.getObject(name).Placement = App.Placement(
+            V(seat["height_mm"]-8.37, 0, base.z-164.01), App.Rotation()
+        ).multiply(doc.getObject(name).Placement)
+        changes.add(name)
+
+
+def protect_labels(path):
+    """Preserve Unicode strings across 16 KiB XML reader boundaries in FreeCAD 26.3."""
+    safe = path.with_suffix(".partial")
+    with ZipFile(path) as source, ZipFile(safe, "w", compression=ZIP_DEFLATED) as output:
+        for entry in source.namelist():
+            data = source.read(entry)
+            if entry == "Document.xml":
+                escaped = data.decode("utf-8").encode("ascii", "xmlcharrefreplace")
+                if (ElementTree.tostring(ElementTree.fromstring(data))
+                        != ElementTree.tostring(ElementTree.fromstring(escaped))):
+                    raise ValueError("Native document data changed while escaping XML")
+                data = escaped
+            output.writestr(entry, data)
+    safe.replace(path)
+
+
+def build():
+    source = Path(os.environ["VINTROX_SOURCE"]).resolve()
+    recipe = Path(os.environ["VINTROX_RECIPE"]).resolve()
+    output = Path(os.environ["VINTROX_OUTPUT"]).resolve()
+    params = json.loads(recipe.read_text())
+    if digest(source) != params["baseline_fcstd_sha256"]:
+        raise ValueError("Expected the original saved FCStd from 4e9bba4")
+    output.mkdir(parents=True, exist_ok=False)
+    doc = App.openDocument(str(source))
+    original = {o.Name: (o.Label, len(o.Shape.Solids), list(o.ViewObject.ShapeColor[:3]))
+                for o in doc.Objects if hasattr(o, "Shape") and o.ViewObject.Visibility}
+    if len(original) != 667:
+        raise ValueError("Unexpected visibility in source document")
+    changed = set()
+    fittings(doc, params, changed)
+    doc.recompute()
+    for name in sorted(changed):
+        obj = doc.getObject(name)
+        label, solids, color = original[name]
+        if (obj.Label != label or len(obj.Shape.Solids) != solids or not obj.Shape.isValid()
+                or not obj.Shape.isClosed() or not obj.ViewObject.Visibility):
+            raise ValueError(f"Invalid changed object: {name}")
+        obj.ViewObject.ShapeColor = tuple(color)
+    target = output / "candidate.FCStd"
+    doc.saveAs(str(target))
+    App.closeDocument(doc.Name)
+    protect_labels(target)
+    if digest(source) != params["baseline_fcstd_sha256"]:
+        raise RuntimeError("Input model changed during generation")
+    report = dict(baseline_fcstd_sha256=digest(source), fcstd_sha256=digest(target),
+                  recipe_sha256=digest(recipe), changed=sorted(changed),
+                  freecad_version=App.Version()[:3])
+    (output / "build.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+def execute():
+    try:
+        build()
+    except Exception:
+        traceback.print_exc()
+        os._exit(1)
+    Gui.getMainWindow().close()
+
+
+QtCore.QTimer.singleShot(200, execute)
