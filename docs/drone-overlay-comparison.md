@@ -21,72 +21,19 @@
 
 四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
 
-### 从保存模型重建正式 87 个视角
+### 从保存模型重建与复测
 
-在仓库根目录运行以下命令。使用 FreeCAD 1.1.4 随附的 Python、Blender 5.1 和 ffmpeg，网格与图像写入临时目录。
-
-```sh
-(
-  set -e
-  pkg=cad/comparison
-  work=$(mktemp -d)
-  fc=/Applications/FreeCAD.app/Contents/Resources
-  bl=/Applications/Blender.app/Contents/MacOS/Blender
-  PYTHONPATH="$fc/lib" "$fc/bin/python" tools/export_candidate_drone_meshes.py \
-    --model cad/vintrox.FCStd --output "$work/meshes.json"
-  test "$(shasum -a 256 "$work/meshes.json" | cut -d' ' -f1)" = "$(jq -r .mesh_sha256 "$pkg/mesh-archive.json")"
-  for group in video stills sheet; do
-    cameras="$pkg/$group-comparison/cameras.json"
-    "$bl" --background --factory-startup --python-exit-code 1 --python tools/render_drone_concept.py -- \
-      --model cad/vintrox.FCStd --meshes "$work/meshes.json" --device CPU \
-      --comparison "$cameras" --output "$work/$group-renders"
-    "$fc/bin/python" tools/compare_drone_reference.py --renders "$work/$group-renders" \
-      --cameras "$cameras" --output "$work/$group-comparison"
-  done
-  cameras="$pkg/dense-video-audit/cameras.json"
-  "$bl" --background --factory-startup --python-exit-code 1 --python tools/render_drone_concept.py -- \
-    --model cad/vintrox.FCStd --meshes "$work/meshes.json" --device CPU \
-    --comparison "$cameras" --output "$work/dense-renders"
-  "$fc/bin/python" tools/compare_drone_reference.py --renders "$work/dense-renders" \
-    --cameras "$cameras" --output "$work/dense-comparison"
-  echo "$work"
-)
-```
-
-### 复测前罩、翼板和喷口
-
-令 `work` 指向上一步的输出目录。取点输入来自 v449 的历史标注，不需要检出旧模型。若浅克隆没有提交 `6ebe78b`，请先补齐该提交所在的历史。成功取回标注后才会生成视频和静态对象 ID 图，再复测 140 个参考点。
+在仓库根目录使用 FreeCAD 26.3.0 自带的 Python（NumPy、Pillow、SciPy）、Blender 5.1.1 Cycles CPU 和 ffmpeg。脚本在指定的空目录输出每个视角的原图、真实渲染、半透明叠加、边缘、差异图和各组报告。它还生成物体 ID 图和独立的整圈像素计数，不写入正式交付。
 
 ```sh
-(
-  set -e
-  pkg=cad/comparison
-  fc=/Applications/FreeCAD.app/Contents/Resources
-  bl=/Applications/Blender.app/Contents/MacOS/Blender
-  annotation_tmp=$(mktemp "${work:?请先设置复测输出目录}/.visible-components.XXXXXX")
-  trap 'unlink "$annotation_tmp"' EXIT
-  if ! git show 6ebe78b:cad/drone-concept/comparison/v449-utility-legend/visible-components.json \
-    > "$annotation_tmp"; then
-    printf '%s\n' '无法取得历史标注。请补齐包含 6ebe78b 的 Git 历史后重试。' >&2
-    exit 1
-  fi
-  mv -- "$annotation_tmp" "$work/visible-components.json"
-  trap - EXIT
-  for group in video stills; do
-    "$bl" --background --factory-startup --python-exit-code 1 --python tools/render_drone_object_ids.py -- \
-      --model cad/vintrox.FCStd --meshes "$work/meshes.json" \
-      --cameras "$pkg/$group-comparison/cameras.json" --output "$work/$group-ids"
-  done
-  "$fc/bin/python" tools/recompute_drone_component_contours.py \
-    --package "$pkg" --model cad/vintrox.FCStd --annotations "$work/visible-components.json" \
-    --work-dir "$work" --output "$work/current-component-contours.json"
-)
+work=$(mktemp -d)
+tools/review_drone_model.sh cad/vintrox.FCStd "$work"
 ```
 
-### 复测整圈与侧圆环口沿
+[改模前基线](../cad/comparison/baseline/README.md)与各次候选使用同一套相机。主读数为 940 × 800 原视频每 5 帧一次的 60 方位算术平均，十方位是其中的子集。拼图和静态组另报，87 项合计仅为沿用的加权汇总，含重复方位。第 06 张静图为线框，仍计入原组，其前景覆盖率不直接代表实体吻合度。
 
-用上文的 Blender 和比较命令，将整圈相机设为正式包中的 `dense-video-audit/cameras.json`，输出到独立的 `dense-renders/` 与 `dense-comparison/`。侧圆环用同一模型网格与 `side-lip/cameras.json` 生成对象 ID 图，将相机文件、对象 ID 目录、网格、`cad/comparison/side-ring-fit.json` 和输出文件依次传给 `tools/measure_drone_visible_lip.py`。
+[主要取点](../cad/comparison/landmarks/components.json)沿用历史 `6ebe78b` 中的 v449 像点与部件名。[底部回环](../cad/comparison/landmarks/loops.json)保留原 96 点，[侧圆环](../cad/comparison/side-ring-fit.json)保留原 56 点。复测无需检出历史工具。旧报告基于 FreeCAD 1.1.4，跨版本先检查原件、相机、网格与图像各自的哈希，再核对逐项偏差。网格字节差异不能计为造型收益。
 
-### 历史底部回环复测
+[补充标注](../cad/comparison/landmarks/details.json)依据原始视频手工描出 42 条可见边界，含 436 个点。按 1 像素以内的间隔插值，在真实几何的物体 ID 图上检查对应零件组的最近可见外缘。11 条闭合轮廓还逐像素检查反向距离。单条结果取两个方向中的最大值除以该视角投影的 210 mm 面板水平跨度。开口轨迹仅检查标注可见段。局部外缘计算填充零件组内部孔洞，整机评分始终保留原开口和分割算法。侧视容差可能只有几个像素，读数同时保留像素误差。边界线不等同于实体尺寸，尤其注意高光、间隙与遮挡。
 
-v508 的[底部回环逐点结果](../cad/comparison/visible-loop-edges.json)仍在当前比较包里。若要复查当时的遮挡归因，从提交 `6ebe78b` 查阅 v507 的 `left-loop-frame60/` 和 v508 当时的比较包。旧试作脚本和输入见[历史查阅入口](storage-cleanup.md#查阅历史)，不纳入当前复现流程。
+`orbit-diagnostics.json` 独立核对整圈每帧交集、并集、两个方向的独有像素与参考封闭暗区的贡献。暗区统计只用于定位问题，不据此修补参考、改变透明度或抵扣差异。整机无改图、无逐件相机拟合。四支柱连同其脚垫、套座和中央支座只在参考比较中排除，正式模型、原生截图和展示图全部保留。
