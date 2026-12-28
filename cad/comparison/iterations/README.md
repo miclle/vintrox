@@ -6,19 +6,26 @@
 | --- | ---: | ---: | --- |
 | [起点](../baseline/orbit-diagnostics.json) | 91.24054% | 26/42 | 原实测屏和四支柱保持 |
 | [外挂筒、侧控、翼板](fittings/comparison.png) | 91.31613% | 30/42 | [未采用](fittings/audit.json)，黄翼超差，接合松开 |
+| [连接位置修正](seat/comparison.png) | 91.29844% | 30/42 | [未单独采用](seat/audit.json)，78 处原接触均保持，黄翼仍有一点超差 |
+| [小喷口、提手](pods/comparison.png) | 91.33771% | 35/42 | [继续调整](pods/audit.json)，327 处原接触保持，黄翼和回环各一点超差 |
 
 第一轮将外挂筒等比加大 10%，左侧按键盘半径从 16 增至 18.8 mm，右侧旋钮底座半径从 18 增至 19.5 mm，减小突出量。两侧翼板各自绕安装座转动，翼板附属件随动。第 210 帧黄翼取点 (715,155) 达到 5.024%。筒内衬和线缆护套分离 0.597 mm，左翼骨架和音箱颈部分离 1.118 mm。两处中文名保存时正确，FreeCAD 26.3.0 重新打开后出现问号。后续保存把 XML 非 ASCII 字符写作等价字符引用，核对解析结果，逐件比对重开后的名称。首轮原始失败记录仍保留。
 
+调整外挂筒和翼板安装位置后，重开名称无变化。第 210 帧右侧黄翼原超差点回到限内，但 (698,319) 仍偏 5 px，超过当帧容差 4.98 px。关联设计的筛查以保存模型的固定投影为准。
+
+小喷口仅整体平移、转动和缩放时，按网格初筛，整圈会损失约 0.19 个百分点。改用原根箍和重新放样的外罩，末端每侧保留 14 片开槽叶片、14 道加强筋、28 根圆边压条和中央封片。握把、缠带及套筒一同调整，再随两支臂定位。第 60 帧回环 (651,693) 从 14.14 px 降到 8.06 px，另一点 (533,669) 受筒尾箍遮挡达到 9.22 px，整组最大 5.18%。五条小喷口轨迹及握把轨迹均在 5% 内。试作没有替换正式文件。
+
 ## 重建与复测
 
-在仓库根目录运行。工具依赖见[复现说明](../../../docs/drone-overlay-comparison.md)。使用本机独立 FreeCAD GUI 进程和空目录，不操作当前打开的设计。示例中首轮预期在接触读回处返回非零，仍可在检查读回 JSON 后执行复测。重放时中文名已受保护。原始归档不会被覆盖。
+在仓库根目录运行。工具依赖见[复现说明](../../../docs/drone-overlay-comparison.md)。使用本机独立 FreeCAD GUI 进程和空目录，不操作当前打开的设计。若改用首轮 fittings 参数，预期在接触读回处返回非零，仍可在检查读回 JSON 后执行复测。重放时中文名已受保护。原始归档不会被覆盖。
 
 ```sh
 work=$(mktemp -d)
 git show 4e9bba4:cad/vintrox.FCStd > "$work/base.FCStd"
-recipe=cad/comparison/iterations/fittings/parameters.json
+recipe=cad/comparison/iterations/pods/parameters.json
 tools/build_drone_candidate.sh "$work/base.FCStd" "$recipe" "$work/trial"
 tools/review_drone_model.sh "$work/trial/model/candidate.FCStd" "$work/trial/review"
+tools/check_drone_display.sh "$work/trial/model/candidate.FCStd" "$work/trial/review/meshes.json" "$work/capture"
 mkdir "$work/evidence"
 cp "$recipe" "$work/evidence/parameters.json"
 /Applications/FreeCAD.app/Contents/Resources/bin/python tools/archive_drone_iteration.py "$work/trial" "$work/evidence"

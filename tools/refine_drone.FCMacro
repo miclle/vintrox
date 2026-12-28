@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 import traceback
 from xml.etree import ElementTree
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -15,6 +16,9 @@ import FreeCAD as App
 import FreeCADGui as Gui
 import Part
 from PySide import QtCore
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from drone_fairings import fit_lower_pods
 
 V = App.Vector
 
@@ -74,6 +78,16 @@ def fittings(doc, params, changes):
         changes.add(name)
 
 
+def handle(doc, params, changes):
+    """Reposition the wrapped grip relative to the two matching side arms."""
+    bars = [o.Name for o in doc.Objects if o.Name.startswith(("GripBand", "HandleGrip"))]
+    arms = [o.Name for o in doc.Objects if o.Name.startswith(("HandleArm", "HandleInset", "HandleMark"))]
+    if len(bars) != 13 or len(arms) != 10:
+        raise ValueError("Unexpected handle assembly")
+    adjust_group(doc, bars, V(0, 170, 301.3), params["grip"], changes)
+    adjust_group(doc, bars + arms, V(0, 104, 230), params["arms"], changes)
+
+
 def protect_labels(path):
     """Preserve Unicode strings across 16 KiB XML reader boundaries in FreeCAD 26.3."""
     safe = path.with_suffix(".partial")
@@ -105,6 +119,10 @@ def build():
         raise ValueError("Unexpected visibility in source document")
     changed = set()
     fittings(doc, params, changed)
+    if "lower_pods" in params:
+        fit_lower_pods(doc, params["lower_pods"], changed)
+    if "handle" in params:
+        handle(doc, params["handle"], changed)
     doc.recompute()
     for name in sorted(changed):
         obj = doc.getObject(name)

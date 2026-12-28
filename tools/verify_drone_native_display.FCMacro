@@ -8,6 +8,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from xml.etree import ElementTree
+from zipfile import ZipFile
 import traceback
 
 import FreeCAD as App
@@ -47,19 +49,31 @@ def next_model():
         model = Path(item['model']).resolve()
         mesh = json.loads(Path(item['mesh']).read_text())
         before = digest(model)
+        if mesh['fcstd_sha256'] != before:
+            raise ValueError('mesh is not derived from the saved model')
+        with ZipFile(model) as archive:
+            tree = ElementTree.fromstring(archive.read('Document.xml'))
+        labels = {row.get('name'): row.find('./Properties/Property[@name="Label"]/String').get('value')
+                  for row in tree.findall('./ObjectData/Object')}
         doc = App.openDocument(str(model))
         names = {obj['name'] for obj in mesh['objects']}
         visible = {obj.Name for obj in doc.Objects if hasattr(obj, 'Shape') and
                    not obj.Shape.isNull() and obj.ViewObject.Visibility}
         if names != visible:
             raise ValueError('saved native visibility differs from mesh contract')
+        if any(doc.getObject(n).Label != labels[n] for n in names):
+            raise ValueError('native labels differ from saved document')
+        chinese = {labels[n] for n in names if any('一' <= c <= '鿿' for c in labels[n])}
+        if len(chinese) != len(names) or any('?' in label or '\ufffd' in label for label in chinese):
+            raise ValueError('expected unique, legible Chinese labels on all visible objects')
         errors = []
         for obj in mesh['objects']:
             color = doc.getObject(obj['name']).ViewObject.ShapeColor[:3]
             errors.append(max(abs(a-b) for a, b in zip(color, obj['color'])))
         if max(errors) > .5/255+1e-6:
             raise ValueError('native color differs by more than half an 8-bit level')
-        record = {'name': item['name'], 'model': str(model),
+        record = {'name': item['name'], 'model': model.name,
+                  'unique_chinese_labels': len(chinese),
                   'fcstd_sha256': before, 'visible_objects': len(visible),
                   'mesh_fcstd_sha256': mesh['fcstd_sha256'],
                   'palette_contract_sha256': digest(Path(item['mesh'])),

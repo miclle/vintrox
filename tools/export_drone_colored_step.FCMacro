@@ -80,7 +80,8 @@ def run():
     view.saveImage(str(output / 'step-isometric.png'), 1000, 800, 'Current')
     App.closeDocument(imported.Name)
     report = dict(fcstd_sha256=source_hash, step_sha256=digest(step),
-                  checked_solids=count, checked_faces=checked_faces,
+                  expected_solids=count, unmatched_solids=len(expected),
+                  checked_solids=count-len(expected), checked_faces=checked_faces,
                   distinct_diffuse_rgb=len(palette), max_center_delta_mm=max_center_error,
                   screenshot_sha256=digest(output / 'step-isometric.png'))
     (output / 'step-colors.json').write_text(json.dumps(report, indent=2) + '\n')
