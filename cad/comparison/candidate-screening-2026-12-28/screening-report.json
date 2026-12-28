@@ -106,6 +106,20 @@
       "step_sha256": "6271ac9d8338b62f80c24e8c47c3fa9849bf2d777e805d62db137fa2525be00e",
       "step_readback": "passed 888 solids and 74 diffuse colors; max center delta 0.006302657 mm",
       "decision": "not promoted because net gain is small and still-image mean regressed"
+    },
+    {
+      "candidate": "local_offset_front_zm1_rear_yp2",
+      "transform": "front group z -1 mm and rear group y +2 mm using rigid Placements",
+      "full_audit": true,
+      "mean_silhouette_iou": 0.8700955768029025,
+      "mean_silhouette_iou_percent": 87.009558,
+      "worst_view": "orbit-160",
+      "worst_silhouette_iou": 0.824180862110868,
+      "views": 87,
+      "fcstd_sha256": "15ae9c4a39cc838f500fc9550c4cb33df03f8980a5d733985aec4bc01d85e4e6",
+      "step_sha256": "3c7e31a31202834259143b3db59ceffc571aeb60ab0332da559b58a89569a8b6",
+      "step_readback": "passed 888 solids and 74 diffuse colors; max center delta 0.006302657 mm",
+      "decision": "not promoted because static-image mean regressed and net gain is negligible"
     }
   ],
   "z98_temp_fcstd_sha256": "28d82c2a39c0241c4102fc11bcf286f98570eb6b2edb905572d18525f2b63c55",
@@ -113,6 +127,6 @@
   "z98_step_export_sha256": "8dffc0789d7eace1f349a3111f0af05f2af1910a4c43caa3c3c0bd343a00d18d",
   "z98_step_readback": "failed existing strict export check at 0.035034 mm center delta for 顶部斜面外罩; strict threshold is 0.02 mm",
   "decision": "retain v508 formal baseline until a candidate passes the existing FCStd, colored STEP and full 87-view verification gates",
-  "full_audit_candidate": "dz05-full-audit",
-  "latest_decision": "retain v508 formal baseline; body_dz05 is archived as a valid but low-gain candidate"
+  "full_audit_candidate": "local-offset-full-audit",
+  "latest_decision": "retain v508 formal baseline; z proportion and rigid placement candidates remain archived for later evidence"
 }
