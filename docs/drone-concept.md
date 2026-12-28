@@ -1,35 +1,43 @@
 # Drone 当前外观模型
 
-当前模型保留四根支柱、外挂筒、屏幕侧控件和格栅，用于外观和原型布局评审，尚非可制造外壳。后续按实物测绘、装配及使用需求调整。[八方位总览](../cad/renders/orbit-board.png) · [固定相机对照](../cad/comparison/README.md)
+[FreeCAD 原件](../cad/vintrox.FCStd) · [彩色 STEP](../cad/vintrox.step) · [主图](../cad/renders/hero.png) · [八方位总览](../cad/renders/orbit-board.png) · [参考对照](../cad/comparison/README.md)
 
-## 当前交付
+模型按用户实测的 210 × 160 × 2 mm 平面屏和指定的 200 × 150 mm 可视区建立比例。四根支柱、单侧外挂筒和螺旋线缆、屏幕两侧控件与格栅都保留。当前模型用于造型与布局评审，内部硬件、制造分件和承力结构尚未完成。
 
-- FreeCAD 模型 [vintrox.FCStd](../cad/vintrox.FCStd)
-- STEP 导出 [vintrox.step](../cad/vintrox.step)
-- [当前模型清单](../cad/concept-manifest.json)和[保存读回报告](../cad/readback-verification.json)
-- [主图](../cad/renders/hero.png)和[八方位总览](../cad/renders/orbit-board.png)，校验信息见[展示清单](../cad/renders/render-manifest.json)
-- 667 个可见对象、888 个 STEP 闭合实体、74 种颜色和 4 个保存显示方位
-- 实测平面屏 `210 × 160 × 2 mm`，可视区 `200 × 150 mm`
+![整机八方位](../cad/renders/orbit-board.png)
 
-从仓库根目录运行 `python3 tools/verify_drone_current_delivery.py` 可复核保存读回、实体、导出、颜色、预览、固定相机和参考输入哈希。校验输出 JSON，不写入仓库。如需保存报告，可运行 `python3 tools/verify_drone_current_delivery.py > /tmp/vintrox-delivery-verification.json`。物理打印、装配、声学、电气和热验证仍未完成，曲面屏效果及不可观察细节不宣称完全一致。
+## 造型与取舍
 
-## 复现与限制
+- 红翼侧穿孔筒相对[改模前](../cad/comparison/baseline/README.md)放大 13%，单独收紧尾箍、缩短筒盖，保留镜片和灯珠尺寸。开关铭牌与六个字符为 CAD 实体。
+- 重新放样两侧小喷口，每个保留 14 片收口叶片。后部大喷口采用偏心椭圆卷边，保留通孔和 12 片叶片。三角警示符号切入实体。喷口下方仍为两根独立回环。
+- 调整提手、翼板和天线弧线。前框内缘、肩部一字槽、两侧按钮与格栅、背壳下角分别按近景与转台对照修整。两只扬声器连接筒切出凹座，解除与中心件及锥面的四处重叠。
+- 真实面板、可视区与外层装饰罩的几何均未改变。参考显示面可能有曲率，装饰罩只模拟外观。笑脸为模型中的显示示意，无法证明真实屏幕的玻璃、发光和反射效果。
 
-比较过程使用真实 CAD 渲染和固定相机，在 `cad/comparison/` 保留固定相机、评分报告和对比总图，另有视频整圈 60 方位审计。逐视角渲染、叠加和差异图可从保存模型按[复现步骤](drone-overlay-comparison.md)生成。不得通过图像变形、逐件省略或更换参考相机来提高分数。模型零件颜色属于保存的 FreeCAD 显示属性，验证脚本会检查原生显示读回。
+[八轮试作](../cad/comparison/iterations/README.md)保留各轮输入、保存读回、固定视角评分、叠加图和失败原因。正式模型由[参数](../cad/comparison/iterations/hubs/parameters.json)和 FreeCAD 宏对同一个保存基线重建。FCStd 中保留顶层中文命名的实体。要改放样和参数，使用[重建步骤](drone-overlay-comparison.md#从基线重建整套交付)。
 
-正式 STEP 用 FreeCAD 图形模式的 `ImportGui.export` 写入可见零件的颜色。重新导入后，888 个实体均匹配源模型中对应实体的漫反射颜色，共 74 种。验证按实体体积与质心配对，并检查导入对象的表面材质。[逐实体核验结果](../cad/comparison/step-colors.json)
+## 对照结果
 
-### 2026-12-28 外观迭代状态
+60 方位平均 IoU 为 **91.53863%**，较起点高 0.29809 个百分点，未达到 95%。七张静图均值回退 约 0.051 个百分点。选用当前造型是因为外挂筒、侧控、回环和小喷口等多方向局部偏差同时缩小，接合检查通过。前罩、翼板、喷口、侧口沿和回环的 292 个原始测点各组最大偏差均在投影屏宽 5% 内。新增 42 条轨迹中 40 条达标。第 60、180 帧[后壳两处](../cad/comparison/shell-boundaries.png)仍超差。可见亮边和实体外缘并不总是重合。
 
-已对主机比例和刚性位移候选进行固定相机筛选。主机下移 `0.5 mm` 的候选通过 667 个可见对象、888 个实体和 74 色的彩色 STEP 读回，并完成视频十方位、静态七图、接触表十格和整圈 60 方位共 87 个视角的真实 CAD 审计。该候选的整组视角均值只比 v508 提高约 `0.012` 个百分点，静态参考图组下降约 `0.032` 个百分点，因此仍保留 v508 正式文件。前罩下移 `1 mm` 与后部后移 `2 mm` 的局部候选将静态图组再拉低约 `0.105` 个百分点，也未提升。比例 z 变换候选的 STEP 读回偏差超过当前严格阈值，未提升。[候选筛选记录](../cad/comparison/candidate-screening-2026-12-28/)
+## 打开模型与颜色
 
-本轮没有采用新的几何候选。对象级位移扫描的最佳结果只比 v508 子集基线高约 0.01 个百分点，未达到可以替换模型的证据强度。正式 87 视角审计改正了参考掩膜分割，将固定阈值设为 `max(RGB)>10`，并保留原 `RGB>18` 的保守结果归档。新分割下 87 视角加权 IoU 为 91.16440%，视频整圈均值为 91.24054%；原保守分割的加权值为 87.00290%。这项分割修正没有改变 CAD、相机或部件排除规则，不能解读为几何尺寸已经完全一致。[87 视角审计](../cad/comparison/formal-87-audit.json) · [保守基线](../cad/comparison/conservative-th18-2026-12-28/)
+- [原生轴测](../cad/comparison/native-display/vintrox-isometric.png) · [前](../cad/comparison/native-display/vintrox-front.png) · [后](../cad/comparison/native-display/vintrox-rear.png) · [左](../cad/comparison/native-display/vintrox-left.png) · [右](../cad/comparison/native-display/vintrox-right.png)
+- [STEP 重导入](../cad/comparison/step-isometric.png) · [实体与颜色](../cad/comparison/step-colors.json) · [FreeCAD 原生检查](../cad/comparison/native-display/native-display-verification.json)
+- [物件清单](../cad/concept-manifest.json) · [保存读回](../cad/readback-verification.json) · [展示清单](../cad/renders/render-manifest.json)
 
-可用独立 FreeCAD 进程从保存的 FCStd 重建彩色 STEP。运行以下命令后，导出文件、读回报告和截图位于 `$work/export`。
+FreeCAD 26.3.0 重开后，669 个可见对象均有唯一中文名。原 667 件的漫反射 RGB 逐名保持，两件新增标字和铭牌沿用已有配色，共 74 色。低音单元和光盘插入占位继续隐藏。正式 STEP 用 `ImportGui.export` 导出可见对象，再用 `ImportGui.insert` 独立导入，按体积、质心与颜色配对 895 个实体。要在 FreeCAD 中查看彩色 STEP，使用图形界面的打开或导入功能，保留 STEP 颜色导入。只读取几何的工具可能忽略显示属性。
+
+展示图采用真实几何与程序化材质，补充漆面磨损、拉丝、握把缠带、灯光与玻璃质感。原生 CAD 保留零件颜色，照明与材质效果只出现在展示渲染。外观推测不能确定遮挡内部的形状、材料或功能，也不能作为打印、装配、光学、声学、电气和热验收。
+
+## 独立复核
+
+在仓库根目录运行 `python3 -B tools/verify_drone_current_delivery.py`。输出的 `passed` 表示交付文件与证据一致。`orbit_goal_met` 和 `local_goal_met` 分别报告整圈与局部目标。按[完整流程](drone-overlay-comparison.md)可重做真实 CAD 投影和读回。
+
+只重建彩色 STEP 时，在 macOS 的独立 FreeCAD 进程运行以下命令。导出、重导入截图和逐实体核对结果写入新目录，保留当前交付。
 
 ```sh
 work=$(mktemp -d)
-env -i HOME="$HOME" PATH=/usr/bin:/bin TMPDIR="$TMPDIR" QT_QPA_PLATFORM=cocoa \
+env -i HOME="$HOME" PATH=/usr/bin:/bin TMPDIR="${TMPDIR:-/tmp}" QT_QPA_PLATFORM=cocoa \
   VINTROX_FCSTD="$PWD/cad/vintrox.FCStd" \
   VINTROX_STEP_DIR="$work/export" /Applications/FreeCAD.app/Contents/MacOS/FreeCAD \
   --safe-mode --user-cfg "$work/user.cfg" --system-cfg "$work/system.cfg" \

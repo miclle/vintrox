@@ -1,5 +1,5 @@
 # Conservative silhouette baseline (RGB > 18)
 
-This archive preserves the pre-2026-12-28-10 reference segmentation reports. The CAD meshes, camera poses and support exclusion policy are identical to the formal comparison package. The only difference is the reference foreground threshold `max(RGB) > 18`, which leaves more dark reference material classified as background.
+This archive belongs to the earlier model at commit `4e9bba4`. At that commit the two threshold runs shared the saved model, CAD meshes, cameras and support exclusions. The archived threshold `max(RGB) > 18` classified more dark surfaces as background.
 
-These files remain available for conservative review. Formal reports in the sibling comparison directories use the documented `RGB > 10` segmentation after the threshold audit recorded in `docs/drone-overlay-comparison.md`.
+The [starting model](../baseline/README.md) and all subsequent shape trials use the existing `max(RGB) > 10` rule. The current geometry differs from the geometry assessed here. See the [fixed-camera protocol](../../../docs/drone-overlay-comparison.md).

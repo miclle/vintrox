@@ -6,7 +6,8 @@ VINTROX One 是一台正在设计的一体式媒体电脑。计划用 Raspberry 
 
 ## 项目进展
 
-- **当前外观**以实测平面屏为比例基准，保留 Alexander Shevchuk 的 Drone 参考中的提手、左右翼板、侧面圆环和后部喷口，底部使用四根支柱。模型用于外观与布局评审，尚不是可打印外壳。后续按实物尺寸、装配和使用需求调整。[八方位总览](cad/renders/orbit-board.png) · [模型与验证边界](docs/drone-concept.md) · [造型来源](references/alexander-shevchuk-drone/README.md)
+- **当前外观**按实测平面屏建立比例。保留四支柱、红翼侧外挂筒、屏幕两侧控件和格栅，重做喷口、回环、边框及背壳等细节。模型用于造型与布局评审，尚未完成打印分件。[FreeCAD 模型](cad/vintrox.FCStd) · [彩色 STEP](cad/vintrox.step) · [八方位总览](cad/renders/orbit-board.png)
+- **参考对照**覆盖 Alexander Shevchuk 的 Drone [全部图片与转台视频](references/alexander-shevchuk-drone/README.md)。整圈 60 方位平均 IoU 为 91.53863%，尚未达到 95%。原有 292 个测点各组都在 5% 屏宽内，补充轨迹 40/42 通过，两处后护板亮边仍超差。[叠加与差异](cad/comparison/README.md) · [模型与验证边界](docs/drone-concept.md)
 - **硬件**已记录屏幕本体、SSK 外接存储和光驱的部分尺寸。用户在 Pi 4B 上为 USB 光驱补充辅助供电后恢复读盘。该次记录缺少光驱与桥接器型号，UJ-898 顶部竖直进退盘、CD-DA 播放和硬盘并发访问仍待台架验证。[测绘记录](docs/validation.md) · [光驱现场记录](docs/usb-optical-drive.md)
 - **软件与整机**已有 Debian 光驱命令行工具。整机媒体界面仍在规划，内部布局、打印分件和整机联调尚未完成。[光驱工具用法](docs/usb-optical-drive.md) · [实施路线图](docs/roadmap.md)
 
@@ -54,7 +55,7 @@ VINTROX One 是一台正在设计的一体式媒体电脑。计划用 Raspberry 
 | [USB CD/DVD 光驱](docs/usb-optical-drive.md) | Debian 13 安装、GUI、读取、供电排障及幂等工具脚本 |
 | [电源与电池](docs/power-system.md) | PD、充电、电源切换、功耗和续航 |
 | [机箱设计](docs/enclosure.md) | 参考外形还原、侧向音响、后部低音与顶部进碟 |
-| [Drone 外形草模](docs/drone-concept.md) | 完整造型探索、低音喷口占位、FCStd/STEP 和整体/背面效果图；非打印套件 |
+| [Drone 外形草模](docs/drone-concept.md) | 外观模型、低音喷口占位、原生颜色、整圈对照和验证边界 |
 | [测量与验证](docs/validation.md) | 尺寸表、联调步骤和记录模板 |
 | [实施路线图](docs/roadmap.md) | 分阶段交付与下一步 |
 | [设计决策](docs/decisions.md) | 已确认方向、候选和替代旧方案 |
@@ -65,4 +66,4 @@ VINTROX One 是一台正在设计的一体式媒体电脑。计划用 Raspberry 
 
 ## License
 
-仓库现有 [MIT License](LICENSE) 保持不变。第三方商品截图仅作选型参考，归属原权利人，不因入库而改授 MIT 许可。
+仓库现有 [MIT License](LICENSE) 保持不变。第三方参考图片、视频与商品截图归属原权利人，仓库的 MIT 许可不涵盖这些素材。

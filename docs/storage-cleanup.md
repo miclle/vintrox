@@ -1,14 +1,18 @@
 # Drone 外观基线与历史归档
 
-当前工作树维护一套 [FreeCAD 模型](../cad/vintrox.FCStd)、[彩色 STEP](../cad/vintrox.step)、预览、固定相机、评分报告和读回证据。相机、原始参考、渲染、透明叠加与交付校验所需工具继续保留。外观模型不是制造定版。[外观对照](../cad/comparison/README.md) · [复现方法](drone-overlay-comparison.md)
+当前工作树维护一套 [FreeCAD 模型](../cad/vintrox.FCStd)、[彩色 STEP](../cad/vintrox.step)、预览、固定相机、评分报告和读回证据。相机、原始参考、渲染、透明叠加与交付校验所需工具继续保留。当前外观仍用于评审。[外观对照](../cad/comparison/README.md) · [复现方法](drone-overlay-comparison.md)
 
-2026-12-05 将 `cad/` 从约 3.6 GB、5,464 个文件精简为约 113 MB、47 个文件。v508 收口时再从工作树移除 242 个退役 CAD 生成、候选与诊断脚本，以及过时的外观迭代交接。路线图与测量清单只保留当前基线和有效工作，旧研究记录不再重复维护。原始参考和硬件测绘资料不受影响。
+## 当前保留范围
 
-展示素材只保留主图和八方位总览。旧展示图和转台可从 `4f1507e` 的 `cad/renders/` 查阅。交付核验汇总按需输出，原始读回报告、固定相机及对照证据仍在当前工作树。
+- 正式几何只保留一对 FCStd 和 STEP，展示图为主图与八方位总览。当前五张原生视图和 STEP 重导入截图与模型哈希关联。被替换的四张原生截图和旧校验模块已移出工作树。
+- 改模前基线和八轮试作保留参数、逐帧数据、局部测量、压缩对照总图及失败原因。重算所需的固定相机、原图标注和[真实 CAD 工具链](drone-overlay-comparison.md)仍在仓库。临时网格、逐帧中间图、GUI 配置及每轮整套模型无需再存一份。
+- 原阈值 18 归档和早期位移筛选用于追溯评分方法和失败原因。两个仅供旧筛选使用的宏不再由现行流程调用，可从下方提交取回。旧工具应在独立目录使用，避免覆盖当前文件。
+- 只清理过期生成物、无调用方的旧入口和本轮临时输出。保留原始参考、硬件测绘资料和 Git 历史。
 
 ## 查阅历史
 
+- `4e9bba4` 保留本次[起点](../cad/comparison/baseline/README.md)的 FCStd、彩色 STEP、原生四视图与两套阈值报告。旧宏可用 `git show 4e9bba4:tools/apply_drone_rigid_offsets.FCMacro` 与 `git show 4e9bba4:tools/apply_drone_z_scale.FCMacro` 查阅。
 - `1dbb03a` 保留完整 v508 基线、原逐图评审文档和退役的相机拟合入口。当前复测沿用已保存的固定相机，不再重新拟合。
 - `6ebe78b` 保留目录精简前仍可取得的旧比较包及 v508 单轮重建资料，旧目录为 `cad/drone-concept/comparison/`。
-- `a612872` 保留本次收口前的 `tools/`、`docs/current-work-handoff.md` 及逐轮文档记录。可用 `git show a612872:docs/validation.md` 或 `git show a612872:docs/roadmap.md` 查询；需要运行历史工具时使用对应历史快照，不在 v508 基线目录重放旧生成命令。
-- 本次只清理工作树，不重写 Git 历史。更早已裁剪的 Git 数据及恢复边界见[历史清理记录](history-cleanup.md)。
+- `a612872` 保留旧目录收口前的 `tools/`、`docs/current-work-handoff.md` 及逐轮文档记录。可用 `git show a612872:docs/validation.md` 或 `git show a612872:docs/roadmap.md` 查询；需要运行历史工具时使用对应历史快照，不在正式目录重放旧生成命令。
+- 2026-12-05 曾将 `cad/` 从约 3.6 GB、5,464 个文件精简为约 113 MB、47 个文件。旧展示图和转台可从 `4f1507e` 的 `cad/renders/` 查阅。更早已裁剪的 Git 数据及恢复边界见[历史清理记录](history-cleanup.md)。

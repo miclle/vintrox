@@ -1,39 +1,82 @@
-# Drone 基线渲染与参考叠加
+# Drone 固定相机与轮廓复测
+
+[当前对照](../cad/comparison/README.md) · [改模前基线](../cad/comparison/baseline/README.md) · [各轮试作](../cad/comparison/iterations/README.md) · [原始素材与来源](../references/alexander-shevchuk-drone/README.md)
 
 ## 参考与读数边界
 
-使用保存后的真实 FreeCAD 几何对照六张编号图、补充近景、十格接触表和原始旋转视频。已记录的轮廓评分、逐点误差与对比图见[外观对照](../cad/comparison/README.md)。
+主指标为原视频 940 × 800 px 的 60 方位 IoU 算术平均。帧编号从 0 开始，每隔 5 帧取一次，最后一帧为 295。每帧取两幅前景掩膜的交集面积除以并集面积，先逐帧计算再求平均。95% 是整圈目标。另报三组结果，沿用历史 87 条记录的加权均值。
 
-十格接触表不能替代原视频评分。历史核对在相同相机和 470 × 400 px 分辨率下发现，两组参考掩膜仅有 96.71% 的平均 IoU。同一份 v491 渲染对接触表为 90.92%，对相应的原视频帧则为 89.33%。正式视频评分仍使用其独立固定相机和分辨率。
+| 输入 | 固定相机 | 解释 |
+| --- | --- | --- |
+| 原视频每 5 帧 | [60 方位](../cad/comparison/dense-video-audit/cameras.json) | 绕机一周，所有方位计入 |
+| 同视频每 30 帧 | [10 方位](../cad/comparison/video-comparison/cameras.json) | 32 个特征点联合透视拟合，坐标 RMS 1.95 px。这十帧也出现在整圈中 |
+| 六张编号图与近景 | [7 个视角](../cad/comparison/stills-comparison/cameras.json) | 按原画幅分别投影。06 为线框，仍保留评分 |
+| 接触表原图 | [10 格](../cad/comparison/sheet-comparison/cameras.json) | 按归档矩形取格，使用对应视频时刻的相机 |
 
-静态图 05 的历史相机试拟合使用 18 个拟合点和 12 个留出点，留出点的重投影误差中位数从 13.99 px 降到 0.99 px，但该诊断没有更换正式评分相机。两项历史核对均可从提交 `6ebe78b` 查阅。
+十格接触表与相应视频帧的掩膜曾在相同 470 × 400 px 下测得平均 IoU 96.71%。同一份历史渲染对两种来源分别为 90.92% 和 89.33%。静态图 05 的一次相机试拟合用 18 个点调整、12 个点留出，留出点的重投影误差中位数从 13.99 px 降到 0.99 px。两项研究可在提交 `6ebe78b` 查阅。当前复测不替换相机，也不按试作逐轮重新拟合。
 
-## 可复现流程
+## 几何与计分
 
-1. 使用 `cad/comparison/video-comparison/cameras.json`、`stills-comparison/cameras.json` 和 `sheet-comparison/cameras.json` 固定相机与参考帧。
-2. 从保存的 `cad/vintrox.FCStd` 生成真实 CAD 三角网格和渲染，不使用非刚性图像变形。四根新增支柱保留在交付模型中。为与原参考比较，轮廓评分排除支柱轴、脚垫、套座和中央支座，具体前缀见[视频评分报告](../cad/comparison/video-comparison/comparison-report.json)。
-3. 将 CAD 渲染与对应参考帧生成 50% 透明叠加、边缘图、差异图和逐视角轮廓 IoU。
-4. 用 `python3 tools/verify_drone_current_delivery.py` 校验 FCStd、STEP、颜色、可见性、参考输入哈希、媒体、相机和比较报告的一致性。
+1. 从保存的 FCStd 读回可见零件和原生颜色，以 0.12 mm 线性偏差三角化。Blender 从相机的视点、目标、焦距、传感器宽度、滚转角及画幅投影。禁止拉伸、非刚性变形和逐件图像对齐。
+2. 原评分用 Cycles CPU 16 采样，CAD 前景取 `alpha > 127`。只移除支柱轴、套座、脚垫各四个与中央座一个，共 13 个对象。剩下的 656 件一起渲染，遮挡由三维几何产生。未遮掉支柱周围的画面。带四支柱的展示图和原生检查包含全部 669 件。
+3. 参考前景取 `max(RGB)>10`，作一像素闭运算并填充小于 100 像素的孔。该规则在起点已经生效。更早的[阈值 18 记录](../cad/comparison/conservative-th18-2026-12-28/README.md)针对改模前几何，当时发现干净黑背景角落的最高通道值为 4，阈值 18 会漏掉深色零件。阈值差异不计入本次几何收益。
+4. 输出原参考、CAD、各占 50% 的叠加、边缘与轮廓差异。差异图中，灰色代表重合，青色仅在参考中出现，红色仅在 CAD 中出现。[独立统计](../cad/comparison/orbit-diagnostics.json)复算每帧前景、并集和独有像素。落在被前景包围的暗区的 CAD 像素可能对应阴影、黑色材料或真开口，全部参与原评分。
 
-正式参考掩膜使用 `max(RGB)>10`，并执行一像素闭运算及小于 100 像素孔洞填充。阈值来自参考图黑背景核查，干净角落的最大 RGB 为 4。旧的 `max(RGB)>18` 结果没有删除，保存在 [`cad/comparison/conservative-th18-2026-12-28`](../cad/comparison/conservative-th18-2026-12-28/) 供复核。两套结果使用相同 FCStd、相机、真实 CAD 三角网格、支柱排除前缀和比较脚本流程，差异只在参考前景分割阈值。这样可以把深色实体表面纳入参考轮廓，同时保留较严格的旧基线，避免把分割变化隐藏成几何收益。
+单独的[材质对照](../cad/comparison/studio-comparison/comparison-board.png)与视频十方位共用相机和网格。它使用 Metal 40 采样，改变表面着色与照明。抗锯齿等差异使二值掩膜每帧有 69 至 121 个像素变化，[逐帧记录](../cad/comparison/shell-boundaries.json)与正式成绩分开。带支柱的主图为 2048 × 2048 px、96 采样，八方位总览为 2400 × 1200 px，每 45° 一张，共用正交比例。
 
-交付包的 `current-component-contours.json` 汇总受测模型的参考像点、最近可见边缘距离和按投影屏宽计算的容差。投影采用固定相机的滚转角。报告绑定受测 FCStd、网格、固定相机和对象 ID 图哈希。每组所有取点达标才计入达标组数，超差组保留方位、零件、坐标、偏差和容差。
+## 局部 5% 如何判断
 
-四根支柱按既定规则从主轮廓评分中排除，但仍需检查实体和可见性。屏幕继续使用实测平面 `210 × 160 × 2 mm`，参考曲面屏和不可观察内部细节仍属于外观限制。
+将实测 210 × 160 × 2 mm 平面屏的八个角点投影，取画面水平方向最大、最小横坐标之差。容差是该跨度的 5%，不使用整幅图片宽度或 200 mm 可视区代替。侧视时容差可小到约 4.4 px。用不透明零件 ID 图定位可见边界，保留被遮挡的原测点。
 
-### 从保存模型重建与复测
+- [前罩、翼板和大喷口](../cad/comparison/landmarks/components.json)沿用 140 个原图点和零件名。[回环](../cad/comparison/landmarks/loops.json)保留 96 点，[侧圆环](../cad/comparison/side-ring-fit.json)保留 56 点。对每个原点计算最近可见边缘的欧氏距离。该组最大距离除以投影屏宽不超过 0.05 才算通过。
+- [新增轨迹](../cad/comparison/landmarks/details.json)来自八个视频方位的 436 个手工标记，覆盖外挂筒、两侧按键与格栅、提手、线缆、机壳、灯和喷口等。逐段按不超过 1 px 的间距插值。42 条轨迹均从参考量到 CAD，11 条闭合轨迹还从 CAD 外缘逐像素量回参考，取双向较大值。仅在这些局部外缘提取时填充组内孔洞。开放轨迹只覆盖可见段。
+- 第 90、240 帧的九条新增轨迹单列用于交叉检查，均在 5% 内。这两个方位在原评分中存在。不能据此声称做了独立盲测或全表面都合格。
+- 第 60、180 帧的[亮边诊断](../cad/comparison/shell-boundaries.png)标出参考线、CAD 可见边界和最大偏差连线。参考线落在两侧后护板投影内部。光照、材质和分件边界的贡献尚无法唯一确定。保留原误差，不以移动标注、忽略遮挡或挖空实体降低读数。
 
-在仓库根目录使用 FreeCAD 26.3.0 自带的 Python（NumPy、Pillow、SciPy）、Blender 5.1.1 Cycles CPU 和 ffmpeg。脚本在指定的空目录输出每个视角的原图、真实渲染、半透明叠加、边缘、差异图和各组报告。它还生成物体 ID 图和独立的整圈像素计数，不写入正式交付。
+## 从保存模型重建与复测
+
+先在仓库根目录使用 Python 3.11 或更高版本检查现有记录。以下两条只需要标准库，第二条在临时副本上测试内容缺失和错误数据。
+
+```sh
+python3 -B tools/verify_drone_current_delivery.py
+python3 -B -m unittest discover -s tests -p test_drone_delivery.py -v
+```
+
+要重新渲染，已验证的环境为 macOS、FreeCAD 26.3.0 自带 Python 与 OCCT 8.0.2、NumPy、Pillow、SciPy、Blender 5.1.1 Cycles 和 PATH 中的 ffmpeg。默认从 `/Applications` 查找程序，支持 `FREECAD_BIN`、`FREECAD_RESOURCES` 和 `BLENDER_BIN` 覆盖。GUI 使用隔离配置。以下命令在新目录输出四组原尺寸图像、叠加与差异图、ID 图和全部局部测量。
 
 ```sh
 work=$(mktemp -d)
-tools/review_drone_model.sh cad/vintrox.FCStd "$work"
+tools/review_drone_model.sh cad/vintrox.FCStd "$work/review"
+tools/check_drone_display.sh cad/vintrox.FCStd "$work/review/meshes.json" "$work/capture"
+tools/render_drone_previews.sh cad/vintrox.FCStd "$work/review" "$work/finished"
+/Applications/FreeCAD.app/Contents/Resources/bin/python tools/explain_drone_differences.py \
+  cad/vintrox.FCStd "$work/review" "$work/finished"
 ```
 
-[改模前基线](../cad/comparison/baseline/README.md)与各次候选使用同一套相机。主读数为 940 × 800 原视频每 5 帧一次的 60 方位算术平均，十方位是其中的子集。拼图和静态组另报，87 项合计仅为沿用的加权汇总，含重复方位。第 06 张静图为线框，仍计入原组，其前景覆盖率不直接代表实体吻合度。
+无 Metal 设备时，可为展示脚本设置 `DRONE_DEVICE=CPU`。正式评分固定为 CPU。查看整圈第 160 帧可打开 `$work/review/dense-comparison/orbit-160-comparison.png`。十个重合视角沿用 `video-00` 至 `video-09` 名称。脚本使用空输出目录，避免旧文件混入。
 
-[主要取点](../cad/comparison/landmarks/components.json)沿用历史 `6ebe78b` 中的 v449 像点与部件名。[底部回环](../cad/comparison/landmarks/loops.json)保留原 96 点，[侧圆环](../cad/comparison/side-ring-fit.json)保留原 56 点。复测无需检出历史工具。旧报告基于 FreeCAD 1.1.4，跨版本先检查原件、相机、网格与图像各自的哈希，再核对逐项偏差。网格字节差异不能计为造型收益。
+## 从基线重建整套交付
 
-[补充标注](../cad/comparison/landmarks/details.json)依据原始视频手工描出 42 条可见边界，含 436 个点。按 1 像素以内的间隔插值，在真实几何的物体 ID 图上检查对应零件组的最近可见外缘。11 条闭合轮廓还逐像素检查反向距离。单条结果取两个方向中的最大值除以该视角投影的 210 mm 面板水平跨度。开口轨迹仅检查标注可见段。局部外缘计算填充零件组内部孔洞，整机评分始终保留原开口和分割算法。侧视容差可能只有几个像素，读数同时保留像素误差。边界线不等同于实体尺寸，尤其注意高光、间隙与遮挡。
+须能读取提交 `4e9bba4`。下列命令从原件重新生成参数化候选、独立导入彩色 STEP、检查接合与实体，再收集展示和评分记录。执行时使用新目录，保留正式文件。
 
-`orbit-diagnostics.json` 独立核对整圈每帧交集、并集、两个方向的独有像素与参考封闭暗区的贡献。暗区统计只用于定位问题，不据此修补参考、改变透明度或抵扣差异。整机无改图、无逐件相机拟合。四支柱连同其脚垫、套座和中央支座只在参考比较中排除，正式模型、原生截图和展示图全部保留。
+```sh
+set -eu
+work=$(mktemp -d)
+fc=/Applications/FreeCAD.app/Contents/Resources
+py="$fc/bin/python"
+git show 4e9bba4:cad/vintrox.FCStd > "$work/base.FCStd"
+recipe=cad/comparison/iterations/hubs/parameters.json
+t="$work/trial"
+tools/build_drone_candidate.sh "$work/base.FCStd" "$recipe" "$t"
+cp "$t/model/candidate.FCStd" "$t/vintrox.FCStd"
+tools/review_drone_model.sh "$t/vintrox.FCStd" "$t/review"
+tools/check_drone_display.sh "$t/vintrox.FCStd" "$t/review/meshes.json" "$t/capture"
+tools/render_drone_previews.sh "$t/vintrox.FCStd" "$t/review" "$t/finished"
+"$py" tools/explain_drone_differences.py "$t/vintrox.FCStd" "$t/review" "$t/finished"
+mkdir "$work/hubs"
+cp "$recipe" "$work/hubs/parameters.json"
+"$py" tools/archive_drone_iteration.py "$t" "$work/hubs"
+PYTHONPATH="$fc/lib" "$py" tools/collect_drone_delivery.py "$t" "$work/hubs" "$work/out"
+```
+
+`$work/out` 包含本轮模型与 37 份检查、图像和渲染文件，供独立复核。固定相机、历史标注、基线和试作归档另存于 `cad/comparison/`。收集脚本不覆盖仓库。FCStd 和 STEP 含保存元数据，哈希用于约束同一次生成的文件。跨次重建需对比可见对象、几何、颜色、接合、逐帧读数和局部测量，不能以哈希变化推断外形变化。

@@ -6,9 +6,9 @@
 
 - [x] 确认 VINTROX 一体式媒体电脑定位。
 - [x] 确认 Drone 外观优先、3D 打印、不采用木制材料。
-- [x] 建立外观模型与固定相机比较流程，保存[当前效果与外观对照](../cad/comparison/README.md)。按照最新外观要求继续进行有证据的候选迭代，正式模型仍需通过 FCStd、彩色 STEP 和完整视角门槛后才替换。
-- [x] 完成 2026-12-28 比例与刚性位移候选筛选，z 比例候选未通过严格 STEP 读回，主机下移 `0.5 mm` 候选完成完整 87 视角审计但未提升为正式基线。[筛选记录](../cad/comparison/candidate-screening-2026-12-28/)
-- [x] 完成前罩下移 `1 mm`、后部后移 `2 mm` 的局部 Placement 候选审计。静态图组回退，继续保留 v508 正式文件。
+- [x] 固定参考相机、支柱排除范围、评分与局部标注，保留[改模前基线](../cad/comparison/baseline/README.md)及[早期候选筛选](../cad/comparison/candidate-screening-2026-12-28/README.md)。
+- [x] 按多视角差异完成[八轮参数化试作](../cad/comparison/iterations/README.md)，同步 [FCStd、彩色 STEP 与展示图](drone-concept.md)。核对保存读回、中文名、原生颜色、实体和局部接合。
+- [ ] [整圈 60 方位](../cad/comparison/README.md)平均 91.53863%，低于 95%。补充轨迹仍有[两处背壳亮边](../cad/comparison/shell-boundaries.png)超差。保留当前读数，有新视角或明确分件证据时复核。
 - [ ] 在已有面板、光驱和 SSK 外壳测绘基础上，补齐驱动板型号与最大厚度、光驱固定耳、存储插头净空和左右音箱独立尺寸。[测绘表](validation.md#1-测绘表)
 
 ## M1 核心硬件互通

@@ -32,15 +32,16 @@
 
 ## 重建与复测
 
-在仓库根目录运行。工具依赖见[复现说明](../../../docs/drone-overlay-comparison.md)。使用本机独立 FreeCAD GUI 进程和空目录，不操作当前打开的设计。若改用首轮 fittings 参数，预期在接触读回处返回非零，仍可在检查读回 JSON 后执行复测。重放时中文名已受保护。原始归档不会被覆盖。
+在仓库根目录运行。工具依赖见[复现说明](../../../docs/drone-overlay-comparison.md)。使用本机独立 FreeCAD GUI 进程和空目录，不操作当前打开的设计。选定参数为 `hubs`。重放 `fittings`、`rim` 和 `panel` 时原接触检查预期返回非零，保留读回报告，不能作为合格交付。重放时中文名已受保护。原始归档不会被覆盖。
 
 ```sh
 work=$(mktemp -d)
 git show 4e9bba4:cad/vintrox.FCStd > "$work/base.FCStd"
 recipe=cad/comparison/iterations/hubs/parameters.json
 tools/build_drone_candidate.sh "$work/base.FCStd" "$recipe" "$work/trial"
-tools/review_drone_model.sh "$work/trial/model/candidate.FCStd" "$work/trial/review"
-tools/check_drone_display.sh "$work/trial/model/candidate.FCStd" "$work/trial/review/meshes.json" "$work/capture"
+cp "$work/trial/model/candidate.FCStd" "$work/trial/vintrox.FCStd"
+tools/review_drone_model.sh "$work/trial/vintrox.FCStd" "$work/trial/review"
+tools/check_drone_display.sh "$work/trial/vintrox.FCStd" "$work/trial/review/meshes.json" "$work/trial/capture"
 mkdir "$work/evidence"
 cp "$recipe" "$work/evidence/parameters.json"
 /Applications/FreeCAD.app/Contents/Resources/bin/python tools/archive_drone_iteration.py "$work/trial" "$work/evidence"
