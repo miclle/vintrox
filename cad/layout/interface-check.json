@@ -1,0 +1,447 @@
+{
+  "source_sha256": "e6d3dfe3f9dae51cd4c816c5b74ade95f976e3ab227d1b9df6b417f863d9bb6d",
+  "units": "mm",
+  "freecad": [
+    "26",
+    "3",
+    "0"
+  ],
+  "occ": "8.0.2",
+  "exterior_against_each_subject": 670,
+  "slot": {
+    "old_opening_xy": [
+      104.16,
+      5.0
+    ],
+    "old_trim_width": 112.56,
+    "old_disc_y": 63.6,
+    "slot_y": 80.0,
+    "axis_move_y": 16.4,
+    "trial_opening_xy": [
+      124,
+      5
+    ],
+    "new_trim_width": 132.4,
+    "nominal_margin_each_xy": [
+      2.0,
+      1.9
+    ],
+    "stroke_centre_z": [
+      338.0,
+      195.5
+    ],
+    "drive_top_z": 260,
+    "disc_exposure_above_trim_for_trial_grip": 20,
+    "drive_to_trim_top": 10.0
+  },
+  "reliefs": {
+    "TopSlotTrim": {
+      "source_mm3": 3502.8,
+      "candidate_mm3": 1948.83437
+    },
+    "MainEnclosureShell": {
+      "source_mm3": 434619.12588,
+      "candidate_mm3": 422923.49882
+    },
+    "SlopedUpperArmour": {
+      "source_mm3": 131867.27833,
+      "candidate_mm3": 131034.94071
+    },
+    "RoofSideClosure_1": {
+      "source_mm3": 22232.01997,
+      "candidate_mm3": 22178.79791
+    },
+    "RoofSideClosure_001": {
+      "source_mm3": 22274.94275,
+      "candidate_mm3": 22200.33786
+    },
+    "RearServicePanel": {
+      "source_mm3": 351475.91366,
+      "candidate_mm3": 341034.14099
+    },
+    "RearRailCarrier": {
+      "source_mm3": 140849.84354,
+      "candidate_mm3": 132198.58905
+    }
+  },
+  "source": {
+    "ScreenPanel210x160x2": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 3461.73743,
+        "RoofSideClosure_001": 34.12186,
+        "RoofSideClosure_1": 34.12188,
+        "SlopedUpperArmour": 1.00359
+      },
+      "touching": []
+    },
+    "BackFlex": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 700.3662
+      },
+      "touching": [
+        "RoofSideClosure_1"
+      ]
+    },
+    "Drive": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "SlopedUpperArmour",
+      "gap_mm": 5.22193
+    },
+    "DiscSweep": {
+      "intersections_mm3": {
+        "SlopedUpperArmour": 62.7264,
+        "TopSlotTrim": 30.24
+      },
+      "touching": []
+    },
+    "DiscOutside": {
+      "intersections_mm3": {
+        "SlopedUpperArmour": 62.7264,
+        "TopSlotTrim": 30.24
+      },
+      "touching": []
+    },
+    "FingerSpace": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "TopSlotTrim",
+      "gap_mm": 5.0
+    },
+    "OldDiscPath": {
+      "intersections_mm3": {
+        "SlopedUpperArmour": 475.2
+      },
+      "touching": []
+    },
+    "OldDrive": {
+      "intersections_mm3": {
+        "InstrumentMount": 2165.88952,
+        "SlopedUpperArmour": 84.32227
+      },
+      "touching": []
+    },
+    "WooferEnvelope_D88_Depth40": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 1591.63639
+      },
+      "touching": [
+        "WooferMountSeat"
+      ]
+    },
+    "PairTrial": {
+      "intersections_mm3": {
+        "BassChamberBackplate": 2236.92493,
+        "BassNeckFastener1": 33.23805,
+        "BassNeckFastener2": 33.23805,
+        "BassNeckFastener3": 33.23805,
+        "BassNozzleRearCollar": 7803.40784,
+        "BassNozzleShell": 14828.61796,
+        "MainEnclosureShell": 50232.0,
+        "NozzleRootClamp0": 882.57742,
+        "NozzleRootClamp1": 129.38595,
+        "NozzleRootClamp5": 129.38595,
+        "PerforatedSpeakerFlangeLeft": 2879.85823,
+        "PerforatedSpeakerFlangeRight": 2879.6988,
+        "SideClosureLeft": 200.48782,
+        "SideClosureRight": 200.48774,
+        "SideMechanicalBackingLeft": 40.09687,
+        "SideMechanicalBackingRight": 40.0969,
+        "SpeakerBarrelLeft": 12557.331,
+        "SpeakerBarrelRight": 12557.331,
+        "SpeakerCentreLeft": 5089.3801,
+        "SpeakerCentreRight": 5089.3801,
+        "SpeakerHubNeckLeft": 16536.51189,
+        "SpeakerHubNeckRight": 16536.5119,
+        "SpeakerLipTrimLeft": 133.44134,
+        "SpeakerLipTrimRight": 133.44134,
+        "SpeakerOuterLipLeft": 12084.99159,
+        "SpeakerOuterLipRight": 12085.01643,
+        "SpeakerRearSealLeft": 11644.44734,
+        "SpeakerRearSealRight": 11644.44734,
+        "SpeakerRetainerLeft1": 156.14671,
+        "SpeakerRetainerLeft2": 75.25148,
+        "SpeakerRetainerLeft4": 156.14671,
+        "SpeakerRetainerRight1": 156.14671,
+        "SpeakerRetainerRight2": 75.25148,
+        "SpeakerRetainerRight4": 156.14671,
+        "SpeakerScallopCollarLeft": 6896.00159,
+        "SpeakerScallopCollarRight": 6895.96611,
+        "SpeakerSurroundLeft": 3625.3252,
+        "SpeakerSurroundRight": 3625.3252,
+        "SpeakerVisualConeLeft": 11726.34564,
+        "SpeakerVisualConeRight": 11726.34564,
+        "UtilityBarrelLeft": 269.96431,
+        "UtilityCollarLeft2": 39.78274,
+        "UtilityCollarLeft3": 9.36881,
+        "VisibleWireLeft105": 54.60102,
+        "VisibleWireLeft218": 32.93514,
+        "VisibleWireRight105": 54.59573,
+        "VisibleWireRight218": 32.9342,
+        "WooferMountSeat": 424.50933
+      },
+      "touching": []
+    },
+    "LeftOutlet": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 4222.29249,
+        "SpeakerCentreLeft": 5089.3801,
+        "SpeakerHubNeckLeft": 30573.9797,
+        "SpeakerRearSealLeft": 2010.6193,
+        "SpeakerVisualConeLeft": 1130.97336,
+        "WingEdgeLeft": 1026.44304,
+        "WingHubMarkLeft": 7.25006,
+        "WingHubSeatLeft": 125.34499,
+        "WingInnerPaintLeft": 615.86583,
+        "WingPaintLeft": 3591.50381,
+        "WingRaisedFaceLeft": 3078.43149
+      },
+      "touching": []
+    },
+    "RightOutlet": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 4222.29904,
+        "SpeakerCentreRight": 5089.3801,
+        "SpeakerHubNeckRight": 30573.9797,
+        "SpeakerRearSealRight": 2010.6193,
+        "SpeakerVisualConeRight": 1130.97336,
+        "WingEdgeRight": 1026.14004,
+        "WingHubMarkRight": 1.25795,
+        "WingHubSeatRight": 121.88012,
+        "WingInnerPaintRight": 1073.60812,
+        "WingPaintRight": 3591.4888,
+        "WingRaisedFaceRight": 3078.41936
+      },
+      "touching": []
+    },
+    "RcaL": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 565.48661,
+        "RearRailCarrier": 2355.52415,
+        "RearServicePanel": 2855.70772
+      },
+      "touching": []
+    },
+    "PlugL": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "RearRailCarrier",
+      "gap_mm": 3.0
+    },
+    "RcaR": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 565.48675,
+        "RearRailCarrier": 2375.04405,
+        "RearServicePanel": 2855.70772
+      },
+      "touching": []
+    },
+    "PlugR": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "RearRailCarrier",
+      "gap_mm": 3.0
+    },
+    "SingleInlet": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 560.0,
+        "RearRailCarrier": 2352.0,
+        "RearServicePanel": 2828.0
+      },
+      "touching": []
+    },
+    "InletPlug": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "RearRailCarrier",
+      "gap_mm": 3.0
+    },
+    "trim_to_roof_overlap_mm3": 1837.98469,
+    "disc_to_handle_mm": 51.29146,
+    "woofer_to_main_mm": 0.0
+  },
+  "candidate": {
+    "ScreenPanel210x160x2": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "MainEnclosureShell",
+      "gap_mm": 0.6
+    },
+    "BackFlex": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "RoofSideClosure_1",
+      "gap_mm": 0.6
+    },
+    "Drive": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "SlopedUpperArmour",
+      "gap_mm": 5.22193
+    },
+    "DiscSweep": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "SlopedUpperArmour",
+      "gap_mm": 1.9
+    },
+    "DiscOutside": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "SlopedUpperArmour",
+      "gap_mm": 1.9
+    },
+    "FingerSpace": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "TopSlotTrim",
+      "gap_mm": 5.0
+    },
+    "OldDiscPath": {
+      "intersections_mm3": {
+        "SlopedUpperArmour": 475.2
+      },
+      "touching": []
+    },
+    "OldDrive": {
+      "intersections_mm3": {
+        "InstrumentMount": 2165.88952,
+        "SlopedUpperArmour": 84.32227
+      },
+      "touching": []
+    },
+    "WooferEnvelope_D88_Depth40": {
+      "intersections_mm3": {},
+      "touching": [
+        "WooferMountSeat"
+      ],
+      "nearest": "WooferMountSeat",
+      "gap_mm": 0.0
+    },
+    "PairTrial": {
+      "intersections_mm3": {
+        "BassChamberBackplate": 2236.92493,
+        "BassNeckFastener1": 33.23805,
+        "BassNeckFastener2": 33.23805,
+        "BassNeckFastener3": 33.23805,
+        "BassNozzleRearCollar": 7803.40784,
+        "BassNozzleShell": 14828.61796,
+        "MainEnclosureShell": 50232.0,
+        "NozzleRootClamp0": 882.57742,
+        "NozzleRootClamp1": 129.38595,
+        "NozzleRootClamp5": 129.38595,
+        "PerforatedSpeakerFlangeLeft": 2879.85823,
+        "PerforatedSpeakerFlangeRight": 2879.6988,
+        "SideClosureLeft": 200.48782,
+        "SideClosureRight": 200.48774,
+        "SideMechanicalBackingLeft": 40.09687,
+        "SideMechanicalBackingRight": 40.0969,
+        "SpeakerBarrelLeft": 12557.331,
+        "SpeakerBarrelRight": 12557.331,
+        "SpeakerCentreLeft": 5089.3801,
+        "SpeakerCentreRight": 5089.3801,
+        "SpeakerHubNeckLeft": 16536.51189,
+        "SpeakerHubNeckRight": 16536.5119,
+        "SpeakerLipTrimLeft": 133.44134,
+        "SpeakerLipTrimRight": 133.44134,
+        "SpeakerOuterLipLeft": 12084.99159,
+        "SpeakerOuterLipRight": 12085.01643,
+        "SpeakerRearSealLeft": 11644.44734,
+        "SpeakerRearSealRight": 11644.44734,
+        "SpeakerRetainerLeft1": 156.14671,
+        "SpeakerRetainerLeft2": 75.25148,
+        "SpeakerRetainerLeft4": 156.14671,
+        "SpeakerRetainerRight1": 156.14671,
+        "SpeakerRetainerRight2": 75.25148,
+        "SpeakerRetainerRight4": 156.14671,
+        "SpeakerScallopCollarLeft": 6896.00159,
+        "SpeakerScallopCollarRight": 6895.96611,
+        "SpeakerSurroundLeft": 3625.3252,
+        "SpeakerSurroundRight": 3625.3252,
+        "SpeakerVisualConeLeft": 11726.34564,
+        "SpeakerVisualConeRight": 11726.34564,
+        "UtilityBarrelLeft": 269.96431,
+        "UtilityCollarLeft2": 39.78274,
+        "UtilityCollarLeft3": 9.36881,
+        "VisibleWireLeft105": 54.60102,
+        "VisibleWireLeft218": 32.93514,
+        "VisibleWireRight105": 54.59573,
+        "VisibleWireRight218": 32.9342,
+        "WooferMountSeat": 424.50933
+      },
+      "touching": []
+    },
+    "LeftOutlet": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 4222.29249,
+        "SpeakerCentreLeft": 5089.3801,
+        "SpeakerHubNeckLeft": 30573.9797,
+        "SpeakerRearSealLeft": 2010.6193,
+        "SpeakerVisualConeLeft": 1130.97336,
+        "WingEdgeLeft": 1026.44304,
+        "WingHubMarkLeft": 7.25006,
+        "WingHubSeatLeft": 125.34499,
+        "WingInnerPaintLeft": 615.86583,
+        "WingPaintLeft": 3591.50381,
+        "WingRaisedFaceLeft": 3078.43149
+      },
+      "touching": []
+    },
+    "RightOutlet": {
+      "intersections_mm3": {
+        "MainEnclosureShell": 4222.29904,
+        "SpeakerCentreRight": 5089.3801,
+        "SpeakerHubNeckRight": 30573.9797,
+        "SpeakerRearSealRight": 2010.6193,
+        "SpeakerVisualConeRight": 1130.97336,
+        "WingEdgeRight": 1026.14004,
+        "WingHubMarkRight": 1.25795,
+        "WingHubSeatRight": 121.88012,
+        "WingInnerPaintRight": 1073.60812,
+        "WingPaintRight": 3591.4888,
+        "WingRaisedFaceRight": 3078.41936
+      },
+      "touching": []
+    },
+    "RcaL": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "MainEnclosureShell",
+      "gap_mm": 0.6
+    },
+    "PlugL": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "RearRailCarrier",
+      "gap_mm": 3.0
+    },
+    "RcaR": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "MainEnclosureShell",
+      "gap_mm": 0.6
+    },
+    "PlugR": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "RearRailCarrier",
+      "gap_mm": 3.0
+    },
+    "SingleInlet": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "MainEnclosureShell",
+      "gap_mm": 0.6
+    },
+    "InletPlug": {
+      "intersections_mm3": {},
+      "touching": [],
+      "nearest": "RearRailCarrier",
+      "gap_mm": 3.0
+    },
+    "trim_to_roof_overlap_mm3": 0.0,
+    "disc_to_handle_mm": 51.29146,
+    "woofer_to_main_mm": 1.0
+  },
+  "inputs_sha256": "cce0f9939fa1a697f2038a870baa17d98861cc33853b20902e70b28057e81cd2"
+}
