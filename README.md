@@ -8,12 +8,15 @@ VINTROX One 是一台正在设计的一体式媒体电脑。计划用 Raspberry 
 
 - **当前外观**按实测平面屏建立比例。保留四支柱、红翼侧外挂筒、屏幕两侧控件和格栅，重做喷口、回环、边框及背壳等细节。[近景对照](cad/comparison/studio-comparison/fittings.png)可查看拨钮红标、四颗灯和嵌入格栅。模型用于造型与布局评审，尚未完成打印分件。[FreeCAD 模型](cad/vintrox.FCStd) · [彩色 STEP](cad/vintrox.step) · [八方位总览](cad/renders/orbit-board.png)
 - **参考对照**覆盖 Alexander Shevchuk 的 Drone [全部图片与转台视频](references/alexander-shevchuk-drone/README.md)。整圈 60 方位平均 IoU 从 91.24054% 升至 91.53612%，尚未达到 95%。原有 292 个测点各组都在 5% 屏宽内，补充轨迹 40/42 通过，两处后护板亮边仍超差。[叠加与差异](cad/comparison/README.md) · [模型与验证边界](docs/drone-concept.md)
+- **内部布局**保留正式外观，单独试放硬件和线束。原壳与 8 个占位相交，候选局部让位后 65 个常驻占位之间及其与候选壳之间均无正体积交叠。三个检修开口已做刚体扫掠，实际装配待验证。[内部装配 FCStd](cad/vintrox-layout.FCStd) · [局部彩色 STEP](cad/vintrox-layout-parts.step) · [布局和检修顺序](docs/internal-layout.md)
 - **硬件**已记录屏幕本体、SSK 外接存储和光驱的部分尺寸。用户在 Pi 4B 上为 USB 光驱补充辅助供电后恢复读盘。该次记录缺少光驱与桥接器型号，UJ-898 顶部竖直进退盘、CD-DA 播放和硬盘并发访问仍待台架验证。[测绘记录](docs/validation.md) · [光驱现场记录](docs/usb-optical-drive.md)
-- **软件与整机**已有 Debian 光驱命令行工具。整机媒体界面仍在规划，内部布局、打印分件和整机联调尚未完成。[光驱工具用法](docs/usb-optical-drive.md) · [实施路线图](docs/roadmap.md)
+- **软件与整机**已有 Debian 光驱命令行工具。整机媒体界面仍在规划，按实测件定型、打印分件和整机联调尚未完成。[光驱工具用法](docs/usb-optical-drive.md) · [实施路线图](docs/roadmap.md)
 
 外壳与内部固定结构计划采用 3D 打印。造型优先，音质允许让步。背面朝后下方的大喷口预留低音单元，与侧向 L/R 组成内置 2.1。低音单元、声腔和功放通道待选型。
 
 ![Drone 外形评审草模](cad/renders/hero.png)
+
+[![合壳与内部试放](cad/layout/overview.png)](docs/internal-layout.md)
 
 ## 当前基线
 
@@ -27,7 +30,7 @@ VINTROX One 是一台正在设计的一体式媒体电脑。计划用 Raspberry 
 | 新增低音 | 背面朝后下方的大喷口内增加低音单元，造型优先 | 单元、声腔、低通、独立功放通道与供电未定；不沿用 L/R 的额定值 |
 | 音频链路 | 内置音响 + RCA Line Out | 独立 DAC；小型 TPA3118D2 板优先候选，TPA3116D2 备选 |
 | 电源 | 内置电池、整机 Type-C 电源输入 | USB-C PD + 电源路径管理 + 电池 + 分路稳压；具体模块未定 |
-| 外壳与固定结构 | 科技、现代、个性；3D 打印制造 | 按屏幕尺寸调整参考造型比例；侧向发声、顶部进碟候选保留；已有独立外形草模，内部装配与制造分件待完成 |
+| 外壳与固定结构 | 科技、现代、个性；3D 打印制造 | 按屏幕尺寸调整参考造型比例；侧向发声、顶部进碟候选保留；已完成独立外形草模和内部试放，固定结构与制造分件待完成 |
 | 系统 | CD、本地影音、网络、应用 | Linux + 媒体界面，保留桌面/应用入口，技术栈未定 |
 
 ## 布局与电源的约束
@@ -56,6 +59,7 @@ VINTROX One 是一台正在设计的一体式媒体电脑。计划用 Raspberry 
 | [电源与电池](docs/power-system.md) | PD、充电、电源切换、功耗和续航 |
 | [机箱设计](docs/enclosure.md) | 参考外形还原、侧向音响、后部低音与顶部进碟 |
 | [Drone 外形草模](docs/drone-concept.md) | 外观模型、低音喷口占位、原生颜色、整圈对照和验证边界 |
+| [内部布局与检修](docs/internal-layout.md) | 真实屏幕、光驱和线束试放，三个开口、拆装顺序与待测项 |
 | [测量与验证](docs/validation.md) | 尺寸表、联调步骤和记录模板 |
 | [实施路线图](docs/roadmap.md) | 分阶段交付与下一步 |
 | [设计决策](docs/decisions.md) | 已确认方向、候选和替代旧方案 |
