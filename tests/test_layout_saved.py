@@ -16,8 +16,38 @@ class Saved(unittest.TestCase):
         result = verify()
         self.assertTrue(result["readback_consistent"])
         self.assertTrue(result["static_no_positive_overlap"])
+        self.assertEqual(result["review_boards_checked"], 6)
         self.assertEqual(result["blocked_after_release"], ["RemoveSub", "RemoveBatteryDirect"])
         self.assertFalse(result["physical_acceptance"])
+
+    def test_mismatched_boards(self):
+        saved = ROOT/"cad/layout"
+        with tempfile.TemporaryDirectory() as work:
+            proof = Path(work)
+            manifest = proof/"previews.json"
+            for p in saved.glob("*.png"):
+                (proof/p.name).symlink_to(p)
+            for error, view, key, value in (
+                    ("Camera mismatch", "opened", "view", [[0, 1, 0], [1, 2, 3], 662]),
+                    ("Incomplete assembly", "closed", "count", 740),
+                    ("Incomplete cutaway", "looms", "objects_sha256", "0"*64),
+                    ("Wrong moving group", "nozzle", "moving", ["Trial_NozzleCover"]),
+                    ("Wrong displacement", "hatch", "delta_mm", [0, 0, 154]),
+                    ("Unrequested motion", "back", "motion", {"moving": ["Dac"]})):
+                with self.subTest(view=view, key=key):
+                    record = json.loads((saved/"previews.json").read_text())
+                    target = record["renders"][view]
+                    if key in ("moving", "delta_mm"):
+                        target = target["motion"]
+                    target[key] = value
+                    manifest.write_text(json.dumps(record))
+                    with self.assertRaisesRegex(ValueError, error):
+                        verify(previews=proof)
+            manifest.write_bytes((saved/"previews.json").read_bytes())
+            (proof/"covers.png").unlink()
+            (proof/"covers.png").symlink_to(saved/"overview.png")
+            with self.assertRaisesRegex(ValueError, "Wrong board"):
+                verify(previews=proof)
 
     def test_stale_files(self):
         with tempfile.TemporaryDirectory() as work:

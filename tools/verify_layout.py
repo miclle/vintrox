@@ -1,5 +1,6 @@
-"""Read the saved FCStd ZIP, checks and exchange hashes without installing FreeCAD."""
+"""Check saved geometry, exchange and review boards without FreeCAD or Blender."""
 
+import argparse
 from collections import Counter
 import hashlib
 import json
@@ -62,7 +63,67 @@ def archive_parts(path):
         return parts, groups
 
 
-def verify(cad=CAD):
+def verify_boards(directory, parts, geometry, fit):
+    record = read(directory/"previews.json")
+    require(record["model"] == geometry["fcstd_sha256"] and record["fit_sha256"] == geometry["fit_sha256"],
+            "Review boards use a different model or fit")
+    require(set(record["scripts"]) == {"export_layout_views.py", "render_layout.py", "draw_layout.py",
+                                       "render_layout.sh", "drone_materials.py", "render_drone_concept.py"},
+            "Missing drawing source")
+    for name, value in record["scripts"].items():
+        require(digest(Path(__file__).parent/name) == value, f"Changed drawing script {name}")
+    heights = {"overview.png": 1480, "wiring.png": 1630, "sections.png": 2240,
+               "disc.png": 1670, "service.png": 1870, "covers.png": 1550}
+    require(heights.keys() == record["sheets"].keys(), "Missing review board")
+    for name, height in heights.items():
+        path = directory/name
+        require(digest(path) == record["sheets"][name], f"Wrong board {name}")
+        with path.open("rb") as stream:
+            require(stream.read(24) == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + struct.pack(">II", 2400, height),
+                    f"Wrong size {name}")
+    renders = record["renders"]
+    movements = {"window": ("RemoveWindow", [0, -115, 0]), "hatch": ("RemoveHatch", [0, 0, 155]),
+                 "nozzle": ("RemoveNozzle", [0, 59.51021514, -86.50742335])}
+    require(record["size"] == 2100 and record["samples"] == 64, "Incorrect render resolution or sampling")
+    require(set(renders) == {"closed", "opened", "core", "looms", "back", "entry", "sockets", *movements},
+            "Missing Cycles view")
+    for first, second in (("opened", "closed"), ("looms", "core")):
+        require(renders[first]["view"] == renders[second]["view"], f"Camera mismatch in {first}")
+    full = {k for k, p in parts.items() if p["group"] not in {
+        "original", "service", "motion", "pull", "space", "access", "diagnosis", "passage"}}
+    core = {k for k in full if parts[k]["group"] not in {"trial", "shell", "base", "panel"}}
+    require(len(full) == 741 and len(core) == 64, "Wrong assembly composition")
+    for name, row in renders.items():
+        if name not in movements:
+            require(row["motion"] is None, f"Unrequested motion in {name}")
+            continue
+        action, delta = movements[name]
+        group = row["motion"]
+        members = fit["service_checks"][action]["moving"]
+        keys = {"Trial_"+k if "Trial_"+k in full else k for k in members}
+        require(group and group["action"] == action and group["moving"] == sorted(keys) and keys <= full,
+                f"Wrong moving group in {name}")
+        require(len(group["delta_mm"]) == 3 and all(abs(a-b) < 1e-6 for a, b in zip(group["delta_mm"], delta)),
+                f"Wrong displacement in {name}")
+    for names, keys in ((("closed", "entry", "sockets", *movements), full), (("core", "back"), core)):
+        identity = hashlib.sha256("\n".join(sorted(keys)).encode()).hexdigest()
+        for name in names:
+            require(renders[name]["objects_sha256"] == identity and renders[name]["count"] == len(keys),
+                    f"Incomplete assembly in {name}")
+    # Cutaways intentionally hide obstructing parts. Lock both lists after visual inspection.
+    for name, count, identity in (
+            ("opened", 578, "de4f5c9f625c7d0f165070f7856e331186ae7508ccafb85a84de19c8b391b29f"),
+            ("looms", 53, "3c28ae47a3019a441bf21b59a6d9146e6cfd06bbd89db2ecac00dce41c52d4fe")):
+        require(renders[name]["objects_sha256"] == identity and renders[name]["count"] == count,
+                f"Incomplete cutaway in {name}")
+    planes = {"centre": [0, 0], "plan": [2, 150], "upper": [2, 188], "cross": [1, 125], "mouth": [2, 268.9]}
+    require({k: v[:2] for k, v in record["section_positions"].items()} == planes, "Unexpected section planes")
+    require(record["section_object_counts"] == {"centre": 144, "plan": 126, "upper": 131, "cross": 101, "mouth": 11},
+            "Incomplete CAD sections")
+    return len(heights)
+
+
+def verify(cad=CAD, *, geometry_only=False, previews=None):
     data = cad/"layout"
     source = cad/"vintrox.FCStd"
     model = cad/"vintrox-layout.FCStd"
@@ -109,6 +170,7 @@ def verify(cad=CAD):
     require(clear and fit["installed_clear_of_positive_overlap"] == clear, "Unresolved layout interference")
     checks = fit["service_checks"]
     require(len(checks) == 36, "Missing motion checks")
+
     def requires_skin(name):
         row = checks[name]
         return row["assumed_skin_removal"] or any(requires_skin(k) for k in row["requires"])
@@ -124,6 +186,7 @@ def verify(cad=CAD):
         require(not checks[name]["release"] and checks[name]["path_without_assumed_skin_removal"]
                 and checks[name]["after_release"]["gap_mm"] >= .5, f"Obstructed cover {name}")
     return {"readback_consistent": True, "parts": len(parts), "groups": len(groups),
+            "review_boards_checked": 0 if geometry_only else verify_boards(previews or data, parts, geometry, fit),
             "step_solids": step["solids"], "native_solids": geometry["checked_solids"],
             "static_no_positive_overlap": fit["installed_clear_of_positive_overlap"],
             "blocked_after_release": [n for n, r in fit["service_checks"].items()
@@ -133,4 +196,8 @@ def verify(cad=CAD):
 
 
 if __name__ == "__main__":
-    print(json.dumps(verify(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--geometry-only", action="store_true", help="Allow regenerating missing or stale boards")
+    choice.add_argument("--previews", type=Path, help="Check new boards before replacing the delivered images")
+    print(json.dumps(verify(**vars(parser.parse_args())), indent=2))

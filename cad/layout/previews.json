@@ -1,0 +1,460 @@
+{
+  "model": "fa64bb1b151cefc289aac9a5e60b8f6da6e8f224c57aaea83263ef35d05b5d73",
+  "samples": 64,
+  "size": 2100,
+  "device": "METAL",
+  "blender": "5.1.1",
+  "renders": {
+    "window": {
+      "view": [
+        [
+          1.45,
+          -0.82,
+          0.46
+        ],
+        [
+          -12,
+          91,
+          150
+        ],
+        650
+      ],
+      "count": 741,
+      "motion": {
+        "action": "RemoveWindow",
+        "delta_mm": [
+          0,
+          -115,
+          0
+        ],
+        "moving": [
+          "ActiveArea200x150",
+          "PixelEye27",
+          "PixelEyeTop27",
+          "PixelEyeTop_39",
+          "PixelEye_39",
+          "PixelMouth",
+          "PixelSmileHighlight",
+          "ScreenCurvedCover",
+          "Trial_FrontInsert"
+        ]
+      },
+      "objects_sha256": "e27e4c9e58c5aafe2185217e8659a8f27ba477685d4efc66fa98db366a074540",
+      "png_sha256": "9b85616099ae162c80e954b092d042a0f1aecc21ec67feca556495ab9dd53bcb"
+    },
+    "hatch": {
+      "view": [
+        [
+          0.52,
+          -1,
+          0.66
+        ],
+        [
+          2.5,
+          122,
+          164
+        ],
+        696
+      ],
+      "count": 741,
+      "motion": {
+        "action": "RemoveHatch",
+        "delta_mm": [
+          0,
+          0,
+          155
+        ],
+        "moving": [
+          "Trial_SlotHatch",
+          "Trial_TopSlotTrim"
+        ]
+      },
+      "objects_sha256": "e27e4c9e58c5aafe2185217e8659a8f27ba477685d4efc66fa98db366a074540",
+      "png_sha256": "95e9e12cad49af9109c0c10e6ae08a5be75ec360a2de8eec513aef5f965d4de9"
+    },
+    "nozzle": {
+      "view": [
+        [
+          -1.1,
+          1,
+          0.13
+        ],
+        [
+          0.3,
+          117,
+          144
+        ],
+        625
+      ],
+      "count": 741,
+      "motion": {
+        "action": "RemoveNozzle",
+        "delta_mm": [
+          0.0,
+          59.510215140179994,
+          -86.50742334603136
+        ],
+        "moving": [
+          "BassDustCap",
+          "BassInnerThroat",
+          "BassNozzleMouthRing",
+          "BassNozzleRolledLip",
+          "BassSideStripe0_2",
+          "BassSideStripe1_2",
+          "BassSpeakerGasket",
+          "BassVisualCone",
+          "BassWarningCaption",
+          "BassWarningHeading",
+          "BassWarningPlaque",
+          "BassWarningRedBand",
+          "NozzlePetal0",
+          "NozzlePetal1",
+          "NozzlePetal10",
+          "NozzlePetal11",
+          "NozzlePetal2",
+          "NozzlePetal3",
+          "NozzlePetal4",
+          "NozzlePetal5",
+          "NozzlePetal6",
+          "NozzlePetal7",
+          "NozzlePetal8",
+          "NozzlePetal9",
+          "NozzlePetalEdgeRail0_1",
+          "NozzlePetalEdgeRail0_20",
+          "NozzlePetalEdgeRail10_226",
+          "NozzlePetalEdgeRail10_245",
+          "NozzlePetalEdgeRail11_249",
+          "NozzlePetalEdgeRail11_268",
+          "NozzlePetalEdgeRail1_24",
+          "NozzlePetalEdgeRail1_43",
+          "NozzlePetalEdgeRail2_46",
+          "NozzlePetalEdgeRail2_65",
+          "NozzlePetalEdgeRail3_69",
+          "NozzlePetalEdgeRail3_88",
+          "NozzlePetalEdgeRail4_110",
+          "NozzlePetalEdgeRail4_91",
+          "NozzlePetalEdgeRail5_114",
+          "NozzlePetalEdgeRail5_133",
+          "NozzlePetalEdgeRail6_136",
+          "NozzlePetalEdgeRail6_155",
+          "NozzlePetalEdgeRail7_159",
+          "NozzlePetalEdgeRail7_178",
+          "NozzlePetalEdgeRail8_181",
+          "NozzlePetalEdgeRail8_200",
+          "NozzlePetalEdgeRail9_204",
+          "NozzlePetalEdgeRail9_223",
+          "NozzlePetalEndHem0",
+          "NozzlePetalEndHem1",
+          "NozzlePetalEndHem10",
+          "NozzlePetalEndHem11",
+          "NozzlePetalEndHem2",
+          "NozzlePetalEndHem3",
+          "NozzlePetalEndHem4",
+          "NozzlePetalEndHem5",
+          "NozzlePetalEndHem6",
+          "NozzlePetalEndHem7",
+          "NozzlePetalEndHem8",
+          "NozzlePetalEndHem9",
+          "NozzlePetalGuide0_0",
+          "NozzlePetalGuide0_1",
+          "NozzlePetalGuide10_0",
+          "NozzlePetalGuide10_1",
+          "NozzlePetalGuide11_0",
+          "NozzlePetalGuide11_1",
+          "NozzlePetalGuide1_0",
+          "NozzlePetalGuide1_1",
+          "NozzlePetalGuide2_0",
+          "NozzlePetalGuide2_1",
+          "NozzlePetalGuide3_0",
+          "NozzlePetalGuide3_1",
+          "NozzlePetalGuide4_0",
+          "NozzlePetalGuide4_1",
+          "NozzlePetalGuide5_0",
+          "NozzlePetalGuide5_1",
+          "NozzlePetalGuide6_0",
+          "NozzlePetalGuide6_1",
+          "NozzlePetalGuide7_0",
+          "NozzlePetalGuide7_1",
+          "NozzlePetalGuide8_0",
+          "NozzlePetalGuide8_1",
+          "NozzlePetalGuide9_0",
+          "NozzlePetalGuide9_1",
+          "NozzlePetalHinge0",
+          "NozzlePetalHinge1",
+          "NozzlePetalHinge10",
+          "NozzlePetalHinge11",
+          "NozzlePetalHinge2",
+          "NozzlePetalHinge3",
+          "NozzlePetalHinge4",
+          "NozzlePetalHinge5",
+          "NozzlePetalHinge6",
+          "NozzlePetalHinge7",
+          "NozzlePetalHinge8",
+          "NozzlePetalHinge9",
+          "NozzlePetalInset0",
+          "NozzlePetalInset1",
+          "NozzlePetalInset10",
+          "NozzlePetalInset11",
+          "NozzlePetalInset2",
+          "NozzlePetalInset3",
+          "NozzlePetalInset4",
+          "NozzlePetalInset5",
+          "NozzlePetalInset6",
+          "NozzlePetalInset7",
+          "NozzlePetalInset8",
+          "NozzlePetalInset9",
+          "NozzlePetalRidge0",
+          "NozzlePetalRidge1",
+          "NozzlePetalRidge10",
+          "NozzlePetalRidge11",
+          "NozzlePetalRidge2",
+          "NozzlePetalRidge3",
+          "NozzlePetalRidge4",
+          "NozzlePetalRidge5",
+          "NozzlePetalRidge6",
+          "NozzlePetalRidge7",
+          "NozzlePetalRidge8",
+          "NozzlePetalRidge9",
+          "RearCyanLowerLeft",
+          "RearCyanLowerRight",
+          "Trial_NozzleCover",
+          "Trial_NozzleFrame",
+          "Trial_NozzleLiner",
+          "Trial_NozzlePanel"
+        ]
+      },
+      "objects_sha256": "e27e4c9e58c5aafe2185217e8659a8f27ba477685d4efc66fa98db366a074540",
+      "png_sha256": "0456fad1f8bca50770c7ebfc3f35bbe242b4eccbe0af2157262d35b70e06a33c"
+    },
+    "closed": {
+      "view": [
+        [
+          0.68,
+          -1,
+          0.41
+        ],
+        [
+          -1.3,
+          124,
+          157
+        ],
+        662
+      ],
+      "count": 741,
+      "motion": null,
+      "objects_sha256": "e27e4c9e58c5aafe2185217e8659a8f27ba477685d4efc66fa98db366a074540",
+      "png_sha256": "56960742ab7d3611b5a9f0b981c0dec00764b85035d7e863163001de90b00f3f"
+    },
+    "opened": {
+      "view": [
+        [
+          0.68,
+          -1,
+          0.41
+        ],
+        [
+          -1.3,
+          124,
+          157
+        ],
+        662
+      ],
+      "count": 578,
+      "motion": null,
+      "objects_sha256": "de4f5c9f625c7d0f165070f7856e331186ae7508ccafb85a84de19c8b391b29f",
+      "png_sha256": "fb8680f691083b6987b0de69520610294b50b55a9eae957eb281dd739546a1d9"
+    },
+    "core": {
+      "view": [
+        [
+          0.68,
+          -1,
+          0.47
+        ],
+        [
+          -2.6,
+          110,
+          155.4
+        ],
+        335
+      ],
+      "count": 64,
+      "motion": null,
+      "objects_sha256": "0f03ae87d6c3a3ade3145c2cf3324dde5673839746eeb253a029437a76409442",
+      "png_sha256": "d0a406a3e7bab878db2d0f413913e153a1f2b1f61bbc290567c374834aa3add4"
+    },
+    "looms": {
+      "view": [
+        [
+          0.68,
+          -1,
+          0.47
+        ],
+        [
+          -2.6,
+          110,
+          155.4
+        ],
+        335
+      ],
+      "count": 53,
+      "motion": null,
+      "objects_sha256": "3c28ae47a3019a441bf21b59a6d9146e6cfd06bbd89db2ecac00dce41c52d4fe",
+      "png_sha256": "a2f4a494d7d3ed5d630147d0cc57302cb98057a6d1b256256a9034fe6d618962"
+    },
+    "back": {
+      "view": [
+        [
+          -0.8,
+          1,
+          0.46
+        ],
+        [
+          -3.2,
+          113,
+          166.6
+        ],
+        338
+      ],
+      "count": 64,
+      "motion": null,
+      "objects_sha256": "0f03ae87d6c3a3ade3145c2cf3324dde5673839746eeb253a029437a76409442",
+      "png_sha256": "20f1d8230fcb94ea35abe62219d59d5ee5087e26749f22c9448e6a5cc6ba14ae"
+    },
+    "entry": {
+      "view": [
+        [
+          0.35,
+          -1,
+          1.36
+        ],
+        [
+          0,
+          79,
+          259
+        ],
+        202
+      ],
+      "count": 741,
+      "motion": null,
+      "objects_sha256": "e27e4c9e58c5aafe2185217e8659a8f27ba477685d4efc66fa98db366a074540",
+      "png_sha256": "0c98916e021334aecaa1b705e7dd3f8e87f1375461d7ab3b82429c0c0cc08d7a"
+    },
+    "sockets": {
+      "view": [
+        [
+          -0.31,
+          1,
+          0.36
+        ],
+        [
+          0,
+          240,
+          208
+        ],
+        202
+      ],
+      "count": 741,
+      "motion": null,
+      "objects_sha256": "e27e4c9e58c5aafe2185217e8659a8f27ba477685d4efc66fa98db366a074540",
+      "png_sha256": "547e3c674a8a62247eb3a019bfcaac87ae1a849fa0da5e9c311b41d70f8044cf"
+    }
+  },
+  "sections_sha256": "6424b09eac452467fd91d4dd4fd0c09749e981d49bc6bd9f64fcdf8e079da170",
+  "section_positions": {
+    "centre": [
+      0,
+      0,
+      [
+        1,
+        2
+      ],
+      [
+        -200,
+        0,
+        300,
+        405
+      ]
+    ],
+    "plan": [
+      2,
+      150,
+      [
+        0,
+        1
+      ],
+      [
+        -160,
+        -44,
+        160,
+        282
+      ]
+    ],
+    "upper": [
+      2,
+      188,
+      [
+        0,
+        1
+      ],
+      [
+        -160,
+        -44,
+        160,
+        282
+      ]
+    ],
+    "cross": [
+      1,
+      125,
+      [
+        0,
+        2
+      ],
+      [
+        -164,
+        35,
+        164,
+        302
+      ]
+    ],
+    "mouth": [
+      2,
+      268.9,
+      [
+        0,
+        1
+      ],
+      [
+        -76,
+        60,
+        76,
+        100
+      ]
+    ]
+  },
+  "section_object_counts": {
+    "centre": 144,
+    "plan": 126,
+    "upper": 131,
+    "cross": 101,
+    "mouth": 11
+  },
+  "fit_sha256": "cf8d7c967ed04a9cb8ca92eef704303299ddad22f0d788be10f28be1c7ad8115",
+  "scripts": {
+    "export_layout_views.py": "c1b5debc0e68071c2b4c626edcd3311dfa959ef852ada1849dd72ec3464e3e8a",
+    "render_layout.py": "e3a7e2efa47d43476504bd35aa3f04ec7dfc9cbae1f50821fa04dada777a54be",
+    "draw_layout.py": "03cce3f3d7a61334dd50a4ab7b6103e637ef873ed7e636a708b1ae43ed090b28",
+    "render_layout.sh": "c5b5f412b9691300d330dbf749c9b01193fdc2d63378ce3fe0dfa598166cfcb6",
+    "drone_materials.py": "32a46fce292b0d19ae75b736c24e1d923fa073f0c24612b14637a997cf1ab2c4",
+    "render_drone_concept.py": "6c22f2383985521570d10e3f215fff16371e424c51033ec539f94974ace2432a"
+  },
+  "sheets": {
+    "covers.png": "c7b073b23e4fac7d91d4c27a6235f35375f7fdf116af4580587d7d9a4dd1bcdf",
+    "disc.png": "2a862bacdf5e39179b9852fac93b5a5879e99f0ebac23e42f3ebc88b8abaa5d2",
+    "overview.png": "3df30de5eb6ba4d1a5c3659ed7ee200d58a7296923dcb2aa4155856731a76c07",
+    "sections.png": "0e48b8667b6e68d3a35bbcbc6be00daa68a07bf308bd3b632a3e8111a152a697",
+    "service.png": "43e6ed2e6c949d55f43b67e078e75f7f103c095260e4334ff1006a668010a069",
+    "wiring.png": "6c0b4b78924530835f0a42ca67af78803d569388da8f52b13fdd148f8e411c96"
+  }
+}
