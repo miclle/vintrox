@@ -114,15 +114,7 @@ def switch_legend(doc, angle, details=None):
         ('UtilitySwitchTextLeft', '左侧外挂筒开关标字', letters, doc.UtilityLegendRight),
     ):
         shape.Placement = doc.UtilityBarrelLeft.Placement.multiply(shape.Placement)
-        obj = doc.addObject('Part::Feature', key)
-        obj.Label = label
-        obj.Shape = shape
-        obj.addProperty('App::PropertyString', 'RenderMaterial', 'Appearance')
-        obj.RenderMaterial = source.RenderMaterial
-        obj.ViewObject.ShapeColor = tuple(source.ViewObject.ShapeColor[:3])
-        obj.ViewObject.DisplayMode = 'Shaded'
-        obj.ViewObject.Visibility = True
-        additions[key] = (label, len(shape.Solids), list(obj.ViewObject.ShapeColor[:3]))
+        add_feature(doc, key, label, shape, source, additions)
     return additions
 
 
@@ -237,9 +229,16 @@ def vented_spine(shape, sign, settings):
         if not hole.isSame(outer.OuterWire):
             face = face.cut(Part.Face(hole))
     thickness = shape.optimalBoundingBox(False, False).XLength
+    flange = settings.get('return_mm', 0)
     plate = face.Faces[0].extrude(V(-sign*thickness, 0, 0))
-    edge, = [e for e in plate.Edges if e.BoundBox.ZMin > 231.5 and e.Length > 40
-             and e.CenterOfMass.x*sign > 108]
+    if flange:
+        extension = face.Faces[0].extrude(V(-sign*(thickness+flange), 0, 0))
+        inset = min(x, x-sign*(thickness+flange))-1
+        lip = extension.common(Part.makeBox(thickness+flange+2, 70, 10, V(inset, 22, 230.5)))
+        plate = plate.fuse(lip).removeSplitter()
+        thickness += flange
+    edge, = [e for e in plate.Edges if e.BoundBox.ZMin > 231.5 and e.Length > 38
+             and e.CenterOfMass.x*sign > 108 and e.BoundBox.ZMax > 234]
     plate = plate.makeFillet(settings['corner_radius_mm'], [edge])
     width = settings['slot_width_mm']
     for y in settings['slot_centers_mm']:
@@ -258,15 +257,25 @@ def shoulder_details(doc, settings, changed):
                         and sign*o.Shape.CenterOfMass.x > 0), key=lambda o: o.Shape.CenterOfMass.y)
         for obj, y in zip(marks, settings['stripe_y_mm'], strict=True):
             band = shoulder_band(crown, sign, y, settings['stripe_lean_mm'], settings['stripe_width_mm'])
-            solid, = band.cut(doc.ProjectingBrow.Shape).Solids
+            band = band.cut(doc.ProjectingBrow.Shape)
+            if settings.get('return_mm'):
+                band = band.cut(doc.getObject('HoodShoulderPlate'+side).Shape)
+            solid, = band.Solids
             obj.Shape = solid
             changed.add(obj.Name)
         obj = doc.getObject('SideFrontSpine'+side)
-        obj.Shape = vented_spine(obj.Shape, sign, settings)
-        back = doc.getObject('SideFrontSpineLiner'+side)
         box = obj.Shape.optimalBoundingBox(False, False)
+        spine = vented_spine(obj.Shape, sign, settings)
+        if settings.get('fit_clamps'):
+            # The outside fillet propagates along the tangent edge to the foot.
+            # Leave the original clamp in place and form its seat on the spine.
+            clamp = doc.LowerPodClamp_1 if sign == -1 else doc.LowerPodClamp_001
+            spine, = spine.cut(clamp.Shape).Solids
+        obj.Shape = spine
+        back = doc.getObject('SideFrontSpineLiner'+side)
         x = box.XMin-.81 if sign == 1 else box.XMax
-        back.Shape = Part.makeBox(.81, 39., 14.3, V(x, 35.7, 216.))
+        back.Shape = Part.makeBox(.81, 39., 14.5 if settings.get('return_mm') else 14.3,
+                                  V(x, 35.7, 216.))
         changed.update([obj.Name, back.Name])
 
 
@@ -317,6 +326,11 @@ def lamp_geometry(doc, settings, ratio):
         cap = cap.cut(lamp)
         lamp.Placement = mount.multiply(lamp.Placement)
         lamps.append(lamp)
+    if settings.get('stepped_controls'):
+        for i in range(4):
+            rib = doc.getObject('UtilityCapRibLeft'+str(i)).Shape.copy()
+            rib.Placement = mount.inverse().multiply(rib.Placement)
+            cap = cap.cut(rib)
     cap.Placement = mount.multiply(cap.Placement)
     doc.UtilityCapLeft.Shape, = cap.Solids
     return lamps
@@ -342,19 +356,91 @@ def trim_controls(doc):
 def accessory_details(doc, settings, ratio, additions):
     """Keep all three existing lights and add the fourth seen in still 01."""
     align_controls(doc, settings)
+    if settings.get('stepped_controls'):
+        pointer = recessed_switch(doc, settings)
+        add_feature(doc, 'UtilitySwitchIndexLeft', '左侧外挂筒拨钮红标', pointer,
+                    doc.UtilitySwitchRedLeft, additions)
+        rounded_button(doc)
+        indicator_ring(doc, ratio)
     trim_controls(doc)
     lamps = lamp_geometry(doc, settings, ratio)
     if len(lamps) != 4:
         raise ValueError('Expected four separate blue indicator lenses')
     for index in range(3):
         doc.getObject('UtilityLEDLeft'+str(index)).Shape = lamps[index]
-    source = doc.UtilityLEDLeft0
-    obj = doc.addObject('Part::Feature', 'UtilityLEDLeft3')
-    obj.Label = '外挂筒青色指示灯 — 左侧·04'
-    obj.Shape = lamps[3]
+    add_feature(doc, 'UtilityLEDLeft3', '外挂筒青色指示灯 — 左侧·04', lamps[3], doc.UtilityLEDLeft0, additions)
+
+
+def add_feature(doc, key, label, shape, source, additions):
+    obj = doc.addObject('Part::Feature', key)
+    obj.Label = label
+    obj.Shape = shape
     obj.addProperty('App::PropertyString', 'RenderMaterial', 'Appearance')
     obj.RenderMaterial = source.RenderMaterial
     obj.ViewObject.ShapeColor = tuple(source.ViewObject.ShapeColor[:3])
     obj.ViewObject.DisplayMode = 'Shaded'
     obj.ViewObject.Visibility = True
-    additions[obj.Name] = (obj.Label, 1, list(obj.ViewObject.ShapeColor[:3]))
+    additions[obj.Name] = (obj.Label, len(shape.Solids), list(obj.ViewObject.ShapeColor[:3]))
+
+
+def recessed_switch(doc, settings):
+    """Make the slider project past the yellow window, leaving a slot for its red index."""
+    pivot = V(-132, 0, 77)
+
+    def panel(u, y, z, width, length, depth, radius):
+        shape = Part.makeBox(width, length, depth, pivot+V(u-width/2, y-length/2, z))
+        return shape.makeFillet(radius, [e for e in shape.Edges if e.BoundBox.ZLength > depth*.9])
+
+    def mounted(shape):
+        shape.rotate(pivot, V(0, 1, 0), -63+settings['rocker_delta_deg'])
+        shape.Placement = doc.UtilityBarrelLeft.Placement.multiply(shape.Placement)
+        return shape
+
+    slider = panel(0, 117.5, 21.68, 6.8, 13.66, 2.24, .88)
+    slider = slider.makeFillet(.32, [e for e in slider.Edges if e.BoundBox.ZMin > 100.91])
+    hollow = panel(0, 117.5, 23.22, 3.59, 10.85, 1.64, .71)
+    slider, = slider.cut(hollow).Solids
+    slider = slider.makeFillet(.18, [e for e in slider.Edges
+                                     if e.BoundBox.ZMin > 100.91 and 111.9 < e.CenterOfMass.y < 123.1
+                                     and abs(e.CenterOfMass.x+132) < 2.0])
+    pointer = panel(0, 113.6, 23.22, 3.10, 1.37, .35, .41)
+    pointer = pointer.makeFillet(.16, [e for e in pointer.Edges if e.BoundBox.ZMin > 100.56])
+    doc.UtilitySwitchLeft.Shape = mounted(slider)
+    return mounted(pointer)
+
+
+def indicator_ring(doc, ratio):
+    """Model concentric steps and three interrupted highlights around the red lamp."""
+    center = V(-132, 90-19*ratio, 77)
+    axis = V(0, -1, 0)
+
+    def ring(outer, inner, start, thickness):
+        rim = Part.makeCylinder(outer, thickness, center+axis*start, axis)
+        bore = Part.makeCylinder(inner, thickness+.4, center+axis*(start-.2), axis)
+        return rim.cut(bore)
+
+    base = ring(6.90, 3.18, 0, .68)
+    outside = ring(6.85, 6.31, .68, .39)
+    inner = ring(4.45, 3.18, .68, .59)
+    segments = ring(5.86, 5.07, .68, .68)
+    for degree in (0, 120, 240):
+        notch = Part.makeBox(1.8, 2.6, 2.9, center+V(-.9, -2, 4.6))
+        notch.rotate(center, axis, degree)
+        segments = segments.cut(notch)
+    indicator, = base.fuse([outside, inner, segments]).removeSplitter().Solids
+    indicator.Placement = doc.UtilityBarrelLeft.Placement.multiply(indicator.Placement)
+    doc.UtilityIndicatorLeft.Shape = indicator
+
+
+def rounded_button(doc):
+    """Round the projecting red key on the barrel."""
+    button = doc.UtilitySwitchRedLeft
+    sh = button.Shape.copy()
+    mount = sh.Placement
+    sh.Placement = App.Placement()
+    top = sh.optimalBoundingBox(False, False).ZMax
+    sh = sh.makeFillet(.88, [edge for edge in sh.Edges if edge.CenterOfMass.z > top-.01])
+    groove = Part.makeTorus(2.11, .155, V(0, 0, top))
+    sh, = sh.cut(groove).Solids
+    sh.Placement = mount
+    button.Shape = sh

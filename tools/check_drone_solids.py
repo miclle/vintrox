@@ -15,6 +15,7 @@ from export_candidate_drone_meshes import saved_colors
 LEGEND = {'UtilitySwitchPlateLeft': ('左侧外挂筒开关铭牌', 1),
           'UtilitySwitchTextLeft': ('左侧外挂筒开关标字', 6)}
 LAMP = {'UtilityLEDLeft3': ('外挂筒青色指示灯 — 左侧·04', 1)}
+INDEX = {'UtilitySwitchIndexLeft': ('左侧外挂筒拨钮红标', 1)}
 
 
 def digest(path: Path) -> str:
@@ -52,14 +53,15 @@ def compare_bounds(first: list, second: list) -> float:
 
 
 def check_palette(base: Path, model: Path) -> dict:
-    """Match saved diffuse RGB by object name, including the two labels and fourth lamp."""
+    """Match saved diffuse RGB by object name, including matching sources of new objects."""
     with ZipFile(base) as old_zip, ZipFile(model) as new_zip:
         old = saved_colors(old_zip)
         new = saved_colors(new_zip)
     changed = sorted(n for n, rgb in old.items() if new.get(n) != rgb)
     for name, source in [('UtilitySwitchPlateLeft', 'CheekUtilityLabelRight'),
                          ('UtilitySwitchTextLeft', 'UtilityLegendRight'),
-                         ('UtilityLEDLeft3', 'UtilityLEDLeft0')]:
+                         ('UtilityLEDLeft3', 'UtilityLEDLeft0'),
+                         ('UtilitySwitchIndexLeft', 'UtilitySwitchRedLeft')]:
         if name in new and new[name] != old[source]:
             changed.append(name)
     if changed:
@@ -104,7 +106,7 @@ def interfaces(old: dict, new: dict, changed: set[str]) -> dict:
                 scope="Prior touching or intersecting surfaces of edited parts, not fit or print clearance")
 
 
-def detail_contacts(shapes):
+def detail_contacts(shapes, fitted_clamps):
     """Explicitly remeasure the new lens seats, switch interfaces and shoulder joins."""
     pairs = [('UtilityCapLeft', 'UtilityLEDLeft'+str(i)) for i in range(4)]
     pairs.extend([('UtilityCapLeft', 'UtilityFrontLensLeft'),
@@ -115,8 +117,15 @@ def detail_contacts(shapes):
                   ('UtilityControlLeft', 'UtilityControlInsetLeft'),
                   ('UtilityControlInsetLeft', 'UtilityBarrelLeft'),
                   ('UtilityControlInsetLeft', 'UtilitySwitchLeft')])
+    if INDEX.keys() <= shapes.keys():
+        pairs.extend([('UtilitySwitchLeft', 'UtilitySwitchIndexLeft'),
+                      ('UtilityCapLeft', 'UtilityIndicatorLeft')])
+        pairs.extend([('UtilityCapLeft', 'UtilityCapRibLeft'+str(i)) for i in range(4)])
     for side in ('Left', 'Right'):
         pairs.append(('SideFrontSpine'+side, 'SideFrontSpineLiner'+side))
+    if fitted_clamps:
+        pairs.extend([('SideFrontSpineLeft', 'LowerPodClamp_1'),
+                      ('SideFrontSpineRight', 'LowerPodClamp_001')])
     for name, shape in shapes.items():
         if name.startswith('HoodMark'):
             side = 'Left' if shape.Solids[0].CenterOfMass.x < 0 else 'Right'
@@ -139,7 +148,8 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
     names = visible(model)
     added = set(recipe.get("added", []))
     original = visible(base)
-    if added not in (set(), set(LEGEND), set(LEGEND) | set(LAMP)) or added & original or original | added != names:
+    allowed = (set(), set(LEGEND), set(LEGEND | LAMP), set(LEGEND | LAMP | INDEX))
+    if added not in allowed or added & original or original | added != names:
         raise ValueError("Visible object set differs")
     changed = set(recipe["changed"])
     if not added <= changed <= names or any(n.startswith(("ScreenPanel", "ActiveArea", "Support",
@@ -160,7 +170,7 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
         unchanged, regressions, labels = [], [], []
         for name, shape in new.items():
             if name in added:
-                label, count = (LEGEND | LAMP)[name]
+                label, count = (LEGEND | LAMP | INDEX)[name]
                 if doc.getObject(name).Label != label:
                     labels.append(name)
                 if len(shape.Solids) != count or advanced(shape):
@@ -191,7 +201,7 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
             if max(gaps) > 1e-5:
                 raise ValueError("Detached plate or lettering")
         if LAMP.keys() <= added:
-            contacts['details'] = detail_contacts(new)
+            contacts['details'] = detail_contacts(new, recipe.get("fitted_clamps"))
         print("Contacts", contacts, flush=True)
         shown = [new[n] for n in sorted(names)]
         source = Part.makeCompound(shown)

@@ -188,6 +188,8 @@ def build():
                   recipe_sha256=digest(recipe), changed=sorted(changed), added=sorted(additions),
                   recessed_hubs=params.get("side_detail", {}).get("recess_hub", False),
                   freecad_version=App.Version()[:3])
+    if params.get("shoulder", {}).get("fit_clamps"):
+        report["fitted_clamps"] = True
     (output / "build.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
