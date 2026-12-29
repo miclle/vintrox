@@ -26,9 +26,11 @@ D-029 / D-030 确定以屏幕尺寸调整 Drone 造型比例，侧向 L/R 保留
 
 ## 当前证据
 
-采用[侧板连续收圆的试作](../cad/comparison/iterations/flush/audit.json)。固定相机和原分割规则下，整圈平均从 91.24054% 升至 91.53612%，七张静图平均从 87.45314% 降至 87.38921%。[回环](../cad/comparison/visible-loop-edges.json)六组最大偏差从 7.94% 降至 4.63%，[补充轨迹](../cad/comparison/visible-details.json)从 26/42 提升到 40/42。两处背壳和整圈目标仍未通过。
+采用[调整小喷管外罩的试作](../cad/comparison/iterations/cowls/audit.json)。04、05 原图对照中，改前大喷管露出的锥盆过多，叶片间隙太宽，小喷管的罩口也有偏移。三只喷管改用错位双层叶瓣，保留原安装位和实测平面屏。[158 点测量](../cad/comparison/nozzles/README.md)由 5/12 组在屏宽 5% 内改善到 12/12，06 线框中的大喷管瓣端偏差增大，仍在限内。首版双层叶瓣挡住一处底部回环，最终只调两只小喷管的过渡截面。
 
-[天线与回环试作](../cad/comparison/iterations/loops/audit.json)曾达到 91.54258%，但后续的背壳调整让两条超差轨迹回到限内。再切出扬声器连接筒的凹座，消除了两侧中心件和锥面的重叠，当时复核了 403 对原有接触。后续根据近景补齐第四颗灯、开关红标和侧梁折边，重做格栅与方向键的安装面。[格栅安装面调整后](../cad/comparison/iterations/keys/audit.json)整圈平均为 91.54290%，近景可见格栅下端有缺口。采用完整收圆的下缘后，整圈平均比这次试作低 0.00678 个百分点，局部通过数不变。选定模型保留了 434 对原有接触。综合取舍见[试作记录](../cad/comparison/iterations/README.md)。原有 667 件颜色保持，新增铭牌、标字、灯和红标沿用已有配色。[保留证据](../cad/comparison/README.md)
+相对[喷管改版前](../cad/comparison/iterations/flush/audit.json)，整圈平均从 91.53612% 降至 91.52747%，七张静图平均从 87.38921% 升至 87.41474%。保留这次整圈回退，优先解决明确指出的三处喷管造型。相对[最初基线](../cad/comparison/baseline/README.md)，整圈平均提高 0.28693 个百分点。[回环](../cad/comparison/visible-loop-edges.json)六组最大偏差从 7.94% 降至 4.63%，[补充轨迹](../cad/comparison/visible-details.json)从 26/42 提升到 40/42。两处背壳和整圈目标仍未通过。
+
+[天线与回环试作](../cad/comparison/iterations/loops/audit.json)曾达到 91.54258%，但后续的背壳调整让两条超差轨迹回到限内。再切出扬声器连接筒的凹座，消除了两侧中心件和锥面的重叠，当时复核了 403 对原有接触。后续根据近景补齐第四颗灯、开关红标和侧梁折边，重做格栅与方向键的安装面。[格栅安装面调整后](../cad/comparison/iterations/keys/audit.json)整圈平均为 91.54290%，近景可见格栅下端有缺口。采用完整收圆的下缘后，整圈平均比这次试作低 0.00678 个百分点，局部通过数不变。当时的 `flush` 模型保留了涉及修改件的 434 对原有接触。综合取舍见[试作记录](../cad/comparison/iterations/README.md)。原有 667 件颜色保持，新增铭牌、标字、灯和红标沿用已有配色。[保留证据](../cad/comparison/README.md)
 
 [后护板局部对照](../cad/comparison/shell-boundaries.png)显示第 60、180 帧的标注处在零件投影内部。不能单凭一道亮边决定在连续壳体上开孔。固定原标注和原始误差，等待能区分表面、开口和遮挡的证据。实测平面屏及当前外罩不因效果图的曲面观感而变形。
 

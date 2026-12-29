@@ -220,6 +220,9 @@ def rear(doc, params, changed):
 def pod_shell(root, params):
     """Blend the untouched inclined root into the new local rim, including a recessed seat."""
     r = params["cuff_radius_mm"]
+    ra, rb = params.get("shoulder_radii_mm", (22.8, 25.1))
+    ya, yb = params.get("shoulder_offsets_mm", (2.3, 2.8))
+    taper = params.get("rim_taper_mm", 1.78)
     direction = root.Rotation.multVec(Z)
 
     def profile(r0, r1, r2, rows):
@@ -235,12 +238,12 @@ def pod_shell(root, params):
 
         first = circle(root.Base, r0, direction)
         end = V(0, 0, -1.5)
-        second = oval(root.Base*.72+end*.28+V(0, 2.3, 0), r1, (direction*2+Z).normalize())
-        third = oval(root.Base*.43+end*.57+V(0, 2.8, 0), r2, (direction+Z*2).normalize())
+        second = oval(root.Base*.72+end*.28+V(0, ya, 0), r1, (direction*2+Z).normalize())
+        third = oval(root.Base*.43+end*.57+V(0, yb, 0), r2, (direction+Z*2).normalize())
         return loft([first, second, third]+[circle(V(0, 0, z), radius) for z, radius in rows])
 
-    outer = profile(19.4, 22.8, 25.1, [(-7.3, r-1.78), (-2.3, r),
-                                (-.87, r-.39), (-.24, r-1.04), (0, r-1.98)])
+    outer = profile(19.4, ra, rb, [(-7.3, r-taper), (-2.3, r),
+                                    (-.87, r-.39), (-.24, r-1.04), (0, r-1.98)])
     bore = profile(15, 18.8, 20.7, [(-11, 19.0), (-8, 18.1)])
     aperture = Part.makeCylinder(19.3, 8, V(0, 0, -8))
     return outer.cut(bore.fuse(aperture))

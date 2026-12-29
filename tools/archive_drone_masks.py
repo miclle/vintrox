@@ -1,6 +1,7 @@
 """Keep lossless full-resolution silhouettes for the baseline and all fixed-camera trials."""
 import argparse
 from collections.abc import Iterator
+from contextlib import nullcontext
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -67,28 +68,52 @@ def cad_frames(name: str, review: Path) -> Iterator[tuple[str, bytes]]:
         yield f'{name}/{frame:03}.pbm', bitmap(mask)
 
 
-def pack(reviews: Path, output: Path) -> None:
-    """Bind the original runs to their archived model, mesh and render manifests."""
+def pack(reviews: Path, output: Path, previous: Path | None = None) -> None:
+    """Bind original runs. When extending a ZIP, recheck its references and all trial IoUs."""
     sources = dict(camera_sha256=digest(CAMERAS), video_sha256=digest(VIDEO), models={})
-    with ZipFile(output, 'x') as archive:
+    with (ZipFile(previous) if previous else nullcontext()) as prior, ZipFile(output, 'x') as archive:
+        old = {}
+        if prior:
+            index = json.loads(prior.read('sources.json'))
+            old = index['models']
+            require(list(old) == list(MODELS[:len(old)])
+                    and index['camera_sha256'] == sources['camera_sha256']
+                    and index['video_sha256'] == sources['video_sha256']
+                    and len(prior.infolist()) == 1 + 60*(1+len(old)), 'Unexpected previous mask archive')
+        reference = {}
         for path, payload in reference_frames():
+            if prior:
+                require(prior.read(path) == payload, 'Archive reference differs: '+path)
+            reference[Path(path).name] = int.from_bytes(payload.split(b'\n', 2)[2])
             archive.writestr(ZipInfo(path), payload, ZIP_DEFLATED, 9)
         for name in MODELS:
-            folder = reviews / name
-            manifest = folder / 'dense-renders/render-manifest.json'
-            data = read(manifest)
             if name == 'baseline':
                 audit = read(PACKAGE / 'baseline/orbit-diagnostics.json')
                 model = audit['fcstd_sha256']
+                scores = [(r['frame'], r['iou']) for r in audit['orbit']]
             else:
                 audit = read(PACKAGE / 'iterations' / name / 'audit.json')
                 model = audit['build']['fcstd_sha256']
-            mesh = digest(folder / 'meshes.json')
-            require(data['fcstd_sha256'] == model and mesh == audit['mesh_sha256'],
+                scores = audit['orbit']
+            if name in old:
+                src = old[name]
+                frames = ((p, prior.read(p)) for p in (f'{name}/{i:03}.pbm' for i in range(0, 300, 5)))
+            else:
+                folder = reviews / name
+                manifest = folder / 'dense-renders/render-manifest.json'
+                src = dict(fcstd_sha256=read(manifest)['fcstd_sha256'], mesh_sha256=digest(folder/'meshes.json'),
+                           render_manifest_sha256=digest(manifest))
+                frames = cad_frames(name, folder)
+            require(src['fcstd_sha256'] == model and src['mesh_sha256'] == audit['mesh_sha256'],
                     f'Expected the original archived run for {name}')
-            sources['models'][name] = dict(fcstd_sha256=model, mesh_sha256=mesh,
-                                           render_manifest_sha256=digest(manifest))
-            for path, payload in cad_frames(name, folder):
+            sources['models'][name] = src
+            for (path, payload), (frame, score) in zip(frames, scores, strict=True):
+                header = b'P4\n940 800\n'
+                require(path == f'{name}/{frame:03}.pbm' and payload.startswith(header)
+                        and len(payload) == len(header)+118*800, 'Invalid mask: '+path)
+                ref = reference[Path(path).name]
+                cad = int.from_bytes(payload[len(header):])
+                require((ref & cad).bit_count()/(ref | cad).bit_count() == score, 'Changed IoU: '+path)
                 archive.writestr(ZipInfo(path), payload, ZIP_DEFLATED, 9)
         archive.writestr(ZipInfo('sources.json'), json.dumps(sources, indent=2) + '\n', ZIP_DEFLATED)
     print(digest(output), output)
@@ -143,6 +168,7 @@ if __name__ == '__main__':
     capture = commands.add_parser('pack', help='Archive original review outputs in a new ZIP')
     capture.add_argument('reviews', type=Path, help='Parent with one review directory per trial name')
     capture.add_argument('output', type=Path)
+    capture.add_argument('--previous', type=Path, help='Reuse the archived prefix of the trial list')
     check = commands.add_parser('check', help='Compare a newly rendered review with archived pixels')
     check.add_argument('name', choices=MODELS)
     check.add_argument('review', type=Path)
@@ -155,7 +181,7 @@ if __name__ == '__main__':
     if args.mode != 'pack':
         require(digest(ARCHIVE) == MASKS, 'Changed orbit mask archive')
     if args.mode == 'pack':
-        pack(args.reviews, args.output)
+        pack(args.reviews, args.output, args.previous)
     elif args.mode == 'check':
         compare(args.name, args.review)
     else:

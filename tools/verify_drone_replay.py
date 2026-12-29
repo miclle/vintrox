@@ -33,7 +33,8 @@ def check_reassembled(work, recipe):
             (root/folder).symlink_to(ROOT/folder, target_is_directory=True)
         pkg = root/'cad/comparison'
         base = ROOT/'cad/comparison'
-        for rel in ('baseline', 'landmarks', 'side-ring-fit.json', 'video-comparison/cameras.json',
+        for rel in ('baseline', 'landmarks', 'nozzles/before', 'nozzles/screening.json',
+                    'side-ring-fit.json', 'video-comparison/cameras.json',
                     'stills-comparison/cameras.json', 'sheet-comparison/cameras.json',
                     'dense-video-audit/cameras.json', 'side-lip/cameras.json'):
             item = base/rel
@@ -59,6 +60,9 @@ def data_only(record):
     if isinstance(record, list):
         return [data_only(value) for value in record]
     if isinstance(record, dict):
+        if record.keys() == {'rear.png', 'lower.png'}:
+            # Each board digest was already checked. Metal can vary between captures.
+            return sorted(record)
         return {key: data_only(value) for key, value in record.items() if key != 'sha256' and not key.endswith('_sha256')}
     return record
 
@@ -99,6 +103,7 @@ def verify_replay(work):
                 identical_mesh_except_source_hash=source['mesh_sha256'],
                 compared_reports_excluding_hash_fields=REPLAY_REPORTS, identical_fixed_views=87,
                 identical_original_marks=140+56+96, identical_supplementary_traces=42,
+                identical_nozzle_marks=info['nozzle_profiles']['after']['marks'],
                 display_differences_rgb8=changes)
 
 

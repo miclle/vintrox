@@ -19,7 +19,9 @@
 | [拨钮、红标与折边](switch/comparison.png) | 91.53754% | 40/42 | [未采用](switch/audit.json)，两侧梁底端与小喷口夹箍各分离 0.20003 mm |
 | [两侧夹箍贴合](saddles/comparison.png) | 91.53754% | 40/42 | [接合复核](saddles/audit.json)，原有 425 对接触保持。另验 38 对局部接合，间隙在限内、相交体积为零 |
 | [方向键与嵌入格栅](keys/comparison.png) | 91.54290% | 40/42 | [接合复核](keys/audit.json)，两侧格栅背板与侧板不再相交。近景仍能看到下端台阶 |
-| [完整侧板下缘](flush/comparison.png) | 91.53612% | 40/42 | [选定](flush/audit.json)，两侧下缘与原侧板连续，434 对原接触保持，107 对局部接合没有体积重叠 |
+| [完整侧板下缘](flush/comparison.png) | 91.53612% | 40/42 | [喷管改版前](flush/audit.json)，两侧下缘与原侧板连续，434 对原接触保持，107 对局部接合没有体积重叠 |
+| [三只喷管双层叶瓣](nozzles/comparison.png) | 91.51131% | 40/42 | [未采用](nozzles/audit.json)，喷管局部 12/12 通过，但第 60 帧底部回环超差，六组只通过五组 |
+| [小喷管过渡曲面](cowls/comparison.png) | 91.52747% | 40/42 | [选定](cowls/audit.json)，两只外罩保留原夹箍和口沿，喷管 12/12、回环 6/6 都回到限内 |
 
 第一轮将外挂筒等比加大 10%，左侧按键盘半径从 16 增至 18.8 mm，右侧旋钮底座半径从 18 增至 19.5 mm，减小突出量。两侧翼板各自绕安装座转动，翼板附属件随动。第 210 帧黄翼取点 (715,155) 达到 5.024%。筒内衬和线缆护套分离 0.597 mm，左翼骨架和音箱颈部分离 1.118 mm。两处中文名保存时正确，FreeCAD 26.3.0 重新打开后出现问号。后续保存把 XML 非 ASCII 字符写作等价字符引用，核对解析结果，逐件比对重开后的名称。首轮原始失败记录仍保留。
 
@@ -45,14 +47,22 @@
 
 格栅下端在近景中留有一处明显的暗缺口。将两侧支承边分别延伸至原侧板底端，以 8.5 mm 半径收圆。对照[近景最后一行](../studio-comparison/fittings.png)，可以看到暗缺口消失。相对上轮，整圈平均减少 0.00678 个百分点，补充轨迹通过数保持不变。为消除近景缺口，采用连续的下缘。实测屏、可视区、四支柱与原有可见零件均保留。
 
+## 大喷管与左右小喷管
+
+按[04、05 和 06 的固定测点](../nozzles/README.md)先筛查外罩和金属瓣端，保留未采用的局部试模。大喷管以原安装轴为基准，在局部 Z = 84.25 mm 取实际截面，再向偏心卷边放样。外瓣、错开半个节距的内瓣、中心拉杆和两条导轨均为实体。两侧小喷管保留原夹箍，向收口过渡，端面后退 6 mm。
+
+第十四轮三只喷管已通过 12 组局部测量，但第 60 帧左侧回环被新罩体遮住。原标记 (651, 693) 到可见边界 (642, 693) 的距离为 9 px，投影屏宽 178.13 px，偏差 5.05%。第十五轮只调整两只小喷管罩体的中段椭圆截面和靠近口沿的斜度，最近可见边界移至 (643, 693)。这个点降至 8 px，整组最大 8.25 px，即 4.63%。回环、外挂筒、相机和原标记均未移动。
+
+相对第十四轮，整圈 44 帧提高、1 帧持平、15 帧下降，均值提高 0.01615 个百分点。相对喷管改版前的 `flush`，27 帧提高、33 帧下降，均值降低 0.00865 个百分点。04、05 静图的整机 IoU 各变化 −0.00827、+0.20392 个百分点。局部指标与整机读数都保留。[同灯光几何对照](../nozzles/comparison.png)
+
 ## 重建与复测
 
-在仓库根目录运行。工具依赖见[复现说明](../../../docs/drone-overlay-comparison.md)。第三个参数沿用交付件可见名称的顺序。若试作的零件集合不同，省略该参数。使用本机独立 FreeCAD GUI 进程和空目录，不操作当前打开的设计。选定参数为 `flush`。重放 `fittings`、`rim`、`panel` 和 `switch` 时原接触检查预期返回非零，保留读回报告，不能作为合格交付。重放时中文名已受保护。原始归档不会被覆盖。
+在仓库根目录运行。工具依赖见[复现说明](../../../docs/drone-overlay-comparison.md)。第三个参数沿用交付件可见名称的顺序。若试作的零件集合不同，省略该参数。使用本机独立 FreeCAD GUI 进程和空目录，不操作当前打开的设计。选定参数为 `cowls`。重放 `fittings`、`rim`、`panel` 和 `switch` 时原接触检查预期返回非零，保留读回报告，不能作为合格交付。重放时中文名已受保护。原始归档不会被覆盖。
 
 ```sh
 work=$(mktemp -d)
 git show 4e9bba4:cad/vintrox.FCStd > "$work/base.FCStd"
-recipe=cad/comparison/iterations/flush/parameters.json
+recipe=cad/comparison/iterations/cowls/parameters.json
 tools/build_drone_candidate.sh "$work/base.FCStd" "$recipe" "$work/trial"
 cp "$work/trial/model/candidate.FCStd" "$work/trial/vintrox.FCStd"
 tools/review_drone_model.sh "$work/trial/vintrox.FCStd" "$work/trial/review" cad/vintrox.FCStd

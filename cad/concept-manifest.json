@@ -1,20 +1,20 @@
 {
-  "revision": "flush",
+  "revision": "cowls",
   "status": "candidate promoted after fixed-camera screening",
   "baseline_revision": "4e9bba4b4a963f8a145e8e6688d718e727a4292c",
   "baseline_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-  "recipe": "comparison/iterations/flush/parameters.json",
-  "recipe_sha256": "c3adad80e6d0b2a444d0921127c2a2e67796e947b9de73780c93fda2dfde9745",
-  "audit_sha256": "2367613677ace1fcd1e5b853e5f2a5c3748028eeb3cc8034f711ab970a463609",
+  "recipe": "comparison/iterations/cowls/parameters.json",
+  "recipe_sha256": "70fecfc2e4c328d21e00839e32957902093cc970720f7b8e43bff4f9f3ebc7e1",
+  "audit_sha256": "879525c650d83d13619314842f1c1c0e6ca3db8dd9186e1e8f52781fb770b048",
   "freecad_version": [
     "26",
     "3",
     "0"
   ],
-  "fcstd_sha256": "e6d3dfe3f9dae51cd4c816c5b74ade95f976e3ab227d1b9df6b417f863d9bb6d",
-  "step_sha256": "f2ba6eca5d3d4419ae58571751d8ae0fffa60355dbbae258c904f2c51d52e31a",
+  "fcstd_sha256": "78b8b02425c8bd40928946296b763f2687e58e8311656538c9d07d812582bca4",
+  "step_sha256": "05241375e348e88969709a34a55d98beffdefbc31a72fcec1219a0073173e300",
   "visible_features": 671,
-  "step_solids": 897,
+  "step_solids": 876,
   "color_resources": 673,
   "screen_panel_mm": [
     210,
@@ -34,7 +34,13 @@
   "change": {
     "objects": [
       "Antenna",
+      "BassDustCap",
+      "BassInnerThroat",
+      "BassNozzleMouthRing",
       "BassNozzleRolledLip",
+      "BassNozzleShell",
+      "BassSpeakerGasket",
+      "BassVisualCone",
       "BassWarningTriangleInset",
       "BezelLip",
       "CheekArrowLeft0",
@@ -219,6 +225,114 @@
       "LowerPodRim_1",
       "LowerPod_001",
       "LowerPod_1",
+      "NozzlePetal0",
+      "NozzlePetal1",
+      "NozzlePetal10",
+      "NozzlePetal11",
+      "NozzlePetal2",
+      "NozzlePetal3",
+      "NozzlePetal4",
+      "NozzlePetal5",
+      "NozzlePetal6",
+      "NozzlePetal7",
+      "NozzlePetal8",
+      "NozzlePetal9",
+      "NozzlePetalEdgeRail0_1",
+      "NozzlePetalEdgeRail0_20",
+      "NozzlePetalEdgeRail10_226",
+      "NozzlePetalEdgeRail10_245",
+      "NozzlePetalEdgeRail11_249",
+      "NozzlePetalEdgeRail11_268",
+      "NozzlePetalEdgeRail1_24",
+      "NozzlePetalEdgeRail1_43",
+      "NozzlePetalEdgeRail2_46",
+      "NozzlePetalEdgeRail2_65",
+      "NozzlePetalEdgeRail3_69",
+      "NozzlePetalEdgeRail3_88",
+      "NozzlePetalEdgeRail4_110",
+      "NozzlePetalEdgeRail4_91",
+      "NozzlePetalEdgeRail5_114",
+      "NozzlePetalEdgeRail5_133",
+      "NozzlePetalEdgeRail6_136",
+      "NozzlePetalEdgeRail6_155",
+      "NozzlePetalEdgeRail7_159",
+      "NozzlePetalEdgeRail7_178",
+      "NozzlePetalEdgeRail8_181",
+      "NozzlePetalEdgeRail8_200",
+      "NozzlePetalEdgeRail9_204",
+      "NozzlePetalEdgeRail9_223",
+      "NozzlePetalEndHem0",
+      "NozzlePetalEndHem1",
+      "NozzlePetalEndHem10",
+      "NozzlePetalEndHem11",
+      "NozzlePetalEndHem2",
+      "NozzlePetalEndHem3",
+      "NozzlePetalEndHem4",
+      "NozzlePetalEndHem5",
+      "NozzlePetalEndHem6",
+      "NozzlePetalEndHem7",
+      "NozzlePetalEndHem8",
+      "NozzlePetalEndHem9",
+      "NozzlePetalGuide0_0",
+      "NozzlePetalGuide0_1",
+      "NozzlePetalGuide10_0",
+      "NozzlePetalGuide10_1",
+      "NozzlePetalGuide11_0",
+      "NozzlePetalGuide11_1",
+      "NozzlePetalGuide1_0",
+      "NozzlePetalGuide1_1",
+      "NozzlePetalGuide2_0",
+      "NozzlePetalGuide2_1",
+      "NozzlePetalGuide3_0",
+      "NozzlePetalGuide3_1",
+      "NozzlePetalGuide4_0",
+      "NozzlePetalGuide4_1",
+      "NozzlePetalGuide5_0",
+      "NozzlePetalGuide5_1",
+      "NozzlePetalGuide6_0",
+      "NozzlePetalGuide6_1",
+      "NozzlePetalGuide7_0",
+      "NozzlePetalGuide7_1",
+      "NozzlePetalGuide8_0",
+      "NozzlePetalGuide8_1",
+      "NozzlePetalGuide9_0",
+      "NozzlePetalGuide9_1",
+      "NozzlePetalHinge0",
+      "NozzlePetalHinge1",
+      "NozzlePetalHinge10",
+      "NozzlePetalHinge11",
+      "NozzlePetalHinge2",
+      "NozzlePetalHinge3",
+      "NozzlePetalHinge4",
+      "NozzlePetalHinge5",
+      "NozzlePetalHinge6",
+      "NozzlePetalHinge7",
+      "NozzlePetalHinge8",
+      "NozzlePetalHinge9",
+      "NozzlePetalInset0",
+      "NozzlePetalInset1",
+      "NozzlePetalInset10",
+      "NozzlePetalInset11",
+      "NozzlePetalInset2",
+      "NozzlePetalInset3",
+      "NozzlePetalInset4",
+      "NozzlePetalInset5",
+      "NozzlePetalInset6",
+      "NozzlePetalInset7",
+      "NozzlePetalInset8",
+      "NozzlePetalInset9",
+      "NozzlePetalRidge0",
+      "NozzlePetalRidge1",
+      "NozzlePetalRidge10",
+      "NozzlePetalRidge11",
+      "NozzlePetalRidge2",
+      "NozzlePetalRidge3",
+      "NozzlePetalRidge4",
+      "NozzlePetalRidge5",
+      "NozzlePetalRidge6",
+      "NozzlePetalRidge7",
+      "NozzlePetalRidge8",
+      "NozzlePetalRidge9",
       "RearArmourCheekLeft",
       "RearArmourCheekRight",
       "RearLowerSlope",
@@ -3692,7 +3806,7 @@
     {
       "name": "NozzlePetal0",
       "label": "低音喷口曲面叶片 — ·01",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -3800,7 +3914,7 @@
     {
       "name": "NozzlePetal1",
       "label": "低音喷口曲面叶片 — ·02",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -3908,7 +4022,7 @@
     {
       "name": "NozzlePetal2",
       "label": "低音喷口曲面叶片 — ·03",
-      "solids": 8,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -3920,7 +4034,7 @@
     {
       "name": "NozzlePetalInset2",
       "label": "喷口叶片凹槽衬片 — ·03",
-      "solids": 3,
+      "solids": 1,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -3932,7 +4046,7 @@
     {
       "name": "NozzlePetalEdgeRail2_46",
       "label": "喷口叶片圆边压条 — 2_·47",
-      "solids": 3,
+      "solids": 1,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -3944,7 +4058,7 @@
     {
       "name": "NozzlePetalEdgeRail2_65",
       "label": "喷口叶片圆边压条 — 2_·66",
-      "solids": 3,
+      "solids": 1,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -3968,7 +4082,7 @@
     {
       "name": "NozzlePetalRidge2",
       "label": "低音喷口叶片加强条 — ·03",
-      "solids": 3,
+      "solids": 1,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -3980,7 +4094,7 @@
     {
       "name": "NozzlePetalGuide2_0",
       "label": "喷口叶片凹槽导轨 — 2_·01",
-      "solids": 3,
+      "solids": 1,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -3992,7 +4106,7 @@
     {
       "name": "NozzlePetalGuide2_1",
       "label": "喷口叶片凹槽导轨 — 2_·02",
-      "solids": 3,
+      "solids": 1,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -4016,7 +4130,7 @@
     {
       "name": "NozzlePetal3",
       "label": "低音喷口曲面叶片 — ·04",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -4124,7 +4238,7 @@
     {
       "name": "NozzlePetal4",
       "label": "低音喷口曲面叶片 — ·05",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -4232,7 +4346,7 @@
     {
       "name": "NozzlePetal5",
       "label": "低音喷口曲面叶片 — ·06",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -4340,7 +4454,7 @@
     {
       "name": "NozzlePetal6",
       "label": "低音喷口曲面叶片 — ·07",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -4448,7 +4562,7 @@
     {
       "name": "NozzlePetal7",
       "label": "低音喷口曲面叶片 — ·08",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -4556,7 +4670,7 @@
     {
       "name": "NozzlePetal8",
       "label": "低音喷口曲面叶片 — ·09",
-      "solids": 3,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -4664,7 +4778,7 @@
     {
       "name": "NozzlePetal9",
       "label": "低音喷口曲面叶片 — ·10",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -4772,7 +4886,7 @@
     {
       "name": "NozzlePetal10",
       "label": "低音喷口曲面叶片 — ·11",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -4880,7 +4994,7 @@
     {
       "name": "NozzlePetal11",
       "label": "低音喷口曲面叶片 — ·12",
-      "solids": 5,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5271,7 +5385,7 @@
     {
       "name": "LowerPodRib_1_0",
       "label": "底部小喷口叶片 — -1_·01",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5319,7 +5433,7 @@
     {
       "name": "LowerPodRib_1_1",
       "label": "底部小喷口叶片 — -1_·02",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5367,7 +5481,7 @@
     {
       "name": "LowerPodRib_1_2",
       "label": "底部小喷口叶片 — -1_·03",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5415,7 +5529,7 @@
     {
       "name": "LowerPodRib_1_3",
       "label": "底部小喷口叶片 — -1_·04",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5463,7 +5577,7 @@
     {
       "name": "LowerPodRib_1_4",
       "label": "底部小喷口叶片 — -1_·05",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5511,7 +5625,7 @@
     {
       "name": "LowerPodRib_1_5",
       "label": "底部小喷口叶片 — -1_·06",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5559,7 +5673,7 @@
     {
       "name": "LowerPodRib_1_6",
       "label": "底部小喷口叶片 — -1_·07",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5607,7 +5721,7 @@
     {
       "name": "LowerPodRib_1_7",
       "label": "底部小喷口叶片 — -1_·08",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5655,7 +5769,7 @@
     {
       "name": "LowerPodRib_1_8",
       "label": "底部小喷口叶片 — -1_·09",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5703,7 +5817,7 @@
     {
       "name": "LowerPodRib_1_9",
       "label": "底部小喷口叶片 — -1_·10",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5751,7 +5865,7 @@
     {
       "name": "LowerPodRib_1_10",
       "label": "底部小喷口叶片 — -1_·11",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5799,7 +5913,7 @@
     {
       "name": "LowerPodRib_1_11",
       "label": "底部小喷口叶片 — -1_·12",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5847,7 +5961,7 @@
     {
       "name": "LowerPodRib_1_12",
       "label": "底部小喷口叶片 — -1_·13",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5895,7 +6009,7 @@
     {
       "name": "LowerPodRib_1_13",
       "label": "底部小喷口叶片 — -1_·14",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -5991,7 +6105,7 @@
     {
       "name": "LowerPodRib_1_001",
       "label": "底部小喷口叶片 — +1_·01",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6039,7 +6153,7 @@
     {
       "name": "LowerPodRib_1_002",
       "label": "底部小喷口叶片 — +1_·02",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6087,7 +6201,7 @@
     {
       "name": "LowerPodRib_1_003",
       "label": "底部小喷口叶片 — +1_·03",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6135,7 +6249,7 @@
     {
       "name": "LowerPodRib_1_004",
       "label": "底部小喷口叶片 — +1_·04",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6183,7 +6297,7 @@
     {
       "name": "LowerPodRib_1_005",
       "label": "底部小喷口叶片 — +1_·05",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6231,7 +6345,7 @@
     {
       "name": "LowerPodRib_1_006",
       "label": "底部小喷口叶片 — +1_·06",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6279,7 +6393,7 @@
     {
       "name": "LowerPodRib_1_007",
       "label": "底部小喷口叶片 — +1_·07",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6327,7 +6441,7 @@
     {
       "name": "LowerPodRib_1_008",
       "label": "底部小喷口叶片 — +1_·08",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6375,7 +6489,7 @@
     {
       "name": "LowerPodRib_1_009",
       "label": "底部小喷口叶片 — +1_·09",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6423,7 +6537,7 @@
     {
       "name": "LowerPodRib_1_010",
       "label": "底部小喷口叶片 — +1_·10",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6471,7 +6585,7 @@
     {
       "name": "LowerPodRib_1_011",
       "label": "底部小喷口叶片 — +1_·11",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6519,7 +6633,7 @@
     {
       "name": "LowerPodRib_1_012",
       "label": "底部小喷口叶片 — +1_·12",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6567,7 +6681,7 @@
     {
       "name": "LowerPodRib_1_013",
       "label": "底部小喷口叶片 — +1_·13",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -6615,7 +6729,7 @@
     {
       "name": "LowerPodRib_1_014",
       "label": "底部小喷口叶片 — +1_·14",
-      "solids": 1,
+      "solids": 2,
       "valid": true,
       "visible": true,
       "rgb8": [
@@ -8360,6 +8474,961 @@
       ]
     }
   ],
+  "lower_pod_mirror": {
+    "plane": "X=0",
+    "directed_cuts_without_solids": 146,
+    "pairs": [
+      {
+        "left": [
+          "LowerPodDiaphragm_1",
+          0
+        ],
+        "right": [
+          "LowerPodDiaphragm_001",
+          0
+        ],
+        "centre_delta_mm": 7.105427357601002e-15,
+        "relative_volume_delta": 5.965528962189646e-16,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_0_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_0_001",
+          0
+        ],
+        "centre_delta_mm": 4.0194366942304644e-14,
+        "relative_volume_delta": 4.781536021476226e-15,
+        "relative_area_delta": 5.146750964075096e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_0_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_0_002",
+          0
+        ],
+        "centre_delta_mm": 3.1776437161565096e-14,
+        "relative_volume_delta": 4.648715576435219e-15,
+        "relative_area_delta": 5.542654884388565e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_10_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_10_001",
+          0
+        ],
+        "centre_delta_mm": 4.2780337774645346e-14,
+        "relative_volume_delta": 2.6564089008201284e-16,
+        "relative_area_delta": 4.156991163291424e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_10_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_10_002",
+          0
+        ],
+        "centre_delta_mm": 6.355287432313019e-14,
+        "relative_volume_delta": 8.63332892766538e-15,
+        "relative_area_delta": 7.12627056564243e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_11_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_11_001",
+          0
+        ],
+        "centre_delta_mm": 3.1776437161565096e-14,
+        "relative_volume_delta": 4.250254241312199e-15,
+        "relative_area_delta": 4.750847043761632e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_11_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_11_002",
+          0
+        ],
+        "centre_delta_mm": 2.5618982671915014e-14,
+        "relative_volume_delta": 4.648715576435218e-15,
+        "relative_area_delta": 5.9385588047020364e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_12_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_12_001",
+          0
+        ],
+        "centre_delta_mm": 1.464821375527116e-14,
+        "relative_volume_delta": 5.312817801640247e-15,
+        "relative_area_delta": 5.938558804702034e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_12_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_12_002",
+          0
+        ],
+        "centre_delta_mm": 1.5888218580782548e-14,
+        "relative_volume_delta": 3.984613351230188e-15,
+        "relative_area_delta": 5.1467509640750985e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_13_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_13_001",
+          0
+        ],
+        "centre_delta_mm": 2.929642751054232e-14,
+        "relative_volume_delta": 4.117433796271201e-15,
+        "relative_area_delta": 5.344702924231833e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_13_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_13_002",
+          0
+        ],
+        "centre_delta_mm": 3.256115871121665e-14,
+        "relative_volume_delta": 3.054870235943151e-15,
+        "relative_area_delta": 5.5426548843885675e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_1_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_1_001",
+          0
+        ],
+        "centre_delta_mm": 7.105427357601002e-15,
+        "relative_volume_delta": 3.984613351230194e-15,
+        "relative_area_delta": 5.344702924231834e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_1_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_1_002",
+          0
+        ],
+        "centre_delta_mm": 7.105427357601002e-15,
+        "relative_volume_delta": 4.914356466517237e-15,
+        "relative_area_delta": 5.740606844545302e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_2_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_2_001",
+          0
+        ],
+        "centre_delta_mm": 1.0048591735576161e-14,
+        "relative_volume_delta": 4.117433796271193e-15,
+        "relative_area_delta": 4.948799003918362e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_2_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_2_002",
+          0
+        ],
+        "centre_delta_mm": 2.929642751054232e-14,
+        "relative_volume_delta": 5.7112791367632605e-15,
+        "relative_area_delta": 6.136510764858765e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_3_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_3_001",
+          0
+        ],
+        "centre_delta_mm": 2.929642751054232e-14,
+        "relative_volume_delta": 3.3205111260251577e-15,
+        "relative_area_delta": 4.948799003918362e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_3_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_3_002",
+          0
+        ],
+        "centre_delta_mm": 1.4210854715202004e-14,
+        "relative_volume_delta": 5.445638246681253e-15,
+        "relative_area_delta": 6.334462725015498e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_4_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_4_001",
+          0
+        ],
+        "centre_delta_mm": 3.6230712748823524e-14,
+        "relative_volume_delta": 6.641022252050309e-15,
+        "relative_area_delta": 6.730366645328967e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_4_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_4_002",
+          0
+        ],
+        "centre_delta_mm": 3.351623381340333e-14,
+        "relative_volume_delta": 2.5235884557791224e-15,
+        "relative_area_delta": 4.35494312344816e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_5_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_5_001",
+          0
+        ],
+        "centre_delta_mm": 3.552713678800501e-15,
+        "relative_volume_delta": 4.648715576435225e-15,
+        "relative_area_delta": 5.344702924231834e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_5_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_5_002",
+          0
+        ],
+        "centre_delta_mm": 2.0097183471152322e-14,
+        "relative_volume_delta": 4.383074686353213e-15,
+        "relative_area_delta": 5.344702924231834e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_6_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_6_001",
+          0
+        ],
+        "centre_delta_mm": 2.929642751054232e-14,
+        "relative_volume_delta": 5.578458691722266e-15,
+        "relative_area_delta": 5.9385588047020364e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_6_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_6_002",
+          0
+        ],
+        "centre_delta_mm": 3.351623381340333e-14,
+        "relative_volume_delta": 3.187690680984156e-15,
+        "relative_area_delta": 4.750847043761632e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_7_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_7_001",
+          0
+        ],
+        "centre_delta_mm": 4.322062729257126e-14,
+        "relative_volume_delta": 4.3830746863532084e-15,
+        "relative_area_delta": 5.542654884388565e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_7_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_7_002",
+          0
+        ],
+        "centre_delta_mm": 1.7404671430534633e-14,
+        "relative_volume_delta": 4.515895131394213e-15,
+        "relative_area_delta": 5.542654884388565e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_8_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_8_001",
+          0
+        ],
+        "centre_delta_mm": 4.4938668397781776e-14,
+        "relative_volume_delta": 4.117433796271199e-15,
+        "relative_area_delta": 5.740606844545302e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_8_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_8_002",
+          0
+        ],
+        "centre_delta_mm": 3.1776437161565096e-14,
+        "relative_volume_delta": 4.117433796271202e-15,
+        "relative_area_delta": 5.146750964075099e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_9_17",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_9_001",
+          0
+        ],
+        "centre_delta_mm": 3.256115871121665e-14,
+        "relative_volume_delta": 4.648715576435217e-15,
+        "relative_area_delta": 4.750847043761629e-15
+      },
+      {
+        "left": [
+          "LowerPodEdgeRail_1_9_2",
+          0
+        ],
+        "right": [
+          "LowerPodEdgeRail_1_9_002",
+          0
+        ],
+        "centre_delta_mm": 3.256115871121665e-14,
+        "relative_volume_delta": 5.9769200268452735e-15,
+        "relative_area_delta": 6.136510764858765e-15
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_0",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_001",
+          0
+        ],
+        "centre_delta_mm": 3.968686134963998e-09,
+        "relative_volume_delta": 1.630830936005641e-16,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_1",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_002",
+          0
+        ],
+        "centre_delta_mm": 3.96871200604896e-09,
+        "relative_volume_delta": 3.261661872011282e-16,
+        "relative_area_delta": 4.981623111332112e-16
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_10",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_011",
+          0
+        ],
+        "centre_delta_mm": 3.968682845141771e-09,
+        "relative_volume_delta": 1.7939140296062003e-15,
+        "relative_area_delta": 1.494486933399631e-15
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_11",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_012",
+          0
+        ],
+        "centre_delta_mm": 3.968684282383239e-09,
+        "relative_volume_delta": 8.154154680028206e-16,
+        "relative_area_delta": 7.472434666998167e-16
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_12",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_013",
+          0
+        ],
+        "centre_delta_mm": 3.968711611218562e-09,
+        "relative_volume_delta": 4.892492808016921e-16,
+        "relative_area_delta": 4.981623111332111e-16
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_13",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_014",
+          0
+        ],
+        "centre_delta_mm": 3.968693775636393e-09,
+        "relative_volume_delta": 0.0,
+        "relative_area_delta": 1.2454057778330282e-16
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_2",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_003",
+          0
+        ],
+        "centre_delta_mm": 3.968727436493106e-09,
+        "relative_volume_delta": 3.261661872011279e-16,
+        "relative_area_delta": 3.7362173334990807e-16
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_3",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_004",
+          0
+        ],
+        "centre_delta_mm": 3.968736715678798e-09,
+        "relative_volume_delta": 9.78498561603383e-16,
+        "relative_area_delta": 8.717840444831186e-16
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_4",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_005",
+          0
+        ],
+        "centre_delta_mm": 3.9687305657826805e-09,
+        "relative_volume_delta": 2.2831633104078924e-15,
+        "relative_area_delta": 1.3699463556163293e-15
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_5",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_006",
+          0
+        ],
+        "centre_delta_mm": 3.96871812996045e-09,
+        "relative_volume_delta": 4.892492808016922e-16,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_6",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_007",
+          0
+        ],
+        "centre_delta_mm": 3.968725801331197e-09,
+        "relative_volume_delta": 6.523323744022562e-16,
+        "relative_area_delta": 7.472434666998167e-16
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_7",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_008",
+          0
+        ],
+        "centre_delta_mm": 3.968721577040552e-09,
+        "relative_volume_delta": 6.523323744022558e-16,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_8",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_009",
+          0
+        ],
+        "centre_delta_mm": 3.968717815637167e-09,
+        "relative_volume_delta": 0.0,
+        "relative_area_delta": 2.490811555666057e-16
+      },
+      {
+        "left": [
+          "LowerPodPetalRidge_1_9",
+          0
+        ],
+        "right": [
+          "LowerPodPetalRidge_1_010",
+          0
+        ],
+        "centre_delta_mm": 3.96868657790276e-09,
+        "relative_volume_delta": 6.523323744022554e-16,
+        "relative_area_delta": 6.227028889165135e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_0",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_001",
+          0
+        ],
+        "centre_delta_mm": 1.7717498737503274e-10,
+        "relative_volume_delta": 2.797432679658234e-16,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPodRib_1_0",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_014",
+          1
+        ],
+        "centre_delta_mm": 2.902250203042977e-07,
+        "relative_volume_delta": 1.5655366224473867e-15,
+        "relative_area_delta": 5.200143702208336e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_1",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_002",
+          0
+        ],
+        "centre_delta_mm": 1.771958791264178e-10,
+        "relative_volume_delta": 6.993581699145574e-16,
+        "relative_area_delta": 4.287567085398216e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_1",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_001",
+          1
+        ],
+        "centre_delta_mm": 2.902250345733289e-07,
+        "relative_volume_delta": 7.827683112236939e-16,
+        "relative_area_delta": 2.6000718511041683e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_10",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_011",
+          0
+        ],
+        "centre_delta_mm": 1.7716577792361858e-10,
+        "relative_volume_delta": 1.5385879738120275e-15,
+        "relative_area_delta": 1.5006484798893732e-15
+      },
+      {
+        "left": [
+          "LowerPodRib_1_10",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_010",
+          1
+        ],
+        "centre_delta_mm": 2.9022501623522317e-07,
+        "relative_volume_delta": 2.152612855865154e-15,
+        "relative_area_delta": 1.0400287404416662e-15
+      },
+      {
+        "left": [
+          "LowerPodRib_1_11",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_012",
+          0
+        ],
+        "centre_delta_mm": 1.7716866864523148e-10,
+        "relative_volume_delta": 6.993581699145609e-16,
+        "relative_area_delta": 6.431350628097324e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_11",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_011",
+          1
+        ],
+        "centre_delta_mm": 2.902250100250977e-07,
+        "relative_volume_delta": 3.913841556118471e-16,
+        "relative_area_delta": 3.9001077766562525e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_12",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_013",
+          0
+        ],
+        "centre_delta_mm": 1.7719456007266221e-10,
+        "relative_volume_delta": 2.797432679658239e-16,
+        "relative_area_delta": 4.287567085398216e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_12",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_012",
+          1
+        ],
+        "centre_delta_mm": 2.902250388296214e-07,
+        "relative_volume_delta": 3.9138415561184737e-16,
+        "relative_area_delta": 5.200143702208338e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_13",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_014",
+          0
+        ],
+        "centre_delta_mm": 1.7716385378939586e-10,
+        "relative_volume_delta": 6.993581699145595e-16,
+        "relative_area_delta": 4.287567085398216e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_13",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_013",
+          1
+        ],
+        "centre_delta_mm": 2.9022501816759934e-07,
+        "relative_volume_delta": 9.784603890296173e-16,
+        "relative_area_delta": 2.6000718511041683e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_2",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_003",
+          0
+        ],
+        "centre_delta_mm": 1.7720557434744589e-10,
+        "relative_volume_delta": 3.2170475816069595e-15,
+        "relative_area_delta": 2.143783542699107e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_2",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_002",
+          1
+        ],
+        "centre_delta_mm": 2.902250344132702e-07,
+        "relative_volume_delta": 1.5655366224473867e-15,
+        "relative_area_delta": 1.0400287404416667e-15
+      },
+      {
+        "left": [
+          "LowerPodRib_1_3",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_004",
+          0
+        ],
+        "centre_delta_mm": 1.772121601338911e-10,
+        "relative_volume_delta": 6.993581699145587e-16,
+        "relative_area_delta": 8.575134170796424e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_3",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_003",
+          1
+        ],
+        "centre_delta_mm": 2.9022508126627256e-07,
+        "relative_volume_delta": 3.9138415561184663e-16,
+        "relative_area_delta": 2.600071851104167e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_4",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_005",
+          0
+        ],
+        "centre_delta_mm": 1.7720727808275673e-10,
+        "relative_volume_delta": 1.6784596077949379e-15,
+        "relative_area_delta": 1.2862701256194637e-15
+      },
+      {
+        "left": [
+          "LowerPodRib_1_4",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_004",
+          1
+        ],
+        "centre_delta_mm": 2.902250542942736e-07,
+        "relative_volume_delta": 3.9138415561184693e-16,
+        "relative_area_delta": 5.200143702208336e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_5",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_006",
+          0
+        ],
+        "centre_delta_mm": 1.7718243967585376e-10,
+        "relative_volume_delta": 0.0,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPodRib_1_5",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_005",
+          1
+        ],
+        "centre_delta_mm": 2.9022505478837637e-07,
+        "relative_volume_delta": 2.5439970114770005e-15,
+        "relative_area_delta": 1.5600431106624992e-15
+      },
+      {
+        "left": [
+          "LowerPodRib_1_6",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_007",
+          0
+        ],
+        "centre_delta_mm": 1.7719885939100413e-10,
+        "relative_volume_delta": 2.7974326796582316e-15,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPodRib_1_6",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_006",
+          1
+        ],
+        "centre_delta_mm": 2.9022504647649325e-07,
+        "relative_volume_delta": 0.0,
+        "relative_area_delta": 2.60007185110417e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_7",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_008",
+          0
+        ],
+        "centre_delta_mm": 1.7719085074228688e-10,
+        "relative_volume_delta": 1.1189730718632924e-15,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPodRib_1_7",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_007",
+          1
+        ],
+        "centre_delta_mm": 2.90225053327656e-07,
+        "relative_volume_delta": 9.78460389029617e-16,
+        "relative_area_delta": 5.200143702208336e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_8",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_009",
+          0
+        ],
+        "centre_delta_mm": 1.771941525230979e-10,
+        "relative_volume_delta": 4.196149019487347e-16,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPodRib_1_8",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_008",
+          1
+        ],
+        "centre_delta_mm": 2.9022502647887567e-07,
+        "relative_volume_delta": 1.7612287002533108e-15,
+        "relative_area_delta": 6.50017962776042e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_9",
+          0
+        ],
+        "right": [
+          "LowerPodRib_1_010",
+          0
+        ],
+        "centre_delta_mm": 1.7717007295353543e-10,
+        "relative_volume_delta": 8.392298038974695e-16,
+        "relative_area_delta": 2.143783542699107e-16
+      },
+      {
+        "left": [
+          "LowerPodRib_1_9",
+          1
+        ],
+        "right": [
+          "LowerPodRib_1_009",
+          1
+        ],
+        "centre_delta_mm": 2.9022503402581583e-07,
+        "relative_volume_delta": 1.5655366224473865e-15,
+        "relative_area_delta": 6.500179627760418e-16
+      },
+      {
+        "left": [
+          "LowerPodRim_1",
+          0
+        ],
+        "right": [
+          "LowerPodRim_001",
+          0
+        ],
+        "centre_delta_mm": 4.973799150320701e-14,
+        "relative_volume_delta": 0.0,
+        "relative_area_delta": 0.0
+      },
+      {
+        "left": [
+          "LowerPod_1",
+          0
+        ],
+        "right": [
+          "LowerPod_001",
+          0
+        ],
+        "centre_delta_mm": 0.0002947596834212014,
+        "relative_volume_delta": 0.0001477044529168814,
+        "relative_area_delta": 2.4520039485432284e-06
+      }
+    ]
+  },
   "bbox_mm": [
     299.98630416,
     418.16103832,
@@ -8383,45 +9452,52 @@
   "dense_video_views": 60,
   "side_lip_contour_report": "side-lip/visible-lip.json",
   "reference_mask_threshold_rgb": 10,
-  "formal_87_weighted_iou": 0.9142938373904791,
-  "dense_video_mean_iou": 0.9153612024539092,
+  "formal_87_weighted_iou": 0.9141787472786881,
+  "dense_video_mean_iou": 0.9152746866190646,
   "evidence_sha256": {
-    "comparison/current-component-contours.json": "2d38202a409b42f6b97bc2348f87f284beda638b356e8e3a15c3bbf924e05834",
-    "comparison/dense-video-audit/comparison-report.json": "bf0d1b69d4e09293099072068ab2f6d7a0d7d2f17e96f2fd1d71c4a741e098cd",
-    "comparison/dense-video-audit/orbit-160-comparison.png": "bb360a8de3ae915b7c86d4f562f24fe8f9b16124041a57d3b688b72e06a00f0a",
-    "comparison/dense-video-audit/render-manifest.json": "13571e6c849dd1824c058d6a84d647d41ff48fbde5168c5ee83dd2478303a3a7",
-    "comparison/detail-board.png": "48b1386329da18f06826f66a8aa3ad7d0c761eaad9f7f6f64f13135db813f046",
-    "comparison/formal-87-audit.json": "7c766db68c74ae54d27a3f3a2ad866a265ba9b4fb1b93dd7526246c53ea12cf3",
-    "comparison/mesh-archive.json": "ebb6701125bfebb431e38babfea8396cde0c26e4bca893b7db0b90495e27f5cf",
-    "comparison/native-display/native-display-verification.json": "bad047c97c6ea485379845b28c26b30d300a165146a1794f4592ecf8c7e8f7da",
-    "comparison/native-display/vintrox-front.png": "d4b17b66a6c4a17eb86f29e94c4db2d3954cbf11f87c8fe440822256ec3c8e37",
-    "comparison/native-display/vintrox-isometric.png": "b157fd53f1ce262aaa3a466e3d49ae40bd97020dade51b73d0d82abe839e8261",
-    "comparison/native-display/vintrox-left.png": "b43bb2a326292b33e0857a37ec2f52155a46cbe45b3b944b4cf6358f4b7ec0c9",
-    "comparison/native-display/vintrox-rear.png": "c619d9d8facf0670756788accbaf677ba921831fe10d9141dc0ab219c1f6b9c7",
-    "comparison/native-display/vintrox-right.png": "b602be33fed23090459ab1b31a5987b505a7c53aa578c5828060f6e454096ef3",
-    "comparison/orbit-diagnostics.json": "0e7e87d766f5d2e54c0c7d88f18355c7e564b60e28c6cf356efa610c3baaa624",
-    "comparison/sheet-comparison/comparison-board.png": "c21deb9a4870bb99f261ba61c3b0ec157c1e5c54bc9adc6c15d40cfb471d7cfb",
-    "comparison/sheet-comparison/comparison-report.json": "c9342907215d62f6f2784993c9ed1deed112e1f4e794a4c6f76eab7f2d3af1be",
-    "comparison/sheet-comparison/render-manifest.json": "59ef8a480f65a69485a7d731396f7f301b91446b52e1e538d1e7594444c4e661",
-    "comparison/shell-boundaries.json": "0bcdd2dc7cee23cfe0acf35ed719c4b83d45a9422cbed1ad8e4ea9bec418ca6c",
-    "comparison/shell-boundaries.png": "05ebb7e1418644c50faca17c8ee57639d5f8e62617b28343b28cb814a7f42fea",
-    "comparison/side-lip/visible-lip.json": "0d8cb2ef22e5800f22e32bbf1b338454ce846c3995177bfee553811f35cab95c",
-    "comparison/step-colors.json": "c4193bec86013b937134e2df7957e390fa2499f1ac624c619ec27125200d8f06",
-    "comparison/step-isometric.png": "e6796af2f9851568ed76604c9adb747158cf4d0699e0058fe708beee81c3b607",
-    "comparison/stills-comparison/comparison-board.png": "6170dafc79b00cb979728f932e0f78525d358c774567a2312ef5037badd27614",
-    "comparison/stills-comparison/comparison-report.json": "a3cb2fb9893695fe7c137675a7eab44b5e92059984f5044338f10c0e69f070ec",
-    "comparison/stills-comparison/render-manifest.json": "fb6faf0400d139e54ebc546e13bfe1c7c2a400d95d9d4ef7ca4821456719da4c",
-    "comparison/studio-comparison/comparison-board.png": "61e81fd2a6dd08869e2584a9fd00b182a562d70746655b6c902a1da7e961192b",
-    "comparison/studio-comparison/comparison-report.json": "657c7b713f036310cf5c7fdbc6224864294505b0ae74ea3ee89f9b0fc7e93635",
-    "comparison/studio-comparison/render-manifest.json": "0dd493ae2b318d0fdb180b91034c05d7d0f1523232b1f03eee0a3327d630ae6b",
-    "comparison/video-comparison/comparison-board.png": "bb3465603c281783fdf8c1f4e4d453551e4d64dfcbf594f3ef85ff69d314ac1e",
-    "comparison/video-comparison/comparison-report.json": "9b47d75e4dd7094411acc9a67b9dc05ee28d813859e2a660f9211bd1fce586da",
-    "comparison/video-comparison/render-manifest.json": "e89aa0c9d4e38325027f97a830098a383c8c5d31eb724dae62f1fbc97dd9182f",
-    "comparison/visible-details.json": "99c9f61490c68ebc81c880cc069e3674d1564ddfc8bd134f74b68f02f7d0a35c",
-    "comparison/visible-loop-edges.json": "72074964c46a56537db1a37dbc8acfd6bd9de71afd8fe0890e6c9c2547889fa9",
-    "readback-verification.json": "a083e40cd96d0e4bbfef3fe84ee4a4fef0322b4f1f3a27347fd57165b86314e7",
-    "renders/hero.png": "fbdf3f357cd615d5ce2991c979dd9aaea9e7e79dd64159a171423bedfa18ab7e",
-    "renders/orbit-board.png": "5459ec0ed9d6315860851c022323c137593a829dffd1dc67117a196a22ce0e00",
-    "renders/render-manifest.json": "c58548f5f2e399a9159faa985780bf9a1079a424718a631ebe3be9bb08a403c5"
+    "comparison/current-component-contours.json": "54802d7f55cb5716fc9af701d6a5002634ad73dd90dfe5a120f931b4e5992b0e",
+    "comparison/dense-video-audit/comparison-report.json": "f1a19a662389c2fbe24d74b6195f2fc3ebdc34724ca30a6f76497a61679c25f2",
+    "comparison/dense-video-audit/orbit-160-comparison.png": "fe5f559772392fe9d1486e3212d2bc630a62c237258dd9365509725df2b917a9",
+    "comparison/dense-video-audit/render-manifest.json": "fa9b300c84718b4bd1950ddf6d30673ffeab70383efdcc0e9b5f807d907576ec",
+    "comparison/detail-board.png": "845ce072d974db9e432e427e4d7bb7d2017cb8b16e26541f615481999065f941",
+    "comparison/formal-87-audit.json": "84c57209bd7e8e1f51ae21e1daf2f9eff9cdb1a2978192442195012081a1deac",
+    "comparison/mesh-archive.json": "8621b61c9dbb089293f4e25a8cfa35007c38c17274d14c58bbd0d9b067d1f065",
+    "comparison/native-display/native-display-verification.json": "de94d2381847a7a65446658893f5b865b3a05730eaa5109ab32fa8d49e72ae74",
+    "comparison/native-display/vintrox-front.png": "655e7f84615dc8e480f29058f10acfdcbd5cdb722a95b477599e51039f33c8a1",
+    "comparison/native-display/vintrox-isometric.png": "7beb0eef9a42bffc350f70850d676ddb35d38ab4e3c825d0217bcfe486c1cedc",
+    "comparison/native-display/vintrox-left.png": "e31aa1ac2e17e233d7af5f9f3dc72fcc086ef8f60287936c02905576218b102a",
+    "comparison/native-display/vintrox-rear-left.png": "0047eeb0cefe5c14096bf57e16e2b7fbff7cb3bf61e9e220cf1f7f1877ccb0d2",
+    "comparison/native-display/vintrox-rear-right.png": "2d8fa1d4c82f05a788dc0dbfd17df00cf7c3fe53cfb764b1f56e13984a31e4ab",
+    "comparison/native-display/vintrox-rear.png": "c70697c5cd191c414103a1dc0649c7759f12f4fa4f54f5b6ce44cfbd30e89aa0",
+    "comparison/native-display/vintrox-right.png": "0a428dae20c2c6e80e04150eb7abf061b958574e9f1b66de3241d7091d98104c",
+    "comparison/nozzles/after/lower.png": "569d0649ccba3e518441a13d512ce68e907fef1646d44c4764233502a20e49c2",
+    "comparison/nozzles/after/measurements.json": "69eea7abdff3631310b586f42f67d59973906ac585decd02899bcb70b6227eed",
+    "comparison/nozzles/after/rear.png": "45c58e2a58211949b22ee5bb252205a79b3f78d32e7593361db26c9b7a7fa3cc",
+    "comparison/nozzles/comparison.png": "ef2f1695ea8f8e0853a82c3ec07242c3e9825398f01cb4f62f4e3a63dd3e355c",
+    "comparison/nozzles/previous-render-manifest.json": "386b25f3f00fbdb781231d9a70833ffdf6702626e6d3c3a91ba58b75bc61cfaa",
+    "comparison/orbit-diagnostics.json": "8617bb48e75bdf0ef7ce4b17c9aabc6b0fe63989d6b615d2cdbfa60bd076f05f",
+    "comparison/sheet-comparison/comparison-board.png": "5a14bec8a49472b15155c01786bbbc6d77e003ffd925595bc0ee6b63d281034f",
+    "comparison/sheet-comparison/comparison-report.json": "648ef867ff25eddc26790ab0231b0a93bdb4d0455def12d0c220f7ac3a66386c",
+    "comparison/sheet-comparison/render-manifest.json": "0e771e7e17e21c0993017c31ac4343494330a0ef9cb8fc985f0cad993f736f3e",
+    "comparison/shell-boundaries.json": "42c6d9c8c5cac677c8f694217717b1196c9fcc831ba2edba3f281cc06ecf57cc",
+    "comparison/shell-boundaries.png": "3380759e21cdc88d1b2390a7108ef7b0be4363e228396add76bc9929d2a31a3c",
+    "comparison/side-lip/visible-lip.json": "9ef28a038b3af85dedb2ded4af128bc13132a394ac918c88d0e7459eec57b90e",
+    "comparison/step-colors.json": "53da4a77c875cf2a17ac5d396b6311e202907aed380ab7b34d52c14f804df126",
+    "comparison/step-isometric.png": "681b853774846c5dbbf0ecf007113d14bfc376a7639d117e08663e3408d243d0",
+    "comparison/stills-comparison/comparison-board.png": "46924fbcbcc19b3a744b0aa1252cbf1238080cfa542675ec2d4f2829a44f8003",
+    "comparison/stills-comparison/comparison-report.json": "bd09032b53b216a7ebec0afb1a4f4e3453b26817b1adf600c831f89cfc47c150",
+    "comparison/stills-comparison/render-manifest.json": "c453f14189d7451edb3a515e50463a9b505b511679b5d85c4bf2bfaad74286d6",
+    "comparison/studio-comparison/comparison-board.png": "5496903ef55e64379090b7bd824716cfd98b4f7aa0fea653daf91975ad560d90",
+    "comparison/studio-comparison/comparison-report.json": "2198d106b6f99466a7ff89a47494777471337415537b35d1cd2d3f94e3406b7f",
+    "comparison/studio-comparison/render-manifest.json": "8afc70608f5b5c7a03f731463342a23b6d2bb59abb22bc1c92e75caa0cc35c9b",
+    "comparison/video-comparison/comparison-board.png": "4213a3a9a75df0923071b46a321530719d858e7a1e81b29848781e735359cbf9",
+    "comparison/video-comparison/comparison-report.json": "31f8e61e93e6058c71ee131c9f6a33d01c98f01a3b21a0cfa1a4782c37a8e440",
+    "comparison/video-comparison/render-manifest.json": "4f6cd1987a14bfecffb1328d795c2beefbcc99c9c5df5875053c02e55043d6b3",
+    "comparison/visible-details.json": "31f906a63879adb5946706e6320077e0c3ad829005660f800cf63a5f604c313b",
+    "comparison/visible-loop-edges.json": "f866d83e77919331887a002a78dc65f46cd5bcd86c5125e5ee27da12f1781df5",
+    "readback-verification.json": "e18048fd87afb56ebc957b3179a96dec51fd506c9be08d302a2b91d5a2a91308",
+    "renders/hero.png": "a00d935266ce542dabce847c8de362a973e9403a9c530f825c0c79d983aea713",
+    "renders/orbit-board.png": "d484eefa742a8500a97950bb41b240c4167d4e30f122f346e464042d0afd6f8c",
+    "renders/render-manifest.json": "eb34292701695bef7fbc4a186c9b8d2608f88bf1989d3abd0f04afca810b44d2"
   }
 }

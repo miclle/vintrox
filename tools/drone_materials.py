@@ -15,8 +15,18 @@ def _kind(name, material):
         return "champagne"
     if name.startswith(("BassNozzleShell", "BassNozzleRolledLip")):
         return "copper"
-    if name.startswith(("UtilityCollar", "NozzlePetalInset", "NozzlePetalGuide")):
+    if name.startswith("LowerPod_"):
+        return "nozzle_enamel"
+    if name.startswith(("NozzlePetalHinge", "LowerPodRim")):
+        return "nozzle_hinge"
+    if name.startswith(("NozzlePetalRidge", "LowerPodPetalRidge", "NozzlePetalGuide", "LowerPodEdgeRail")):
+        return "piston"
+    if name.startswith(("NozzlePetalEdgeRail", "NozzlePetalEndHem", "ControlRailLip")):
+        return "trim"
+    if name.startswith(("UtilityCollar", "NozzlePetalInset")):
         return "oxidized"
+    if name.startswith(("LowerPodRib", "NozzlePetal")):
+        return "shutter"
     if name.startswith(("ProjectingBrow", "SideGuard", "SlopedUpperArmour", "RoofSideClosure",
                         "SideClosure", "MainEnclosureShell", "FrontCheek")) and material == "paint":
         return "ochre"
@@ -57,10 +67,6 @@ def _kind(name, material):
         return "ruby"
     if name.startswith(("ScreenBezel", "SpeakerLipTrim", "SpeakerVisualCone")):
         return "graphite"
-    if name.startswith(("NozzlePetalEdgeRail", "NozzlePetalRidge",
-                        "NozzlePetalEndHem", "LowerPodEdgeRail", "LowerPodPetalRidge",
-                        "ControlRailLip")):
-        return "trim"
     if name.startswith(("WingStripe", "WingHubMark", "HoodMark", "HandleMark")):
         return "transfer"
     return material
@@ -246,8 +252,21 @@ def material(color, kind, name=""):
         s.coating(tuple(v*f for v, f in zip(rgb, (1.,1.24,1.95))), 'paint')
         s.set('Metallic', .46)
         s.set('Roughness', .34)
+    elif kind == 'nozzle_enamel':
+        s.coating(tuple(v*f for v, f in zip(rgb, (1.9, 2.5, 2.15))), 'paint')
+        s.set('Roughness', .41)
+        s.set('Metallic', .23)
+    elif kind in ('piston', 'nozzle_hinge'):
+        scale = .45 if kind == 'piston' else 2.1
+        s.metal(tuple(v*scale for v in rgb), 'trim')
+        s.set('Metallic', .82)
+        s.set('Roughness', .3 if kind == 'piston' else .34)
+    elif kind == 'shutter':
+        s.metal(tuple(.006+v*f for v, f in zip(rgb, (.40, .33, .37))), 'metal')
+        s.set('Roughness', .285)
+        s.set('Metallic', .66)
     elif kind == 'copper':
-        s.coating(rgb, 'paint')
+        s.coating(tuple(v*f for v, f in zip(rgb, (1.28, 1.52, 1.32))), 'paint')
         s.set('Metallic', .45)
         s.set('Roughness', s.ramp(s.noise(82, 3), [(.32,(.27,)*3),(.67,(.49,)*3)]))
         s.set('Coat Weight', .11)
@@ -414,3 +433,6 @@ def setup_studio(scene, ground, area_light):
     strip('Sill', (65, -530, 34), 1.0, .17, .022, (1, .84, .8), (0, 0, 65))
     strip('RearStrip', (-358, 7470, -485), 157, .31, 2.55, (1, .87, .66), (0, 245, 185))
     strip('RightBounce', (682, -45, 385), 7.6, .305, .39, (1, .93, .81), (110, 93, 162))
+    strip('OutletRim', (124, 470, -320), 2.7, .45, .044, (.91, .93, 1), (0, 195, 100))
+    strip('LeftSill', (-396, -108, -160), 1.95, .07, .39, (1, .87, .73), (-108, 68, 29))
+    strip('RightSill', (396, 108, -120), 2.3, .09, .34, (.93, .94, 1), (108, 68, 29))

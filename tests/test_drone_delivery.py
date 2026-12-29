@@ -54,9 +54,13 @@ class DeliveryTest(unittest.TestCase):
         self.assertFalse(result['orbit_goal_met'])
         self.assertFalse(result['local_goal_met'])
         self.assertEqual([row[0] for row in result['missed_traces']], [60, 180])
-        self.assertEqual(result['orbit_masks_compared'], 840)
-        self.assertEqual(result['orbit_corrected_px'], 164370)
-        self.assertEqual(result['orbit_new_errors_px'], 102092)
+        self.assertEqual(result['underbody_loop_contours']['within_5_percent'], 6)
+        self.assertEqual(result['orbit_masks_compared'], 960)
+        self.assertEqual(result['nozzle_profiles']['before']['within_5_percent'], 5)
+        self.assertEqual(result['nozzle_profiles']['after']['within_5_percent'], 12)
+        self.assertEqual(result['nozzle_profiles']['after']['marks'], 158)
+        self.assertEqual(result['orbit_corrected_px'], 204788)
+        self.assertEqual(result['orbit_new_errors_px'], 143259)
 
     def test_swapped_trial_scores_preserving_mean(self):
         def swap_scores(audit):
@@ -76,6 +80,70 @@ class DeliveryTest(unittest.TestCase):
         self.edit('concept-manifest.json',
                   lambda d: next(r for r in d['features'] if r['visible']).update(rgb8=[0, 1, 2]))
         self.rejected('Native RGB')
+
+    def test_single_solid_in_place_of_paired_leaf(self):
+        self.edit('concept-manifest.json',
+                  lambda d: next(r for r in d['features'] if r['name'] == 'LowerPodRib_1_0').update(solids=1))
+        self.rejected('Wrong nozzle topology')
+
+    def test_missing_mirror_pair(self):
+        self.edit('concept-manifest.json', lambda d: d['lower_pod_mirror']['pairs'].pop())
+        self.rejected('Incomplete pod mirror comparison')
+
+    def test_unpaired_small_nozzle_solid(self):
+        self.edit('concept-manifest.json',
+                  lambda d: d['lower_pod_mirror']['pairs'][0].update(centre_delta_mm=1))
+        self.rejected('Inconsistent mirrored pod pair')
+
+    def test_touching_at_one_edge_is_not_a_seat(self):
+        def remove_face(doc):
+            table = doc['interfaces']['nozzles']['seats_child_index_parent_gap_mm_area_mm2']
+            next(row for row in table if row[:2] == ['NozzlePetal1', 1])[-1] = 0
+
+        self.edit('readback-verification.json', remove_face)
+        self.rejected('Invalid nozzle seating faces')
+
+    def test_new_root_collision(self):
+        self.edit('readback-verification.json',
+                  lambda d: d['interfaces']['nozzles']['retained_root_intersections'][0].update(other='Antenna'))
+        self.rejected('Invalid prior nozzle contacts')
+
+    def test_unreported_removed_seat(self):
+        self.edit('readback-verification.json', lambda d: d['interfaces']['replaced_contacts'].pop())
+        self.rejected('Invalid prior nozzle contacts')
+
+    def test_duplicate_removed_seat(self):
+        def duplicate(doc):
+            replaced = doc['interfaces']['replaced_contacts']
+            replaced[0]['pair'] = list(reversed(replaced[1]['pair']))
+
+        self.edit('readback-verification.json', duplicate)
+        self.rejected('Invalid prior nozzle contacts')
+
+    def test_unrelated_contact_is_not_a_nozzle_refit(self):
+        self.edit('readback-verification.json',
+                  lambda d: d['interfaces']['replaced_contacts'][0].update(pair=['Antenna', 'LowerPod_1']))
+        self.rejected('Invalid prior nozzle contacts')
+
+    def test_omitted_nozzle_point(self):
+        self.edit('comparison/landmarks/nozzles.json',
+                  lambda d: d['views']['still-06']['rear']['tips'].pop())
+        self.rejected('annotation changed')
+
+    def test_recomputed_nozzle_distance(self):
+        self.edit('comparison/nozzles/after/measurements.json',
+                  lambda d: d['views']['still-05']['lower']['mouth'].update(max_px=1.0))
+        self.rejected('Nozzle edge distances differ')
+
+    def test_nozzle_profiles_cannot_reuse_prior_render(self):
+        before = read(self.cad/'comparison/nozzles/before/measurements.json')
+        self.edit('comparison/nozzles/after/measurements.json', lambda d: d.update(render=before['render']))
+        self.rejected('Stale nozzle views')
+
+    def test_old_studio_light_cannot_stand_in_for_matched_view(self):
+        before = read(self.cad/'comparison/nozzles/before/measurements.json')
+        self.edit('comparison/nozzles/previous-render-manifest.json', lambda d: d.update(before['render']))
+        self.rejected('Nozzle comparison lighting or geometry mismatch')
 
     def test_detached_clamp(self):
         self.edit('readback-verification.json',

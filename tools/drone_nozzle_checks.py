@@ -42,6 +42,37 @@ def preserved_mesh_digest(path):
     return digest
 
 
+def compare_pods(doc, names):
+    """Reflect saved left solids across X=0. Angular seams make vertex order unreliable."""
+    import FreeCAD as App
+
+    left, right = {}, {}
+    for name in sorted(nozzle_counts(names)):
+        if not name.startswith("LowerPod"):
+            continue
+        for index, solid in enumerate(doc.getObject(name).Shape.Solids):
+            side = left if solid.CenterOfMass.x < 0 else right
+            side[name, index] = solid
+    if len(left) != 73 or len(right) != 73:
+        raise ValueError("Expected 73 solids per small nozzle")
+    pairs = []
+    for (name, index), a in left.items():
+        c = a.CenterOfMass
+        target = App.Vector(-c.x, c.y, c.z)
+        family = name.split("_")[0]+"_"
+        candidates = [k for k in right if k[0].startswith(family)]
+        key = min(candidates, key=lambda k: (target-right[k].CenterOfMass).Length)
+        b = right.pop(key)
+        reflected = a.mirror(App.Vector(), App.Vector(1, 0, 0))
+        for extra in (reflected.cut(b), b.cut(reflected)):
+            if not extra.isNull() and (not extra.isValid() or extra.Solids):
+                raise ValueError(f"Pod mirror difference between {name}[{index}] and {key}")
+        pairs.append(dict(left=[name, index], right=list(key), centre_delta_mm=(target-b.CenterOfMass).Length,
+                          relative_volume_delta=abs(a.Volume-b.Volume)/max(a.Volume, b.Volume),
+                          relative_area_delta=abs(a.Area-b.Area)/max(a.Area, b.Area)))
+    return dict(plane="X=0", directed_cuts_without_solids=2*len(pairs), pairs=pairs)
+
+
 def refitted(a, b, parts):
     """Separate the redesigned internal seats and old frame intrusions from retained mounts."""
     if a in parts and b in parts:

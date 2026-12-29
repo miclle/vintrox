@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from export_candidate_drone_meshes import saved_colors
+from drone_nozzle_checks import inspect_nozzles, nozzle_counts, refitted
 
 LEGEND = {'UtilitySwitchPlateLeft': ('左侧外挂筒开关铭牌', 1),
           'UtilitySwitchTextLeft': ('左侧外挂筒开关标字', 6)}
@@ -85,10 +86,11 @@ def check_hubs(old: dict, new: dict) -> list:
     return checks
 
 
-def interfaces(old: dict, new: dict, changed: set[str]) -> dict:
+def interfaces(old: dict, new: dict, changed: set[str], nozzles: dict) -> dict:
     """Recheck contacts incident to edited objects, with bounded surface distance."""
     boxes = {key: obj.optimalBoundingBox(False, False) for key, obj in old.items()}
     opened = []
+    superseded = []
     count = 0
     worst = 0.0
     for a in sorted(changed):
@@ -99,11 +101,21 @@ def interfaces(old: dict, new: dict, changed: set[str]) -> dict:
                 continue
             gap = new[a].distToShape(new[b])[0]
             count += 1
+            if refitted(a, b, nozzles):
+                # Record the old geometry even when a new seat replaces a collision.
+                if gap > 1e-5:
+                    superseded.append(dict(pair=[a, b], gap_mm=gap))
+                continue
             worst = max(worst, gap)
             if gap > 1e-5:
                 opened.append(dict(pair=[a, b], gap_mm=gap))
-    return dict(original_contacts=count, max_gap_mm=worst, opened=opened,
-                scope="Prior touching or intersecting surfaces of edited parts, not fit or print clearance")
+    result = dict(original_contacts=count, max_gap_mm=worst, opened=opened,
+                  scope="Prior touching or intersecting surfaces of edited parts, not fit or print clearance")
+    if nozzles:
+        result.update(replaced_contacts=superseded,
+                      scope="All prior contacts. Gap limit applies to retained mounts. Rebuilt nozzle "
+                            "seats replace internal contacts and former frame intersections.")
+    return result
 
 
 def detail_contacts(shapes, recipe):
@@ -179,6 +191,9 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
     if added not in allowed or added & original or original | added != names:
         raise ValueError("Visible object set differs")
     changed = set(recipe["changed"])
+    nozzles = nozzle_counts(names) if recipe.get("nested_nozzles") else {}
+    if not nozzles.keys() <= changed:
+        raise ValueError("Missing rebuilt nozzle geometry")
     if not added <= changed <= names or any(n.startswith(("ScreenPanel", "ActiveArea", "Support",
                                                 "CentralSupportSeat")) for n in changed):
         raise ValueError("Unexpected change to the measured panel, supports or hidden objects")
@@ -206,7 +221,7 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
             src = old[name]
             if doc.getObject(name).Label != before.getObject(name).Label:
                 labels.append(name)
-            if len(src.Solids) != len(shape.Solids):
+            if nozzles.get(name, len(src.Solids)) != len(shape.Solids):
                 raise ValueError(f"Solid count changed for {name}")
             if name in changed:
                 if advanced(shape) - advanced(src):
@@ -217,7 +232,9 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
                          for a, b in zip(shape.Solids, src.Solids, strict=True))
                   or compare_bounds(limits(shape), limits(src)) > 1e-5):
                 unchanged.append(name)
-        contacts = interfaces({k: old[k] for k in original}, new, changed-added)
+        contacts = interfaces({k: old[k] for k in original}, new, changed-added, nozzles)
+        if nozzles:
+            contacts["nozzles"] = inspect_nozzles(old, new)
         if recipe.get("recessed_hubs"):
             contacts["hub_seats"] = check_hubs(old, new)
         if added:
@@ -231,7 +248,7 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
             contacts['details'] = detail_contacts(new, recipe)
         if recipe.get('full_side_rims'):
             contacts['grille_clearance'] = grille_clearance(old, new)
-        print("Contacts", contacts, flush=True)
+        print("Original contacts", contacts["original_contacts"], "Unexpected gaps", contacts["opened"], flush=True)
         shown = [new[n] for n in sorted(names)]
         source = Part.makeCompound(shown)
         exchange = Part.read(str(step.resolve()))

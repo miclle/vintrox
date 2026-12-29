@@ -1,20 +1,20 @@
 {
-  "fcstd_sha256": "e6d3dfe3f9dae51cd4c816c5b74ade95f976e3ab227d1b9df6b417f863d9bb6d",
-  "step_sha256": "f2ba6eca5d3d4419ae58571751d8ae0fffa60355dbbae258c904f2c51d52e31a",
+  "fcstd_sha256": "78b8b02425c8bd40928946296b763f2687e58e8311656538c9d07d812582bca4",
+  "step_sha256": "05241375e348e88969709a34a55d98beffdefbc31a72fcec1219a0073173e300",
   "baseline_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
   "saved_objects": 675,
   "visible_objects": 671,
-  "visible_solids": 897,
-  "step_solids": 897,
+  "visible_solids": 876,
+  "step_solids": 876,
   "all_shapes_valid": true,
   "all_shapes_closed": true,
   "invalid_objects": [],
   "open_objects": [],
   "step_valid": true,
   "step_closed": true,
-  "visible_volume_mm3": 4996780.748957941,
-  "step_volume_mm3": 4996773.121575246,
-  "relative_volume_error": 1.5264593503058056e-06,
+  "visible_volume_mm3": 4991152.373037124,
+  "step_volume_mm3": 4991144.805858853,
+  "relative_volume_error": 1.5161184642765995e-06,
   "bbox_delta_mm": 8.640199666842818e-12,
   "bbox_min_mm": [
     -157.7903634295852,
@@ -48,15 +48,4752 @@
     "distinct_rgb": 74,
     "changed_native_rgb": []
   },
-  "changed_objects": 242,
+  "changed_objects": 356,
   "unexpected_shape_changes": [],
   "changed_labels": [],
   "new_advanced_check_failures": [],
   "interfaces": {
-    "original_contacts": 434,
+    "original_contacts": 831,
     "max_gap_mm": 1.5526631847645666e-11,
     "opened": [],
-    "scope": "Prior touching or intersecting surfaces of edited parts, not fit or print clearance",
+    "scope": "All prior contacts. Gap limit applies to retained mounts. Rebuilt nozzle seats replace internal contacts and former frame intersections.",
+    "replaced_contacts": [
+      {
+        "pair": [
+          "BassInnerThroat",
+          "BassNozzleShell"
+        ],
+        "gap_mm": 3.619750618539906
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetal0"
+        ],
+        "gap_mm": 1.6206014628928243
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetal1"
+        ],
+        "gap_mm": 0.5949426434684424
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetal10"
+        ],
+        "gap_mm": 1.9709949945598733
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetal11"
+        ],
+        "gap_mm": 1.9731331756289958
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetal2"
+        ],
+        "gap_mm": 1.6206014628928154
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetal3"
+        ],
+        "gap_mm": 1.9731331756289825
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetal4"
+        ],
+        "gap_mm": 1.9709949945598726
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetal5"
+        ],
+        "gap_mm": 1.960849453879604
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetal6"
+        ],
+        "gap_mm": 1.9608333825571322
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail0_1"
+        ],
+        "gap_mm": 6.923527307823087
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail11_268"
+        ],
+        "gap_mm": 7.014753803019124
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail1_24"
+        ],
+        "gap_mm": 5.78755455745334
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail1_43"
+        ],
+        "gap_mm": 5.787554557453345
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail2_46"
+        ],
+        "gap_mm": 5.787554557453351
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail2_65"
+        ],
+        "gap_mm": 5.787554557453364
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail3_69"
+        ],
+        "gap_mm": 6.923527307823078
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail3_88"
+        ],
+        "gap_mm": 6.923527307823095
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail4_110"
+        ],
+        "gap_mm": 7.014753803019107
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail5_114"
+        ],
+        "gap_mm": 6.9130063831470885
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalEdgeRail5_133"
+        ],
+        "gap_mm": 6.913006383147092
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide0_0"
+        ],
+        "gap_mm": 6.983981507143465
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide0_1"
+        ],
+        "gap_mm": 6.983981507143476
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide11_1"
+        ],
+        "gap_mm": 7.091864739578804
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide1_0"
+        ],
+        "gap_mm": 5.7903861049796355
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide1_1"
+        ],
+        "gap_mm": 5.790386104979663
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide2_0"
+        ],
+        "gap_mm": 5.790386104979661
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide2_1"
+        ],
+        "gap_mm": 5.7903861049796514
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide3_0"
+        ],
+        "gap_mm": 6.9839815071434606
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide3_1"
+        ],
+        "gap_mm": 6.98398150714346
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide4_0"
+        ],
+        "gap_mm": 7.091864739578773
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide4_1"
+        ],
+        "gap_mm": 7.091864739578776
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide5_0"
+        ],
+        "gap_mm": 6.971385884649122
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalGuide5_1"
+        ],
+        "gap_mm": 6.97138588464912
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalHinge0"
+        ],
+        "gap_mm": 9.315175790075036
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalHinge2"
+        ],
+        "gap_mm": 9.315175790075072
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalHinge4"
+        ],
+        "gap_mm": 9.315175790075054
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalInset0"
+        ],
+        "gap_mm": 6.538703461628623
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalInset1"
+        ],
+        "gap_mm": 5.41033370907522
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalInset11"
+        ],
+        "gap_mm": 6.56418754132638
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalInset3"
+        ],
+        "gap_mm": 6.538703461628608
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalInset4"
+        ],
+        "gap_mm": 6.564187541326354
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalInset5"
+        ],
+        "gap_mm": 6.535594057775915
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalRidge0"
+        ],
+        "gap_mm": 6.876278369135492
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalRidge1"
+        ],
+        "gap_mm": 6.11268565977666
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalRidge11"
+        ],
+        "gap_mm": 6.910186836815642
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalRidge2"
+        ],
+        "gap_mm": 6.112685659776649
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalRidge3"
+        ],
+        "gap_mm": 6.876278369135491
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalRidge4"
+        ],
+        "gap_mm": 6.910186836815615
+      },
+      {
+        "pair": [
+          "BassInnerThroat",
+          "NozzlePetalRidge5"
+        ],
+        "gap_mm": 6.872400707045855
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal0"
+        ],
+        "gap_mm": 1.8256533644600366
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal1"
+        ],
+        "gap_mm": 1.8756038662925798
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal10"
+        ],
+        "gap_mm": 1.826310892899785
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal11"
+        ],
+        "gap_mm": 1.8050892442543292
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal2"
+        ],
+        "gap_mm": 1.8756038662925794
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal3"
+        ],
+        "gap_mm": 1.8256533644600133
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal4"
+        ],
+        "gap_mm": 1.8050892442543582
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal5"
+        ],
+        "gap_mm": 1.8263108928997762
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal6"
+        ],
+        "gap_mm": 1.8405425911162994
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal7"
+        ],
+        "gap_mm": 1.8318072638665819
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal8"
+        ],
+        "gap_mm": 1.8318072638665588
+      },
+      {
+        "pair": [
+          "BassNozzleMouthRing",
+          "NozzlePetal9"
+        ],
+        "gap_mm": 1.8405425911162623
+      },
+      {
+        "pair": [
+          "BassNozzleRolledLip",
+          "NozzlePetalHinge7"
+        ],
+        "gap_mm": 0.5711026271164625
+      },
+      {
+        "pair": [
+          "BassNozzleRolledLip",
+          "NozzlePetalHinge8"
+        ],
+        "gap_mm": 0.5711026271164761
+      },
+      {
+        "pair": [
+          "BassNozzleRolledLip",
+          "NozzlePetalHinge9"
+        ],
+        "gap_mm": 0.6999303929635657
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "BassSpeakerGasket"
+        ],
+        "gap_mm": 3.1425385730747655
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal0"
+        ],
+        "gap_mm": 3.8099999999999277
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal1"
+        ],
+        "gap_mm": 3.8099999999999086
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal10"
+        ],
+        "gap_mm": 6.1580939688031995
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal11"
+        ],
+        "gap_mm": 3.9091367426605217
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal3"
+        ],
+        "gap_mm": 3.80999999999996
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal4"
+        ],
+        "gap_mm": 3.9091367784232687
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal5"
+        ],
+        "gap_mm": 6.158096400797083
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal6"
+        ],
+        "gap_mm": 9.337023560281688
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal7"
+        ],
+        "gap_mm": 11.493842729887918
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetal9"
+        ],
+        "gap_mm": 9.337023549859984
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalEdgeRail1_24"
+        ],
+        "gap_mm": 7.609999999999917
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalEdgeRail1_43"
+        ],
+        "gap_mm": 7.609999999999917
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalEdgeRail3_69"
+        ],
+        "gap_mm": 7.609999999999956
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalEdgeRail3_88"
+        ],
+        "gap_mm": 7.609999999999956
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalGuide1_0"
+        ],
+        "gap_mm": 8.30999999999992
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalGuide1_1"
+        ],
+        "gap_mm": 8.30999999999991
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalGuide3_0"
+        ],
+        "gap_mm": 8.309999999999961
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalGuide3_1"
+        ],
+        "gap_mm": 8.309999999999961
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge0"
+        ],
+        "gap_mm": 4.909999999999944
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge1"
+        ],
+        "gap_mm": 5.107858725100277
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge10"
+        ],
+        "gap_mm": 4.909999999999968
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge11"
+        ],
+        "gap_mm": 4.909999999999956
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge2"
+        ],
+        "gap_mm": 5.107858720792701
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge3"
+        ],
+        "gap_mm": 4.909999999999984
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge4"
+        ],
+        "gap_mm": 4.909999999999984
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge5"
+        ],
+        "gap_mm": 4.909999999999965
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge6"
+        ],
+        "gap_mm": 5.012690848638805
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge7"
+        ],
+        "gap_mm": 6.079120059844101
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalHinge9"
+        ],
+        "gap_mm": 5.01269086045318
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalInset1"
+        ],
+        "gap_mm": 4.80999999999991
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalInset3"
+        ],
+        "gap_mm": 4.809999999999949
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalRidge1"
+        ],
+        "gap_mm": 5.309999999999913
+      },
+      {
+        "pair": [
+          "BassNozzleShell",
+          "NozzlePetalRidge3"
+        ],
+        "gap_mm": 5.309999999999964
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetal1"
+        ],
+        "gap_mm": 0.14128341609979425
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetal10"
+        ],
+        "gap_mm": 0.17849838993082645
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetal11"
+        ],
+        "gap_mm": 0.18129779606244395
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetal3"
+        ],
+        "gap_mm": 0.1812977960624298
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetal5"
+        ],
+        "gap_mm": 0.16634847246910237
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetal6"
+        ],
+        "gap_mm": 0.16633045998354984
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetal7"
+        ],
+        "gap_mm": 0.170848988570849
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetal8"
+        ],
+        "gap_mm": 0.1663304599835931
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetal9"
+        ],
+        "gap_mm": 0.1663484724690836
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalEdgeRail10_226"
+        ],
+        "gap_mm": 5.693232041615828
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalEdgeRail10_245"
+        ],
+        "gap_mm": 5.693232041615834
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalEdgeRail6_136"
+        ],
+        "gap_mm": 5.641358378091743
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalEdgeRail7_159"
+        ],
+        "gap_mm": 5.675980707191587
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalEdgeRail7_178"
+        ],
+        "gap_mm": 5.675980707191617
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalEdgeRail8_181"
+        ],
+        "gap_mm": 5.675980707191588
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalEdgeRail8_200"
+        ],
+        "gap_mm": 5.675980707191631
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalEdgeRail9_204"
+        ],
+        "gap_mm": 5.641358378091744
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalEdgeRail9_223"
+        ],
+        "gap_mm": 5.641358378091771
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalGuide10_0"
+        ],
+        "gap_mm": 6.067083500857982
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalGuide10_1"
+        ],
+        "gap_mm": 6.067083500857977
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalGuide6_0"
+        ],
+        "gap_mm": 6.0103915087809545
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalGuide6_1"
+        ],
+        "gap_mm": 6.010391508780943
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalGuide7_0"
+        ],
+        "gap_mm": 6.048206903730789
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalGuide7_1"
+        ],
+        "gap_mm": 6.048206903730798
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalGuide9_0"
+        ],
+        "gap_mm": 6.01039150878097
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalGuide9_1"
+        ],
+        "gap_mm": 6.010391508780973
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalHinge1"
+        ],
+        "gap_mm": 7.532595834106631
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalHinge10"
+        ],
+        "gap_mm": 7.532595834106597
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalHinge11"
+        ],
+        "gap_mm": 7.532595834106617
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalHinge3"
+        ],
+        "gap_mm": 7.532595834106629
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalHinge5"
+        ],
+        "gap_mm": 7.532595834106631
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalHinge6"
+        ],
+        "gap_mm": 7.532595834106612
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalHinge7"
+        ],
+        "gap_mm": 7.532595834106627
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalHinge8"
+        ],
+        "gap_mm": 7.532595834106598
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalHinge9"
+        ],
+        "gap_mm": 7.5325958341066
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalInset7"
+        ],
+        "gap_mm": 4.734604914766358
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalInset8"
+        ],
+        "gap_mm": 4.734604914766363
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalInset9"
+        ],
+        "gap_mm": 4.71969508101116
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalRidge10"
+        ],
+        "gap_mm": 5.0786662138998855
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalRidge6"
+        ],
+        "gap_mm": 5.05350152674185
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalRidge7"
+        ],
+        "gap_mm": 5.070311105120542
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalRidge8"
+        ],
+        "gap_mm": 5.070311105120534
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "NozzlePetalRidge9"
+        ],
+        "gap_mm": 5.0535015267418935
+      },
+      {
+        "pair": [
+          "BassSpeakerGasket",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 0.40054226745094745
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetal0"
+        ],
+        "gap_mm": 4.19761837236308
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetal1"
+        ],
+        "gap_mm": 4.194536075903907
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetal2"
+        ],
+        "gap_mm": 4.197618372363085
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetal3"
+        ],
+        "gap_mm": 4.197618372363072
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetal4"
+        ],
+        "gap_mm": 4.197618372363052
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetal5"
+        ],
+        "gap_mm": 4.197618372363088
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalEdgeRail0_1"
+        ],
+        "gap_mm": 9.646561761324957
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalEdgeRail0_20"
+        ],
+        "gap_mm": 9.646561761324962
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalEdgeRail1_43"
+        ],
+        "gap_mm": 9.4423791912105
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalEdgeRail2_46"
+        ],
+        "gap_mm": 9.442379191210492
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalEdgeRail2_65"
+        ],
+        "gap_mm": 9.44237919121049
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalEdgeRail3_69"
+        ],
+        "gap_mm": 9.646561761324978
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalEdgeRail4_110"
+        ],
+        "gap_mm": 9.722848620106326
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalEdgeRail4_91"
+        ],
+        "gap_mm": 9.722848620106307
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide0_0"
+        ],
+        "gap_mm": 9.929862036792699
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide0_1"
+        ],
+        "gap_mm": 9.929862036792693
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide1_0"
+        ],
+        "gap_mm": 9.69716013734028
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide1_1"
+        ],
+        "gap_mm": 9.697160137340276
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide2_0"
+        ],
+        "gap_mm": 9.697160137340273
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide2_1"
+        ],
+        "gap_mm": 9.69716013734028
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide3_0"
+        ],
+        "gap_mm": 9.929862036792706
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide3_1"
+        ],
+        "gap_mm": 9.929862036792713
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide4_0"
+        ],
+        "gap_mm": 10.01704824584471
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalGuide4_1"
+        ],
+        "gap_mm": 10.01704824584471
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalInset0"
+        ],
+        "gap_mm": 8.772928252489587
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalInset1"
+        ],
+        "gap_mm": 8.710202315069873
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalInset2"
+        ],
+        "gap_mm": 8.710202315069871
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalInset3"
+        ],
+        "gap_mm": 8.772928252489589
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalInset4"
+        ],
+        "gap_mm": 8.795447742522619
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalRidge0"
+        ],
+        "gap_mm": 9.133044904354065
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalRidge1"
+        ],
+        "gap_mm": 9.043362674904673
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalRidge2"
+        ],
+        "gap_mm": 9.04336267490468
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalRidge3"
+        ],
+        "gap_mm": 9.13304490435406
+      },
+      {
+        "pair": [
+          "BassVisualCone",
+          "NozzlePetalRidge4"
+        ],
+        "gap_mm": 9.16643173073337
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodPetalRidge_1_008"
+        ],
+        "gap_mm": 2.7055630024939186
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodPetalRidge_1_009"
+        ],
+        "gap_mm": 2.705563002493913
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_003"
+        ],
+        "gap_mm": 0.6236469359992798
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_004"
+        ],
+        "gap_mm": 0.6236469359992741
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_005"
+        ],
+        "gap_mm": 0.6236469359992834
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_006"
+        ],
+        "gap_mm": 0.6236469359992763
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_007"
+        ],
+        "gap_mm": 0.6236469359992768
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_008"
+        ],
+        "gap_mm": 0.6236469359992722
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_009"
+        ],
+        "gap_mm": 0.623646935999262
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_010"
+        ],
+        "gap_mm": 0.6236469359992716
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_011"
+        ],
+        "gap_mm": 0.6236469359992816
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_012"
+        ],
+        "gap_mm": 0.6236469359992567
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_001",
+          "LowerPodRib_1_013"
+        ],
+        "gap_mm": 0.623646935999277
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodPetalRidge_1_6"
+        ],
+        "gap_mm": 2.7055630024939124
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodPetalRidge_1_7"
+        ],
+        "gap_mm": 2.705563002493925
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_10"
+        ],
+        "gap_mm": 0.6236469359992864
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_11"
+        ],
+        "gap_mm": 0.6236469359992604
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_12"
+        ],
+        "gap_mm": 0.6236469359992659
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_2"
+        ],
+        "gap_mm": 0.6236469359992808
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_3"
+        ],
+        "gap_mm": 0.623646935999288
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_4"
+        ],
+        "gap_mm": 0.6236469359992677
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_5"
+        ],
+        "gap_mm": 0.6236469359992686
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_6"
+        ],
+        "gap_mm": 0.6236469359992671
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_7"
+        ],
+        "gap_mm": 0.623646935999292
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_8"
+        ],
+        "gap_mm": 0.6236469359992752
+      },
+      {
+        "pair": [
+          "LowerPodDiaphragm_1",
+          "LowerPodRib_1_9"
+        ],
+        "gap_mm": 0.6236469359992803
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_0_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.070000000000004
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_0_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.070000000000014
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_0_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000019
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_0_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000014
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_10_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.0699999999999763
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_10_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.0699999999999763
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_10_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000019
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_10_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000019
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_11_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999984
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_11_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999984
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_11_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.069999999999999
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_11_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0699999999999963
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_12_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999979
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_12_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999984
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_12_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.069999999999994
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_12_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.069999999999999
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_13_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999979
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_13_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999979
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_13_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000004
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_13_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000014
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_1_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999984
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_1_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999984
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_1_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.069999999999999
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_1_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.069999999999999
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_2_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999999
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_2_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999999
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_2_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0700000000000194
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_2_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0700000000000194
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_3_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999994
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_3_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999994
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_3_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0700000000000194
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_3_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0700000000000194
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_4_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999984
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_4_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999984
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_4_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000014
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_4_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000014
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_5_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999999
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_5_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999999
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_5_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000004
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_5_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000004
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_6_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.0699999999999763
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_6_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999964
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_6_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0700000000000167
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_6_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0700000000000167
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_7_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.0699999999999763
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_7_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999979
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_7_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0700000000000167
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_7_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0700000000000167
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_8_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999961
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_8_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999961
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_8_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.0700000000000025
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_8_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000004
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_9_001",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999979
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_9_002",
+          "LowerPod_001"
+        ],
+        "gap_mm": 2.069999999999979
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_9_17",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.069999999999999
+      },
+      {
+        "pair": [
+          "LowerPodEdgeRail_1_9_2",
+          "LowerPod_1"
+        ],
+        "gap_mm": 2.070000000000001
+      },
+      {
+        "pair": [
+          "LowerPodRib_1_0",
+          "LowerPodRim_1"
+        ],
+        "gap_mm": 0.7376376501460727
+      },
+      {
+        "pair": [
+          "LowerPodRib_1_001",
+          "LowerPodRim_001"
+        ],
+        "gap_mm": 0.7376376501460755
+      },
+      {
+        "pair": [
+          "LowerPodRib_1_002",
+          "LowerPodRim_001"
+        ],
+        "gap_mm": 0.7376376501460907
+      },
+      {
+        "pair": [
+          "LowerPodRib_1_014",
+          "LowerPodRim_001"
+        ],
+        "gap_mm": 0.737637650146074
+      },
+      {
+        "pair": [
+          "LowerPodRib_1_1",
+          "LowerPodRim_1"
+        ],
+        "gap_mm": 0.7376376501460845
+      },
+      {
+        "pair": [
+          "LowerPodRib_1_13",
+          "LowerPodRim_1"
+        ],
+        "gap_mm": 0.7376376501460767
+      },
+      {
+        "pair": [
+          "NozzlePetal0",
+          "NozzlePetalGuide0_0"
+        ],
+        "gap_mm": 0.3343096506697097
+      },
+      {
+        "pair": [
+          "NozzlePetal0",
+          "NozzlePetalGuide0_1"
+        ],
+        "gap_mm": 0.33430965066969287
+      },
+      {
+        "pair": [
+          "NozzlePetal0",
+          "NozzlePetalHinge0"
+        ],
+        "gap_mm": 1.9885451644193812
+      },
+      {
+        "pair": [
+          "NozzlePetal0",
+          "NozzlePetalRidge0"
+        ],
+        "gap_mm": 0.3343096506697048
+      },
+      {
+        "pair": [
+          "NozzlePetal1",
+          "NozzlePetalGuide1_0"
+        ],
+        "gap_mm": 0.33005875947746405
+      },
+      {
+        "pair": [
+          "NozzlePetal1",
+          "NozzlePetalGuide1_1"
+        ],
+        "gap_mm": 0.33005875947746927
+      },
+      {
+        "pair": [
+          "NozzlePetal1",
+          "NozzlePetalHinge1"
+        ],
+        "gap_mm": 2.050014842038048
+      },
+      {
+        "pair": [
+          "NozzlePetal1",
+          "NozzlePetalRidge1"
+        ],
+        "gap_mm": 0.33005875947743946
+      },
+      {
+        "pair": [
+          "NozzlePetal1",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 2.415157521272346
+      },
+      {
+        "pair": [
+          "NozzlePetal1",
+          "RearServicePanel"
+        ],
+        "gap_mm": 3.5397314509607734
+      },
+      {
+        "pair": [
+          "NozzlePetal10",
+          "NozzlePetal11"
+        ],
+        "gap_mm": 0.9885903145772472
+      },
+      {
+        "pair": [
+          "NozzlePetal10",
+          "NozzlePetalGuide10_0"
+        ],
+        "gap_mm": 0.3341506736306478
+      },
+      {
+        "pair": [
+          "NozzlePetal10",
+          "NozzlePetalGuide10_1"
+        ],
+        "gap_mm": 0.33415067363064316
+      },
+      {
+        "pair": [
+          "NozzlePetal10",
+          "NozzlePetalHinge10"
+        ],
+        "gap_mm": 1.9896538743138281
+      },
+      {
+        "pair": [
+          "NozzlePetal10",
+          "NozzlePetalRidge10"
+        ],
+        "gap_mm": 0.334150673630641
+      },
+      {
+        "pair": [
+          "NozzlePetal11",
+          "NozzlePetalGuide11_0"
+        ],
+        "gap_mm": 0.3356125960978891
+      },
+      {
+        "pair": [
+          "NozzlePetal11",
+          "NozzlePetalGuide11_1"
+        ],
+        "gap_mm": 0.3356125960978823
+      },
+      {
+        "pair": [
+          "NozzlePetal11",
+          "NozzlePetalHinge11"
+        ],
+        "gap_mm": 1.9639880782082861
+      },
+      {
+        "pair": [
+          "NozzlePetal11",
+          "NozzlePetalRidge11"
+        ],
+        "gap_mm": 0.3356125960978891
+      },
+      {
+        "pair": [
+          "NozzlePetal2",
+          "NozzlePetal3"
+        ],
+        "gap_mm": 0.984755808207515
+      },
+      {
+        "pair": [
+          "NozzlePetal2",
+          "NozzlePetalEdgeRail3_69"
+        ],
+        "gap_mm": 3.32472687979622
+      },
+      {
+        "pair": [
+          "NozzlePetal2",
+          "NozzlePetalHinge2"
+        ],
+        "gap_mm": 2.050014842038044
+      },
+      {
+        "pair": [
+          "NozzlePetal2",
+          "NozzlePetalRidge2"
+        ],
+        "gap_mm": 0.33005875947745755
+      },
+      {
+        "pair": [
+          "NozzlePetal2",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 2.41515752127234
+      },
+      {
+        "pair": [
+          "NozzlePetal2",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 0.68288009439071
+      },
+      {
+        "pair": [
+          "NozzlePetal3",
+          "NozzlePetalEdgeRail2_65"
+        ],
+        "gap_mm": 7.013323400083901
+      },
+      {
+        "pair": [
+          "NozzlePetal3",
+          "NozzlePetalGuide3_0"
+        ],
+        "gap_mm": 0.33430965066970375
+      },
+      {
+        "pair": [
+          "NozzlePetal3",
+          "NozzlePetalGuide3_1"
+        ],
+        "gap_mm": 0.3343096506697013
+      },
+      {
+        "pair": [
+          "NozzlePetal3",
+          "NozzlePetalHinge3"
+        ],
+        "gap_mm": 1.9885451644194077
+      },
+      {
+        "pair": [
+          "NozzlePetal3",
+          "NozzlePetalRidge3"
+        ],
+        "gap_mm": 0.33430965066971785
+      },
+      {
+        "pair": [
+          "NozzlePetal4",
+          "NozzlePetal5"
+        ],
+        "gap_mm": 0.5025515612323423
+      },
+      {
+        "pair": [
+          "NozzlePetal4",
+          "NozzlePetalGuide4_0"
+        ],
+        "gap_mm": 0.3356125960978755
+      },
+      {
+        "pair": [
+          "NozzlePetal4",
+          "NozzlePetalGuide4_1"
+        ],
+        "gap_mm": 0.3356125960978823
+      },
+      {
+        "pair": [
+          "NozzlePetal4",
+          "NozzlePetalHinge4"
+        ],
+        "gap_mm": 1.9639880782083203
+      },
+      {
+        "pair": [
+          "NozzlePetal4",
+          "NozzlePetalRidge4"
+        ],
+        "gap_mm": 0.3356125960978755
+      },
+      {
+        "pair": [
+          "NozzlePetal5",
+          "NozzlePetalGuide5_0"
+        ],
+        "gap_mm": 0.33415067363064316
+      },
+      {
+        "pair": [
+          "NozzlePetal5",
+          "NozzlePetalGuide5_1"
+        ],
+        "gap_mm": 0.33415067363063633
+      },
+      {
+        "pair": [
+          "NozzlePetal5",
+          "NozzlePetalHinge5"
+        ],
+        "gap_mm": 1.9896538743138354
+      },
+      {
+        "pair": [
+          "NozzlePetal5",
+          "NozzlePetalRidge5"
+        ],
+        "gap_mm": 0.33415067363064765
+      },
+      {
+        "pair": [
+          "NozzlePetal6",
+          "NozzlePetalGuide6_0"
+        ],
+        "gap_mm": 0.3330658863572287
+      },
+      {
+        "pair": [
+          "NozzlePetal6",
+          "NozzlePetalGuide6_1"
+        ],
+        "gap_mm": 0.33306588635722134
+      },
+      {
+        "pair": [
+          "NozzlePetal6",
+          "NozzlePetalHinge6"
+        ],
+        "gap_mm": 2.0070409437043377
+      },
+      {
+        "pair": [
+          "NozzlePetal6",
+          "NozzlePetalRidge6"
+        ],
+        "gap_mm": 0.3330658863572189
+      },
+      {
+        "pair": [
+          "NozzlePetal7",
+          "NozzlePetalGuide7_0"
+        ],
+        "gap_mm": 0.33379989803328225
+      },
+      {
+        "pair": [
+          "NozzlePetal7",
+          "NozzlePetalGuide7_1"
+        ],
+        "gap_mm": 0.3337998980332696
+      },
+      {
+        "pair": [
+          "NozzlePetal7",
+          "NozzlePetalHinge7"
+        ],
+        "gap_mm": 1.9961986395078666
+      },
+      {
+        "pair": [
+          "NozzlePetal7",
+          "NozzlePetalRidge7"
+        ],
+        "gap_mm": 0.33379989803322446
+      },
+      {
+        "pair": [
+          "NozzlePetal8",
+          "NozzlePetalGuide8_0"
+        ],
+        "gap_mm": 0.3337998980332768
+      },
+      {
+        "pair": [
+          "NozzlePetal8",
+          "NozzlePetalGuide8_1"
+        ],
+        "gap_mm": 0.33379989803323484
+      },
+      {
+        "pair": [
+          "NozzlePetal8",
+          "NozzlePetalHinge8"
+        ],
+        "gap_mm": 1.9961986395078863
+      },
+      {
+        "pair": [
+          "NozzlePetal8",
+          "NozzlePetalRidge8"
+        ],
+        "gap_mm": 0.33379989803327725
+      },
+      {
+        "pair": [
+          "NozzlePetal9",
+          "NozzlePetalGuide9_0"
+        ],
+        "gap_mm": 0.3330658863572058
+      },
+      {
+        "pair": [
+          "NozzlePetal9",
+          "NozzlePetalGuide9_1"
+        ],
+        "gap_mm": 0.3330658863572164
+      },
+      {
+        "pair": [
+          "NozzlePetal9",
+          "NozzlePetalHinge9"
+        ],
+        "gap_mm": 2.007040943704324
+      },
+      {
+        "pair": [
+          "NozzlePetal9",
+          "NozzlePetalRidge9"
+        ],
+        "gap_mm": 0.3330658863572041
+      },
+      {
+        "pair": [
+          "NozzlePetalEdgeRail1_43",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 7.506776415377917
+      },
+      {
+        "pair": [
+          "NozzlePetalEdgeRail1_43",
+          "RearServicePanel"
+        ],
+        "gap_mm": 7.375394282385983
+      },
+      {
+        "pair": [
+          "NozzlePetalEdgeRail1_43",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 4.518542925813946
+      },
+      {
+        "pair": [
+          "NozzlePetalEdgeRail2_46",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 7.506776415377917
+      },
+      {
+        "pair": [
+          "NozzlePetalEdgeRail2_46",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 4.518542925813858
+      },
+      {
+        "pair": [
+          "NozzlePetalEdgeRail2_65",
+          "NozzlePetalEdgeRail3_69"
+        ],
+        "gap_mm": 8.751089294875161
+      },
+      {
+        "pair": [
+          "NozzlePetalEdgeRail3_69",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 6.993179975922518
+      },
+      {
+        "pair": [
+          "NozzlePetalEdgeRail3_69",
+          "RearServicePanel"
+        ],
+        "gap_mm": 9.465604222767753
+      },
+      {
+        "pair": [
+          "NozzlePetalEdgeRail3_69",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 6.29765472946936
+      },
+      {
+        "pair": [
+          "NozzlePetalEndHem2",
+          "NozzlePetalRidge2"
+        ],
+        "gap_mm": 14.121840534275595
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide0_0",
+          "NozzlePetalRidge0"
+        ],
+        "gap_mm": 0.6037712148767714
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide0_1",
+          "NozzlePetalRidge0"
+        ],
+        "gap_mm": 0.603771214876767
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide10_0",
+          "NozzlePetalRidge10"
+        ],
+        "gap_mm": 0.5975945698311054
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide10_1",
+          "NozzlePetalRidge10"
+        ],
+        "gap_mm": 0.5975945698311292
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide11_0",
+          "NozzlePetalRidge11"
+        ],
+        "gap_mm": 0.5981235364550328
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide11_1",
+          "NozzlePetalRidge11"
+        ],
+        "gap_mm": 0.5981235364550219
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide1_0",
+          "NozzlePetalRidge1"
+        ],
+        "gap_mm": 0.6115140218366406
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide1_1",
+          "NozzlePetalRidge1"
+        ],
+        "gap_mm": 0.6115140218366515
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide2_0",
+          "NozzlePetalRidge2"
+        ],
+        "gap_mm": 0.6115140218366372
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide2_0",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 7.759487355634736
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide2_0",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 5.160693988359938
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide2_1",
+          "NozzlePetalRidge2"
+        ],
+        "gap_mm": 0.6115140218366475
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide2_1",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 7.209585779261128
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide2_1",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 5.44553445474308
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide3_0",
+          "NozzlePetalRidge3"
+        ],
+        "gap_mm": 0.6037712148767771
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide3_1",
+          "NozzlePetalRidge3"
+        ],
+        "gap_mm": 0.6037712148767669
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide4_0",
+          "NozzlePetalRidge4"
+        ],
+        "gap_mm": 0.5981235364550406
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide4_1",
+          "NozzlePetalRidge4"
+        ],
+        "gap_mm": 0.5981235364550406
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide5_0",
+          "NozzlePetalRidge5"
+        ],
+        "gap_mm": 0.5975945698311176
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide5_1",
+          "NozzlePetalRidge5"
+        ],
+        "gap_mm": 0.5975945698311035
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide6_0",
+          "NozzlePetalRidge6"
+        ],
+        "gap_mm": 0.5997104661497352
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide6_1",
+          "NozzlePetalRidge6"
+        ],
+        "gap_mm": 0.5997104661497533
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide7_0",
+          "NozzlePetalRidge7"
+        ],
+        "gap_mm": 0.6013235963282553
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide7_1",
+          "NozzlePetalRidge7"
+        ],
+        "gap_mm": 0.601323596328275
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide8_0",
+          "NozzlePetalRidge8"
+        ],
+        "gap_mm": 0.6013235963282544
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide8_1",
+          "NozzlePetalRidge8"
+        ],
+        "gap_mm": 0.6013235963282817
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide9_0",
+          "NozzlePetalRidge9"
+        ],
+        "gap_mm": 0.5997104661497297
+      },
+      {
+        "pair": [
+          "NozzlePetalGuide9_1",
+          "NozzlePetalRidge9"
+        ],
+        "gap_mm": 0.5997104661497299
+      },
+      {
+        "pair": [
+          "NozzlePetalHinge2",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 3.7457261704611042
+      },
+      {
+        "pair": [
+          "NozzlePetalHinge2",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 1.2839939718072293
+      },
+      {
+        "pair": [
+          "NozzlePetalInset1",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 4.103706638399764
+      },
+      {
+        "pair": [
+          "NozzlePetalInset1",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 1.764540645322353
+      },
+      {
+        "pair": [
+          "NozzlePetalInset2",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 4.103706638399764
+      },
+      {
+        "pair": [
+          "NozzlePetalInset2",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 1.7645406453223513
+      },
+      {
+        "pair": [
+          "NozzlePetalInset3",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 4.894117252153488
+      },
+      {
+        "pair": [
+          "NozzlePetalInset3",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 4.334679652657276
+      },
+      {
+        "pair": [
+          "NozzlePetalRidge1",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 5.105595271075828
+      },
+      {
+        "pair": [
+          "NozzlePetalRidge1",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 1.9224662875944394
+      },
+      {
+        "pair": [
+          "NozzlePetalRidge2",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 5.105595271075828
+      },
+      {
+        "pair": [
+          "NozzlePetalRidge2",
+          "RearServicePanel"
+        ],
+        "gap_mm": 4.779317644164447
+      },
+      {
+        "pair": [
+          "NozzlePetalRidge2",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 1.9224662875944192
+      },
+      {
+        "pair": [
+          "NozzlePetalRidge3",
+          "RearRecessLiner"
+        ],
+        "gap_mm": 5.580369167376917
+      },
+      {
+        "pair": [
+          "NozzlePetalRidge3",
+          "RearStructuralFrame"
+        ],
+        "gap_mm": 5.032910658749962
+      }
+    ],
+    "nozzles": {
+      "objects": 233,
+      "solids": 273,
+      "dual_leaf_pairs": 40,
+      "checked_joints": 284,
+      "seated_solids": 272,
+      "max_gap_mm": 1.9328852131274408e-13,
+      "min_contact_area_mm2": 4.045907906488679,
+      "seats_child_index_parent_gap_mm_area_mm2": [
+        [
+          "BassNozzleRolledLip",
+          0,
+          "BassNozzleShell",
+          0.0,
+          1133.6621515288025
+        ],
+        [
+          "BassNozzleMouthRing",
+          0,
+          "BassNozzleRolledLip",
+          1.4210854715202004e-14,
+          1693.361165944988
+        ],
+        [
+          "BassSpeakerGasket",
+          0,
+          "BassNozzleRolledLip",
+          3.469446951953614e-18,
+          158.33626667309818
+        ],
+        [
+          "BassInnerThroat",
+          0,
+          "BassSpeakerGasket",
+          0.0,
+          356.6964298885849
+        ],
+        [
+          "BassVisualCone",
+          0,
+          "BassInnerThroat",
+          0.0,
+          169.11193254273576
+        ],
+        [
+          "BassDustCap",
+          0,
+          "BassVisualCone",
+          0.0,
+          92.99114254625793
+        ],
+        [
+          "NozzlePetal0",
+          0,
+          "BassNozzleRolledLip",
+          0.0,
+          22.60451983487807
+        ],
+        [
+          "NozzlePetal0",
+          1,
+          "BassNozzleRolledLip",
+          1.4210854715202004e-14,
+          31.797850950827666
+        ],
+        [
+          "NozzlePetalInset0",
+          0,
+          "NozzlePetal0",
+          0.0,
+          301.0344533480188
+        ],
+        [
+          "NozzlePetalHinge0",
+          0,
+          "BassNozzleMouthRing",
+          1.4210854715202004e-14,
+          129.1434017109498
+        ],
+        [
+          "NozzlePetalEndHem0",
+          0,
+          "NozzlePetal0",
+          0.0,
+          7.567257243891578
+        ],
+        [
+          "NozzlePetalRidge0",
+          0,
+          "NozzlePetalInset0",
+          0.0,
+          50.44790636693638
+        ],
+        [
+          "NozzlePetalRidge0",
+          0,
+          "NozzlePetalHinge0",
+          0.0,
+          11.33149383070902
+        ],
+        [
+          "NozzlePetalGuide0_0",
+          0,
+          "NozzlePetalInset0",
+          0.0,
+          42.47180541739008
+        ],
+        [
+          "NozzlePetalGuide0_1",
+          0,
+          "NozzlePetalInset0",
+          0.0,
+          42.47180541739008
+        ],
+        [
+          "NozzlePetalEdgeRail0_1",
+          0,
+          "NozzlePetal0",
+          0.0,
+          25.136384194881465
+        ],
+        [
+          "NozzlePetalEdgeRail0_20",
+          0,
+          "NozzlePetal0",
+          0.0,
+          25.13638419488146
+        ],
+        [
+          "NozzlePetal1",
+          0,
+          "BassNozzleRolledLip",
+          3.1887955513483207e-14,
+          22.035937698880613
+        ],
+        [
+          "NozzlePetal1",
+          1,
+          "BassNozzleRolledLip",
+          5.123796534383003e-14,
+          31.797230441691553
+        ],
+        [
+          "NozzlePetalInset1",
+          0,
+          "NozzlePetal1",
+          0.0,
+          270.24290210945276
+        ],
+        [
+          "NozzlePetalHinge1",
+          0,
+          "BassNozzleMouthRing",
+          0.0,
+          129.14340171094992
+        ],
+        [
+          "NozzlePetalEndHem1",
+          0,
+          "NozzlePetal1",
+          0.0,
+          7.665371959257207
+        ],
+        [
+          "NozzlePetalRidge1",
+          0,
+          "NozzlePetalInset1",
+          0.0,
+          45.44631092341842
+        ],
+        [
+          "NozzlePetalRidge1",
+          0,
+          "NozzlePetalHinge1",
+          0.0,
+          10.480595339794839
+        ],
+        [
+          "NozzlePetalGuide1_0",
+          0,
+          "NozzlePetalInset1",
+          0.0,
+          37.302642555042674
+        ],
+        [
+          "NozzlePetalGuide1_1",
+          0,
+          "NozzlePetalInset1",
+          0.0,
+          37.302642555042695
+        ],
+        [
+          "NozzlePetalEdgeRail1_24",
+          0,
+          "NozzlePetal1",
+          0.0,
+          22.34221372337689
+        ],
+        [
+          "NozzlePetalEdgeRail1_43",
+          0,
+          "NozzlePetal1",
+          0.0,
+          22.342213723376883
+        ],
+        [
+          "NozzlePetal2",
+          0,
+          "BassNozzleRolledLip",
+          2.929642751054232e-14,
+          22.035937698880613
+        ],
+        [
+          "NozzlePetal2",
+          1,
+          "BassNozzleRolledLip",
+          9.099386826154683e-14,
+          31.79785095082769
+        ],
+        [
+          "NozzlePetalInset2",
+          0,
+          "NozzlePetal2",
+          0.0,
+          270.24290210945276
+        ],
+        [
+          "NozzlePetalHinge2",
+          0,
+          "BassNozzleMouthRing",
+          0.0,
+          129.14340171094992
+        ],
+        [
+          "NozzlePetalEndHem2",
+          0,
+          "NozzlePetal2",
+          0.0,
+          7.665371959257207
+        ],
+        [
+          "NozzlePetalRidge2",
+          0,
+          "NozzlePetalInset2",
+          0.0,
+          45.44631092341842
+        ],
+        [
+          "NozzlePetalRidge2",
+          0,
+          "NozzlePetalHinge2",
+          0.0,
+          10.480595339794839
+        ],
+        [
+          "NozzlePetalGuide2_0",
+          0,
+          "NozzlePetalInset2",
+          0.0,
+          37.302642555042674
+        ],
+        [
+          "NozzlePetalGuide2_1",
+          0,
+          "NozzlePetalInset2",
+          0.0,
+          37.302642555042695
+        ],
+        [
+          "NozzlePetalEdgeRail2_46",
+          0,
+          "NozzlePetal2",
+          0.0,
+          22.34221372337689
+        ],
+        [
+          "NozzlePetalEdgeRail2_65",
+          0,
+          "NozzlePetal2",
+          0.0,
+          22.342213723376883
+        ],
+        [
+          "NozzlePetal3",
+          0,
+          "BassNozzleRolledLip",
+          3.256115871121665e-14,
+          22.604519834878058
+        ],
+        [
+          "NozzlePetal3",
+          1,
+          "BassNozzleRolledLip",
+          1.0247593068766006e-13,
+          31.798447667124513
+        ],
+        [
+          "NozzlePetalInset3",
+          0,
+          "NozzlePetal3",
+          0.0,
+          301.0344533480187
+        ],
+        [
+          "NozzlePetalHinge3",
+          0,
+          "BassNozzleMouthRing",
+          1.4210854715202004e-14,
+          129.14340171094986
+        ],
+        [
+          "NozzlePetalEndHem3",
+          0,
+          "NozzlePetal3",
+          0.0,
+          7.567257243891578
+        ],
+        [
+          "NozzlePetalRidge3",
+          0,
+          "NozzlePetalInset3",
+          0.0,
+          50.44790636693636
+        ],
+        [
+          "NozzlePetalRidge3",
+          0,
+          "NozzlePetalHinge3",
+          0.0,
+          11.331493830709013
+        ],
+        [
+          "NozzlePetalGuide3_0",
+          0,
+          "NozzlePetalInset3",
+          0.0,
+          42.47180541739006
+        ],
+        [
+          "NozzlePetalGuide3_1",
+          0,
+          "NozzlePetalInset3",
+          0.0,
+          42.47180541739006
+        ],
+        [
+          "NozzlePetalEdgeRail3_69",
+          0,
+          "NozzlePetal3",
+          0.0,
+          25.136384194881458
+        ],
+        [
+          "NozzlePetalEdgeRail3_88",
+          0,
+          "NozzlePetal3",
+          0.0,
+          25.13638419488145
+        ],
+        [
+          "NozzlePetal4",
+          0,
+          "BassNozzleRolledLip",
+          4.081757258616412e-14,
+          22.82069288069524
+        ],
+        [
+          "NozzlePetal4",
+          1,
+          "BassNozzleRolledLip",
+          1.657256204579568e-13,
+          31.7983794975848
+        ],
+        [
+          "NozzlePetalInset4",
+          0,
+          "NozzlePetal4",
+          0.0,
+          330.45518103643167
+        ],
+        [
+          "NozzlePetalHinge4",
+          0,
+          "BassNozzleMouthRing",
+          1.4210854715202004e-14,
+          129.14340171094977
+        ],
+        [
+          "NozzlePetalEndHem4",
+          0,
+          "NozzlePetal4",
+          0.0,
+          7.537775426020181
+        ],
+        [
+          "NozzlePetalRidge4",
+          0,
+          "NozzlePetalInset4",
+          0.0,
+          55.23841838579892
+        ],
+        [
+          "NozzlePetalRidge4",
+          0,
+          "NozzlePetalHinge4",
+          0.0,
+          11.665794518636798
+        ],
+        [
+          "NozzlePetalGuide4_0",
+          0,
+          "NozzlePetalInset4",
+          0.0,
+          47.35052262488064
+        ],
+        [
+          "NozzlePetalGuide4_1",
+          0,
+          "NozzlePetalInset4",
+          0.0,
+          47.35052262488067
+        ],
+        [
+          "NozzlePetalEdgeRail4_110",
+          0,
+          "NozzlePetal4",
+          0.0,
+          27.789853808038565
+        ],
+        [
+          "NozzlePetalEdgeRail4_91",
+          0,
+          "NozzlePetal4",
+          0.0,
+          27.789853808038558
+        ],
+        [
+          "NozzlePetal5",
+          0,
+          "BassNozzleRolledLip",
+          4.081757258616412e-14,
+          22.60597508403268
+        ],
+        [
+          "NozzlePetal5",
+          1,
+          "BassNozzleRolledLip",
+          1.9328852131274408e-13,
+          31.798054158134338
+        ],
+        [
+          "NozzlePetalInset5",
+          0,
+          "NozzlePetal5",
+          0.0,
+          335.0856266143535
+        ],
+        [
+          "NozzlePetalHinge5",
+          0,
+          "BassNozzleMouthRing",
+          0.0,
+          129.14340171094992
+        ],
+        [
+          "NozzlePetalEndHem5",
+          0,
+          "NozzlePetal5",
+          0.0,
+          7.570947816140141
+        ],
+        [
+          "NozzlePetalRidge5",
+          0,
+          "NozzlePetalInset5",
+          0.0,
+          55.99922293592514
+        ],
+        [
+          "NozzlePetalRidge5",
+          0,
+          "NozzlePetalHinge5",
+          0.0,
+          11.319775622064789
+        ],
+        [
+          "NozzlePetalGuide5_0",
+          0,
+          "NozzlePetalInset5",
+          0.0,
+          48.0827776981983
+        ],
+        [
+          "NozzlePetalGuide5_1",
+          0,
+          "NozzlePetalInset5",
+          0.0,
+          48.0827776981983
+        ],
+        [
+          "NozzlePetalEdgeRail5_114",
+          0,
+          "NozzlePetal5",
+          0.0,
+          28.19785070564764
+        ],
+        [
+          "NozzlePetalEdgeRail5_133",
+          0,
+          "NozzlePetal5",
+          0.0,
+          28.19785070564764
+        ],
+        [
+          "NozzlePetal6",
+          0,
+          "BassNozzleRolledLip",
+          1.0658141036401503e-14,
+          22.45034577951888
+        ],
+        [
+          "NozzlePetal6",
+          1,
+          "BassNozzleRolledLip",
+          1.803155319699033e-13,
+          31.798053653158874
+        ],
+        [
+          "NozzlePetalInset6",
+          0,
+          "NozzlePetal6",
+          0.0,
+          323.73282401667814
+        ],
+        [
+          "NozzlePetalHinge6",
+          0,
+          "BassNozzleMouthRing",
+          0.0,
+          129.14340171094986
+        ],
+        [
+          "NozzlePetalEndHem6",
+          0,
+          "NozzlePetal6",
+          0.0,
+          7.595943101449456
+        ],
+        [
+          "NozzlePetalRidge6",
+          0,
+          "NozzlePetalInset6",
+          0.0,
+          54.15309543690399
+        ],
+        [
+          "NozzlePetalRidge6",
+          0,
+          "NozzlePetalHinge6",
+          0.0,
+          11.080818266930685
+        ],
+        [
+          "NozzlePetalGuide6_0",
+          0,
+          "NozzlePetalInset6",
+          0.0,
+          46.187577452455805
+        ],
+        [
+          "NozzlePetalGuide6_1",
+          0,
+          "NozzlePetalInset6",
+          0.0,
+          46.18757745245577
+        ],
+        [
+          "NozzlePetalEdgeRail6_136",
+          0,
+          "NozzlePetal6",
+          0.0,
+          27.170524570162826
+        ],
+        [
+          "NozzlePetalEdgeRail6_155",
+          0,
+          "NozzlePetal6",
+          0.0,
+          27.170524570162826
+        ],
+        [
+          "NozzlePetal7",
+          0,
+          "BassNozzleRolledLip",
+          5.861977570020827e-14,
+          22.542822472024017
+        ],
+        [
+          "NozzlePetal7",
+          1,
+          "BassNozzleRolledLip",
+          1.0249132555452189e-13,
+          31.79818029530125
+        ],
+        [
+          "NozzlePetalInset7",
+          0,
+          "NozzlePetal7",
+          0.0,
+          314.1285316705547
+        ],
+        [
+          "NozzlePetalHinge7",
+          0,
+          "BassNozzleMouthRing",
+          1.4210854715202004e-14,
+          129.14340171094992
+        ],
+        [
+          "NozzlePetalEndHem7",
+          0,
+          "NozzlePetal7",
+          0.0,
+          7.5790517104984065
+        ],
+        [
+          "NozzlePetalRidge7",
+          0,
+          "NozzlePetalInset7",
+          0.0,
+          52.584467361317834
+        ],
+        [
+          "NozzlePetalRidge7",
+          0,
+          "NozzlePetalHinge7",
+          0.0,
+          11.228718806103897
+        ],
+        [
+          "NozzlePetalGuide7_0",
+          0,
+          "NozzlePetalInset7",
+          0.0,
+          44.61982509479196
+        ],
+        [
+          "NozzlePetalGuide7_1",
+          0,
+          "NozzlePetalInset7",
+          0.0,
+          44.61982509479196
+        ],
+        [
+          "NozzlePetalEdgeRail7_159",
+          0,
+          "NozzlePetal7",
+          0.0,
+          26.311039195610668
+        ],
+        [
+          "NozzlePetalEdgeRail7_178",
+          0,
+          "NozzlePetal7",
+          0.0,
+          26.311039195610675
+        ],
+        [
+          "NozzlePetal8",
+          0,
+          "BassNozzleRolledLip",
+          3.552713678800501e-15,
+          22.542822472024007
+        ],
+        [
+          "NozzlePetal8",
+          1,
+          "BassNozzleRolledLip",
+          9.099386826154683e-14,
+          31.798053653158888
+        ],
+        [
+          "NozzlePetalInset8",
+          0,
+          "NozzlePetal8",
+          0.0,
+          314.12853167055454
+        ],
+        [
+          "NozzlePetalHinge8",
+          0,
+          "BassNozzleMouthRing",
+          0.0,
+          129.14340171094986
+        ],
+        [
+          "NozzlePetalEndHem8",
+          0,
+          "NozzlePetal8",
+          0.0,
+          7.5790517104984065
+        ],
+        [
+          "NozzlePetalRidge8",
+          0,
+          "NozzlePetalInset8",
+          0.0,
+          52.58446736131782
+        ],
+        [
+          "NozzlePetalRidge8",
+          0,
+          "NozzlePetalHinge8",
+          0.0,
+          11.228718806103897
+        ],
+        [
+          "NozzlePetalGuide8_0",
+          0,
+          "NozzlePetalInset8",
+          0.0,
+          44.61982509479195
+        ],
+        [
+          "NozzlePetalGuide8_1",
+          0,
+          "NozzlePetalInset8",
+          0.0,
+          44.61982509479195
+        ],
+        [
+          "NozzlePetalEdgeRail8_181",
+          0,
+          "NozzlePetal8",
+          0.0,
+          26.31103919561066
+        ],
+        [
+          "NozzlePetalEdgeRail8_200",
+          0,
+          "NozzlePetal8",
+          0.0,
+          26.311039195610668
+        ],
+        [
+          "NozzlePetal9",
+          0,
+          "BassNozzleRolledLip",
+          2.929642751054232e-14,
+          22.45034577951888
+        ],
+        [
+          "NozzlePetal9",
+          1,
+          "BassNozzleRolledLip",
+          5.123796534383003e-14,
+          31.798054158134327
+        ],
+        [
+          "NozzlePetalInset9",
+          0,
+          "NozzlePetal9",
+          0.0,
+          323.73282401667825
+        ],
+        [
+          "NozzlePetalHinge9",
+          0,
+          "BassNozzleMouthRing",
+          1.4210854715202004e-14,
+          129.14340171094977
+        ],
+        [
+          "NozzlePetalEndHem9",
+          0,
+          "NozzlePetal9",
+          0.0,
+          7.595943101449457
+        ],
+        [
+          "NozzlePetalRidge9",
+          0,
+          "NozzlePetalInset9",
+          0.0,
+          54.15309543690401
+        ],
+        [
+          "NozzlePetalRidge9",
+          0,
+          "NozzlePetalHinge9",
+          0.0,
+          11.080818266930686
+        ],
+        [
+          "NozzlePetalGuide9_0",
+          0,
+          "NozzlePetalInset9",
+          0.0,
+          46.18757745245581
+        ],
+        [
+          "NozzlePetalGuide9_1",
+          0,
+          "NozzlePetalInset9",
+          0.0,
+          46.187577452455784
+        ],
+        [
+          "NozzlePetalEdgeRail9_204",
+          0,
+          "NozzlePetal9",
+          0.0,
+          27.170524570162833
+        ],
+        [
+          "NozzlePetalEdgeRail9_223",
+          0,
+          "NozzlePetal9",
+          0.0,
+          27.170524570162833
+        ],
+        [
+          "NozzlePetal10",
+          0,
+          "BassNozzleRolledLip",
+          1.4210854715202004e-14,
+          22.60597508403276
+        ],
+        [
+          "NozzlePetal10",
+          1,
+          "BassNozzleRolledLip",
+          1.4210854715202004e-14,
+          31.79837949758481
+        ],
+        [
+          "NozzlePetalInset10",
+          0,
+          "NozzlePetal10",
+          0.0,
+          335.08562661435303
+        ],
+        [
+          "NozzlePetalHinge10",
+          0,
+          "BassNozzleMouthRing",
+          1.4210854715202004e-14,
+          129.1434017109498
+        ],
+        [
+          "NozzlePetalEndHem10",
+          0,
+          "NozzlePetal10",
+          0.0,
+          7.570947816142633
+        ],
+        [
+          "NozzlePetalRidge10",
+          0,
+          "NozzlePetalInset10",
+          0.0,
+          55.99922293592506
+        ],
+        [
+          "NozzlePetalRidge10",
+          0,
+          "NozzlePetalHinge10",
+          0.0,
+          11.31977562218003
+        ],
+        [
+          "NozzlePetalGuide10_0",
+          0,
+          "NozzlePetalInset10",
+          0.0,
+          48.08277769819823
+        ],
+        [
+          "NozzlePetalGuide10_1",
+          0,
+          "NozzlePetalInset10",
+          0.0,
+          48.08277769819823
+        ],
+        [
+          "NozzlePetalEdgeRail10_226",
+          0,
+          "NozzlePetal10",
+          0.0,
+          28.1978507056476
+        ],
+        [
+          "NozzlePetalEdgeRail10_245",
+          0,
+          "NozzlePetal10",
+          0.0,
+          28.1978507056476
+        ],
+        [
+          "NozzlePetal11",
+          0,
+          "BassNozzleRolledLip",
+          3.1776437161565096e-14,
+          22.820692880695265
+        ],
+        [
+          "NozzlePetal11",
+          1,
+          "BassNozzleRolledLip",
+          1.4210854715202004e-14,
+          31.798447667124496
+        ],
+        [
+          "NozzlePetalInset11",
+          0,
+          "NozzlePetal11",
+          0.0,
+          330.45518103643224
+        ],
+        [
+          "NozzlePetalHinge11",
+          0,
+          "BassNozzleMouthRing",
+          0.0,
+          129.14340171094986
+        ],
+        [
+          "NozzlePetalEndHem11",
+          0,
+          "NozzlePetal11",
+          0.0,
+          7.537775426019028
+        ],
+        [
+          "NozzlePetalRidge11",
+          0,
+          "NozzlePetalInset11",
+          7.105427357601002e-15,
+          55.238418385798994
+        ],
+        [
+          "NozzlePetalRidge11",
+          0,
+          "NozzlePetalHinge11",
+          0.0,
+          11.665793871219233
+        ],
+        [
+          "NozzlePetalGuide11_0",
+          0,
+          "NozzlePetalInset11",
+          1.4210854715202004e-14,
+          47.350522624880696
+        ],
+        [
+          "NozzlePetalGuide11_1",
+          0,
+          "NozzlePetalInset11",
+          7.105427357601002e-15,
+          47.350522624880725
+        ],
+        [
+          "NozzlePetalEdgeRail11_249",
+          0,
+          "NozzlePetal11",
+          0.0,
+          27.7898538080386
+        ],
+        [
+          "NozzlePetalEdgeRail11_268",
+          0,
+          "NozzlePetal11",
+          0.0,
+          27.7898538080386
+        ],
+        [
+          "LowerPod_1",
+          0,
+          "LowerPodClamp_1",
+          0.0,
+          585.4568037679678
+        ],
+        [
+          "LowerPodRim_1",
+          0,
+          "LowerPod_1",
+          3.552713678800501e-15,
+          325.22552548124895
+        ],
+        [
+          "LowerPodDiaphragm_1",
+          0,
+          "LowerPod_1",
+          0.0,
+          1111.1184896828945
+        ],
+        [
+          "LowerPodRib_1_0",
+          0,
+          "LowerPod_1",
+          2.0097183471152322e-14,
+          4.045907906488682
+        ],
+        [
+          "LowerPodRib_1_0",
+          1,
+          "LowerPod_1",
+          0.0,
+          5.871721975411063
+        ],
+        [
+          "LowerPodPetalRidge_1_0",
+          0,
+          "LowerPodRib_1_0",
+          0.0,
+          10.631703110118604
+        ],
+        [
+          "LowerPodEdgeRail_1_0_2",
+          0,
+          "LowerPodRib_1_0",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_0_17",
+          0,
+          "LowerPodRib_1_0",
+          0.0,
+          8.924235251619177
+        ],
+        [
+          "LowerPodRib_1_1",
+          0,
+          "LowerPod_1",
+          0.0,
+          4.04590790648868
+        ],
+        [
+          "LowerPodRib_1_1",
+          1,
+          "LowerPod_1",
+          0.0,
+          5.871721975411059
+        ],
+        [
+          "LowerPodPetalRidge_1_1",
+          0,
+          "LowerPodRib_1_1",
+          0.0,
+          10.631703110118602
+        ],
+        [
+          "LowerPodEdgeRail_1_1_2",
+          0,
+          "LowerPodRib_1_1",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_1_17",
+          0,
+          "LowerPodRib_1_1",
+          0.0,
+          8.92423525161917
+        ],
+        [
+          "LowerPodRib_1_2",
+          0,
+          "LowerPod_1",
+          2.0097183471152322e-14,
+          4.045907906488686
+        ],
+        [
+          "LowerPodRib_1_2",
+          1,
+          "LowerPod_1",
+          1.0048591735576161e-14,
+          5.871721975411062
+        ],
+        [
+          "LowerPodPetalRidge_1_2",
+          0,
+          "LowerPodRib_1_2",
+          0.0,
+          10.631703110118611
+        ],
+        [
+          "LowerPodEdgeRail_1_2_2",
+          0,
+          "LowerPodRib_1_2",
+          0.0,
+          8.924235251619178
+        ],
+        [
+          "LowerPodEdgeRail_1_2_17",
+          0,
+          "LowerPodRib_1_2",
+          0.0,
+          8.92423525161918
+        ],
+        [
+          "LowerPodRib_1_3",
+          0,
+          "LowerPod_1",
+          2.0097183471152322e-14,
+          4.045907906488686
+        ],
+        [
+          "LowerPodRib_1_3",
+          1,
+          "LowerPod_1",
+          1.0048591735576161e-14,
+          5.871721975411065
+        ],
+        [
+          "LowerPodPetalRidge_1_3",
+          0,
+          "LowerPodRib_1_3",
+          0.0,
+          10.631703110118611
+        ],
+        [
+          "LowerPodEdgeRail_1_3_2",
+          0,
+          "LowerPodRib_1_3",
+          0.0,
+          8.92423525161918
+        ],
+        [
+          "LowerPodEdgeRail_1_3_17",
+          0,
+          "LowerPodRib_1_3",
+          0.0,
+          8.92423525161918
+        ],
+        [
+          "LowerPodRib_1_4",
+          0,
+          "LowerPod_1",
+          7.105427357601002e-15,
+          4.04590790648868
+        ],
+        [
+          "LowerPodRib_1_4",
+          1,
+          "LowerPod_1",
+          7.105427357601002e-15,
+          5.871721975411058
+        ],
+        [
+          "LowerPodPetalRidge_1_4",
+          0,
+          "LowerPodRib_1_4",
+          0.0,
+          10.6317031101186
+        ],
+        [
+          "LowerPodEdgeRail_1_4_2",
+          0,
+          "LowerPodRib_1_4",
+          0.0,
+          8.92423525161917
+        ],
+        [
+          "LowerPodEdgeRail_1_4_17",
+          0,
+          "LowerPodRib_1_4",
+          0.0,
+          8.92423525161917
+        ],
+        [
+          "LowerPodRib_1_5",
+          0,
+          "LowerPod_1",
+          7.105427357601002e-15,
+          4.045907906488679
+        ],
+        [
+          "LowerPodRib_1_5",
+          1,
+          "LowerPod_1",
+          7.105427357601002e-15,
+          5.871721975411058
+        ],
+        [
+          "LowerPodPetalRidge_1_5",
+          0,
+          "LowerPodRib_1_5",
+          0.0,
+          10.6317031101186
+        ],
+        [
+          "LowerPodEdgeRail_1_5_2",
+          0,
+          "LowerPodRib_1_5",
+          0.0,
+          8.924235251619168
+        ],
+        [
+          "LowerPodEdgeRail_1_5_17",
+          0,
+          "LowerPodRib_1_5",
+          0.0,
+          8.924235251619168
+        ],
+        [
+          "LowerPodRib_1_6",
+          0,
+          "LowerPod_1",
+          1.7763568394002505e-14,
+          4.045907906488679
+        ],
+        [
+          "LowerPodRib_1_6",
+          1,
+          "LowerPod_1",
+          0.0,
+          5.871721975411058
+        ],
+        [
+          "LowerPodPetalRidge_1_6",
+          0,
+          "LowerPodRib_1_6",
+          0.0,
+          10.631703110118597
+        ],
+        [
+          "LowerPodEdgeRail_1_6_2",
+          0,
+          "LowerPodRib_1_6",
+          0.0,
+          8.924235251619168
+        ],
+        [
+          "LowerPodEdgeRail_1_6_17",
+          0,
+          "LowerPodRib_1_6",
+          0.0,
+          8.924235251619166
+        ],
+        [
+          "LowerPodRib_1_7",
+          0,
+          "LowerPod_1",
+          2.0097183471152322e-14,
+          4.045907906488682
+        ],
+        [
+          "LowerPodRib_1_7",
+          1,
+          "LowerPod_1",
+          7.105427357601002e-15,
+          5.871721975411063
+        ],
+        [
+          "LowerPodPetalRidge_1_7",
+          0,
+          "LowerPodRib_1_7",
+          0.0,
+          10.631703110118604
+        ],
+        [
+          "LowerPodEdgeRail_1_7_2",
+          0,
+          "LowerPodRib_1_7",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_7_17",
+          0,
+          "LowerPodRib_1_7",
+          0.0,
+          8.924235251619177
+        ],
+        [
+          "LowerPodRib_1_8",
+          0,
+          "LowerPod_1",
+          3.552713678800501e-15,
+          4.045907906488679
+        ],
+        [
+          "LowerPodRib_1_8",
+          1,
+          "LowerPod_1",
+          0.0,
+          5.871721975411058
+        ],
+        [
+          "LowerPodPetalRidge_1_8",
+          0,
+          "LowerPodRib_1_8",
+          0.0,
+          10.631703110118597
+        ],
+        [
+          "LowerPodEdgeRail_1_8_2",
+          0,
+          "LowerPodRib_1_8",
+          0.0,
+          8.924235251619168
+        ],
+        [
+          "LowerPodEdgeRail_1_8_17",
+          0,
+          "LowerPodRib_1_8",
+          0.0,
+          8.924235251619168
+        ],
+        [
+          "LowerPodRib_1_9",
+          0,
+          "LowerPod_1",
+          3.552713678800501e-15,
+          4.045907906488685
+        ],
+        [
+          "LowerPodRib_1_9",
+          1,
+          "LowerPod_1",
+          0.0,
+          5.871721975411065
+        ],
+        [
+          "LowerPodPetalRidge_1_9",
+          0,
+          "LowerPodRib_1_9",
+          0.0,
+          10.63170311011861
+        ],
+        [
+          "LowerPodEdgeRail_1_9_2",
+          0,
+          "LowerPodRib_1_9",
+          0.0,
+          8.924235251619178
+        ],
+        [
+          "LowerPodEdgeRail_1_9_17",
+          0,
+          "LowerPodRib_1_9",
+          0.0,
+          8.924235251619178
+        ],
+        [
+          "LowerPodRib_1_10",
+          0,
+          "LowerPod_1",
+          1.7763568394002505e-14,
+          4.045907906488688
+        ],
+        [
+          "LowerPodRib_1_10",
+          1,
+          "LowerPod_1",
+          0.0,
+          5.871721975411068
+        ],
+        [
+          "LowerPodPetalRidge_1_10",
+          0,
+          "LowerPodRib_1_10",
+          0.0,
+          10.631703110118622
+        ],
+        [
+          "LowerPodEdgeRail_1_10_2",
+          0,
+          "LowerPodRib_1_10",
+          0.0,
+          8.924235251619187
+        ],
+        [
+          "LowerPodEdgeRail_1_10_17",
+          0,
+          "LowerPodRib_1_10",
+          0.0,
+          8.924235251619189
+        ],
+        [
+          "LowerPodRib_1_11",
+          0,
+          "LowerPod_1",
+          0.0,
+          4.04590790648868
+        ],
+        [
+          "LowerPodRib_1_11",
+          1,
+          "LowerPod_1",
+          0.0,
+          5.871721975411058
+        ],
+        [
+          "LowerPodPetalRidge_1_11",
+          0,
+          "LowerPodRib_1_11",
+          0.0,
+          10.631703110118602
+        ],
+        [
+          "LowerPodEdgeRail_1_11_2",
+          0,
+          "LowerPodRib_1_11",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_11_17",
+          0,
+          "LowerPodRib_1_11",
+          0.0,
+          8.924235251619171
+        ],
+        [
+          "LowerPodRib_1_12",
+          0,
+          "LowerPod_1",
+          0.0,
+          4.04590790648868
+        ],
+        [
+          "LowerPodRib_1_12",
+          1,
+          "LowerPod_1",
+          0.0,
+          5.871721975411058
+        ],
+        [
+          "LowerPodPetalRidge_1_12",
+          0,
+          "LowerPodRib_1_12",
+          0.0,
+          10.6317031101186
+        ],
+        [
+          "LowerPodEdgeRail_1_12_2",
+          0,
+          "LowerPodRib_1_12",
+          0.0,
+          8.92423525161917
+        ],
+        [
+          "LowerPodEdgeRail_1_12_17",
+          0,
+          "LowerPodRib_1_12",
+          0.0,
+          8.92423525161917
+        ],
+        [
+          "LowerPodRib_1_13",
+          0,
+          "LowerPod_1",
+          0.0,
+          4.04590790648868
+        ],
+        [
+          "LowerPodRib_1_13",
+          1,
+          "LowerPod_1",
+          0.0,
+          5.871721975411059
+        ],
+        [
+          "LowerPodPetalRidge_1_13",
+          0,
+          "LowerPodRib_1_13",
+          0.0,
+          10.6317031101186
+        ],
+        [
+          "LowerPodEdgeRail_1_13_2",
+          0,
+          "LowerPodRib_1_13",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_13_17",
+          0,
+          "LowerPodRib_1_13",
+          0.0,
+          8.924235251619171
+        ],
+        [
+          "LowerPod_001",
+          0,
+          "LowerPodClamp_001",
+          0.0,
+          585.4568943240249
+        ],
+        [
+          "LowerPodRim_001",
+          0,
+          "LowerPod_001",
+          0.0,
+          325.22552548124895
+        ],
+        [
+          "LowerPodDiaphragm_001",
+          0,
+          "LowerPod_001",
+          0.0,
+          1111.118489682895
+        ],
+        [
+          "LowerPodRib_1_001",
+          0,
+          "LowerPod_001",
+          7.105427357601002e-15,
+          4.045907906488682
+        ],
+        [
+          "LowerPodRib_1_001",
+          1,
+          "LowerPod_001",
+          0.0,
+          5.871721975411061
+        ],
+        [
+          "LowerPodPetalRidge_1_001",
+          0,
+          "LowerPodRib_1_001",
+          0.0,
+          10.631703110118604
+        ],
+        [
+          "LowerPodEdgeRail_1_0_001",
+          0,
+          "LowerPodRib_1_001",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_0_002",
+          0,
+          "LowerPodRib_1_001",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodRib_1_002",
+          0,
+          "LowerPod_001",
+          0.0,
+          4.045907906488679
+        ],
+        [
+          "LowerPodRib_1_002",
+          1,
+          "LowerPod_001",
+          0.0,
+          5.871721975411058
+        ],
+        [
+          "LowerPodPetalRidge_1_002",
+          0,
+          "LowerPodRib_1_002",
+          0.0,
+          10.631703110118597
+        ],
+        [
+          "LowerPodEdgeRail_1_1_001",
+          0,
+          "LowerPodRib_1_002",
+          0.0,
+          8.924235251619168
+        ],
+        [
+          "LowerPodEdgeRail_1_1_002",
+          0,
+          "LowerPodRib_1_002",
+          0.0,
+          8.924235251619168
+        ],
+        [
+          "LowerPodRib_1_003",
+          0,
+          "LowerPod_001",
+          0.0,
+          4.045907906488683
+        ],
+        [
+          "LowerPodRib_1_003",
+          1,
+          "LowerPod_001",
+          0.0,
+          5.871721975411063
+        ],
+        [
+          "LowerPodPetalRidge_1_003",
+          0,
+          "LowerPodRib_1_003",
+          0.0,
+          10.631703110118607
+        ],
+        [
+          "LowerPodEdgeRail_1_2_001",
+          0,
+          "LowerPodRib_1_003",
+          0.0,
+          8.924235251619177
+        ],
+        [
+          "LowerPodEdgeRail_1_2_002",
+          0,
+          "LowerPodRib_1_003",
+          0.0,
+          8.924235251619177
+        ],
+        [
+          "LowerPodRib_1_004",
+          0,
+          "LowerPod_001",
+          7.105427357601002e-15,
+          4.045907906488682
+        ],
+        [
+          "LowerPodRib_1_004",
+          1,
+          "LowerPod_001",
+          0.0,
+          5.871721975411063
+        ],
+        [
+          "LowerPodPetalRidge_1_004",
+          0,
+          "LowerPodRib_1_004",
+          0.0,
+          10.631703110118602
+        ],
+        [
+          "LowerPodEdgeRail_1_3_001",
+          0,
+          "LowerPodRib_1_004",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_3_002",
+          0,
+          "LowerPodRib_1_004",
+          0.0,
+          8.924235251619171
+        ],
+        [
+          "LowerPodRib_1_005",
+          0,
+          "LowerPod_001",
+          0.0,
+          4.0459079064886865
+        ],
+        [
+          "LowerPodRib_1_005",
+          1,
+          "LowerPod_001",
+          3.552713678800501e-15,
+          5.8717219754110666
+        ],
+        [
+          "LowerPodPetalRidge_1_005",
+          0,
+          "LowerPodRib_1_005",
+          0.0,
+          10.631703110118615
+        ],
+        [
+          "LowerPodEdgeRail_1_4_001",
+          0,
+          "LowerPodRib_1_005",
+          0.0,
+          8.924235251619182
+        ],
+        [
+          "LowerPodEdgeRail_1_4_002",
+          0,
+          "LowerPodRib_1_005",
+          0.0,
+          8.924235251619182
+        ],
+        [
+          "LowerPodRib_1_006",
+          0,
+          "LowerPod_001",
+          0.0,
+          4.045907906488679
+        ],
+        [
+          "LowerPodRib_1_006",
+          1,
+          "LowerPod_001",
+          0.0,
+          5.871721975411058
+        ],
+        [
+          "LowerPodPetalRidge_1_006",
+          0,
+          "LowerPodRib_1_006",
+          0.0,
+          10.6317031101186
+        ],
+        [
+          "LowerPodEdgeRail_1_5_001",
+          0,
+          "LowerPodRib_1_006",
+          0.0,
+          8.924235251619168
+        ],
+        [
+          "LowerPodEdgeRail_1_5_002",
+          0,
+          "LowerPodRib_1_006",
+          0.0,
+          8.92423525161917
+        ],
+        [
+          "LowerPodRib_1_007",
+          0,
+          "LowerPod_001",
+          1.0048591735576161e-14,
+          4.045907906488682
+        ],
+        [
+          "LowerPodRib_1_007",
+          1,
+          "LowerPod_001",
+          1.7763568394002505e-14,
+          5.871721975411059
+        ],
+        [
+          "LowerPodPetalRidge_1_007",
+          0,
+          "LowerPodRib_1_007",
+          0.0,
+          10.631703110118602
+        ],
+        [
+          "LowerPodEdgeRail_1_6_001",
+          0,
+          "LowerPodRib_1_007",
+          0.0,
+          8.92423525161917
+        ],
+        [
+          "LowerPodEdgeRail_1_6_002",
+          0,
+          "LowerPodRib_1_007",
+          0.0,
+          8.924235251619171
+        ],
+        [
+          "LowerPodRib_1_008",
+          0,
+          "LowerPod_001",
+          1.5987211554602254e-14,
+          4.045907906488682
+        ],
+        [
+          "LowerPodRib_1_008",
+          1,
+          "LowerPod_001",
+          3.552713678800501e-15,
+          5.871721975411061
+        ],
+        [
+          "LowerPodPetalRidge_1_008",
+          0,
+          "LowerPodRib_1_008",
+          0.0,
+          10.631703110118604
+        ],
+        [
+          "LowerPodEdgeRail_1_7_001",
+          0,
+          "LowerPodRib_1_008",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_7_002",
+          0,
+          "LowerPodRib_1_008",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodRib_1_009",
+          0,
+          "LowerPod_001",
+          7.105427357601002e-15,
+          4.04590790648868
+        ],
+        [
+          "LowerPodRib_1_009",
+          1,
+          "LowerPod_001",
+          1.7763568394002505e-14,
+          5.871721975411058
+        ],
+        [
+          "LowerPodPetalRidge_1_009",
+          0,
+          "LowerPodRib_1_009",
+          0.0,
+          10.6317031101186
+        ],
+        [
+          "LowerPodEdgeRail_1_8_001",
+          0,
+          "LowerPodRib_1_009",
+          0.0,
+          8.92423525161917
+        ],
+        [
+          "LowerPodEdgeRail_1_8_002",
+          0,
+          "LowerPodRib_1_009",
+          0.0,
+          8.924235251619171
+        ],
+        [
+          "LowerPodRib_1_010",
+          0,
+          "LowerPod_001",
+          1.7763568394002505e-14,
+          4.045907906488682
+        ],
+        [
+          "LowerPodRib_1_010",
+          1,
+          "LowerPod_001",
+          0.0,
+          5.871721975411063
+        ],
+        [
+          "LowerPodPetalRidge_1_010",
+          0,
+          "LowerPodRib_1_010",
+          0.0,
+          10.631703110118604
+        ],
+        [
+          "LowerPodEdgeRail_1_9_001",
+          0,
+          "LowerPodRib_1_010",
+          0.0,
+          8.924235251619177
+        ],
+        [
+          "LowerPodEdgeRail_1_9_002",
+          0,
+          "LowerPodRib_1_010",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodRib_1_011",
+          0,
+          "LowerPod_001",
+          3.552713678800501e-15,
+          4.045907906488683
+        ],
+        [
+          "LowerPodRib_1_011",
+          1,
+          "LowerPod_001",
+          7.105427357601002e-15,
+          5.871721975411063
+        ],
+        [
+          "LowerPodPetalRidge_1_011",
+          0,
+          "LowerPodRib_1_011",
+          0.0,
+          10.631703110118604
+        ],
+        [
+          "LowerPodEdgeRail_1_10_001",
+          0,
+          "LowerPodRib_1_011",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_10_002",
+          0,
+          "LowerPodRib_1_011",
+          0.0,
+          8.924235251619171
+        ],
+        [
+          "LowerPodRib_1_012",
+          0,
+          "LowerPod_001",
+          3.552713678800501e-15,
+          4.045907906488679
+        ],
+        [
+          "LowerPodRib_1_012",
+          1,
+          "LowerPod_001",
+          0.0,
+          5.871721975411054
+        ],
+        [
+          "LowerPodPetalRidge_1_012",
+          0,
+          "LowerPodRib_1_012",
+          0.0,
+          10.631703110118595
+        ],
+        [
+          "LowerPodEdgeRail_1_11_001",
+          0,
+          "LowerPodRib_1_012",
+          0.0,
+          8.924235251619166
+        ],
+        [
+          "LowerPodEdgeRail_1_11_002",
+          0,
+          "LowerPodRib_1_012",
+          0.0,
+          8.924235251619166
+        ],
+        [
+          "LowerPodRib_1_013",
+          0,
+          "LowerPod_001",
+          0.0,
+          4.045907906488682
+        ],
+        [
+          "LowerPodRib_1_013",
+          1,
+          "LowerPod_001",
+          0.0,
+          5.871721975411061
+        ],
+        [
+          "LowerPodPetalRidge_1_013",
+          0,
+          "LowerPodRib_1_013",
+          0.0,
+          10.631703110118604
+        ],
+        [
+          "LowerPodEdgeRail_1_12_001",
+          0,
+          "LowerPodRib_1_013",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodEdgeRail_1_12_002",
+          0,
+          "LowerPodRib_1_013",
+          0.0,
+          8.924235251619173
+        ],
+        [
+          "LowerPodRib_1_014",
+          0,
+          "LowerPod_001",
+          1.5888218580782548e-14,
+          4.04590790648868
+        ],
+        [
+          "LowerPodRib_1_014",
+          1,
+          "LowerPod_001",
+          0.0,
+          5.871721975411059
+        ],
+        [
+          "LowerPodPetalRidge_1_014",
+          0,
+          "LowerPodRib_1_014",
+          0.0,
+          10.6317031101186
+        ],
+        [
+          "LowerPodEdgeRail_1_13_001",
+          0,
+          "LowerPodRib_1_014",
+          0.0,
+          8.92423525161917
+        ],
+        [
+          "LowerPodEdgeRail_1_13_002",
+          0,
+          "LowerPodRib_1_014",
+          0.0,
+          8.92423525161917
+        ]
+      ],
+      "exact_intersections": 2706,
+      "retained_root_intersections": [
+        {
+          "other": "BassNeckFastener0",
+          "before_mm3": 22.048955081651524,
+          "after_mm3": 22.04898004952785
+        },
+        {
+          "other": "BassNeckFastener1",
+          "before_mm3": 28.773956961422098,
+          "after_mm3": 28.773695090076504
+        },
+        {
+          "other": "BassNeckFastener2",
+          "before_mm3": 21.540629973802236,
+          "after_mm3": 21.540629973709947
+        },
+        {
+          "other": "BassNeckFastener3",
+          "before_mm3": 28.773822693155875,
+          "after_mm3": 28.773329735934936
+        },
+        {
+          "other": "BassNeckFastener4",
+          "before_mm3": 22.049014364682847,
+          "after_mm3": 22.048990079970313
+        },
+        {
+          "other": "BassNeckFastener5",
+          "before_mm3": 26.38789652707008,
+          "after_mm3": 26.387704334699798
+        },
+        {
+          "other": "BassNeckFastener6",
+          "before_mm3": 28.956683186309377,
+          "after_mm3": 28.95710480837247
+        },
+        {
+          "other": "BassNeckFastener7",
+          "before_mm3": 26.38175657266031,
+          "after_mm3": 26.388812237339128
+        },
+        {
+          "other": "BassNozzleRearCollar",
+          "before_mm3": 5779.598457573752,
+          "after_mm3": 5779.598457572269
+        },
+        {
+          "other": "BassWarningPlaque",
+          "before_mm3": 156.2162061881545,
+          "after_mm3": 156.21614508206653
+        },
+        {
+          "other": "BassWarningTriangle",
+          "before_mm3": 92.20554390101512,
+          "after_mm3": 92.20553981148214
+        },
+        {
+          "other": "MainEnclosureShell",
+          "before_mm3": 3896.0502143001295,
+          "after_mm3": 3896.0628914870745
+        },
+        {
+          "other": "NozzleRootClamp0",
+          "before_mm3": 209.49073380937477,
+          "after_mm3": 209.49032195108646
+        },
+        {
+          "other": "NozzleRootClamp1",
+          "before_mm3": 267.18782300945253,
+          "after_mm3": 267.1895993691218
+        },
+        {
+          "other": "NozzleRootClamp2",
+          "before_mm3": 252.4156393790452,
+          "after_mm3": 252.41219045961628
+        },
+        {
+          "other": "NozzleRootClamp3",
+          "before_mm3": 266.31806827349084,
+          "after_mm3": 266.3212758832006
+        },
+        {
+          "other": "NozzleRootClamp4",
+          "before_mm3": 252.41243926770434,
+          "after_mm3": 252.41259629048415
+        },
+        {
+          "other": "NozzleRootClamp5",
+          "before_mm3": 267.1905692226801,
+          "after_mm3": 267.19045783669503
+        },
+        {
+          "other": "RearLowerSlope",
+          "before_mm3": 343.4318361488746,
+          "after_mm3": 343.431836148873
+        },
+        {
+          "other": "RearRailCarrier",
+          "before_mm3": 1647.1841593515974,
+          "after_mm3": 1646.5261707684658
+        },
+        {
+          "other": "RearRecessLiner",
+          "before_mm3": 5231.573287827201,
+          "after_mm3": 5147.160629575929
+        },
+        {
+          "other": "RearServicePanel",
+          "before_mm3": 3148.1732238391496,
+          "after_mm3": 3146.6543723963896
+        },
+        {
+          "other": "RearStructuralFrame",
+          "before_mm3": 626.8877883724497,
+          "after_mm3": 230.44162462894724
+        }
+      ],
+      "barrel_gaps_mm": {
+        "UtilityCapLeft": 0.91731181738997,
+        "UtilityCapRibLeft3": 0.6893354198020025,
+        "UtilityCollarLeft0": 0.5962889892459713
+      },
+      "cone_to_woofer_mm": 7.559999999999982,
+      "scope": "Nozzle B-reps only. Legacy shell root overlaps listed, no manufacturing allowance."
+    },
     "hub_seats": [
       {
         "pair": [

@@ -1,8 +1,8 @@
 {
-  "fcstd_sha256": "e6d3dfe3f9dae51cd4c816c5b74ade95f976e3ab227d1b9df6b417f863d9bb6d",
+  "fcstd_sha256": "78b8b02425c8bd40928946296b763f2687e58e8311656538c9d07d812582bca4",
   "camera_config_sha256": "00d9a79f9b54d80315068f5f9d8894a38d9e0474659f89ba6f4e9642c22feb1e",
-  "id_manifest_sha256": "d5aa530bf8abb6946eafb5968d5773be589f62fe488d28b46c24a25382b94e6a",
-  "mesh_sha256": "de37bd6897e7bcbe70112b4bd71a7f1f27f886c707a208720243a81a64a6871e",
+  "id_manifest_sha256": "8059f40bcca37ba8f10fc5cb9e0609a07323d8e58f266267aa147d3c28c2d5d1",
+  "mesh_sha256": "da3862d687797d76753e61401da365cde114aae0d8c2e951bc3198231ce50b48",
   "source_annotations_sha256": "cf222dab967061d5f83b72a359d0a873b6090fbb36646d3e1b8a53f66b232f7c",
   "script_sha256": "22ab3c4688c08a89c9212c94f0fad341d75fc4a4c4ac291f6a3c00256c60b7c0",
   "views": [
@@ -113,7 +113,7 @@
       "samples": 360,
       "max_mark_px": 13.341664064126334,
       "max_trace_px": 13.580137660896069,
-      "trace_p95_px": 10.280849316564511,
+      "trace_p95_px": 10.0,
       "worst_reference_xy": [
         418.2083333333333,
         674.4583333333334
@@ -225,14 +225,14 @@
       "check": false,
       "marks": 11,
       "samples": 264,
-      "max_mark_px": 7.0710678118654755,
-      "max_trace_px": 7.0710678118654755,
-      "trace_p95_px": 4.91051501599721,
+      "max_mark_px": 5.0,
+      "max_trace_px": 5.675321547983739,
+      "trace_p95_px": 4.317997198810931,
       "worst_reference_xy": [
-        731.0,
-        638.0
+        747.1034482758621,
+        673.4827586206897
       ],
-      "max_screen_fraction": 0.039695159473204136
+      "max_screen_fraction": 0.03185979825153064
     },
     {
       "part": "beacon",
@@ -259,14 +259,14 @@
       "check": false,
       "marks": 10,
       "samples": 379,
-      "max_mark_px": 6.0,
-      "max_trace_px": 7.026810683095757,
-      "trace_p95_px": 6.3129150808683585,
+      "max_mark_px": 7.810249675906654,
+      "max_trace_px": 7.938745081521894,
+      "trace_p95_px": 7.672779760639697,
       "worst_reference_xy": [
-        387.8205128205128,
-        607.5641025641025
+        244.2,
+        525.4285714285714
       ],
-      "max_screen_fraction": 0.03944671131359349
+      "max_screen_fraction": 0.04456607692254469
     },
     {
       "part": "barrel",
@@ -293,14 +293,14 @@
       "check": true,
       "marks": 7,
       "samples": 151,
-      "max_mark_px": 7.280109889280518,
-      "max_trace_px": 7.3287147012008385,
-      "trace_p95_px": 7.098594989495933,
+      "max_mark_px": 5.0,
+      "max_trace_px": 5.120153936295323,
+      "trace_p95_px": 4.4571847559510775,
       "worst_reference_xy": [
-        741.6153846153846,
-        711.8461538461538
+        740.8076923076923,
+        712.4230769230769
       ],
-      "max_screen_fraction": 0.02247773092849359
+      "max_screen_fraction": 0.015703905416546742
     },
     {
       "part": "nozzle",
@@ -413,13 +413,13 @@
       "marks": 17,
       "samples": 636,
       "max_mark_px": 12.165525060596439,
-      "max_trace_px": 14.980259118763836,
-      "trace_p95_px": 11.593080149761363,
+      "max_trace_px": 14.571822473667545,
+      "trace_p95_px": 11.209796487589257,
       "worst_reference_xy": [
-        611.2857142857143,
-        557.5714285714286
+        611.4285714285714,
+        556.6071428571429
       ],
-      "max_screen_fraction": 0.04031262743576448
+      "max_screen_fraction": 0.039213503971053734
     },
     {
       "part": "beacon-right",
@@ -498,14 +498,14 @@
       "check": false,
       "marks": 15,
       "samples": 384,
-      "max_mark_px": 7.615773105863909,
-      "max_trace_px": 7.615773105863909,
-      "trace_p95_px": 6.321878940795663,
+      "max_mark_px": 5.830951894845301,
+      "max_trace_px": 6.744239359849007,
+      "trace_p95_px": 6.187859534023304,
       "worst_reference_xy": [
-        237.0,
-        760.0
+        306.7368421052632,
+        694.3157894736842
       ],
-      "max_screen_fraction": 0.04500887784277354
+      "max_screen_fraction": 0.039858152451540944
     },
     {
       "part": "shell",
@@ -549,14 +549,14 @@
       "check": false,
       "marks": 10,
       "samples": 393,
-      "max_mark_px": 5.656854249492381,
-      "max_trace_px": 6.261788652394984,
-      "trace_p95_px": 5.5845592843171925,
+      "max_mark_px": 7.615773105863909,
+      "max_trace_px": 7.724718783024857,
+      "trace_p95_px": 7.497541200572894,
       "worst_reference_xy": [
-        549.1525423728814,
-        611.0169491525423
+        713.7058823529412,
+        513.2352941176471
       ],
-      "max_screen_fraction": 0.037006890385942084
+      "max_screen_fraction": 0.045652741913652935
     },
     {
       "part": "dial-right",
@@ -629,14 +629,14 @@
       "check": true,
       "marks": 13,
       "samples": 375,
-      "max_mark_px": 14.035668847618199,
-      "max_trace_px": 15.829510643169476,
-      "trace_p95_px": 13.073821591304569,
+      "max_mark_px": 11.180339887498949,
+      "max_trace_px": 13.398360647964772,
+      "trace_p95_px": 12.232088890963617,
       "worst_reference_xy": [
-        590.7368421052631,
-        659.3684210526316
+        527.3913043478261,
+        697.5652173913044
       ],
-      "max_screen_fraction": 0.04392419331819383
+      "max_screen_fraction": 0.03717816655956018
     },
     {
       "part": "rail",
@@ -795,7 +795,7 @@
     "within_5_percent": 40,
     "max_screen_fraction": 0.19086727181773164
   },
-  "board_sha256": "48b1386329da18f06826f66a8aa3ad7d0c761eaad9f7f6f64f13135db813f046",
+  "board_sha256": "845ce072d974db9e432e427e4d7bb7d2017cb8b16e26541f615481999065f941",
   "limitations": [
     "manual edges and opaque ID occlusions",
     "visible portions only",

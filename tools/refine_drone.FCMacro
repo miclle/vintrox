@@ -18,7 +18,9 @@ import Part
 from PySide import QtCore
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from drone_fairings import fit_lower_pods, fit_rear_nozzle, fit_rear_panel, fit_sweeps
+from drone_fairings import cut_warning_mark, fit_lower_pods, fit_rear_nozzle, fit_rear_panel, fit_sweeps
+from drone_nozzles import lower, rear
+from drone_nozzle_checks import nozzle_counts
 from drone_front import (accessory_details, cap_length, fit_side_detail, inset_grilles, screen_trim, seat_arrow_pad,
                          shoulder_details, shoulder_screws, switch_legend)
 
@@ -167,7 +169,17 @@ def build():
         additions = switch_legend(doc, params["barrel"]["legend_angle_deg"], params.get("accessory"))
     fittings(doc, params, changed, additions)
     original.update(additions)
-    if "lower_pods" in params:
+    nozzle_solids = {}
+    if "nozzles" in params:
+        if "lower_pods" in params or "rear_nozzle" in params:
+            raise ValueError("Select only one nozzle construction")
+        nozzle_solids = nozzle_counts(original)
+        cut_warning_mark(doc, changed)
+        rear(doc, params["nozzles"]["rear"], changed)
+        lower(doc, params["nozzles"]["lower"], changed)
+        if not nozzle_solids.keys() <= changed:
+            raise ValueError("Incomplete three-nozzle build")
+    elif "lower_pods" in params:
         fit_lower_pods(doc, params["lower_pods"], changed)
     if "handle" in params:
         handle(doc, params["handle"], changed)
@@ -179,6 +191,7 @@ def build():
     for name in sorted(changed):
         obj = doc.getObject(name)
         label, solids, color = original[name]
+        solids = nozzle_solids.get(name, solids)
         if (obj.Label != label or len(obj.Shape.Solids) != solids or not obj.Shape.isValid()
                 or not obj.Shape.isClosed() or not obj.ViewObject.Visibility):
             raise ValueError(f"Invalid changed object: {name}")
@@ -193,6 +206,8 @@ def build():
                   recipe_sha256=digest(recipe), changed=sorted(changed), added=sorted(additions),
                   recessed_hubs=params.get("side_detail", {}).get("recess_hub", False),
                   freecad_version=App.Version()[:3])
+    if nozzle_solids:
+        report["nested_nozzles"] = True
     if params.get("shoulder", {}).get("fit_clamps"):
         report["fitted_clamps"] = True
     if "controls" in params:

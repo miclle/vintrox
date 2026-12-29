@@ -160,7 +160,11 @@ def fit_rear_nozzle(doc, params, changes):
     cuff.Placement = obj.Placement.multiply(cuff.Placement)
     obj.Shape = cuff
     changes.add(obj.Name)
+    cut_warning_mark(doc, changes)
 
+
+def cut_warning_mark(doc, changes):
+    """Reveal the existing cream backing independently of the chosen nozzle."""
     obj = doc.BassWarningTriangleInset
     local = obj.Shape.copy()
     pose = local.Placement

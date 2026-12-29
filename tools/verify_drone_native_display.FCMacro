@@ -81,8 +81,10 @@ def next_model():
                   'mesh_color_triples': len({tuple(o['color']) for o in mesh['objects']}),
                   'max_native_vs_mesh_channel_difference': max(errors),
                   'native_visibility_equals_mesh': True, 'views': []}
+        # Two extra views for native inspection only. The scoring cameras are separate.
         poses = iter([('isometric', 'viewAxonometric'), ('front', 'viewFront'),
-                      ('rear', 'viewRear'), ('right', 'viewRight'), ('left', 'viewLeft')])
+                      ('rear', 'viewRear'), ('right', 'viewRight'), ('left', 'viewLeft'),
+                      ('rear-left', (-.72, 1, -.29)), ('rear-right', (.72, 1, -.29))])
         def next_view():
             try:
                 name, method = next(poses)
@@ -96,13 +98,18 @@ def next_model():
                 return
             try:
                 view = Gui.activeDocument().activeView()
-                getattr(view, method)()
+                if isinstance(method, str):
+                    getattr(view, method)()
+                else:
+                    view.setCameraOrientation(App.Rotation(App.Vector(1, 0, 0), App.Vector(0, 0, 1),
+                                                           App.Vector(*method), "ZYX"))
                 view.fitAll()
                 Gui.updateGui()
                 def capture():
                     try:
                         path = output/f"{item['name']}-{name}.png"
-                        view.saveImage(str(path), 1400, 1100, 'Current')
+                        size = (1400, 1100) if isinstance(method, str) else (2240, 1760)
+                        view.saveImage(str(path), *size, 'Current')
                         record['views'].append({'view': name, 'path': path.name,
                                                 'sha256': digest(path)})
                         next_view()

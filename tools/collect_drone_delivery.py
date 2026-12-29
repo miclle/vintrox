@@ -9,6 +9,9 @@ import shutil
 from statistics import mean
 from zipfile import ZipFile
 
+from PIL import Image, ImageDraw
+
+from drone_nozzle_checks import compare_pods, preserved_mesh_digest
 from export_candidate_drone_meshes import saved_colors
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,8 +39,62 @@ def copy(source, output):
         raise ValueError(f'Copy differs: {output}')
 
 
-def feature_table(model, readback):
-    """Recover labels, visibility, diffuse colours and solid counts from disk."""
+def nozzle_board(work, output):
+    """Compare both complete saved models in the same light at the original pixel scale."""
+    source = work/'closeup/boards'
+    marks = read(ROOT/'cad/comparison/landmarks/nozzles.json')['views']
+    camera = read(ROOT/'cad/comparison/stills-comparison/cameras.json')
+    poses = {v['name']: v for v in camera['views']}
+    for name in ('rear.png', 'lower.png', 'measurements.json'):
+        copy(source/name, output/'after'/name)
+    previous = work/'previous-nozzles'
+    copy(previous/'render-manifest.json', output/'previous-render-manifest.json')
+    old = read(output/'previous-render-manifest.json')
+    new = read(source/'measurements.json')['render']
+    before = read(ROOT/'cad/comparison/nozzles/before/measurements.json')
+    if (old['fcstd_sha256'] != before['fcstd_sha256']
+            or sorted(old['excluded_cad_objects']) != sorted(new['excluded_cad_objects'])
+            or any(old[k] != new[k] for k in ('camera_config_sha256', 'surface_pass', 'compute_device',
+                                               'renderer_script_sha256', 'material_script_sha256',
+                                               'rendered_cad_objects', 'added_artwork', 'mesh_validation_repairs'))):
+        raise ValueError('The nozzle comparison requires identical lighting, camera and object coverage')
+    board = Image.new('RGB', (2304, 1970), '#10161b')
+    pen = ImageDraw.Draw(board)
+    pen.text((32, 22), 'VINTROX    /    NOZZLE PROFILES', fill='white', font_size=32)
+    pen.text((2272, 29), '1 : 1 CROPS    /    FIXED CAMERAS    /    MATCHED CAD LIGHTING',
+             anchor='rt', fill='#b8c8d2', font_size=20)
+    for column, view in enumerate(('still-04', 'still-05')):
+        left = 32+1136*column
+        side = 'RIGHT' if column == 0 else 'LEFT'
+        pen.text((left, 90), view.upper()+'     /     REAR', fill='#84d8cb', font_size=22)
+        pen.text((left+676, 90), side+' POD', fill='#84d8cb', font_size=22)
+        pose = poses[view]
+        paths = [(ROOT/pose['source_image'], pose['source_sha256'])]
+        for folder, manifest in ((previous, old), (work/'closeup/img', new)):
+            entry, = [r for r in manifest['images'] if r['view'] == view]
+            paths.append((folder/(view+'.png'), entry['sha256']))
+        for row, title in enumerate(('REFERENCE', 'PREVIOUS CAD', 'REBUILT CAD')):
+            path, expected = paths[row]
+            if digest(path) != expected:
+                raise ValueError('Changed image: '+str(path))
+            y = 132+row*608
+            pen.line((left, y-7, left+1096, y-7), fill='#485461')
+            pen.text((left, y), title, fill='white', font_size=20)
+            with Image.open(path) as im:
+                if list(im.size) != [2*n for n in pose['resolution']] or (row and im.mode != 'RGBA'):
+                    raise ValueError('Wrong frame size or missing CAD alpha')
+                for part, x in (('rear', left), ('lower', left+676)):
+                    crop = im.crop(marks[view][part]['box'])
+                    if row:
+                        rgb = Image.new('RGB', crop.size)
+                        rgb.paste(crop, mask=crop.getchannel('A'))
+                        crop = rgb
+                    board.paste(crop, (x, y+31+(560-crop.height)//2))
+    board.save(output/'comparison.png')
+
+
+def saved_features(model, readback):
+    """Recover native feature records and check both small outlets in the saved document."""
     with ZipFile(model) as archive:
         colors = saved_colors(archive)
     doc = App.openDocument(str(model.resolve()))
@@ -52,13 +109,16 @@ def feature_table(model, readback):
             if item['visible']:
                 item['rgb8'] = [round(c*255) for c in colors[obj.Name]]
             features.append(item)
+        checks = {}
+        if 'nozzles' in readback['interfaces']:
+            checks['lower_pod_mirror'] = compare_pods(doc, colors)
     finally:
         App.closeDocument(doc.Name)
     if (sum(r['solids'] for r in features if r['visible']) != readback['visible_solids']
             or len(colors) != readback['visible_objects'] or not all(r['valid'] for r in features)
             or digest(model) != readback['fcstd_sha256']):
         raise ValueError('Native feature table disagrees with solid verification')
-    return features
+    return features, checks
 
 
 def orbit_progress(rows):
@@ -147,6 +207,10 @@ def collect(work, iteration, output):
         copy(review/file, pkg/file)
     for file in ('shell-boundaries.png', 'shell-boundaries.json'):
         copy(finished/file, pkg/file)
+    stable = {}
+    if build.get('nested_nozzles'):
+        stable['non_nozzle_mesh_sha256'] = preserved_mesh_digest(review/'meshes.json')
+        nozzle_board(work, pkg/'nozzles')
     copy(review/'visible-lip.json', pkg/'side-lip/visible-lip.json')
     orbit = read(pkg/'orbit-diagnostics.json')
     summary = audit_summary(orbit, read(pkg/'visible-details.json'),
@@ -165,6 +229,8 @@ def collect(work, iteration, output):
             board = 'comparison-board.png'
         copy(source/board, out/board)
     files = ('export_candidate_drone_meshes.py', 'refine_drone.FCMacro', 'drone_fairings.py',
+             'drone_nozzles.py', 'drone_nozzle_checks.py', 'compare_drone_nozzles.py',
+             'collect_drone_delivery.py',
              'drone_front.py', 'check_drone_solids.py', 'export_drone_colored_step.FCMacro',
              'verify_drone_native_display.FCMacro', 'drone_camera_projection.py',
              'render_drone_object_ids.py', 'measure_drone_visible_lip.py',
@@ -175,11 +241,11 @@ def collect(work, iteration, output):
           dict(method="rebuild-from-saved-fcstd", fcstd_sha256=digest(model),
                visible_features=rb['visible_objects'], mesh_sha256=digest(review/'meshes.json'),
                color_triples=rb['palette']['distinct_rgb'], deflection_mm=.12,
-               exporter="tools/export_candidate_drone_meshes.py",
+               exporter="tools/export_candidate_drone_meshes.py", **stable,
                tool_sha256={n: digest(ROOT/'tools'/n) for n in files},
                id_manifests={g: digest(review/(g+'-ids/object-id-manifest.json'))
                              for g in ('video', 'stills', 'lip')}))
-    table = feature_table(output/'vintrox.FCStd', rb)
+    table, checks = saved_features(output/'vintrox.FCStd', rb)
     bounds = [round(v-u, 8) for u, v in zip(rb['bbox_min_mm'], rb['bbox_max_mm'])]
     manifest = dict(
         revision=name, status='candidate promoted after fixed-camera screening',
@@ -193,7 +259,7 @@ def collect(work, iteration, output):
         change=dict(objects=build['changed'], added=build['added']),
         registration=summary['registration'], physical_validation=False,
         limitations=summary['limitations']+["Occluded internal details cannot be recovered from the images."],
-        features=table, bbox_mm=bounds, bbox_min_mm=rb['bbox_min_mm'], bbox_max_mm=rb['bbox_max_mm'],
+        features=table, **checks, bbox_mm=bounds, bbox_min_mm=rb['bbox_min_mm'], bbox_max_mm=rb['bbox_max_mm'],
         bounds_basis='optimal bounds of visible saved BReps', tree_structure='flat', group_count=0,
         nozzle_petals=12, lower_pod_petals_per_side=14, dense_video_views=60,
         side_lip_contour_report='side-lip/visible-lip.json', reference_mask_threshold_rgb=10,
