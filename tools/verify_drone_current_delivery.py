@@ -15,6 +15,7 @@ from zipfile import BadZipFile, ZipFile
 
 
 BASE = "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde"
+MASKS = "8c9507a21642bd7cae4cdf2ae24bf493e9cde1142328b442285f798d6878c515"
 PINS = {
     "baseline/orbit-diagnostics.json": "dc8e813be9741ed393d11abba9c5b0a4695abcefedc115cffcf9df32355e4754",
     "landmarks/loops.json": "6e94954f6eadd60276b2ddce38b03ef15bc86fa8b37d19a448cfac0666d3e981",
@@ -684,6 +685,63 @@ def check_fittings(root, result):
             'Fittings use different CAD or ID images')
 
 
+def mask_bits(archive: ZipFile, name: str, frame: int) -> int:
+    """Read a 940 × 800 P4 bitmap, retaining the zero padding for bitwise comparison."""
+    member = f'{name}/{frame:03}.pbm'
+    header = b'P4\n940 800\n'
+    require(archive.getinfo(member).file_size == len(header)+800*118, 'Mask size differs: '+member)
+    raw = archive.read(member)
+    require(raw.startswith(header) and not any(b & 15 for b in raw[len(header)+117::118]),
+            'Invalid mask header or padding: '+member)
+    return int.from_bytes(raw[len(header):], 'big')
+
+
+def check_orbit_masks(pkg: Path, selected: str) -> dict:
+    """Recount every archived trial from its own pixels, without a CAD or image dependency."""
+    path = pkg/'orbit-masks.zip'
+    require(digest(path) == MASKS, 'Changed orbit mask archive')
+    folder = pkg/'dense-video-audit'
+    names = ('baseline', *TRIALS)
+    frames = range(0, 300, 5)
+    with ZipFile(path) as archive:
+        sources = json.loads(archive.read('sources.json'))
+        require(len(archive.infolist()) == 1+len(frames)*(len(names)+1)
+                and list(sources['models']) == list(names)
+                and sources['camera_sha256'] == digest(folder/'cameras.json')
+                and sources['video_sha256'] == read(folder/'cameras.json')['reference_video_sha256']
+                and sources['models'][selected]['render_manifest_sha256'] == digest(folder/'render-manifest.json'),
+                'Invalid archived mask inputs')
+        refs = {f: mask_bits(archive, 'reference', f) for f in frames}
+        base_errors = {}
+        corrected = new_errors = 0
+        for name in names:
+            source = sources['models'][name]
+            if name == 'baseline':
+                audit = read(pkg/'baseline/orbit-diagnostics.json')
+                model = audit['fcstd_sha256']
+                rows = [(r['frame'], r['iou']) for r in audit['orbit']]
+            else:
+                audit = read(pkg/'iterations'/name/'audit.json')
+                model = audit['build']['fcstd_sha256']
+                rows = audit['orbit']
+            require(source['fcstd_sha256'] == model and source['mesh_sha256'] == audit['mesh_sha256']
+                    and [f for f, _ in rows] == list(frames), 'Mask inputs differ: '+name)
+            for frame, score in rows:
+                ref = refs[frame]
+                cad = mask_bits(archive, name, frame)
+                require((ref & cad).bit_count() / (ref | cad).bit_count() == score,
+                        f'Mask IoU differs at {name} frame {frame}')
+                if name == 'baseline':
+                    base_errors[frame] = ref ^ cad
+                elif name == selected:
+                    errors = ref ^ cad
+                    changed = errors ^ base_errors[frame]
+                    corrected += (changed & base_errors[frame]).bit_count()
+                    new_errors += (changed & errors).bit_count()
+    return dict(orbit_masks_compared=len(names)*len(frames),
+                orbit_corrected_px=corrected, orbit_new_errors_px=new_errors)
+
+
 def verify(root):
     """Always return machine-readable diagnostics for missing or inconsistent files."""
     try:
@@ -693,6 +751,7 @@ def verify(root):
         check_shell_rays(root, result)
         check_finishes(root, result)
         check_fittings(root, result)
+        result.update(check_orbit_masks(root/'cad/comparison', result['revision']))
         return result
     except (OSError, KeyError, ValueError, TypeError, AttributeError, IndexError, ArithmeticError,
             BadZipFile, ElementTree.ParseError, struct.error) as exc:

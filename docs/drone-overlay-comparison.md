@@ -42,6 +42,29 @@ fc=/Applications/FreeCAD.app/Contents/Resources
 PYTHONPATH="$fc/lib" "$fc/bin/python" tools/probe_drone_shell.py
 ```
 
+## 逐像素复算与两轮对照
+
+[无损二值图](../cad/comparison/orbit-masks.zip)保存一份视频参考和 14 组真实 CAD 的 60 个方位。每幅图为 940 × 800 px 的 PBM P4，黑色位为前景。路径为 `reference/160.pbm`、`baseline/160.pbm`、`flush/160.pbm` 等，文件名按视频帧号补足三位。`sources.json` 记录原视频、相机、各次 FCStd、网格及渲染清单的哈希。二值图只保留原分辨率的前景信息，彩色画面和标注另见[各轮对照](../cad/comparison/iterations/README.md)。
+
+`python3 -B tools/verify_drone_current_delivery.py` 使用标准库逐图核对归档、输入和每行末尾的填充位，按位取交集、并集，重算 14 × 60 个 IoU。要查看某帧，在仓库根目录运行以下命令。将 `baseline`、`flush` 换成任意两轮的目录名，将帧号改为 0 至 295 内的 5 的倍数即可。
+
+```sh
+dest=$(mktemp -d)
+py=/Applications/FreeCAD.app/Contents/Resources/bin/python
+"$py" -B tools/archive_drone_masks.py draw baseline flush 160 "$dest/lowest.png"
+"$py" -B tools/archive_drone_masks.py draw baseline flush 255 "$dest/regression.png"
+```
+
+前两列与原评分的差异配色一致。第三列绿色表示从失配变为匹配，粉色表示从匹配变为失配，暗灰标出参考前景。两种变化都以整幅二值图为准。改变的像素数和 IoU 的变化不能直接换算，因为逐帧并集面积也会变化。
+
+要对照一次新的渲染，先按下节生成 `$work/review`，再执行以下命令。工具重新解码视频、运行原来的分割函数，并从 60 张 CAD 原图的 alpha 通道提取二值图，与归档逐像素比对。重放其他试作时选择匹配的目录名。不同软件版本的抗锯齿可能造成像素差异。
+
+```sh
+/Applications/FreeCAD.app/Contents/Resources/bin/python -B tools/archive_drone_masks.py check flush "$work/review"
+```
+
+`pack` 用于原始渲染刚完成、所有试作的生成目录仍在时。它要求输入目录下的 `baseline/` 和各试作名目录直接包含对应的 `meshes.json`、`dense-renders/` 及 `dense-comparison/`，并核对原始 FCStd 和网格哈希。命令为 `"$py" -B tools/archive_drone_masks.py pack "$reviews" "$dest/orbit-masks.zip"`。独立重建会产生新的文件哈希，应使用 `check` 复核像素，保留原始归档。
+
 ## 从保存模型重建与复测
 
 先在仓库根目录使用 Python 3.11 或更高版本检查现有记录。以下两条只需要标准库，第二条在临时副本上测试内容缺失和错误数据。

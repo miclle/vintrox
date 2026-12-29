@@ -54,6 +54,23 @@ class DeliveryTest(unittest.TestCase):
         self.assertFalse(result['orbit_goal_met'])
         self.assertFalse(result['local_goal_met'])
         self.assertEqual([row[0] for row in result['missed_traces']], [60, 180])
+        self.assertEqual(result['orbit_masks_compared'], 840)
+        self.assertEqual(result['orbit_corrected_px'], 164370)
+        self.assertEqual(result['orbit_new_errors_px'], 102092)
+
+    def test_swapped_trial_scores_preserving_mean(self):
+        def swap_scores(audit):
+            rows = audit['orbit']
+            rows[1][1], rows[2][1] = rows[2][1], rows[1][1]
+
+        self.edit('comparison/iterations/seat/audit.json', swap_scores)
+        self.rejected('Mask IoU differs at seat frame 5')
+
+    def test_truncated_mask_archive(self):
+        path = self.cad/'comparison/orbit-masks.zip'
+        self.saved[path] = path.read_bytes()
+        path.write_bytes(self.saved[path][:-1])
+        self.rejected('Changed orbit mask archive')
 
     def test_changed_native_palette_record(self):
         self.edit('concept-manifest.json',
