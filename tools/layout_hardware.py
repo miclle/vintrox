@@ -52,10 +52,10 @@ def pi_board(p, plugs):
         shape = box((x+u, y-depth, z+v), (width, depth, height))
         parts[name] = Item(label, shape, "pi", color, "nominal/trial")
 
-    v1, v2, ethernet = p["usb_and_ethernet_v"]
+    usb2, usb3, ethernet = p["usb2_usb3_ethernet_v"]
     power, hdmi, second = p["usb_c_and_hdmi_u"]
-    top("PiUsb3", "主板 USB 3 双层座", (66, v1-7.25), (22, 14.5), 16)
-    top("PiUsb2", "主板 USB 2 双层座", (66, v2-7.25), (22, 14.5), 16)
+    top("PiUsb2", "主板 USB 2 双层座", (66, usb2-7.25), (22, 14.5), 16)
+    top("PiUsb3", "主板 USB 3 双层座", (66, usb3-7.25), (22, 14.5), 16, "4684ba")
     top("PiNetwork", "主板网口", (66, ethernet-8), (22, 16), 13.5)
     top("PiGpio", "主板排针", (7, 50), (51, 5), 8.5, "343d43")
     top("PiC", "主板供电座", (power-4.5, -1.5), (9, 8), 3.2)
@@ -76,8 +76,9 @@ def pi_board(p, plugs):
             ("PiVideoPlug", "主板 micro-HDMI 插头", hdmi, plugs["pi_video_length"])):
         plug = block(x+centre-5.5, y-6, z-1.5-length, x+centre+5.5, y+2, z-1.5)
         parts[key] = Item(label, plug, "plugs", PLUG_COLOR, "trial")
-    up = box((x+88, y-16, z+v2-7), (plugs["pi_usb_length"], 8, 14))
-    parts["PiUsbPlug"] = Item("主板 USB 上行插头", up, "plugs", PLUG_COLOR, "trial")
+    for key, label, v in (("PiUsbPlug", "USB 3 集线器上行", usb3), ("PiAudioPlug", "USB 2 音频", usb2)):
+        plug = box((x+88, y-16, z+v-7), (plugs["pi_usb_length"], 8, 14))
+        parts[key] = Item("主板 "+label+"插头", plug, "plugs", PLUG_COLOR, "trial")
     return parts
 
 
@@ -136,6 +137,11 @@ def hardware(p, interface_params, items):
                                    block(start, y0, z0, end, y1, z1),
                                    "audio", "b07ab8", "reserve")
     plugs = p["trial_plugs"]
+    x, y, z = bounds(parts["Dac"].shape)[:3]
+    dx, dz = plugs["dac_front_offset_xz"]
+    w, d, h = plugs["dac_front_size"]
+    dac_plug = box((x+dx-w/2, y-d, z+dz-h/2), (w, d, h))
+    parts["DacPlug"] = Item("独立 DAC 数据插头", dac_plug, "plugs", PLUG_COLOR, "trial")
     parts.update(display(p["driver"], plugs))
     parts.update(pi_board(p["pi"], plugs))
     parts.update(storage_and_hub(p["storage"], parts["UsbHub"].shape, plugs))

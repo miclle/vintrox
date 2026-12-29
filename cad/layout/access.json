@@ -2,6 +2,8 @@
   "units": "mm",
   "audio_relief": {
     "woofer_pilot_diameter": 6,
+    "woofer_outward_travel": 165,
+    "woofer_removal_clearance": 1,
     "port_start_abs_x": 90,
     "port_length": 86,
     "straight_pitch_radius": 36.9,
@@ -24,6 +26,11 @@
     "Storage": ["存储向前", ["Ssk"], [[0,-130,0]]],
     "Computer": ["主板向前", ["@pi"], [[0,-150,0]]],
     "Optical": ["光驱连转接器向上", ["@optical"], [[0,0,300]]],
+    "Hub": ["集线器前抽", ["UsbHub"], [[0,-145,0]]],
+    "Dac": ["独立 DAC 前移绕开提手", ["Dac"], [[0,0,50],[0,-60,0],[0,0,150]]],
+    "Power": ["供电模块前移绕开提手", ["Power"], [[0,0,34],[0,-8,0],[0,0,150]]],
+    "Left": ["左声道试块前移上提", ["LeftSpace"], [[0,-25,0],[0,0,300]]],
+    "Right": ["右声道试块前移上提", ["RightSpace"], [[0,-25,0],[0,0,300]]],
     "Stereo": ["左右功放向上", ["StereoAmp"], [[0,0,155]]],
     "Sub": ["低音功放向上", ["BassAmp"], [[0,0,165]]],
     "SubBypass": ["低音功放抬起后绕开提手", ["BassAmp"], [[0,0,34],[0,-50,0],[0,0,135]]],
@@ -32,6 +39,7 @@
   },
   "plug_stroke": {
     "PiPowerPlug": [0,0,-12], "PiVideoPlug": [0,0,-12], "PiUsbPlug": [14,0,0],
+    "PiAudioPlug": [14,0,0], "DacPlug": [0,-12,0],
     "StoragePlug": [12,0,0], "MiniHdmiPlug": [12,0,0], "DisplayPowerPlug": [12,0,0],
     "HubStoragePlug": [0,0,-12], "HubUpPlug": [0,14,0], "HubDrivePlug": [0,14,0]
   }

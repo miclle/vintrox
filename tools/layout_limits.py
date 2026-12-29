@@ -4,7 +4,7 @@ from math import pi
 
 import Part
 
-from layout_geometry import V, block, bounds, mm
+from layout_geometry import Obstacles, V, block, bounds, mm
 from layout_routes import centreline, sweep
 
 
@@ -24,13 +24,19 @@ def limit_checks(layout, shell):
         shape = layout.items[key].shape
         trials[name] = [{"delta_xy": [x, y], **shell.measure(shifted(shape, x, y))} for x, y in offsets]
 
-    # Recreate the earlier left-side route, including its former DAC endpoint.
-    *_, dia, radius, path = layout.params["routes"]["routes"]["DigitalAudio"]
-    old_points = [[x-2 if i >= 3 else x, y, z] for i, (x, y, z) in enumerate(path)]
-    wire, tangent = centreline(old_points, radius)
-    circle = Part.Wire(Part.makeCircle(dia/2, V(*old_points[0]), tangent))
-    earlier = sweep(wire, circle, pi*dia**2/4)
-    trials["digital_audio_before"] = {"points_xyz": old_points, **shell.measure(earlier)}
+    # Keep superseded cable paths out of the installed assembly. The first
+    # path ended at the old DAC location. Only its shell distance is relevant.
+    alternatives = layout.params["routes"]["audio_trials"]
+    dia, radius, path = alternatives["gpio_alternative"]
+    old = [[x-2 if i >= 3 else x, y, z] for i, (x, y, z) in enumerate(path)]
+    peers = Obstacles({k: v for k, v in shapes.items() if k not in ("DigitalAudio", "PiAudioPlug", "DacPlug")})
+    for name, (dia, radius, xyz) in {"digital_audio_before": (dia, radius, old), **alternatives}.items():
+        wire, tangent = centreline(xyz, radius)
+        circle = Part.Wire(Part.makeCircle(dia/2, V(*xyz[0]), tangent))
+        lead = sweep(wire, circle, pi*dia**2/4)
+        trials[name] = {"points_xyz": xyz, "length_mm": mm(wire.Length), **shell.measure(lead)}
+        if name != "digital_audio_before":
+            trials[name]["peers_without_usb_audio"] = peers.measure(lead)
 
     # The installed windows have already been checked against every peer.
     # Here bound their possible X extension by the shell alone at fixed Y/Z.

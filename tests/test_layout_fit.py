@@ -28,8 +28,8 @@ class Fit(unittest.TestCase):
                          {key: digest(DIR/(key+".json")) for key in ("interfaces", "hardware", "routes", "access")})
 
     def test_static(self):
-        self.assertEqual(len(self.data["changed_shell_parts"]), 12)
-        self.assertEqual(len(self.checks), 63)
+        self.assertEqual(len(self.data["changed_shell_parts"]), 13)
+        self.assertEqual(len(self.checks), 65)
         self.assertEqual(self.data["shell_pairs_per_state"], len(self.checks)*670)
         self.assertEqual(self.data["peer_checks"]["tested_pairs"], math.comb(len(self.checks), 2))
         self.assertTrue(self.data["installed_clear_of_positive_overlap"])
@@ -53,6 +53,18 @@ class Fit(unittest.TestCase):
         self.assertGreater(self.checks["DigitalAudio"]["trial"]["gap_mm"], 2)
         self.assertLess(self.data["sensitivity"]["digital_audio_before"]["gap_mm"], .1)
 
+    def test_audio_cable_choices(self):
+        self.assertEqual(self.service["PullPiUsbPlug"]["after_release"]["touching"], ["PiUsb3"])
+        self.assertEqual(self.service["PullPiAudioPlug"]["after_release"]["touching"], ["PiUsb2"])
+        self.assertEqual(self.service["PullDacPlug"]["after_release"]["touching"], ["Dac"])
+        self.assertEqual(self.data["routes"]["DigitalAudio"]["between"], ["PiAudioPlug", "DacPlug"])
+        sensitivity = self.data["sensitivity"]
+        failed = sensitivity["usb_early_bend"]["peers_without_usb_audio"]
+        self.assertGreater(failed["intersections_mm3"]["StereoAmp"], 0)
+        other = sensitivity["gpio_alternative"]["peers_without_usb_audio"]
+        self.assertEqual(other["touching"], ["Dac", "PiGpio"])
+        self.assertFalse(other["intersections_mm3"])
+
     def test_moving_disc_and_audio(self):
         self.assertEqual(set(self.probes["DiscSweep"]["intersections_mm3"]), {"Drive"})
         self.assertEqual(self.probes["DiscOutside"]["touching"], ["Drive"])
@@ -69,7 +81,7 @@ class Fit(unittest.TestCase):
                 self.assertGreater(r["beyond_contacts"]["gap_mm"], .48)
 
     def test_access(self):
-        self.assertEqual(len(self.service), 19)
+        self.assertEqual(len(self.service), 27)
         for key, result in self.service.items():
             self.assertTrue(result["installed"]["intersections_mm3"], key)
             self.assertFalse(set(result["moving"]) & set(result["release"]))
@@ -82,6 +94,17 @@ class Fit(unittest.TestCase):
                 self.assertFalse(blocked, key)
         self.assertGreater(self.service["RemoveBatteryLift"]["after_release"]["gap_mm"], 2.8)
         self.assertEqual(self.data["plug_pair_gap_mm"], 2.4)
+
+    def test_woofer_service(self):
+        row = self.service["RemoveWoofer"]
+        self.assertIn("BassNozzleRolledLip", row["installed"]["intersections_mm3"])
+        self.assertEqual(row["after_release"]["touching"], ["WooferMountSeat"])
+        self.assertAlmostEqual(row["after_release"]["beyond_contacts"]["gap_mm"], 1)
+        self.assertEqual(len(row["release"]), 114)
+        for part in ("MainEnclosureShell", "RearLowerSlope"):
+            cut = self.data["audio"]["woofer_motion"][part]
+            self.assertGreater(cut["before_mm3"], 5)
+            self.assertEqual(cut["after_mm3"], 0)
 
     def test_space_and_limits(self):
         v = self.data["reference_volume"]

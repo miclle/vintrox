@@ -93,14 +93,28 @@ def release_sets(layout, shell):
     roof = {"SlopedUpperArmour", "TopSlotTrim"}
     roof.update(k for k in shell if k.startswith(("RoofAccess", "RoofRaisedRib")))
     sub = roof | {"BassFeed", "WooferPair", "BassSupply", "DacSupply"}
+    optical = roof | {"DriveLink"}
+    stereo = roof | {"AmpFeed", "AmpSupply", "LeftPair", "RightPair"}
+    power = roof | {"PiPower", "BatteryPath", "DriverPower", "HubPower", "DacSupply",
+                    "AmpSupply", "BassSupply", "InletPath"}
+    after_optical = optical | set(layout.moving["RemoveOptical"])
+    nozzle = {k for k in shell if k.startswith("NozzlePetal")}
+    nozzle.update({"BassDustCap", "BassVisualCone", "BassInnerThroat", "BassNozzleRolledLip",
+                   "BassSpeakerGasket", "WooferPair"})
     result = {
         "RemoveFront": front_face, "RemoveDisplayDriver": after_panel, "RemoveStorage": after_driver,
-        "RemoveComputer": after_drive | {"PiPowerPlug", "PiUsbPlug", "PiVideoPlug",
+        "RemoveComputer": after_drive | {"PiPowerPlug", "PiUsbPlug", "PiAudioPlug", "PiVideoPlug",
                                         "HubLink", "DigitalAudio"},
         "RemoveBatteryLift": after_drive | {"BatteryPath"},
         "RemoveBatteryDirect": after_drive | {"BatteryPath"},
-        "RemoveOptical": roof | {"DriveLink"},
-        "RemoveStereo": roof | {"AmpFeed", "AmpSupply", "LeftPair", "RightPair"},
+        "RemoveOptical": optical, "RemoveStereo": stereo, "RemovePower": power,
+        "RemoveHub": front_face | {PANEL, "BackFlex", "HubPower", "HubUpPlug", "HubDrivePlug",
+                                    "HubStoragePlug", "StorageLink", "DriveLink", "HubLink"},
+        "RemoveDac": roof | {"DacPlug", "DigitalAudio", "DacSupply", "LineLeft", "LineRight",
+                             "AmpFeed", "BassFeed"},
+        "RemoveLeft": after_optical | stereo | {"StereoAmp", "DigitalAudio", "DacPlug"},
+        "RemoveRight": after_optical | power | {"Power", "RightPair"},
+        "RemoveWoofer": nozzle,
         "RemoveSub": sub, "RemoveSubBypass": sub,
     }
     for key, members in layout.moving.items():

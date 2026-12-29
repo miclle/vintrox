@@ -4,10 +4,22 @@ from math import cos, pi, radians, sin
 
 import Part
 
-from layout_geometry import Item, V, block, bounds, common_volume, mm, valid
+from layout_geometry import WOOFER, Item, V, block, bounds, common_volume, mm, valid
 from study_layout_interfaces import SHELL
 
 PLATE = "BassChamberBackplate"
+
+
+def woofer_stroke(items, p, clearance=0):
+    driver = items[WOOFER].shape
+    surface, = [f.Surface for f in driver.Faces if isinstance(f.Surface, Part.Cylinder)]
+    depth = driver.Volume / (pi*surface.Radius**2)
+    axis, start = surface.Axis, surface.Center
+    if (axis.y <= 0 or axis.z >= 0 or p["woofer_outward_travel"] <= 0
+            or (start+axis*(depth/2)-driver.CenterOfMass).Length > 1e-5):
+        raise ValueError("Recheck the woofer axis and extraction stroke")
+    return Part.makeCylinder(surface.Radius+clearance, depth+p["woofer_outward_travel"]+2*clearance,
+                             start-axis*clearance, axis)
 
 
 def side_cutters(source, side, sign, p):
@@ -33,6 +45,17 @@ def acoustic_trials(source, base_changes, items, p):
     data = {"woofer_before_mm3": mm(common_volume(plate, lead)),
             "woofer_after_mm3": mm(common_volume(changes[PLATE], lead)),
             "woofer_after_gap_mm": mm(changes[PLATE].distToShape(lead)[0])}
+    # The existing recess clears the installed cylinder, but not its outward motion.
+    stroke = woofer_stroke(items, p)
+    cutter = woofer_stroke(items, p, p["woofer_removal_clearance"])
+    data["woofer_motion"] = {}
+    for name in (SHELL, "RearLowerSlope"):
+        before = changes.get(name, source[name])
+        after = before.cut(cutter)
+        data["woofer_motion"][name] = {"before_mm3": mm(common_volume(before, stroke)),
+                                       "after_mm3": mm(common_volume(after, stroke)),
+                                       "removed_mm3": mm(before.Volume - after.Volume)}
+        changes[name] = after
     probes = {}
     for side, label, sign in (("Left", "左", -1), ("Right", "右", 1)):
         area, apertures = 0, []
@@ -83,6 +106,9 @@ def sweep_boxes(shapes, moves, combine):
 
 def access_trials(items, p):
     probes, moving = {}, {}
+    probes["RemoveWoofer"] = Item("拆卸试探 · 低音沿喷口轴线抽出", woofer_stroke(items, p["audio_relief"]),
+                                   "service", "f2b05d", "trial")
+    moving["RemoveWoofer"] = [WOOFER]
     for name, (label, keys, moves) in p["service"].items():
         members = [key for key, item in items.items() if key in keys or "@"+item.group in keys]
         key = "Remove"+name

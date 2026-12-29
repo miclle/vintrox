@@ -79,7 +79,7 @@ def verify(cad=CAD):
         require(digest(data/name) == expected, f"Changed capture {name}")
     old, _ = archive_parts(source)
     parts, groups = archive_parts(model)
-    require(len(parts) == native["unique_chinese_labels"] == native["parts"] == 789, "Part count changed")
+    require(len(parts) == native["unique_chinese_labels"] == native["parts"] == 800, "Part count changed")
     require(len(groups) == native["saved_groups"] == 23, "Incomplete groups")
     require(sum(p["visible"] for p in parts.values()) == native["visible_parts"], "Wrong opening view")
     require(len({tuple(p["rgb"]) for p in parts.values()}) == native["rgb_count"], "Palette changed")
@@ -97,10 +97,11 @@ def verify(cad=CAD):
             "Wrong trial group")
     for key in fit["changed_shell_parts"]:
         require(parts["Trial_"+key]["rgb"] == old[key]["rgb"], f"Trial colour mismatch {key}")
-    require(not geometry["new_bop_failures"] and geometry["checked_solids"] == 1016, "Native check failed")
+    require(not geometry["new_bop_failures"] and geometry["checked_solids"] == 1027, "Native check failed")
     require(geometry["max_relative_volume_delta"] <= 1e-6 and geometry["max_bounds_delta_mm"] <= 1e-5
             and geometry["max_center_delta_mm"] <= 1e-5, "Geometry changed")
-    require(not step["unmatched"] and geometry["exchange_solids"] == step["solids"] == 76
+    require(not step["unmatched"] and geometry["exchange_solids"] == step["solids"] == 79
+            and step["rgb_count"] == 35 and step["faces"] == 777
             and step["max_center_delta_mm"] <= .02 and step["max_bbox_delta_mm"] <= .02
             and step["max_relative_volume_delta"] <= .001, "STEP check failed")
     return {"readback_consistent": True, "parts": len(parts), "groups": len(groups),
