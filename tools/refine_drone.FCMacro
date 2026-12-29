@@ -19,7 +19,8 @@ from PySide import QtCore
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drone_fairings import fit_lower_pods, fit_rear_nozzle, fit_rear_panel, fit_sweeps
-from drone_front import cap_length, fit_side_detail, screen_trim, shoulder_screws, switch_legend
+from drone_front import (accessory_details, cap_length, fit_side_detail, screen_trim,
+                         shoulder_details, shoulder_screws, switch_legend)
 
 V = App.Vector
 
@@ -72,13 +73,15 @@ def fittings(doc, params, changes, additions):
             wing_chord(doc, names, center, wing["chord_scale"])
         adjust_group(doc, names, center, wing, changes)
 
+    if "cap_length_scale" in params["barrel"]:
+        cap_length(doc, params["barrel"]["cap_length_scale"])
+    if "accessory" in params:
+        accessory_details(doc, params["accessory"], params["barrel"]["cap_length_scale"], additions)
     # The mounting block and cable strain relief are fixed to the shell.
     barrel = [o.Name for o in doc.Objects if o.Name.startswith("Utility") and "Left" in o.Name
               and o.Name not in ("UtilityMountLeft", "UtilityCableBootLeft")]
     if len(barrel) != 20 + len(additions):
         raise ValueError(f"Unexpected barrel assembly: {barrel}")
-    if "cap_length_scale" in params["barrel"]:
-        cap_length(doc, params["barrel"]["cap_length_scale"])
     if "tail_collar_scale" in params["barrel"]:
         collar = doc.UtilityCollarLeft3.Shape.copy()
         collar.scale(params["barrel"]["tail_collar_scale"],
@@ -153,10 +156,12 @@ def build():
         fit_side_detail(doc, params["side_detail"], changed)
     if "rear_panel" in params:
         fit_rear_panel(doc, params["rear_panel"], changed)
+    if "shoulder" in params:
+        shoulder_details(doc, params["shoulder"], changed)
     if "legend_angle_deg" in params["barrel"]:
-        additions = switch_legend(doc, params["barrel"]["legend_angle_deg"])
-        original.update(additions)
+        additions = switch_legend(doc, params["barrel"]["legend_angle_deg"], params.get("accessory"))
     fittings(doc, params, changed, additions)
+    original.update(additions)
     if "lower_pods" in params:
         fit_lower_pods(doc, params["lower_pods"], changed)
     if "handle" in params:

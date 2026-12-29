@@ -23,7 +23,7 @@ PINS = {
     "side-ring-fit.json": "0a08b231da85b7508fa38800766a92b8b51dc418c114da6874ac2c32167cfb60",
 }
 SUPPORTS = ["SupportShaft", "SupportFoot", "SupportSocket", "CentralSupportSeat"]
-TRIALS = ("fittings", "seat", "pods", "rim", "trim", "loops", "panel", "hubs")
+TRIALS = ("fittings", "seat", "pods", "rim", "trim", "loops", "panel", "hubs", "tactile")
 REPLAY_REPORTS = [
     'concept-manifest.json', 'readback-verification.json', 'comparison/step-colors.json',
     'comparison/formal-87-audit.json', 'comparison/orbit-diagnostics.json',

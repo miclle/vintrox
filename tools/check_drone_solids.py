@@ -14,6 +14,7 @@ from export_candidate_drone_meshes import saved_colors
 
 LEGEND = {'UtilitySwitchPlateLeft': ('左侧外挂筒开关铭牌', 1),
           'UtilitySwitchTextLeft': ('左侧外挂筒开关标字', 6)}
+LAMP = {'UtilityLEDLeft3': ('外挂筒青色指示灯 — 左侧·04', 1)}
 
 
 def digest(path: Path) -> str:
@@ -51,13 +52,14 @@ def compare_bounds(first: list, second: list) -> float:
 
 
 def check_palette(base: Path, model: Path) -> dict:
-    """Match saved diffuse RGB by object name, including the two new labels."""
+    """Match saved diffuse RGB by object name, including the two labels and fourth lamp."""
     with ZipFile(base) as old_zip, ZipFile(model) as new_zip:
         old = saved_colors(old_zip)
         new = saved_colors(new_zip)
     changed = sorted(n for n, rgb in old.items() if new.get(n) != rgb)
     for name, source in [('UtilitySwitchPlateLeft', 'CheekUtilityLabelRight'),
-                         ('UtilitySwitchTextLeft', 'UtilityLegendRight')]:
+                         ('UtilitySwitchTextLeft', 'UtilityLegendRight'),
+                         ('UtilityLEDLeft3', 'UtilityLEDLeft0')]:
         if name in new and new[name] != old[source]:
             changed.append(name)
     if changed:
@@ -102,6 +104,33 @@ def interfaces(old: dict, new: dict, changed: set[str]) -> dict:
                 scope="Prior touching or intersecting surfaces of edited parts, not fit or print clearance")
 
 
+def detail_contacts(shapes):
+    """Explicitly remeasure the new lens seats, switch interfaces and shoulder joins."""
+    pairs = [('UtilityCapLeft', 'UtilityLEDLeft'+str(i)) for i in range(4)]
+    pairs.extend([('UtilityCapLeft', 'UtilityFrontLensLeft'),
+                  ('UtilitySwitchPlateLeft', 'UtilityBarrelLeft'),
+                  ('UtilitySwitchRedLeft', 'UtilityBarrelLeft'),
+                  ('UtilityControlLeft', 'UtilityBarrelLeft'),
+                  ('UtilityControlLeft', 'UtilityCollarLeft1'),
+                  ('UtilityControlLeft', 'UtilityControlInsetLeft'),
+                  ('UtilityControlInsetLeft', 'UtilityBarrelLeft'),
+                  ('UtilityControlInsetLeft', 'UtilitySwitchLeft')])
+    for side in ('Left', 'Right'):
+        pairs.append(('SideFrontSpine'+side, 'SideFrontSpineLiner'+side))
+    for name, shape in shapes.items():
+        if name.startswith('HoodMark'):
+            side = 'Left' if shape.Solids[0].CenterOfMass.x < 0 else 'Right'
+            pairs.extend([(name, 'HoodShoulderCrown'+side), (name, 'ProjectingBrow')])
+    checks = []
+    for a, b in sorted(pairs):
+        gap = shapes[a].distToShape(shapes[b])[0]
+        common = shapes[a].common(shapes[b]).Volume
+        checks.append(dict(pair=[a, b], gap_mm=gap, common_mm3=common))
+        if gap > 1e-5 or abs(common) > 1e-5:
+            raise ValueError(f'Bad joint {a} and {b}, gap {gap}, overlap {common}')
+    return checks
+
+
 def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
     """Validate independently reopened solids and unchanged physical inputs."""
     recipe = json.loads(build.read_bytes())
@@ -110,7 +139,7 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
     names = visible(model)
     added = set(recipe.get("added", []))
     original = visible(base)
-    if (added and added != LEGEND.keys()) or added & original or original | added != names:
+    if added not in (set(), set(LEGEND), set(LEGEND) | set(LAMP)) or added & original or original | added != names:
         raise ValueError("Visible object set differs")
     changed = set(recipe["changed"])
     if not added <= changed <= names or any(n.startswith(("ScreenPanel", "ActiveArea", "Support",
@@ -131,7 +160,7 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
         unchanged, regressions, labels = [], [], []
         for name, shape in new.items():
             if name in added:
-                label, count = LEGEND[name]
+                label, count = (LEGEND | LAMP)[name]
                 if doc.getObject(name).Label != label:
                     labels.append(name)
                 if len(shape.Solids) != count or advanced(shape):
@@ -161,6 +190,8 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
             contacts["added_contact_gaps_mm"] = gaps
             if max(gaps) > 1e-5:
                 raise ValueError("Detached plate or lettering")
+        if LAMP.keys() <= added:
+            contacts['details'] = detail_contacts(new)
         print("Contacts", contacts, flush=True)
         shown = [new[n] for n in sorted(names)]
         source = Part.makeCompound(shown)

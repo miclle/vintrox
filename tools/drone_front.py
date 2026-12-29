@@ -63,13 +63,16 @@ def cap_length(doc, ratio):
             obj.Placement = App.Placement(shift, App.Rotation()).multiply(obj.Placement)
 
 
-def legend_shapes(angle):
+def legend_shapes(angle, details=None):
     """A tangential plate and six raised ink shapes. Read along -Y from the left."""
     theta = math.radians(angle)
     normal = V(math.sin(theta), 0, math.cos(theta))
     up = V(math.cos(theta), 0, -math.sin(theta))
     right = V(0, -1, 0)
-    origin = V(-132, 115, 77)
+    origin = V(-132, 117 if details else 115, 77)
+    height = details['plate_height_mm']/2 if details else 1.
+    length = details['plate_length_mm']/2 if details else 14.2
+    scale = details['glyph_scale'] if details else 1.
 
     def point(u, v, h):
         return origin + u*right + v*up + h*normal
@@ -77,7 +80,7 @@ def legend_shapes(angle):
     def face(coords, h):
         return Part.Face(Part.makePolygon([point(u, v, h) for u, v in coords+[coords[0]]]))
 
-    strip = face([(-14.2, -1.0), (14.2, -1.0), (14.2, 1.0), (-14.2, 1.0)], 20.87)
+    strip = face([(-length, -height), (length, -height), (length, height), (-length, height)], 20.87)
     plate = strip.extrude(.54*normal)
     plate = plate.makeFillet(.48, [e for e in plate.Edges if abs(e.Length-.54) < 1e-5])
     glyphs = {
@@ -88,21 +91,23 @@ def legend_shapes(angle):
         '-': [(0, .65), (4.6, .65), (4.6, .97), (0, .97)],
     }
     letters = []
-    for char, x in zip('ON-OFF', (-10, -7.85, -2.6, 5.1, 7.26, 9.13)):
+    starts = (-12.78, -8.60, -2.3, 4.6, 8.40, 11.80) if details else (-10, -7.85, -2.6, 5.1, 7.26, 9.13)
+    for char, x in zip('ON-OFF', starts):
         if char == 'O':
-            center = point(x+.86, 0, 21.41)
-            outer = Part.makeCylinder(.815, .125, center, normal)
-            inner = Part.makeCylinder(.48, .32, center-.1*normal, normal)
+            center = point(x+.86*scale, 0, 21.41)
+            outer = Part.makeCylinder(.815*scale, .125, center, normal)
+            inner = Part.makeCylinder(.48*scale, .32, center-.1*normal, normal)
             letters.append(outer.cut(inner))
         else:
-            outline = face([(u+x, v-.81) for u, v in glyphs[char]], 21.41)
+            sx = 1. if char == '-' else scale
+            outline = face([(sx*u+x, scale*(v-.81)) for u, v in glyphs[char]], 21.41)
             letters.append(outline.extrude(.125*normal))
     return plate, Part.makeCompound(letters)
 
 
-def switch_legend(doc, angle):
+def switch_legend(doc, angle, details=None):
     """Reuse two saved colours. No font, texture or renderer overlay is required."""
-    plate, letters = legend_shapes(angle)
+    plate, letters = legend_shapes(angle, details)
     additions = {}
     for key, label, shape, source in (
         ('UtilitySwitchPlateLeft', '左侧外挂筒开关铭牌', plate, doc.CheekUtilityLabelRight),
@@ -180,3 +185,176 @@ def fit_side_detail(doc, values, changes):
     rim = min(button.Edges, key=lambda edge: edge.CenterOfMass.x)
     doc.CheekButtonLeft.Shape = button.makeFillet(values['button_radius_mm'], [rim])
     changes.add('CheekButtonLeft')
+
+
+def shoulder_band(crown, sign, center, lean, width):
+    """Use the two smooth spans of the original crown as the inner wall."""
+    skin = max(crown.Faces, key=lambda f: f.Area).Surface
+    guide = skin.vIso(-30.)
+    for i, p in enumerate(guide.getPoles(), 1):
+        y = center-width/2+(p.z-229.)*lean/16
+        guide.setPole(i, V(p.x, y, p.z))
+
+    def at(z):
+        left, right = guide.FirstParameter, guide.LastParameter
+        for _ in range(52):
+            mid = (left+right)/2
+            if guide.value(mid).z < z:
+                left = mid
+            else:
+                right = mid
+        return (left+right)/2
+
+    edges = []
+    shift = V(.25*sign, 0, 0)
+    for bottom, top in ((221, 233), (233, 237)):
+        curved = guide.copy()
+        curved.segment(at(bottom), at(top))
+        base = curved.toShape()
+        front = base.copy()
+        front.translate(shift)
+        edges.extend([base, front])
+    for z in (221, 237):
+        end = guide.value(at(z))
+        edges.append(Part.makeLine(end, end+shift))
+    outline = Part.Wire(Part.sortEdges(edges)[0])
+    return Part.Face(outline).extrude(V(0, width, 0))
+
+
+def vented_spine(shape, sign, settings):
+    """Keep the lower perforations and rebuild the turned top with three slots."""
+    outer = max(shape.Faces, key=lambda f: f.Area+sign*f.CenterOfMass.x)
+    x = outer.CenterOfMass.x
+    # Retain the two tangent arcs at the ends of the old slotted top.
+    edges = [e for e in outer.OuterWire.Edges if e.BoundBox.ZMin < 219
+             or (isinstance(e.Curve, Part.Circle) and e.BoundBox.ZMin > 228)]
+    ends = [v.Point for e in edges for v in e.Vertexes if v.Point.z > 231.5]
+    if len(ends) != 2:
+        raise ValueError('Missing tangent points on the spine')
+    wire = Part.Wire(Part.sortEdges(edges+[Part.makeLine(*ends)])[0])
+    face = Part.Face(wire)
+    for hole in outer.Wires:
+        if not hole.isSame(outer.OuterWire):
+            face = face.cut(Part.Face(hole))
+    thickness = shape.optimalBoundingBox(False, False).XLength
+    plate = face.Faces[0].extrude(V(-sign*thickness, 0, 0))
+    edge, = [e for e in plate.Edges if e.BoundBox.ZMin > 231.5 and e.Length > 40
+             and e.CenterOfMass.x*sign > 108]
+    plate = plate.makeFillet(settings['corner_radius_mm'], [edge])
+    width = settings['slot_width_mm']
+    for y in settings['slot_centers_mm']:
+        slot = Part.makeBox(thickness+2, width, 30, V(min(x, x-sign*thickness)-1,
+                                                    y-width/2, settings['slot_floor_mm']))
+        slot = slot.makeFillet(.61, [e for e in slot.Edges if e.BoundBox.XLength > 5])
+        plate = plate.cut(slot)
+    solid, = plate.Solids
+    return solid
+
+
+def shoulder_details(doc, settings, changed):
+    for side, sign in [('Left', -1), ('Right', 1)]:
+        crown = doc.getObject('HoodShoulderCrown'+side).Shape
+        marks = sorted((o for o in doc.Objects if o.Name.startswith('HoodMark')
+                        and sign*o.Shape.CenterOfMass.x > 0), key=lambda o: o.Shape.CenterOfMass.y)
+        for obj, y in zip(marks, settings['stripe_y_mm'], strict=True):
+            band = shoulder_band(crown, sign, y, settings['stripe_lean_mm'], settings['stripe_width_mm'])
+            solid, = band.cut(doc.ProjectingBrow.Shape).Solids
+            obj.Shape = solid
+            changed.add(obj.Name)
+        obj = doc.getObject('SideFrontSpine'+side)
+        obj.Shape = vented_spine(obj.Shape, sign, settings)
+        back = doc.getObject('SideFrontSpineLiner'+side)
+        box = obj.Shape.optimalBoundingBox(False, False)
+        x = box.XMin-.81 if sign == 1 else box.XMax
+        back.Shape = Part.makeBox(.81, 39., 14.3, V(x, 35.7, 216.))
+        changed.update([obj.Name, back.Name])
+
+
+def align_controls(doc, settings):
+    """Move the two switches apart on the barrel, keeping both inset solids."""
+    axis = V(0, 1, 0)
+    center = V(-132, 0, 77)
+    mount = doc.UtilityBarrelLeft.Placement
+
+    def moved(shape, angle):
+        local = shape.copy()
+        local.Placement = mount.inverse().multiply(local.Placement)
+        local.rotate(center, axis, angle)
+        local.Placement = mount.multiply(local.Placement)
+        return local
+
+    bottom, top = settings['rocker_delta_deg'], settings['buttons_delta_deg']
+    for key in ('UtilityControlLeft', 'UtilitySwitchLeft'):
+        obj = doc.getObject(key)
+        obj.Shape = moved(obj.Shape, bottom)
+    obj = doc.UtilityControlInsetLeft
+    insert, key = sorted(obj.Shape.Solids, key=lambda s: -s.Volume)
+    obj.Shape = Part.makeCompound([moved(insert, bottom), moved(key, top)])
+    red = doc.UtilitySwitchRedLeft
+    red.Shape = moved(red.Shape, top)
+
+
+def lamp_geometry(doc, settings, ratio):
+    """Seat the lens and four separate indicator lights in the trimmed nose."""
+    mount = doc.UtilityBarrelLeft.Placement
+    center = V(-132, 90-19*ratio, 77)
+    axis = V(0, 1, 0)
+    cap = doc.UtilityCapLeft.Shape.copy()
+    cap.Placement = mount.inverse().multiply(cap.Placement)
+    lens = Part.makeCylinder(2.4, 2., center-2*axis, axis)
+    lens = lens.makeFillet(.48, [e for e in lens.Edges if e.CenterOfMass.y < center.y-1.9])
+    lens.Placement = mount.multiply(lens.Placement)
+    doc.UtilityFrontLensLeft.Shape = lens
+    lamps = []
+    for x, z in settings['indicator_offsets_mm']:
+        p = center + V(x, 0, z)
+        points = cap.section(Part.makeLine(p-axis*4, p+axis*10)).Vertexes
+        if len(points) != 1:
+            raise ValueError('Expected a single nose surface under each lens')
+        base = points[0].Point - axis*.70
+        lamp = Part.makeCylinder(settings['indicator_radius_mm'], 1.63, base, axis)
+        lamp = lamp.makeFillet(.36, [e for e in lamp.Edges if e.CenterOfMass.y < base.y+.02])
+        cap = cap.cut(lamp)
+        lamp.Placement = mount.multiply(lamp.Placement)
+        lamps.append(lamp)
+    cap.Placement = mount.multiply(cap.Placement)
+    doc.UtilityCapLeft.Shape, = cap.Solids
+    return lamps
+
+
+def trim_controls(doc):
+    """Form seats on the round barrel without filling in the existing holes."""
+    mount = doc.UtilityBarrelLeft.Placement
+    barrel = Part.makeCylinder(21., 60, V(-132, 93, 77), V(0, 1, 0))
+    barrel.Placement = mount.multiply(barrel.Placement)
+    ring = doc.UtilityCollarLeft1.Shape
+    button = doc.UtilitySwitchRedLeft
+    slider = doc.UtilitySwitchLeft.Shape
+    insert = doc.UtilityControlInsetLeft
+    holder = doc.UtilityControlLeft
+    plate = doc.UtilitySwitchPlateLeft
+    plate.Shape, = plate.Shape.cut(barrel).Solids
+    button.Shape, = button.Shape.cut(barrel).Solids
+    holder.Shape, = holder.Shape.cut(insert.Shape).cut(ring).cut(barrel).Solids
+    insert.Shape = insert.Shape.cut(slider).cut(barrel)
+
+
+def accessory_details(doc, settings, ratio, additions):
+    """Keep all three existing lights and add the fourth seen in still 01."""
+    align_controls(doc, settings)
+    trim_controls(doc)
+    lamps = lamp_geometry(doc, settings, ratio)
+    if len(lamps) != 4:
+        raise ValueError('Expected four separate blue indicator lenses')
+    for index in range(3):
+        doc.getObject('UtilityLEDLeft'+str(index)).Shape = lamps[index]
+    source = doc.UtilityLEDLeft0
+    obj = doc.addObject('Part::Feature', 'UtilityLEDLeft3')
+    obj.Label = '外挂筒青色指示灯 — 左侧·04'
+    obj.Shape = lamps[3]
+    obj.addProperty('App::PropertyString', 'RenderMaterial', 'Appearance')
+    obj.RenderMaterial = source.RenderMaterial
+    obj.ViewObject.ShapeColor = tuple(source.ViewObject.ShapeColor[:3])
+    obj.ViewObject.DisplayMode = 'Shaded'
+    obj.ViewObject.Visibility = True
+    additions[obj.Name] = (obj.Label, 1, list(obj.ViewObject.ShapeColor[:3]))
