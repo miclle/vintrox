@@ -179,6 +179,68 @@ def fit_side_detail(doc, values, changes):
     changes.add('CheekButtonLeft')
 
 
+def seat_arrow_pad(doc, settings):
+    """Lower the red plunger into the original four-way dial and scale its four arrows."""
+    dial = doc.CheekDialLeft.Shape
+    box = dial.optimalBoundingBox(False, False)
+    front = V(box.XMin, box.Center.y, box.Center.z)
+    axis = V(-1, 0, 0)
+    # The four channels in this dial share a planar floor. End the bore at that floor.
+    base = max((f for f in dial.Faces if f.BoundBox.XLength < 1e-5
+                and box.XMin+.1 < f.CenterOfMass.x < box.XMax-.1), key=lambda f: f.Area)
+    depth = base.CenterOfMass.x-front.x
+    center = front-axis*depth
+    bore = Part.makeCylinder(settings['pad_bore_mm']/2, depth+1, center, axis)
+    dial, = dial.cut(bore).Solids
+    edges = [e for e in dial.Edges if e.BoundBox.XMax < front.x+.01]
+    doc.CheekDialLeft.Shape = dial.makeFillet(.32, edges)
+    button = Part.makeCylinder(settings['button_diameter_mm']/2, depth+settings['rise_mm'], center, axis)
+    rim = [e for e in button.Edges if e.BoundBox.XMax < front.x]
+    doc.CheekButtonLeft.Shape = button.makeFillet(.55, rim)
+    for index in range(4):
+        arrow = doc.getObject('CheekArrowLeft'+str(index))
+        face = arrow.Shape.copy()
+        mid = face.optimalBoundingBox(False, False).Center
+        root = V(front.x, mid.y, mid.z)
+        face.scale(settings['arrow_scale'], root)
+        face.translate((root-front)*settings['arrow_outward_fraction'])
+        arrow.Shape = face
+
+
+def inset_grilles(doc, settings, changes):
+    """Give each grille a supporting rim and seat. Keep all original ribs and backings."""
+    # Use the common pad mounting plane, not the tolerance-expanded spline bounds.
+    outer = -doc.CheekDialLeft.Shape.optimalBoundingBox(False, False).XMax
+    width = settings['rim_depth_mm']
+    shift = outer+settings['grille_rise_mm']-settings['rib_depth_mm']-114.85
+    for side, sign in [('Left', -1), ('Right', 1)]:
+        body = doc.getObject('FrontCheek'+side)
+        back = doc.getObject('VentBacking'+side)
+        for obj in [back]+[doc.getObject('CheekVentRib'+side+str(i)) for i in range(10)]:
+            obj.Placement = App.Placement(V(sign*shift, 0, 0), App.Rotation()).multiply(obj.Placement)
+            changes.add(obj.Name)
+        box = back.Shape.optimalBoundingBox(False, False)
+        foot = box.XMin if sign > 0 else box.XMax-5.4
+        seat = Part.makeBox(5.4, box.YLength, box.ZLength, V(foot, box.YMin, box.ZMin))
+        x = outer-width if sign > 0 else -outer
+        if 'lower_return_mm' in settings:
+            # The original side skins have different bottom levels. Continue each one.
+            z = round(body.Shape.optimalBoundingBox(False, False).ZMin, 4)
+            rim = Part.makeBox(width, 17.6, 190.52-z, V(x, -12.55, z))
+            rim = rim.makeFillet(settings['lower_return_mm'], [e for e in rim.Edges
+                                 if e.BoundBox.XLength > width-.01 and e.CenterOfMass.y < -12.4
+                                 and e.CenterOfMass.z < z+.01])
+            rim = rim.makeFillet(1.15, [e for e in rim.Edges if e.BoundBox.XLength > width-.01
+                                       and e.CenterOfMass.y < -12.4 and e.CenterOfMass.z > 190])
+        else:
+            rim = Part.makeBox(width, 11.4, 102, V(x, -12.55, 84))
+            rim = rim.makeFillet(2.4, [e for e in rim.Edges
+                                      if e.BoundBox.XLength > width-.01 and e.CenterOfMass.y < -12.4])
+        # Keeping the original spline boundaries avoids new invalid p-curves on the right.
+        body.Shape, = body.Shape.fuse(rim).cut(seat).Solids
+        changes.add(body.Name)
+
+
 def shoulder_band(crown, sign, center, lean, width):
     """Use the two smooth spans of the original crown as the inner wall."""
     skin = max(crown.Faces, key=lambda f: f.Area).Surface

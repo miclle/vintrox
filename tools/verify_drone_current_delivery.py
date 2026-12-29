@@ -24,7 +24,7 @@ PINS = {
 }
 SUPPORTS = ["SupportShaft", "SupportFoot", "SupportSocket", "CentralSupportSeat"]
 TRIALS = ("fittings", "seat", "pods", "rim", "trim", "loops", "panel", "hubs", "tactile",
-          "switch", "saddles")
+          "switch", "saddles", "keys")
 REPLAY_REPORTS = [
     'concept-manifest.json', 'readback-verification.json', 'comparison/step-colors.json',
     'comparison/formal-87-audit.json', 'comparison/orbit-diagnostics.json',

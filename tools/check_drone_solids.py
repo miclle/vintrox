@@ -106,7 +106,7 @@ def interfaces(old: dict, new: dict, changed: set[str]) -> dict:
                 scope="Prior touching or intersecting surfaces of edited parts, not fit or print clearance")
 
 
-def detail_contacts(shapes, fitted_clamps):
+def detail_contacts(shapes, recipe):
     """Explicitly remeasure the new lens seats, switch interfaces and shoulder joins."""
     pairs = [('UtilityCapLeft', 'UtilityLEDLeft'+str(i)) for i in range(4)]
     pairs.extend([('UtilityCapLeft', 'UtilityFrontLensLeft'),
@@ -123,9 +123,19 @@ def detail_contacts(shapes, fitted_clamps):
         pairs.extend([('UtilityCapLeft', 'UtilityCapRibLeft'+str(i)) for i in range(4)])
     for side in ('Left', 'Right'):
         pairs.append(('SideFrontSpine'+side, 'SideFrontSpineLiner'+side))
-    if fitted_clamps:
+    if recipe.get("fitted_clamps"):
         pairs.extend([('SideFrontSpineLeft', 'LowerPodClamp_1'),
                       ('SideFrontSpineRight', 'LowerPodClamp_001')])
+    if recipe.get("fitted_controls"):
+        pairs.extend([('CheekDialLeft', 'CheekButtonLeft'), ('CheekDialRight', 'CheekKnobRight'),
+                      ('CheekKnobRight', 'CheekKnobIndicatorRight')])
+        pairs.extend(('CheekDialLeft', 'CheekArrowLeft'+str(i)) for i in range(4))
+        for side in ('Left', 'Right'):
+            cheek, back = 'FrontCheek'+side, 'VentBacking'+side
+            ribs = ['CheekVentRib'+side+str(i) for i in range(10)]
+            pairs.extend([(cheek, back), (cheek, 'CheekDial'+side)])
+            pairs.extend((name, rib) for name in (cheek, back) for rib in ribs)
+            pairs.extend(zip(ribs, ribs[1:]))
     for name, shape in shapes.items():
         if name.startswith('HoodMark'):
             side = 'Left' if shape.Solids[0].CenterOfMass.x < 0 else 'Right'
@@ -138,6 +148,23 @@ def detail_contacts(shapes, fitted_clamps):
         if gap > 1e-5 or abs(common) > 1e-5:
             raise ValueError(f'Bad joint {a} and {b}, gap {gap}, overlap {common}')
     return checks
+
+
+def grille_clearance(old, new):
+    """Record both the grille correction and the nearby legacy intersections."""
+    results = []
+    for side in ('Left', 'Right'):
+        body = 'FrontCheek'+side
+        for item in ('VentBacking'+side, 'CheekDial'+side, 'BezelLip',
+                     'ScreenBezel', 'BrowUnderside', 'ProjectingBrow'):
+            before = old[body].common(old[item]).Volume
+            volume = new[body].common(new[item]).Volume
+            gap = new[body].distToShape(new[item])[0]
+            results.append(dict(pair=[body, item], before_common_mm3=before,
+                                common_mm3=volume, gap_mm=gap))
+            if (volume > before+1e-3 or (item == 'BezelLip' and gap < 1e-5)):
+                raise ValueError(f'New grille interference with {item} at {body}')
+    return results
 
 
 def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
@@ -201,7 +228,9 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
             if max(gaps) > 1e-5:
                 raise ValueError("Detached plate or lettering")
         if LAMP.keys() <= added:
-            contacts['details'] = detail_contacts(new, recipe.get("fitted_clamps"))
+            contacts['details'] = detail_contacts(new, recipe)
+        if recipe.get('full_side_rims'):
+            contacts['grille_clearance'] = grille_clearance(old, new)
         print("Contacts", contacts, flush=True)
         shown = [new[n] for n in sorted(names)]
         source = Part.makeCompound(shown)

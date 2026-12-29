@@ -19,7 +19,7 @@ from PySide import QtCore
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drone_fairings import fit_lower_pods, fit_rear_nozzle, fit_rear_panel, fit_sweeps
-from drone_front import (accessory_details, cap_length, fit_side_detail, screen_trim,
+from drone_front import (accessory_details, cap_length, fit_side_detail, inset_grilles, screen_trim, seat_arrow_pad,
                          shoulder_details, shoulder_screws, switch_legend)
 
 V = App.Vector
@@ -97,8 +97,13 @@ def fittings(doc, params, changes, additions):
                                       angles_xyz_deg=[0, 0, 0], offset_mm=[0, 0, 0]), changes)
 
     seat = params["knob_seat"]
-    base = V(114.4, 10.59, seat["center_z_mm"])
-    doc.CheekDialRight.Shape = Part.makeCylinder(seat["radius_mm"], seat["height_mm"],
+    root = 114.4
+    if "controls" in params:
+        inset_grilles(doc, {**params["side_detail"], **params["controls"]}, changes)
+        root = -doc.CheekDialLeft.Shape.optimalBoundingBox(False, False).XMax
+        seat_arrow_pad(doc, params["controls"])
+    base = V(root, 10.59, seat["center_z_mm"])
+    doc.CheekDialRight.Shape = Part.makeCylinder(seat["radius_mm"], seat["height_mm"]-(root-114.4),
                                                  base, V(1, 0, 0))
     changes.add("CheekDialRight")
     for name in ("CheekKnobRight", "CheekKnobIndicatorRight"):
@@ -190,6 +195,10 @@ def build():
                   freecad_version=App.Version()[:3])
     if params.get("shoulder", {}).get("fit_clamps"):
         report["fitted_clamps"] = True
+    if "controls" in params:
+        report["fitted_controls"] = True
+        if "lower_return_mm" in params["controls"]:
+            report["full_side_rims"] = True
     (output / "build.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
