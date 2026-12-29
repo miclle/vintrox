@@ -38,12 +38,14 @@ class Review(unittest.TestCase):
         outcome = self.verify()
         self.assertFalse(outcome["orbit_target_met"])
         self.assertEqual(outcome["unchanged_marked_points"], 292)
+        self.assertEqual(outcome["nozzle_profiles"], 12)
+        self.assertEqual(self.data["nozzle_results"]["marks"], 158)
         self.assertEqual(outcome["traces_within_5_percent"], 40)
         self.assertEqual([r["frame"] for r in self.data["corners"]], [60, 180])
         orbit = self.data["silhouette"]["orbit"]
-        self.assertEqual((orbit["improved"], orbit["equal"], orbit["worse"]), (6, 25, 29))
+        self.assertEqual((orbit["improved"], orbit["equal"], orbit["worse"]), (6, 24, 30))
         self.assertEqual(orbit["corrected_px"]+orbit["new_error_px"], orbit["changed_px"])
-        self.assertEqual(orbit["changed_px"], 1876)
+        self.assertEqual(orbit["changed_px"], 1877)
 
     def test_reject_unapproved_omission(self):
         self.data["assembly"]["excluded"][-1] = "UtilityBarrelLeft"
@@ -68,6 +70,21 @@ class Review(unittest.TestCase):
     def test_points(self):
         self.data["matching_points"]["loops"]["points"] -= 1
         with self.assertRaisesRegex(ValueError, "point comparison"):
+            self.verify()
+
+    def test_nozzle_camera(self):
+        self.data["nozzle_results"]["camera_sha256"] = "0"*64
+        with self.assertRaisesRegex(ValueError, "nozzle comparison"):
+            self.verify()
+
+    def test_nozzle_mark(self):
+        self.data["nozzle_views"]["still-04"]["lower"]["tips"]["nearest_xy"][0] = [0, 0]
+        with self.assertRaisesRegex(ValueError, "Nozzle edge distances"):
+            self.verify()
+
+    def test_nozzle_view_missing(self):
+        self.data["nozzle_views"].pop("still-06")
+        with self.assertRaisesRegex(ValueError, "Missing nozzle views"):
             self.verify()
 
     def test_mask_integrity(self):

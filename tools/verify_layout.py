@@ -90,16 +90,17 @@ def verify_joints(report, geometry, fit, spare):
             require(x < y and (x, y) not in after and v >= 0
                     and sorted([parents.get(x, x), parents.get(y, y)]) == [a, b], "Incorrect split")
             after[x, y] = v
-    for name, rows, pairs, count, corrections in (("source", before, 11889, 274, 2),
-                                                   ("trial", after, 15924, 278, 1)):
+    for name, rows, pairs, narrow, count, corrections in (("source", before, 11889, 900, 200, 2),
+                                                           ("trial", after, 15924, 1137, 204, 1)):
         stage = joints[name]
         retry = stage["recheck"]
         contacts = {k for k, v in rows.items() if v == 0}
         restored = {(a, b) for a, b, x, y in retry["local_overlap_mm3"]
                     if x == y == rows.get((a, b)) == 35.75859}
-        require(stage["pairs"] == pairs and len(rows)-len(contacts) == stage["overlaps"] == count
+        require(stage["pairs"] == pairs and stage["narrow_phase_pairs"] == narrow
+                and len(rows)-len(contacts) == stage["overlaps"] == count
                 and stage["raw_overlaps"] == count-corrections
-                and retry["tested"] == len(stage["raw_contacts"]) == 22 and retry["positive_box_spans"] == 18
+                and retry["tested"] == len(stage["raw_contacts"]) == 27 and retry["positive_box_spans"] == 23
                 and len(restored) == len(retry["local_overlap_mm3"]) == corrections
                 and contacts == set(map(tuple, stage["contacts"]))
                 and contacts | restored == set(map(tuple, stage["raw_contacts"])), "Missing joint correction")
@@ -111,7 +112,7 @@ def verify_joints(report, geometry, fit, spare):
                 and all(r["contained_mm3"] == .72 for r in checks.values()), "Missing socket witness")
     higher = [[a, b] for a, b, x, y, _ in joints["rows"] if y > x+1e-5]
     changed = [(a, b, x, y) for a, b, x, y, _ in joints["rows"] if (x == 0) != (y == 0)]
-    require(higher == joints["higher_common_readings"] and not joints["lost_touching"]
+    require(higher == joints["higher_common_readings"] and len(higher) == 11 and not joints["lost_touching"]
             and not joints["new_pairs"] and not joints["separated_mm"]
             and changed == [("SlopedUpperArmour", "TopSlotTrim", 1837.98469, 0)], "Changed joint states")
     outside = joints["outside_parent_mm3"]
@@ -194,7 +195,7 @@ def verify_boards(directory, parts, geometry, fit):
                 f"Incomplete cutaway in {name}")
     planes = {"centre": [0, 0], "plan": [2, 150], "upper": [2, 188], "cross": [1, 125], "mouth": [2, 268.9]}
     require({k: v[:2] for k, v in record["section_positions"].items()} == planes, "Unexpected section planes")
-    require(record["section_object_counts"] == {"centre": 144, "plan": 126, "upper": 131, "cross": 101, "mouth": 11},
+    require(record["section_object_counts"] == {"centre": 136, "plan": 126, "upper": 131, "cross": 101, "mouth": 11},
             "Incomplete CAD sections")
     return len(heights)
 
@@ -276,7 +277,7 @@ def verify(cad=CAD, *, geometry_only=False, previews=None, service=None):
     require(set(groups["trial"]["members"]) == {"Trial_"+k for k in parents}, "Wrong trial group")
     for key, parent in parents.items():
         require(parts["Trial_"+key]["rgb"] == old[parent]["rgb"], f"Trial colour mismatch {key}")
-    require(not geometry["new_bop_failures"] and geometry["checked_solids"] == 1047, "Native check failed")
+    require(not geometry["new_bop_failures"] and geometry["checked_solids"] == 1026, "Native check failed")
     require(geometry["max_relative_volume_delta"] <= 1e-6 and geometry["max_bounds_delta_mm"] <= 1e-5
             and geometry["max_center_delta_mm"] <= 1e-5, "Geometry changed")
     require(not step["unmatched"] and geometry["exchange_solids"] == step["solids"] == 90
@@ -303,6 +304,18 @@ def verify(cad=CAD, *, geometry_only=False, previews=None, service=None):
     for name in ("RemoveWindow", "RemoveHatch", "RemoveNozzle"):
         require(not checks[name]["release"] and checks[name]["path_without_assumed_skin_removal"]
                 and checks[name]["after_release"]["gap_mm"] >= .5, f"Obstructed cover {name}")
+    throat = fit["skin_witnesses"]["BassInnerThroat"]
+    obstacles = throat["moved_by_obstacle_mm3"]
+    checked = {"BassNozzleShell", "BassNozzleRolledLip", "BassNozzleMouthRing", "BassSpeakerGasket"}
+    checked.update(f"NozzlePetal{i}" for i in range(12))
+    petals = {k for k in old if k.startswith("NozzlePetal")}
+    moving = checks["RemoveNozzle"]["moving"]
+    require(len(set(moving)) == len(moving) == 126 and len(petals) == 108
+            and petals | {"BassDustCap", "BassVisualCone", "BassInnerThroat", "BassNozzleRolledLip"} <= set(moving)
+            and obstacles.keys() == checked
+            and throat["installed_mm3"] == 0 and obstacles["BassNozzleShell"] == 0
+            and throat["obstacle"] == "NozzlePetal1"
+            and obstacles[throat["obstacle"]] == throat["moved_mm3"] == 33.98054, "Incomplete nozzle withdrawal check")
     review = None
     if not geometry_only:
         from verify_layout_review import verify_review

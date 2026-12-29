@@ -1,6 +1,6 @@
 {
-  "model": "fa64bb1b151cefc289aac9a5e60b8f6da6e8f224c57aaea83263ef35d05b5d73",
-  "fit": "cf8d7c967ed04a9cb8ca92eef704303299ddad22f0d788be10f28be1c7ad8115",
+  "model": "9485ac81be388b176b9f15ad34fc99d3427650efb6c4c7da217caf2ae13228ce",
+  "fit": "d8038e7fa098dc0d355205d4a6959b521045d4ce572de7a75b520b8c8f96ed41",
   "occ": "8.0.2",
   "freecad": [
     "26",
@@ -215,12 +215,24 @@
     "source": {
       "parts": 670,
       "pairs": 11889,
-      "narrow_phase_pairs": 958,
-      "raw_overlaps": 272,
+      "narrow_phase_pairs": 900,
+      "raw_overlaps": 198,
       "raw_contacts": [
         [
           "BassChamberBackplate",
           "BassNozzleRearCollar"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "BassNozzleShell"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "RearRecessLiner"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "RearStructuralFrame"
         ],
         [
           "BassNozzleShell",
@@ -245,6 +257,14 @@
         [
           "BassNozzleShell",
           "BassSideStripe1_2"
+        ],
+        [
+          "LowerPod_001",
+          "MainEnclosureShell"
+        ],
+        [
+          "LowerPod_1",
+          "MainEnclosureShell"
         ],
         [
           "MainEnclosureShell",
@@ -308,8 +328,8 @@
         ]
       ],
       "recheck": {
-        "tested": 22,
-        "positive_box_spans": 18,
+        "tested": 27,
+        "positive_box_spans": 23,
         "local_overlap_mm3": [
           [
             "RoofSideClosure_001",
@@ -325,11 +345,23 @@
           ]
         ]
       },
-      "overlaps": 274,
+      "overlaps": 200,
       "contacts": [
         [
           "BassChamberBackplate",
           "BassNozzleRearCollar"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "BassNozzleShell"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "RearRecessLiner"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "RearStructuralFrame"
         ],
         [
           "BassNozzleShell",
@@ -354,6 +386,14 @@
         [
           "BassNozzleShell",
           "BassSideStripe1_2"
+        ],
+        [
+          "LowerPod_001",
+          "MainEnclosureShell"
+        ],
+        [
+          "LowerPod_1",
+          "MainEnclosureShell"
         ],
         [
           "MainEnclosureShell",
@@ -412,12 +452,24 @@
     "trial": {
       "parts": 676,
       "pairs": 15924,
-      "narrow_phase_pairs": 1214,
-      "raw_overlaps": 277,
+      "narrow_phase_pairs": 1137,
+      "raw_overlaps": 203,
       "raw_contacts": [
         [
           "BassNozzleRearCollar",
           "Trial_BassChamberBackplate"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "Trial_NozzleCover"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "Trial_NozzleFrame"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "Trial_NozzleLiner"
         ],
         [
           "BassSideStripe0_0",
@@ -442,6 +494,14 @@
         [
           "BassSideStripe1_2",
           "Trial_NozzleCover"
+        ],
+        [
+          "LowerPod_001",
+          "Trial_MainEnclosureShell"
+        ],
+        [
+          "LowerPod_1",
+          "Trial_MainEnclosureShell"
         ],
         [
           "RearArmourCheekLeft",
@@ -505,8 +565,8 @@
         ]
       ],
       "recheck": {
-        "tested": 22,
-        "positive_box_spans": 18,
+        "tested": 27,
+        "positive_box_spans": 23,
         "local_overlap_mm3": [
           [
             "SideSocketBaseRight",
@@ -516,11 +576,23 @@
           ]
         ]
       },
-      "overlaps": 278,
+      "overlaps": 204,
       "contacts": [
         [
           "BassNozzleRearCollar",
           "Trial_BassChamberBackplate"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "Trial_NozzleCover"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "Trial_NozzleFrame"
+        ],
+        [
+          "BassNozzleRolledLip",
+          "Trial_NozzleLiner"
         ],
         [
           "BassSideStripe0_0",
@@ -545,6 +617,14 @@
         [
           "BassSideStripe1_2",
           "Trial_NozzleCover"
+        ],
+        [
+          "LowerPod_001",
+          "Trial_MainEnclosureShell"
+        ],
+        [
+          "LowerPod_1",
+          "Trial_MainEnclosureShell"
         ],
         [
           "RearArmourCheekLeft",
@@ -619,11 +699,11 @@
         "BassNozzleShell"
       ],
       [
-        "BassNeckFastener7",
+        "BassNeckFastener1",
         "BassNozzleShell"
       ],
       [
-        "BassNozzleRolledLip",
+        "BassNeckFastener3",
         "BassNozzleShell"
       ],
       [
@@ -632,27 +712,11 @@
       ],
       [
         "BassNozzleShell",
-        "MainEnclosureShell"
+        "NozzleRootClamp0"
       ],
       [
         "BassNozzleShell",
-        "NozzlePetalEdgeRail1_43"
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge1"
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge9"
-      ],
-      [
-        "BassNozzleShell",
-        "NozzleRootClamp3"
-      ],
-      [
-        "BassNozzleShell",
-        "NozzleRootClamp4"
+        "NozzleRootClamp2"
       ],
       [
         "BassNozzleShell",
@@ -803,22 +867,9 @@
         ]
       ],
       [
-        "BassInnerThroat",
-        "BassNozzleShell",
-        959.46502,
-        959.46495,
-        [
-          [
-            "BassInnerThroat",
-            "Trial_NozzleCover",
-            959.46495
-          ]
-        ]
-      ],
-      [
         "BassNeckFastener0",
         "BassNozzleShell",
-        22.04896,
+        22.04898,
         22.049,
         [
           [
@@ -831,7 +882,7 @@
       [
         "BassNeckFastener1",
         "BassNozzleShell",
-        28.77396,
+        28.7737,
         28.77373,
         [
           [
@@ -857,7 +908,7 @@
       [
         "BassNeckFastener3",
         "BassNozzleShell",
-        28.77382,
+        28.77333,
         28.77366,
         [
           [
@@ -870,7 +921,7 @@
       [
         "BassNeckFastener4",
         "BassNozzleShell",
-        22.04901,
+        22.04899,
         22.04899,
         [
           [
@@ -883,7 +934,7 @@
       [
         "BassNeckFastener5",
         "BassNozzleShell",
-        26.3879,
+        26.3877,
         26.38762,
         [
           [
@@ -896,7 +947,7 @@
       [
         "BassNeckFastener6",
         "BassNozzleShell",
-        28.95668,
+        28.9571,
         28.95649,
         [
           [
@@ -922,7 +973,7 @@
       [
         "BassNeckFastener7",
         "BassNozzleShell",
-        26.38176,
+        26.38881,
         26.38801,
         [
           [
@@ -1000,52 +1051,39 @@
       [
         "BassNozzleRolledLip",
         "BassNozzleShell",
-        6177.51438,
-        6179.02585,
+        0.0,
+        0.0,
         [
           [
             "BassNozzleRolledLip",
             "Trial_NozzleCover",
-            6179.02585
+            0.0
           ]
         ]
       ],
       [
         "BassNozzleRolledLip",
         "RearRecessLiner",
-        27.93099,
-        27.93099,
+        0.0,
+        0.0,
         [
           [
             "BassNozzleRolledLip",
             "Trial_NozzleLiner",
-            27.93099
-          ]
-        ]
-      ],
-      [
-        "BassNozzleRolledLip",
-        "RearServicePanel",
-        0.08622,
-        0.08622,
-        [
-          [
-            "BassNozzleRolledLip",
-            "Trial_NozzlePanel",
-            0.08622
+            0.0
           ]
         ]
       ],
       [
         "BassNozzleRolledLip",
         "RearStructuralFrame",
-        412.92421,
-        412.92419,
+        0.0,
+        0.0,
         [
           [
             "BassNozzleRolledLip",
             "Trial_NozzleFrame",
-            412.92419
+            0.0
           ]
         ]
       ],
@@ -1129,27 +1167,14 @@
       ],
       [
         "BassNozzleShell",
-        "BassSpeakerGasket",
-        940.97217,
-        940.85633,
-        [
-          [
-            "BassSpeakerGasket",
-            "Trial_NozzleCover",
-            940.85633
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
         "BassWarningPlaque",
-        156.21621,
-        156.21821,
+        156.21615,
+        156.21852,
         [
           [
             "BassWarningPlaque",
             "Trial_NozzleCover",
-            156.21821
+            156.21852
           ]
         ]
       ],
@@ -1169,7 +1194,7 @@
       [
         "BassNozzleShell",
         "MainEnclosureShell",
-        3896.05021,
+        3896.06289,
         3896.06283,
         [
           [
@@ -1181,450 +1206,8 @@
       ],
       [
         "BassNozzleShell",
-        "NozzlePetal0",
-        10.04711,
-        10.04711,
-        [
-          [
-            "NozzlePetal0",
-            "Trial_NozzleCover",
-            10.04711
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal1",
-        24.05622,
-        24.05622,
-        [
-          [
-            "NozzlePetal1",
-            "Trial_NozzleCover",
-            24.05622
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal10",
-        11.30899,
-        11.30899,
-        [
-          [
-            "NozzlePetal10",
-            "Trial_NozzleCover",
-            11.30899
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal11",
-        48.382,
-        48.382,
-        [
-          [
-            "NozzlePetal11",
-            "Trial_NozzleCover",
-            48.382
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal2",
-        181.60383,
-        181.60383,
-        [
-          [
-            "NozzlePetal2",
-            "Trial_NozzleCover",
-            181.60383
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal3",
-        25.30664,
-        25.30664,
-        [
-          [
-            "NozzlePetal3",
-            "Trial_NozzleCover",
-            25.30664
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal4",
-        10.04711,
-        10.04711,
-        [
-          [
-            "NozzlePetal4",
-            "Trial_NozzleCover",
-            10.04711
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal5",
-        47.71095,
-        47.71095,
-        [
-          [
-            "NozzlePetal5",
-            "Trial_NozzleCover",
-            47.71095
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal6",
-        11.30899,
-        11.30899,
-        [
-          [
-            "NozzlePetal6",
-            "Trial_NozzleCover",
-            11.30899
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal7",
-        0.00025,
-        0.00025,
-        [
-          [
-            "NozzlePetal7",
-            "Trial_NozzleCover",
-            0.00025
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetal9",
-        0.00025,
-        0.00025,
-        [
-          [
-            "NozzlePetal9",
-            "Trial_NozzleCover",
-            0.00025
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalEdgeRail1_24",
-        0.61497,
-        0.61497,
-        [
-          [
-            "NozzlePetalEdgeRail1_24",
-            "Trial_NozzleCover",
-            0.61497
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalEdgeRail1_43",
-        1.44914,
-        1.44942,
-        [
-          [
-            "NozzlePetalEdgeRail1_43",
-            "Trial_NozzleCover",
-            1.44942
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalEdgeRail3_69",
-        1.48516,
-        1.48517,
-        [
-          [
-            "NozzlePetalEdgeRail3_69",
-            "Trial_NozzleCover",
-            1.48517
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalEdgeRail3_88",
-        0.64882,
-        0.64882,
-        [
-          [
-            "NozzlePetalEdgeRail3_88",
-            "Trial_NozzleCover",
-            0.64882
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalGuide1_0",
-        1.16945,
-        1.16945,
-        [
-          [
-            "NozzlePetalGuide1_0",
-            "Trial_NozzleCover",
-            1.16945
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalGuide1_1",
-        1.17626,
-        1.17626,
-        [
-          [
-            "NozzlePetalGuide1_1",
-            "Trial_NozzleCover",
-            1.17626
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalGuide3_0",
-        1.17875,
-        1.17875,
-        [
-          [
-            "NozzlePetalGuide3_0",
-            "Trial_NozzleCover",
-            1.17875
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalGuide3_1",
-        1.16589,
-        1.16589,
-        [
-          [
-            "NozzlePetalGuide3_1",
-            "Trial_NozzleCover",
-            1.16589
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge0",
-        8.10386,
-        8.10386,
-        [
-          [
-            "NozzlePetalHinge0",
-            "Trial_NozzleCover",
-            8.10386
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge1",
-        12.29996,
-        12.30067,
-        [
-          [
-            "NozzlePetalHinge1",
-            "Trial_NozzleCover",
-            12.30067
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge10",
-        94.95881,
-        94.95688,
-        [
-          [
-            "NozzlePetalHinge10",
-            "Trial_NozzleCover",
-            94.95688
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge11",
-        152.1967,
-        152.1967,
-        [
-          [
-            "NozzlePetalHinge11",
-            "Trial_NozzleCover",
-            152.1967
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge2",
-        157.71354,
-        157.71354,
-        [
-          [
-            "NozzlePetalHinge2",
-            "Trial_NozzleCover",
-            157.71354
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge3",
-        10.56245,
-        10.56246,
-        [
-          [
-            "NozzlePetalHinge3",
-            "Trial_NozzleCover",
-            10.56246
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge4",
-        8.95175,
-        8.95175,
-        [
-          [
-            "NozzlePetalHinge4",
-            "Trial_NozzleCover",
-            8.95175
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge5",
-        142.81401,
-        142.81401,
-        [
-          [
-            "NozzlePetalHinge5",
-            "Trial_NozzleCover",
-            142.81401
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge6",
-        99.13155,
-        99.13021,
-        [
-          [
-            "NozzlePetalHinge6",
-            "Trial_NozzleCover",
-            99.13021
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge7",
-        34.32031,
-        34.32025,
-        [
-          [
-            "NozzlePetalHinge7",
-            "Trial_NozzleCover",
-            34.32025
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalHinge9",
-        37.05775,
-        37.0578,
-        [
-          [
-            "NozzlePetalHinge9",
-            "Trial_NozzleCover",
-            37.0578
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalInset1",
-        6.91805,
-        6.91805,
-        [
-          [
-            "NozzlePetalInset1",
-            "Trial_NozzleCover",
-            6.91805
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalInset3",
-        7.48027,
-        7.48027,
-        [
-          [
-            "NozzlePetalInset3",
-            "Trial_NozzleCover",
-            7.48027
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalRidge1",
-        41.06342,
-        41.06342,
-        [
-          [
-            "NozzlePetalRidge1",
-            "Trial_NozzleCover",
-            41.06342
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
-        "NozzlePetalRidge3",
-        42.59652,
-        42.59652,
-        [
-          [
-            "NozzlePetalRidge3",
-            "Trial_NozzleCover",
-            42.59652
-          ]
-        ]
-      ],
-      [
-        "BassNozzleShell",
         "NozzleRootClamp0",
-        209.49073,
+        209.49032,
         209.4904,
         [
           [
@@ -1637,7 +1220,7 @@
       [
         "BassNozzleShell",
         "NozzleRootClamp1",
-        267.18782,
+        267.1896,
         267.1864,
         [
           [
@@ -1650,7 +1233,7 @@
       [
         "BassNozzleShell",
         "NozzleRootClamp2",
-        252.41564,
+        252.41219,
         252.4124,
         [
           [
@@ -1663,7 +1246,7 @@
       [
         "BassNozzleShell",
         "NozzleRootClamp3",
-        266.31807,
+        266.32128,
         266.31827,
         [
           [
@@ -1676,7 +1259,7 @@
       [
         "BassNozzleShell",
         "NozzleRootClamp4",
-        252.41244,
+        252.4126,
         252.41249,
         [
           [
@@ -1689,7 +1272,7 @@
       [
         "BassNozzleShell",
         "NozzleRootClamp5",
-        267.19057,
+        267.19046,
         267.19085,
         [
           [
@@ -1715,7 +1298,7 @@
       [
         "BassNozzleShell",
         "RearRailCarrier",
-        1647.18416,
+        1646.52617,
         1646.41079,
         [
           [
@@ -1728,8 +1311,8 @@
       [
         "BassNozzleShell",
         "RearRecessLiner",
-        5231.57329,
-        5227.43709,
+        5147.16063,
+        5129.50057,
         [
           [
             "Trial_BassNozzleShell",
@@ -1739,15 +1322,15 @@
           [
             "Trial_NozzleCover",
             "Trial_NozzleLiner",
-            692.18935
+            594.25283
           ]
         ]
       ],
       [
         "BassNozzleShell",
         "RearServicePanel",
-        3148.17322,
-        3143.4944,
+        3146.65437,
+        3141.68603,
         [
           [
             "Trial_BassNozzleShell",
@@ -1757,20 +1340,20 @@
           [
             "Trial_NozzleCover",
             "Trial_NozzlePanel",
-            514.38593
+            512.57756
           ]
         ]
       ],
       [
         "BassNozzleShell",
         "RearStructuralFrame",
-        626.88779,
-        626.88905,
+        230.44162,
+        230.44387,
         [
           [
             "Trial_NozzleCover",
             "Trial_NozzleFrame",
-            626.88905
+            230.44387
           ]
         ]
       ],
@@ -1797,19 +1380,6 @@
             "BassSideStripe1_0",
             "Trial_MainEnclosureShell",
             1.77822
-          ]
-        ]
-      ],
-      [
-        "BassSpeakerGasket",
-        "RearStructuralFrame",
-        5.85862,
-        5.85862,
-        [
-          [
-            "BassSpeakerGasket",
-            "Trial_NozzleFrame",
-            5.85862
           ]
         ]
       ],
@@ -2076,26 +1646,26 @@
       [
         "LowerPod_001",
         "MainEnclosureShell",
-        850.25575,
-        850.25574,
+        0.0,
+        0.0,
         [
           [
             "LowerPod_001",
             "Trial_MainEnclosureShell",
-            850.25574
+            0.0
           ]
         ]
       ],
       [
         "LowerPod_1",
         "MainEnclosureShell",
-        850.25264,
-        850.25264,
+        0.0,
+        0.0,
         [
           [
             "LowerPod_1",
             "Trial_MainEnclosureShell",
-            850.25264
+            0.0
           ]
         ]
       ],
@@ -2512,409 +2082,6 @@
             "Trial_MainEnclosureShell",
             "WooferMountSeat",
             61.34092
-          ]
-        ]
-      ],
-      [
-        "NozzlePetal1",
-        "RearRecessLiner",
-        0.00211,
-        0.00211,
-        [
-          [
-            "NozzlePetal1",
-            "Trial_NozzleLiner",
-            0.00211
-          ]
-        ]
-      ],
-      [
-        "NozzlePetal1",
-        "RearServicePanel",
-        0.00211,
-        0.00211,
-        [
-          [
-            "NozzlePetal1",
-            "Trial_NozzlePanel",
-            0.00211
-          ]
-        ]
-      ],
-      [
-        "NozzlePetal2",
-        "RearRecessLiner",
-        0.06483,
-        0.06483,
-        [
-          [
-            "NozzlePetal2",
-            "Trial_NozzleLiner",
-            0.06483
-          ]
-        ]
-      ],
-      [
-        "NozzlePetal2",
-        "RearStructuralFrame",
-        80.88124,
-        80.88124,
-        [
-          [
-            "NozzlePetal2",
-            "Trial_NozzleFrame",
-            80.88124
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalEdgeRail1_43",
-        "RearRecessLiner",
-        0.46663,
-        0.46663,
-        [
-          [
-            "NozzlePetalEdgeRail1_43",
-            "Trial_NozzleLiner",
-            0.46663
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalEdgeRail1_43",
-        "RearServicePanel",
-        0.06063,
-        0.06063,
-        [
-          [
-            "NozzlePetalEdgeRail1_43",
-            "Trial_NozzlePanel",
-            0.06063
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalEdgeRail1_43",
-        "RearStructuralFrame",
-        0.53536,
-        0.53536,
-        [
-          [
-            "NozzlePetalEdgeRail1_43",
-            "Trial_NozzleFrame",
-            0.53536
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalEdgeRail2_46",
-        "RearRecessLiner",
-        0.26632,
-        0.26632,
-        [
-          [
-            "NozzlePetalEdgeRail2_46",
-            "Trial_NozzleLiner",
-            0.26632
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalEdgeRail2_46",
-        "RearStructuralFrame",
-        0.17885,
-        0.17885,
-        [
-          [
-            "NozzlePetalEdgeRail2_46",
-            "Trial_NozzleFrame",
-            0.17885
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalEdgeRail3_69",
-        "RearRecessLiner",
-        0.45841,
-        0.45841,
-        [
-          [
-            "NozzlePetalEdgeRail3_69",
-            "Trial_NozzleLiner",
-            0.45841
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalEdgeRail3_69",
-        "RearServicePanel",
-        0.04998,
-        0.04998,
-        [
-          [
-            "NozzlePetalEdgeRail3_69",
-            "Trial_NozzlePanel",
-            0.04998
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalEdgeRail3_69",
-        "RearStructuralFrame",
-        0.44177,
-        0.44177,
-        [
-          [
-            "NozzlePetalEdgeRail3_69",
-            "Trial_NozzleFrame",
-            0.44177
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalGuide2_0",
-        "RearRecessLiner",
-        0.19898,
-        0.19898,
-        [
-          [
-            "NozzlePetalGuide2_0",
-            "Trial_NozzleLiner",
-            0.19898
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalGuide2_0",
-        "RearStructuralFrame",
-        0.36216,
-        0.36216,
-        [
-          [
-            "NozzlePetalGuide2_0",
-            "Trial_NozzleFrame",
-            0.36216
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalGuide2_1",
-        "RearRecessLiner",
-        0.17644,
-        0.17644,
-        [
-          [
-            "NozzlePetalGuide2_1",
-            "Trial_NozzleLiner",
-            0.17644
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalGuide2_1",
-        "RearStructuralFrame",
-        0.25451,
-        0.25451,
-        [
-          [
-            "NozzlePetalGuide2_1",
-            "Trial_NozzleFrame",
-            0.25451
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalHinge2",
-        "RearRecessLiner",
-        0.12043,
-        0.12043,
-        [
-          [
-            "NozzlePetalHinge2",
-            "Trial_NozzleLiner",
-            0.12043
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalHinge2",
-        "RearStructuralFrame",
-        167.28373,
-        167.28373,
-        [
-          [
-            "NozzlePetalHinge2",
-            "Trial_NozzleFrame",
-            167.28373
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalInset1",
-        "RearRecessLiner",
-        0.39318,
-        0.39318,
-        [
-          [
-            "NozzlePetalInset1",
-            "Trial_NozzleLiner",
-            0.39318
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalInset1",
-        "RearStructuralFrame",
-        0.55771,
-        0.55771,
-        [
-          [
-            "NozzlePetalInset1",
-            "Trial_NozzleFrame",
-            0.55771
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalInset2",
-        "RearRecessLiner",
-        2.41136,
-        2.41136,
-        [
-          [
-            "NozzlePetalInset2",
-            "Trial_NozzleLiner",
-            2.41136
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalInset2",
-        "RearStructuralFrame",
-        1.23321,
-        1.23321,
-        [
-          [
-            "NozzlePetalInset2",
-            "Trial_NozzleFrame",
-            1.23321
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalInset3",
-        "RearRecessLiner",
-        0.17536,
-        0.17536,
-        [
-          [
-            "NozzlePetalInset3",
-            "Trial_NozzleLiner",
-            0.17536
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalInset3",
-        "RearStructuralFrame",
-        0.1487,
-        0.1487,
-        [
-          [
-            "NozzlePetalInset3",
-            "Trial_NozzleFrame",
-            0.1487
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalRidge1",
-        "RearRecessLiner",
-        0.8556,
-        0.8556,
-        [
-          [
-            "NozzlePetalRidge1",
-            "Trial_NozzleLiner",
-            0.8556
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalRidge1",
-        "RearStructuralFrame",
-        0.37756,
-        0.37756,
-        [
-          [
-            "NozzlePetalRidge1",
-            "Trial_NozzleFrame",
-            0.37756
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalRidge2",
-        "RearRecessLiner",
-        13.4438,
-        13.4438,
-        [
-          [
-            "NozzlePetalRidge2",
-            "Trial_NozzleLiner",
-            13.4438
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalRidge2",
-        "RearServicePanel",
-        0.38772,
-        0.38772,
-        [
-          [
-            "NozzlePetalRidge2",
-            "Trial_NozzlePanel",
-            0.38772
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalRidge2",
-        "RearStructuralFrame",
-        7.91044,
-        7.91044,
-        [
-          [
-            "NozzlePetalRidge2",
-            "Trial_NozzleFrame",
-            7.91044
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalRidge3",
-        "RearRecessLiner",
-        0.03631,
-        0.03631,
-        [
-          [
-            "NozzlePetalRidge3",
-            "Trial_NozzleLiner",
-            0.03631
-          ]
-        ]
-      ],
-      [
-        "NozzlePetalRidge3",
-        "RearStructuralFrame",
-        0.00042,
-        0.00042,
-        [
-          [
-            "NozzlePetalRidge3",
-            "Trial_NozzleFrame",
-            0.00042
           ]
         ]
       ],

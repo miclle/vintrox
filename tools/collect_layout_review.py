@@ -8,14 +8,17 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import numpy as np
 from PIL import Image
+from scipy.spatial import cKDTree
 
 from archive_drone_masks import cad_frames
+from compare_drone_nozzles import PARTS, measure
 from compare_drone_reference import reference_mask
+from drone_camera_projection import initial_pose, project
 from explain_drone_differences import inspect
-from verify_drone_current_delivery import PINS, SUPPORTS, digest, read, require
+from verify_drone_current_delivery import PINS, SUPPORTS, digest, nozzle_settings, read, require
 from verify_layout import CAD, archive_parts
-from verify_layout_review import (GROUPS, POINTS, fingerprint, inventory, location, map_parts, point_results,
-                                  readings, recount, trace_results, verify_review)
+from verify_layout_review import (GROUPS, POINTS, fingerprint, inventory, location, map_parts, nozzle_comparison,
+                                  point_results, readings, recount, trace_results, verify_review)
 
 PKG = CAD/"comparison"
 MODEL = CAD/"vintrox-layout.FCStd"
@@ -75,11 +78,14 @@ def check_run(work, meta, scores, mapping):
                     and item["layout_px"] == row["cad_foreground_px"], "Render differs from mask")
         runs["renders"][group] = digest(manifest)
     names = [k for k in mapping if k not in meta["excluded"]]
-    for group in ("video", "lip", "stills"):
+    for group in ("video", "lip", "stills", "nozzle"):
         folder = work/(group+"-ids")
         manifest = folder/"object-id-manifest.json"
         ids = read(manifest)
         camera = location(PKG, "video" if group == "lip" else group)/"cameras.json"
+        if group == "nozzle":
+            camera = work/"nozzle-cameras.json"
+            require(digest(camera) == nozzle_settings(PKG)[2], "Different nozzle camera")
         require(ids["fcstd_sha256"] == meta["fcstd_sha256"] and ids["camera_config_sha256"] == digest(camera)
                 and [row["name"] for row in ids["objects"]] == names, f"Wrong ID assembly in {group}")
         for pose, image in zip(read(camera)["views"], ids["images"], strict=True):
@@ -87,6 +93,34 @@ def check_run(work, meta, scores, mapping):
                     and digest(folder/image["path"]) == image["sha256"], "Changed ID image")
         runs["ids"][group] = digest(manifest)
     return runs
+
+
+def nozzle_views(work):
+    """Measure installed leaves and split cowls using the same full-frame opaque ID edges."""
+    folder = work/"nozzle-ids"
+    ids = read(folder/"object-id-manifest.json")["objects"]
+    names = [row["name"] for row in ids]
+    palette = cKDTree([row["rgb"] for row in ids])
+    panel = next(row["vertices"] for row in read(work/"meshes.json")["objects"]
+                 if row["name"] == "ScreenPanel210x160x2")
+    cameras, marks, _ = nozzle_settings(PKG)
+    views = {}
+    for pose in cameras["views"]:
+        name, size = pose["name"], pose["resolution"]
+        focal = pose["lens_mm"]*size[0]/pose["sensor_width_mm"]
+        width = float(np.ptp(project(np.asarray(panel), initial_pose(pose), focal, size)[:, 0]))
+        with Image.open(folder/(name+".png")) as im:
+            require(im.mode == "RGBA" and list(im.size) == size, "Wrong installed nozzle ID resolution")
+            rgba = np.asarray(im)
+        delta, owners = palette.query(rgba[:, :, :3])
+        owners[(delta >= 6) | (rgba[:, :, 3] <= 127)] = -1
+        row = {"screen_width_px": width}
+        for part, families in PARTS.items():
+            annotation = marks[name][part]
+            x, y, u, v = annotation["box"]
+            row[part] = measure(annotation, families, names, owners, width, Image.new("RGB", (u-x, v-y)))
+        views[name] = row
+    return views
 
 
 def collect(work, out):
@@ -115,12 +149,14 @@ def collect(work, out):
         require(report["mesh_sha256"] == runs["mesh_sha256"] and report["id_manifest_sha256"] == runs["ids"]["video"]
                 and report["source_annotations_sha256"] == PINS[f"landmarks/{key}.json"], "Changed trace input")
     matching = point_results(PKG, {k: readings(doc["views"]) for k, doc in local.items()})
+    nozzles = nozzle_views(work)
     corners = inspect(MODEL, work, out, PKG)["observations"]
     traces = details["views"]
     results = trace_results(PKG, traces, corners)
     require(details["summary"] == {k: results[k] for k in results if k != "changed_rows"}, "Changed trace summary")
     shutil.copyfile(work/"video-comparison/comparison-board.png", out/"comparison-board.png")
     data = {"assembly": assembly, "run": runs, "silhouette": scores, "matching_points": matching,
+            "nozzle_views": nozzles, "nozzle_results": nozzle_comparison(PKG, nozzles),
             "trace_results": results, "corners": corners, "traces": traces,
             "files": {p.name: digest(p) for p in sorted(out.iterdir())}}
     data["source_record_sha256"] = fingerprint(data)

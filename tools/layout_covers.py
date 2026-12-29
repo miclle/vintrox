@@ -109,13 +109,19 @@ def skin_witnesses(source):
             ("ScreenBezel", "BrowUnderside", V(0, -15, 0)),
             ("BezelLip", "ProjectingBrow", V(0, -15, 0)),
             ("RoofRaisedRib1", "HandleGrip", V(0, 0, 35)),
-            ("BassInnerThroat", "BassNozzleShell", axis*5)):
+            ("BassInnerThroat", "NozzlePetal1", axis*5)):
         original, fixed = source[part], source[obstacle]
         shifted = original.copy()
         shifted.translate(delta)
         rows[part] = {"obstacle": obstacle, "movement_xyz": list(map(mm, delta)),
                       "installed_mm3": mm(common_volume(original, fixed)),
                       "moved_mm3": mm(common_volume(shifted, fixed))}
+        if part == "BassInnerThroat":
+            # Retain the old shell witness even when the replacement bore clears it.
+            checks = ["BassNozzleShell", "BassNozzleRolledLip", "BassNozzleMouthRing",
+                      "BassSpeakerGasket", *(f"NozzlePetal{i}" for i in range(12))]
+            rows[part]["moved_by_obstacle_mm3"] = {
+                name: mm(common_volume(shifted, source[name])) for name in checks}
     return rows
 
 

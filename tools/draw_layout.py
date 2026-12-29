@@ -403,7 +403,7 @@ def covers():
         ("hatch", "进碟口检修盖", "向上提起", (0, 80, 267),
          "槽口饰框随 144 × 24 的小盖移出。", "光驱断线后可上提，握把留在原位。"),
         ("nozzle", "喷口组件", "沿轴向后下方", (80, 265, 115),
-         "叶片、标牌及两侧灯角随外罩移出。", "组件距脚底平面最近 37.27。"))
+         "内外叶瓣、标牌和灯角随外罩移出。", "组件距脚底平面最近 37.27。"))
     for i, (key, title, direction, position, detail, next_step) in enumerate(columns):
         x = 440 + 760*i
         page.cap(x-342, 285, "ABC"[i], title)
@@ -428,7 +428,7 @@ def make_sheets():
     if not (render["model"] == slices["source"] == catalog["model"] == digest(ROOT/"cad/vintrox-layout.FCStd")
             == read(ROOT/"cad/layout/readback.json")["fcstd_sha256"]):
         raise ValueError("Use sections and triangles from the delivered layout")
-    if digest(ROOT/"cad/layout/fit.json") != "cf8d7c967ed04a9cb8ca92eef704303299ddad22f0d788be10f28be1c7ad8115":
+    if digest(ROOT/"cad/layout/fit.json") != "d8038e7fa098dc0d355205d4a6959b521045d4ce572de7a75b520b8c8f96ed41":
         raise ValueError("Recheck drawing dimensions and leaders against the new fit report")
     for key, info in render["renders"].items():
         if info["png_sha256"] != digest(work/(key+".png")):

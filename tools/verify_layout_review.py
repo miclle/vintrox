@@ -8,7 +8,7 @@ from statistics import mean
 from zipfile import ZipFile
 
 from verify_drone_current_delivery import (MASKS, PINS, SUPPORTS, digest, mask_bits, native_colors,
-                                           panel_span, read, require, same)
+                                           nozzle_results, nozzle_settings, panel_span, read, require, same)
 from verify_layout import CAD, archive_parts, installed_names
 
 GROUPS = {"video": 10, "stills": 7, "sheet": 10, "dense": 60}
@@ -16,7 +16,8 @@ POINTS = {"components": "current-component-contours.json", "lips": "side-lip/vis
           "loops": "visible-loop-edges.json"}
 SCRIPTS = ("export_layout_review.py", "review_layout.sh", "collect_layout_review.py", "verify_layout_review.py",
            "archive_drone_masks.py", "drone_camera_projection.py", "drone_materials.py",
-           "render_drone_concept.py", "compare_drone_reference.py", "render_drone_object_ids.py",
+           "render_drone_concept.py", "compare_drone_reference.py", "compare_drone_nozzles.py",
+           "render_drone_object_ids.py",
            "recompute_drone_component_contours.py", "measure_drone_visible_lip.py",
            "measure_drone_details.py", "audit_drone_silhouettes.py", "explain_drone_differences.py")
 
@@ -158,6 +159,26 @@ def point_results(pkg, groups):
     return results
 
 
+def nozzle_comparison(pkg, views):
+    """Keep the installed measurements even if an opening moves a visible edge."""
+    settings, marks, camera = nozzle_settings(pkg)
+    formal = read(pkg/"nozzles/after/measurements.json")
+    require(formal["native_camera_sha256"] == camera
+            and formal["fcstd_sha256"] == digest(pkg.parent/"vintrox.FCStd")
+            and formal["landmarks_sha256"] == PINS["landmarks/nozzles.json"], "Stale formal nozzle study")
+    result = nozzle_results(settings, marks, views)
+    original = formal["views"]
+    nozzle_results(settings, marks, original)
+    changes = []
+    for name in marks:
+        for part in ("rear", "lower"):
+            for edge in ("mouth", "tips"):
+                a = original[name][part][edge]["nearest_xy"]
+                b = views[name][part][edge]["nearest_xy"]
+                changes.extend([name, part, edge, i, x, y] for i, (x, y) in enumerate(zip(a, b, strict=True)) if x != y)
+    return {**result, "camera_sha256": camera, "changed_nearest_points": changes}
+
+
 def trace_results(pkg, traces, corners):
     cameras = read(location(pkg, "video")/"cameras.json")
     widths = {p["source_frame"]: panel_span(p, cameras["resolution"]) for p in cameras["views"]}
@@ -205,14 +226,18 @@ def verify_review(cad=CAD, directory=None, *, parts=None, fit=None):
     require(recount(pkg, folder/"masks.zip") == data["silhouette"], "Incorrect mask readings")
     local = {k: readings(read(pkg/source)["views"]) for k, source in POINTS.items()}
     require(point_results(pkg, local) == data["matching_points"], "Changed point comparison")
+    require(nozzle_comparison(pkg, data["nozzle_views"]) == data["nozzle_results"], "Changed nozzle comparison")
     require(trace_results(pkg, data["traces"], data["corners"]) == data["trace_results"], "Trace summary differs")
-    require(data["run"]["renders"].keys() == GROUPS.keys() and data["run"]["ids"].keys() == {"video", "stills", "lip"}
+    require(data["run"]["renders"].keys() == GROUPS.keys()
+            and data["run"]["ids"].keys() == {"video", "stills", "lip", "nozzle"}
             and data["source_record_sha256"] == fingerprint({k: v for k, v in data.items()
                                                             if k != "source_record_sha256"}), "Stale review metadata")
     orbit = data["silhouette"]["groups"]["dense"]
     return {"views": len(orbit["views"]), "mean_iou": orbit["layout_mean"],
             "orbit_target_met": orbit["layout_mean"] >= .95, "unchanged_marked_points": 292,
-            "traces_within_5_percent": data["trace_results"]["within_5_percent"]}
+            "traces_within_5_percent": data["trace_results"]["within_5_percent"],
+            "nozzle_profiles": data["nozzle_results"]["within_5_percent"],
+            "changed_nozzle_points": len(data["nozzle_results"]["changed_nearest_points"])}
 
 
 if __name__ == "__main__":

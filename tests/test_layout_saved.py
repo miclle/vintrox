@@ -17,7 +17,7 @@ class Saved(unittest.TestCase):
         self.assertTrue(result["readback_consistent"])
         self.assertTrue(result["static_no_positive_overlap"])
         self.assertEqual(result["review_boards_checked"], 6)
-        self.assertEqual(result["joint_study"]["trial_overlaps_by_source"], 273)
+        self.assertEqual(result["joint_study"]["trial_overlaps_by_source"], 199)
         self.assertEqual(result["blocked_after_release"], ["RemoveSub", "RemoveBatteryDirect"])
         self.assertFalse(result["physical_acceptance"])
 

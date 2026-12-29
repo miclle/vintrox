@@ -119,6 +119,15 @@ class Fit(unittest.TestCase):
     def test_covers(self):
         for hit in self.data["skin_witnesses"].values():
             self.assertGreater(hit["moved_mm3"], 0)
+        throat = self.data["skin_witnesses"]["BassInnerThroat"]
+        self.assertEqual(throat["installed_mm3"], 0)
+        self.assertAlmostEqual(sum(x*x for x in throat["movement_xyz"])**.5, 5, places=4)
+        moved = throat["moved_by_obstacle_mm3"]
+        self.assertEqual(moved["BassNozzleShell"], 0)
+        self.assertEqual(set(moved), {f"NozzlePetal{i}" for i in range(12)} |
+                         {"BassNozzleShell", "BassNozzleRolledLip", "BassNozzleMouthRing", "BassSpeakerGasket"})
+        self.assertEqual([k for k, v in moved.items() if v > 0], ["NozzlePetal1"])
+        self.assertEqual(moved[throat["obstacle"]], throat["moved_mm3"])
         kept = set()
         for name, count, gap in (("Window", 9, .5), ("Hatch", 2, .5), ("Nozzle", 126, .7)):
             row = self.service["Remove"+name]
@@ -131,11 +140,15 @@ class Fit(unittest.TestCase):
         self.assertTrue({"RearCyanLowerLeft", "RearCyanLowerRight", "BassWarningCaption"} <= kept)
 
     def test_woofer_service(self):
+        nozzle = self.service["RemoveNozzle"]
+        self.assertAlmostEqual(nozzle["above_foot_plane_mm"], 37.2693)
+        self.assertTrue({"BassDustCap", "BassVisualCone", "BassInnerThroat"} <= set(nozzle["moving"]))
         row = self.service["RemoveWoofer"]
         self.assertIn("BassNozzleRolledLip", row["installed"]["intersections_mm3"])
         self.assertEqual(row["after_release"]["touching"], ["WooferMountSeat"])
         self.assertAlmostEqual(row["after_release"]["beyond_contacts"]["gap_mm"], 1)
         self.assertEqual(row["requires"], ["RemoveNozzle"])
+        self.assertEqual(row["disconnect"], ["WooferPair"])
         self.assertTrue(row["path_without_assumed_skin_removal"])
         self.assertEqual(len(row["release"]), 127)
         for part in ("MainEnclosureShell", "RearLowerSlope"):
