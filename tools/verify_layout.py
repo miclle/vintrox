@@ -9,6 +9,8 @@ import struct
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
+from layout_lead_checks import verify_plugs
+
 CAD = Path(__file__).resolve().parents[1] / "cad"
 
 
@@ -135,6 +137,13 @@ def verify_joints(report, geometry, fit, spare):
             "active_probes_per_spare_box": space["active_per_box"]}
 
 
+def check_sheet(path, expected, height):
+    require(digest(path) == expected, f"Wrong board {path.name}")
+    with path.open("rb") as stream:
+        require(stream.read(24) == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + struct.pack(">II", 2400, height),
+                f"Wrong size {path.name}")
+
+
 def verify_boards(directory, parts, geometry, fit):
     record = read(directory/"previews.json")
     require(record["model"] == geometry["fcstd_sha256"] and record["fit_sha256"] == geometry["fit_sha256"],
@@ -148,11 +157,7 @@ def verify_boards(directory, parts, geometry, fit):
                "disc.png": 1670, "service.png": 1870, "covers.png": 1550}
     require(heights.keys() == record["sheets"].keys(), "Missing review board")
     for name, height in heights.items():
-        path = directory/name
-        require(digest(path) == record["sheets"][name], f"Wrong board {name}")
-        with path.open("rb") as stream:
-            require(stream.read(24) == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + struct.pack(">II", 2400, height),
-                    f"Wrong size {name}")
+        check_sheet(directory/name, record["sheets"][name], height)
     renders = record["renders"]
     movements = {"window": ("RemoveWindow", [0, -115, 0]), "hatch": ("RemoveHatch", [0, 0, 155]),
                  "nozzle": ("RemoveNozzle", [0, 59.51021514, -86.50742335])}
@@ -194,7 +199,49 @@ def verify_boards(directory, parts, geometry, fit):
     return len(heights)
 
 
-def verify(cad=CAD, *, geometry_only=False, previews=None):
+def verify_connected(directory, data, parts, geometry):
+    """Recover each scene's membership and plug positions from the service sequence."""
+    record = read(directory/"connected.json")
+    require(record["model"] == geometry["fcstd_sha256"] and record["plugs_sha256"] == digest(data/"plugs.json"),
+            "Stale connected service board")
+    sources = {"render_layout_service.py", "draw_layout_service.py", "export_layout_views.py",
+               "render_layout.py", "draw_layout.py", "drone_materials.py", "render_drone_concept.py"}
+    require(record["scripts"] == {n: digest(Path(__file__).parent/n) for n in sources},
+            "Changed service drawing script")
+    check_sheet(directory/"connected.png", record["sheet_sha256"], 2130)
+    cameras = read(data/"previews.json")["renders"]
+    views = {"screen": ("closed", 2, 730), "ribbon": ("nozzle", 2, 7), "withdraw": ("window", 16, 715),
+             "module": ("core", 16, 20), "reverse": ("back", 16, 20)}
+    require(record["size"] == 2200 and record["samples"] == 64 and views.keys() == record["renders"].keys(),
+            "Incomplete connected service views")
+    assembly = {k.removeprefix("Trial_"): k for k in installed_names(parts)}
+    steps = read(data/"plugs.json")["together"]["steps"]
+    for name, (camera, index, count) in views.items():
+        row, stage = record["renders"][name], steps[index-1]
+        require(row["step"] == index and row["view"] == cameras[camera]["view"], f"Wrong service view {name}")
+        members = {assembly[k] for k in stage["members"]}
+        active = set(assembly.values()) - {assembly[k] for k in stage["removed_before"]}
+        keys = active if name in ("screen", "withdraw") else members
+        identity = hashlib.sha256("\n".join(sorted(keys)).encode()).hexdigest()
+        require(members <= active and len(keys) == count == row["count"] and row["objects_sha256"] == identity,
+                f"Incomplete service assembly {name}")
+        motion = None if name in ("module", "reverse") else {
+            "action": stage["action"], "moving": sorted(members), "delta_mm": stage["delta_xyz"]}
+        require(row["motion"] == motion, f"Wrong service motion {name}")
+        offsets = {}
+        if name == "withdraw":
+            require(len(stage["parked_boxes"]) == 6, "Missing parked plugs")
+            for plug, box in stage["parked_boxes"].items():
+                moves = [s for s in steps[:index-1] if s["action"] in ("Pull"+plug, "Shift"+plug)
+                         or plug in s.get("members", [])]
+                require(assembly[plug] in keys and moves and moves[-1]["end_box"] == box,
+                        f"Untracked parked plug {plug}")
+                offsets[assembly[plug]] = [sum(s["delta_xyz"][i] for s in moves) for i in range(3)]
+        require(row["parked_translations"] == offsets, f"Wrong parked plug position {name}")
+    return len(views)
+
+
+def verify(cad=CAD, *, geometry_only=False, previews=None, service=None):
     data = cad/"layout"
     source = cad/"vintrox.FCStd"
     model = cad/"vintrox-layout.FCStd"
@@ -262,9 +309,11 @@ def verify(cad=CAD, *, geometry_only=False, previews=None):
         review = verify_review(cad, parts=parts, fit=fit)
     return {"readback_consistent": True, "parts": len(parts), "groups": len(groups),
             "assembled_exterior": review,
+            "connector_motion": None if geometry_only else verify_plugs(data, fit, geometry),
             "joint_study": None if geometry_only else verify_joints(
                 read(data/"joints.json"), geometry, fit, read(data/"access.json")["spare_trials"]),
             "review_boards_checked": 0 if geometry_only else verify_boards(previews or data, parts, geometry, fit),
+            "connected_views_checked": 0 if geometry_only else verify_connected(service or data, data, parts, geometry),
             "step_solids": step["solids"], "native_solids": geometry["checked_solids"],
             "static_no_positive_overlap": fit["installed_clear_of_positive_overlap"],
             "blocked_after_release": [n for n, r in fit["service_checks"].items()
@@ -278,4 +327,5 @@ if __name__ == "__main__":
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--geometry-only", action="store_true", help="Skip derived joint and image audits")
     choice.add_argument("--previews", type=Path, help="Check new boards before replacing the delivered images")
+    choice.add_argument("--service", type=Path, help="Check a newly rendered connected service board")
     print(json.dumps(verify(**vars(parser.parse_args())), indent=2))

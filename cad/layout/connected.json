@@ -1,0 +1,217 @@
+{
+  "model": "fa64bb1b151cefc289aac9a5e60b8f6da6e8f224c57aaea83263ef35d05b5d73",
+  "plugs_sha256": "0e6457bca0e81c054320d756482ed8168e0478c92fff929e2badfa563d1b5a6d",
+  "renders": {
+    "screen": {
+      "view": [
+        [
+          0.68,
+          -1,
+          0.41
+        ],
+        [
+          -1.3,
+          124,
+          157
+        ],
+        662
+      ],
+      "count": 730,
+      "motion": {
+        "action": "AdvanceScreen",
+        "moving": [
+          "BackFlex",
+          "DisplayPowerPlug",
+          "DriverPcb",
+          "DriverTop",
+          "FlexLink",
+          "MiniHdmiPlug",
+          "ScreenPanel210x160x2"
+        ],
+        "delta_mm": [
+          0,
+          -30,
+          0
+        ]
+      },
+      "objects_sha256": "92017d137d196852238ad310ff8d3b6cd48271194aa1671697b1879d3fa99692",
+      "png_sha256": "2160ab3280afcd36eff1b98899de827cec1535ffac3f3abca473a5e2b4aeb4d3",
+      "step": 2,
+      "parked_translations": {}
+    },
+    "ribbon": {
+      "view": [
+        [
+          -1.1,
+          1,
+          0.13
+        ],
+        [
+          0.3,
+          117,
+          144
+        ],
+        625
+      ],
+      "count": 7,
+      "motion": {
+        "action": "AdvanceScreen",
+        "moving": [
+          "BackFlex",
+          "DisplayPowerPlug",
+          "DriverPcb",
+          "DriverTop",
+          "FlexLink",
+          "MiniHdmiPlug",
+          "ScreenPanel210x160x2"
+        ],
+        "delta_mm": [
+          0,
+          -30,
+          0
+        ]
+      },
+      "objects_sha256": "7e6efc9afa9d11e5097a20d98a8bf76cd0f4a6e778cd05834eadde1f534bb381",
+      "png_sha256": "ed6af1de8748a2cacde2eb7b8fd7ec1d37fd37a434660ba8198ff65550ad67f1",
+      "step": 2,
+      "parked_translations": {}
+    },
+    "withdraw": {
+      "view": [
+        [
+          1.45,
+          -0.82,
+          0.46
+        ],
+        [
+          -12,
+          91,
+          150
+        ],
+        650
+      ],
+      "count": 715,
+      "motion": {
+        "action": "RemoveCore",
+        "moving": [
+          "HubLink",
+          "HubStoragePlug",
+          "HubUpPlug",
+          "PiBack",
+          "PiBoard",
+          "PiC",
+          "PiCooler",
+          "PiGpio",
+          "PiHdmiA",
+          "PiHdmiB",
+          "PiJack",
+          "PiNetwork",
+          "PiTop",
+          "PiUsb2",
+          "PiUsb3",
+          "PiUsbPlug",
+          "Ssk",
+          "StorageLink",
+          "StoragePlug",
+          "UsbHub"
+        ],
+        "delta_mm": [
+          0,
+          -150,
+          0
+        ]
+      },
+      "objects_sha256": "53215956b99645bc5e0af5e73291dc78188f039bdbed9406393ef890785730b1",
+      "png_sha256": "2cb9589742a26e8d6a79af6df5e7bf25bf059283163cdeea14e3faca3af89cd4",
+      "step": 16,
+      "parked_translations": {
+        "MiniHdmiPlug": [
+          12.0,
+          0.0,
+          35.0
+        ],
+        "DisplayPowerPlug": [
+          12.0,
+          0.0,
+          33.0
+        ],
+        "PiPowerPlug": [
+          0.0,
+          0.0,
+          -12.0
+        ],
+        "PiVideoPlug": [
+          0.0,
+          0.0,
+          -12.0
+        ],
+        "PiAudioPlug": [
+          14.0,
+          0.0,
+          0.0
+        ],
+        "HubDrivePlug": [
+          0.0,
+          14.0,
+          0.0
+        ]
+      }
+    },
+    "module": {
+      "view": [
+        [
+          0.68,
+          -1,
+          0.47
+        ],
+        [
+          -2.6,
+          110,
+          155.4
+        ],
+        335
+      ],
+      "count": 20,
+      "motion": null,
+      "objects_sha256": "92df4bc99db1d205cea96cb3c7d48af8958ae81e0a5d7ee04e2f6d2426b4b138",
+      "png_sha256": "58bff19369852730a5606458bfd0ecfc14fed116edb2136f5f8bfe557b1e1d5f",
+      "step": 16,
+      "parked_translations": {}
+    },
+    "reverse": {
+      "view": [
+        [
+          -0.8,
+          1,
+          0.46
+        ],
+        [
+          -3.2,
+          113,
+          166.6
+        ],
+        338
+      ],
+      "count": 20,
+      "motion": null,
+      "objects_sha256": "92df4bc99db1d205cea96cb3c7d48af8958ae81e0a5d7ee04e2f6d2426b4b138",
+      "png_sha256": "3b8d49b298bccc0144a38bb3de6315fdd747795daf98c40867c4812d562a841a",
+      "step": 16,
+      "parked_translations": {}
+    }
+  },
+  "samples": 64,
+  "size": 2200,
+  "device": "METAL",
+  "blender": "5.1.1",
+  "sheet_sha256": "3c684a600c507a584bb82a14c9edc6ecf57e41c6463b56bf8fbb51db0a95e1a4",
+  "scripts": {
+    "render_layout_service.py": "7b740601ff2f774da1d3f90a4a5aa4126197039b5353f314f411d9d4901cfc19",
+    "draw_layout_service.py": "a67f0e42ec82c0723d68d27c0dd6f8c09b8b96e645b00db1bfcee4308bce44c5",
+    "export_layout_views.py": "c1b5debc0e68071c2b4c626edcd3311dfa959ef852ada1849dd72ec3464e3e8a",
+    "render_layout.py": "e3a7e2efa47d43476504bd35aa3f04ec7dfc9cbae1f50821fa04dada777a54be",
+    "draw_layout.py": "03cce3f3d7a61334dd50a4ab7b6103e637ef873ed7e636a708b1ae43ed090b28",
+    "drone_materials.py": "32a46fce292b0d19ae75b736c24e1d923fa073f0c24612b14637a997cf1ab2c4",
+    "render_drone_concept.py": "6c22f2383985521570d10e3f215fff16371e424c51033ec539f94974ace2432a"
+  }
+}

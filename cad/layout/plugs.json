@@ -1,0 +1,3852 @@
+{
+  "fcstd_sha256": "fa64bb1b151cefc289aac9a5e60b8f6da6e8f224c57aaea83263ef35d05b5d73",
+  "fit_sha256": "cf8d7c967ed04a9cb8ca92eef704303299ddad22f0d788be10f28be1c7ad8115",
+  "joints_sha256": "d852255674fdb9a28bc7732379b068e1fedec8fa6e3d878debc0f47227ae2698",
+  "freecad": [
+    "26",
+    "3",
+    "0"
+  ],
+  "occ": "8.0.2",
+  "script_sha256": "5a49c081b2cebb079a2ecfdafcb9c19ab1d592495589c36b41a7aad0d1bea4f5",
+  "controls": {
+    "pull_pairs": 55,
+    "minimum_pair_gap_mm": 3.8,
+    "parked_pairs": 70,
+    "blocked": {
+      "RemoveStorage": {
+        "intersections_mm3": {
+          "MiniHdmiPlug": 125.4
+        },
+        "touching": []
+      },
+      "RemoveRightForward": {
+        "intersections_mm3": {
+          "DisplayPowerPlug": 266.0,
+          "HubDrivePlug": 1440.0,
+          "HubStoragePlug": 1320.0,
+          "HubUpPlug": 1440.0,
+          "MiniHdmiPlug": 372.4,
+          "PiAudioPlug": 1008.0,
+          "PiUsbPlug": 1008.0,
+          "StoragePlug": 1008.0
+        },
+        "touching": []
+      },
+      "RemovePowerForward": {
+        "intersections_mm3": {
+          "DisplayPowerPlug": 1155.2,
+          "HubUpPlug": 1296.0,
+          "PiUsbPlug": 1408.0
+        },
+        "touching": []
+      },
+      "RemoveDacForward": {
+        "intersections_mm3": {
+          "DacPlug": 960.0
+        },
+        "touching": []
+      },
+      "RemoveBatteryLift": {
+        "intersections_mm3": {
+          "StoragePlug": 504.0
+        },
+        "touching": []
+      }
+    },
+    "front_plane_y_mm": -64,
+    "front": {
+      "DisplayPowerPlug": {
+        "action": "RemoveDisplayDriver",
+        "wire": "DriverPower",
+        "frozen_wire_intersection_mm3": 162.19536,
+        "other_unplugged_gap_mm": 5.0,
+        "before_body": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "after_body_gap_mm": 11.13283,
+        "front_translation_y_mm": -78.3,
+        "opposite_end_fixed_chord_mm": 173.73569,
+        "centreline_mm": 151.4115,
+        "minimum_extra_mm": 22.32419
+      },
+      "MiniHdmiPlug": {
+        "action": "RemoveDisplayDriver",
+        "wire": "VideoLink",
+        "frozen_wire_intersection_mm3": 266.44179,
+        "other_unplugged_gap_mm": 5.0,
+        "before_body": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "after_body_gap_mm": 4.7,
+        "front_translation_y_mm": -78.3,
+        "opposite_end_fixed_chord_mm": 149.19481,
+        "centreline_mm": 184.39822,
+        "minimum_extra_mm": 0.0
+      },
+      "StoragePlug": {
+        "action": "RemoveStorage",
+        "wire": "StorageLink",
+        "frozen_wire_intersection_mm3": 267.83538,
+        "other_unplugged_gap_mm": null,
+        "before_body": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "after_body_gap_mm": 8.4,
+        "front_translation_y_mm": -93.5,
+        "opposite_end_fixed_chord_mm": 98.19623,
+        "centreline_mm": 37.20796,
+        "minimum_extra_mm": 60.98827
+      },
+      "PiAudioPlug": {
+        "action": "RemoveComputer",
+        "wire": "DigitalAudio",
+        "frozen_wire_intersection_mm3": 115.70278,
+        "other_unplugged_gap_mm": 4.0,
+        "before_body": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "after_body_gap_mm": 5.0,
+        "front_translation_y_mm": -108.0,
+        "opposite_end_fixed_chord_mm": 262.728,
+        "centreline_mm": 323.39822,
+        "minimum_extra_mm": 0.0
+      },
+      "PiPowerPlug": {
+        "action": "RemoveComputer",
+        "wire": "PiPower",
+        "frozen_wire_intersection_mm3": 235.61945,
+        "other_unplugged_gap_mm": 3.8,
+        "before_body": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "after_body_gap_mm": 19.0263,
+        "front_translation_y_mm": -118.0,
+        "opposite_end_fixed_chord_mm": 205.99379,
+        "centreline_mm": 271.34867,
+        "minimum_extra_mm": 0.0
+      },
+      "PiUsbPlug": {
+        "action": "RemoveComputer",
+        "wire": "HubLink",
+        "frozen_wire_intersection_mm3": 156.0616,
+        "other_unplugged_gap_mm": 4.0,
+        "before_body": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "after_body_gap_mm": 5.0,
+        "front_translation_y_mm": -108.0,
+        "opposite_end_fixed_chord_mm": 119.07981,
+        "centreline_mm": 50.4115,
+        "minimum_extra_mm": 68.66831
+      },
+      "PiVideoPlug": {
+        "action": "RemoveComputer",
+        "wire": "VideoLink",
+        "frozen_wire_intersection_mm3": 245.43554,
+        "other_unplugged_gap_mm": 3.8,
+        "before_body": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "after_body_gap_mm": 19.0,
+        "front_translation_y_mm": -118.0,
+        "opposite_end_fixed_chord_mm": 116.08833,
+        "centreline_mm": 184.39822,
+        "minimum_extra_mm": 0.0
+      },
+      "HubDrivePlug": {
+        "action": "RemoveHub",
+        "wire": "DriveLink",
+        "frozen_wire_intersection_mm3": 172.91027,
+        "other_unplugged_gap_mm": 24.0,
+        "before_body": {
+          "intersections_mm3": {
+            "UsbHub": 2400.0
+          },
+          "touching": []
+        },
+        "after_body_gap_mm": 4.22,
+        "front_translation_y_mm": -128.0,
+        "opposite_end_fixed_chord_mm": 149.81071,
+        "centreline_mm": 71.9115,
+        "minimum_extra_mm": 77.89921
+      },
+      "HubStoragePlug": {
+        "action": "RemoveHub",
+        "wire": "StorageLink",
+        "frozen_wire_intersection_mm3": 215.98449,
+        "other_unplugged_gap_mm": 36.7049,
+        "before_body": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "after_body_gap_mm": 4.22,
+        "front_translation_y_mm": -93.5,
+        "opposite_end_fixed_chord_mm": 95.90881,
+        "centreline_mm": 37.20796,
+        "minimum_extra_mm": 58.70085
+      },
+      "HubUpPlug": {
+        "action": "RemoveHub",
+        "wire": "HubLink",
+        "frozen_wire_intersection_mm3": 200.8679,
+        "other_unplugged_gap_mm": 24.0,
+        "before_body": {
+          "intersections_mm3": {
+            "UsbHub": 2400.0
+          },
+          "touching": []
+        },
+        "after_body_gap_mm": 4.22,
+        "front_translation_y_mm": -128.0,
+        "opposite_end_fixed_chord_mm": 108.24047,
+        "centreline_mm": 50.4115,
+        "minimum_extra_mm": 57.82897
+      },
+      "DacPlug": {
+        "action": "RemoveDacForward",
+        "wire": "DigitalAudio",
+        "frozen_wire_intersection_mm3": 97.11863,
+        "other_unplugged_gap_mm": null,
+        "before_body": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "after_body_gap_mm": 5.44,
+        "front_translation_y_mm": -218.0,
+        "opposite_end_fixed_chord_mm": 169.97059,
+        "centreline_mm": 323.39822,
+        "minimum_extra_mm": 0.0
+      }
+    },
+    "flex_upper_limit_if_driver_fixed_mm": 3.46482
+  },
+  "limits": [
+    "rigid plug envelopes, assumed releases",
+    "flexing leads omitted when motion starts",
+    "length lower bounds only, not proof of cable motion",
+    "no hand, latch or fastener clearance"
+  ],
+  "separate": {
+    "steps": [
+      {
+        "index": 1,
+        "action": "RemoveWindow",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "BezelLip",
+          "gap_mm": 0.5
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 96.0
+      },
+      {
+        "index": 2,
+        "action": "RemoveFront",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 0.6
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 93.0
+      },
+      {
+        "index": 3,
+        "action": "PullMiniHdmiPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "DriverPcb",
+            "DriverTop"
+          ],
+          "nearest": "Ssk",
+          "gap_mm": 4.7
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 79.96462,
+        "delta_xyz": [
+          12,
+          0,
+          0
+        ],
+        "end_box": [
+          38.5,
+          6.7,
+          163.0,
+          57.5,
+          14.3,
+          177.0
+        ]
+      },
+      {
+        "index": 4,
+        "action": "PullDisplayPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "DriverPcb",
+            "DriverTop"
+          ],
+          "nearest": "UsbHub",
+          "gap_mm": 11.13283
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 5.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 80.3638,
+        "delta_xyz": [
+          12,
+          0,
+          0
+        ],
+        "end_box": [
+          38.5,
+          6.7,
+          182.0,
+          57.5,
+          14.3,
+          192.0
+        ]
+      },
+      {
+        "index": 5,
+        "action": "ShiftMiniHdmiPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "Ssk",
+          "gap_mm": 4.7
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 2.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 81.81895,
+        "delta_xyz": [
+          0,
+          0,
+          3
+        ],
+        "end_box": [
+          38.5,
+          6.7,
+          166.0,
+          57.5,
+          14.3,
+          180.0
+        ]
+      },
+      {
+        "index": 6,
+        "action": "RemoveDisplayDriver",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 2.94
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 12.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 81.0
+      },
+      {
+        "index": 7,
+        "action": "PullStoragePlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "Ssk"
+          ],
+          "nearest": "Battery",
+          "gap_mm": 12.85496
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 65.39755
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 80.94134,
+        "delta_xyz": [
+          12,
+          0,
+          0
+        ],
+        "end_box": [
+          61.5,
+          21.5,
+          87.0,
+          79.5,
+          29.5,
+          101.0
+        ]
+      },
+      {
+        "index": 8,
+        "action": "RemoveStorage",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiAudioPlug",
+          "gap_mm": 4.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 1.5
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 62.0
+      },
+      {
+        "index": 9,
+        "action": "ShiftStoragePlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 11.94
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 65.51977
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 86.04359,
+        "delta_xyz": [
+          6,
+          0,
+          0
+        ],
+        "end_box": [
+          67.5,
+          21.5,
+          87.0,
+          85.5,
+          29.5,
+          101.0
+        ]
+      },
+      {
+        "index": 10,
+        "action": "PullPiPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "PiC"
+          ],
+          "nearest": "PiBack",
+          "gap_mm": 1.5
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 83.33895
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 40.0,
+        "delta_xyz": [
+          0,
+          0,
+          -12
+        ],
+        "end_box": [
+          -49.3,
+          46.0,
+          132.0,
+          -38.3,
+          54.0,
+          147.5
+        ]
+      },
+      {
+        "index": 11,
+        "action": "RemoveBatteryLift",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 2.90858
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "StoragePlug",
+          "gap_mm": 1.5
+        },
+        "nearest_spare": "LowerSpace",
+        "spare_gap_mm": 3.0
+      },
+      {
+        "index": 12,
+        "action": "PullPiVideoPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "PiHdmiA"
+          ],
+          "nearest": "PiBack",
+          "gap_mm": 1.5
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 3.8
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 40.0,
+        "delta_xyz": [
+          0,
+          0,
+          -12
+        ],
+        "end_box": [
+          -34.5,
+          46.0,
+          128.0,
+          -23.5,
+          54.0,
+          147.5
+        ]
+      },
+      {
+        "index": 13,
+        "action": "PullPiUsbPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "PiUsb3"
+          ],
+          "nearest": "PiTop",
+          "gap_mm": 3.61421
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 21.7
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 52.13444,
+        "delta_xyz": [
+          14,
+          0,
+          0
+        ],
+        "end_box": [
+          47.0,
+          36.0,
+          181.0,
+          63.0,
+          44.0,
+          195.0
+        ]
+      },
+      {
+        "index": 14,
+        "action": "PullPiAudioPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "PiUsb2"
+          ],
+          "nearest": "PiTop",
+          "gap_mm": 3.61421
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiUsbPlug",
+          "gap_mm": 4.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 51.66237,
+        "delta_xyz": [
+          14,
+          0,
+          0
+        ],
+        "end_box": [
+          47.0,
+          36.0,
+          163.0,
+          63.0,
+          44.0,
+          177.0
+        ]
+      },
+      {
+        "index": 15,
+        "action": "RemoveComputer",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 9.44
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 5.5
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 37.4
+      },
+      {
+        "index": 16,
+        "action": "RemoveHatch",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "SlopedUpperArmour",
+          "gap_mm": 0.5
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiUsbPlug",
+          "gap_mm": 72.90431
+        },
+        "nearest_spare": "UpperSpace",
+        "spare_gap_mm": 7.46959
+      },
+      {
+        "index": 17,
+        "action": "RemoveOptical",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "LeftSpace",
+          "gap_mm": 3.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 19.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 7.0
+      },
+      {
+        "index": 18,
+        "action": "PullHubUpPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "UsbHub"
+          ],
+          "nearest": "SideClosureRight",
+          "gap_mm": 6.27334
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiUsbPlug",
+          "gap_mm": 8.5
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 60.43385,
+        "delta_xyz": [
+          0,
+          14,
+          0
+        ],
+        "end_box": [
+          71.5,
+          52.0,
+          184.0,
+          86.5,
+          64.0,
+          192.0
+        ]
+      },
+      {
+        "index": 19,
+        "action": "PullHubDrivePlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "UsbHub"
+          ],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 10.94
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiAudioPlug",
+          "gap_mm": 9.01388
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 59.60076,
+        "delta_xyz": [
+          0,
+          14,
+          0
+        ],
+        "end_box": [
+          71.5,
+          52.0,
+          152.0,
+          86.5,
+          64.0,
+          160.0
+        ]
+      },
+      {
+        "index": 20,
+        "action": "PullHubStoragePlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "UsbHub"
+          ],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 10.94
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "StoragePlug",
+          "gap_mm": 11.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 82.68918,
+        "delta_xyz": [
+          0,
+          0,
+          -12
+        ],
+        "end_box": [
+          71.5,
+          21.5,
+          112.0,
+          86.5,
+          29.5,
+          123.0
+        ]
+      },
+      {
+        "index": 21,
+        "action": "RemoveHub",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 0.72
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiAudioPlug",
+          "gap_mm": 5.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 73.75636
+      },
+      {
+        "index": 22,
+        "action": "ShiftMiniHdmiPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 33.26347
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 2.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 80.26419,
+        "delta_xyz": [
+          -9,
+          0,
+          0
+        ],
+        "end_box": [
+          29.5,
+          6.7,
+          166.0,
+          48.5,
+          14.3,
+          180.0
+        ]
+      },
+      {
+        "index": 23,
+        "action": "ShiftMiniHdmiPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 42.25421
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 2.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 80.26419,
+        "delta_xyz": [
+          0,
+          0,
+          -15
+        ],
+        "end_box": [
+          29.5,
+          6.7,
+          151.0,
+          48.5,
+          14.3,
+          165.0
+        ]
+      },
+      {
+        "index": 24,
+        "action": "ShiftDisplayPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 33.26347
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 17.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 80.66189,
+        "delta_xyz": [
+          -9,
+          0,
+          0
+        ],
+        "end_box": [
+          29.5,
+          6.7,
+          182.0,
+          48.5,
+          14.3,
+          192.0
+        ]
+      },
+      {
+        "index": 25,
+        "action": "ShiftDisplayPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 34.48193
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 2.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 80.26419,
+        "delta_xyz": [
+          0,
+          0,
+          -15
+        ],
+        "end_box": [
+          29.5,
+          6.7,
+          167.0,
+          48.5,
+          14.3,
+          177.0
+        ]
+      },
+      {
+        "index": 26,
+        "action": "ShiftStoragePlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 11.94
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "HubStoragePlug",
+          "gap_mm": 11.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 76.40353,
+        "delta_xyz": [
+          -35,
+          0,
+          0
+        ],
+        "end_box": [
+          32.5,
+          21.5,
+          87.0,
+          50.5,
+          29.5,
+          101.0
+        ]
+      },
+      {
+        "index": 27,
+        "action": "ShiftHubStoragePlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 10.94
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "StoragePlug",
+          "gap_mm": 11.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 68.47992,
+        "delta_xyz": [
+          -36,
+          0,
+          0
+        ],
+        "end_box": [
+          35.5,
+          21.5,
+          112.0,
+          50.5,
+          29.5,
+          123.0
+        ]
+      },
+      {
+        "index": 28,
+        "action": "ShiftPiAudioPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 34.44
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiUsbPlug",
+          "gap_mm": 4.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 56.82429,
+        "delta_xyz": [
+          0,
+          0,
+          -15
+        ],
+        "end_box": [
+          47.0,
+          36.0,
+          148.0,
+          63.0,
+          44.0,
+          162.0
+        ]
+      },
+      {
+        "index": 29,
+        "action": "ShiftPiAudioPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 34.44
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "HubDrivePlug",
+          "gap_mm": 11.67262
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 51.92302,
+        "delta_xyz": [
+          -13,
+          0,
+          0
+        ],
+        "end_box": [
+          34.0,
+          36.0,
+          148.0,
+          50.0,
+          44.0,
+          162.0
+        ]
+      },
+      {
+        "index": 30,
+        "action": "ShiftHubDrivePlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 10.94
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiAudioPlug",
+          "gap_mm": 8.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 33.76759,
+        "delta_xyz": [
+          -36,
+          0,
+          0
+        ],
+        "end_box": [
+          35.5,
+          52.0,
+          152.0,
+          50.5,
+          64.0,
+          160.0
+        ]
+      },
+      {
+        "index": 31,
+        "action": "ShiftHubUpPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "SideClosureRight",
+          "gap_mm": 6.27334
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiUsbPlug",
+          "gap_mm": 8.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 35.21718,
+        "delta_xyz": [
+          -36,
+          0,
+          0
+        ],
+        "end_box": [
+          35.5,
+          52.0,
+          184.0,
+          50.5,
+          64.0,
+          192.0
+        ]
+      },
+      {
+        "index": 32,
+        "action": "ShiftHubUpPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "RightSpace",
+          "gap_mm": 28.2179
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiUsbPlug",
+          "gap_mm": 8.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 33.76759,
+        "delta_xyz": [
+          0,
+          0,
+          -15
+        ],
+        "end_box": [
+          35.5,
+          52.0,
+          169.0,
+          50.5,
+          64.0,
+          177.0
+        ]
+      },
+      {
+        "index": 33,
+        "action": "ShiftPiUsbPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 34.44
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiAudioPlug",
+          "gap_mm": 4.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 56.82429,
+        "delta_xyz": [
+          0,
+          0,
+          -15
+        ],
+        "end_box": [
+          47.0,
+          36.0,
+          166.0,
+          63.0,
+          44.0,
+          180.0
+        ]
+      },
+      {
+        "index": 34,
+        "action": "ShiftPiUsbPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 34.44
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiAudioPlug",
+          "gap_mm": 4.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 51.92302,
+        "delta_xyz": [
+          -13,
+          0,
+          0
+        ],
+        "end_box": [
+          34.0,
+          36.0,
+          166.0,
+          50.0,
+          44.0,
+          180.0
+        ]
+      },
+      {
+        "index": 35,
+        "action": "RemoveLeftForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 0.72
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 4.7
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 4.0
+      },
+      {
+        "index": 36,
+        "action": "RemoveStereoForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 6.72
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 38.5
+        },
+        "nearest_spare": "UpperSpace",
+        "spare_gap_mm": 4.0
+      },
+      {
+        "index": 37,
+        "action": "PullDacPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "Dac"
+          ],
+          "nearest": "DacSupply",
+          "gap_mm": 11.48203
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 111.82459
+        },
+        "nearest_spare": "UpperSpace",
+        "spare_gap_mm": 29.27456,
+        "delta_xyz": [
+          0,
+          -12,
+          0
+        ],
+        "end_box": [
+          -72.0,
+          144.0,
+          213.0,
+          -60.0,
+          154.0,
+          221.0
+        ]
+      },
+      {
+        "index": 38,
+        "action": "ShiftDacPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "Dac",
+          "gap_mm": 12.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 97.33828
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 22.47221,
+        "delta_xyz": [
+          0,
+          0,
+          -30
+        ],
+        "end_box": [
+          -72.0,
+          144.0,
+          183.0,
+          -60.0,
+          154.0,
+          191.0
+        ]
+      },
+      {
+        "index": 39,
+        "action": "RemoveDacForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 4.44
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DacPlug",
+          "gap_mm": 8.0
+        },
+        "nearest_spare": "UpperSpace",
+        "spare_gap_mm": 22.0
+      },
+      {
+        "index": 40,
+        "action": "RemoveRightForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 0.72
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "HubDrivePlug",
+          "gap_mm": 3.5
+        },
+        "nearest_spare": "LowerSpace",
+        "spare_gap_mm": 8.0
+      },
+      {
+        "index": 41,
+        "action": "RemovePowerForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "BassAmp",
+          "gap_mm": 3.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiUsbPlug",
+          "gap_mm": 4.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 10.0
+      },
+      {
+        "index": 42,
+        "action": "RemoveSubForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "RearCoolingFin5",
+          "gap_mm": 17.26268
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 3.5
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 2.0
+      },
+      {
+        "index": 43,
+        "action": "RemoveNozzle",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "BassNozzleShell",
+          "gap_mm": 0.7
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DacPlug",
+          "gap_mm": 99.48867
+        },
+        "nearest_spare": "LowerSpace",
+        "spare_gap_mm": 17.24885
+      },
+      {
+        "index": 44,
+        "action": "RemoveWoofer",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "WooferMountSeat"
+          ],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 1.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DacPlug",
+          "gap_mm": 52.79526
+        },
+        "nearest_spare": "LowerSpace",
+        "spare_gap_mm": 29.20099
+      }
+    ],
+    "carried_while_connected": [],
+    "minimum_parked_gap_mm": 1.5,
+    "minimum_spare_gap_mm": 2.0,
+    "parked_at_end": [
+      "DacPlug",
+      "DisplayPowerPlug",
+      "HubDrivePlug",
+      "HubStoragePlug",
+      "HubUpPlug",
+      "MiniHdmiPlug",
+      "PiAudioPlug",
+      "PiPowerPlug",
+      "PiUsbPlug",
+      "PiVideoPlug",
+      "StoragePlug"
+    ],
+    "length_tests": {
+      "VideoLink": {
+        "centreline_mm": 184.39822,
+        "radius_mm": 12,
+        "max_chord_mm": 105.20219,
+        "worst_step": 12,
+        "lower_bound_mm": 142.11232,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 89.5014,
+            "lower_bound_mm": 125.52892,
+            "projection": [
+              0.816496581,
+              -0.40824829,
+              0.40824829
+            ]
+          },
+          {
+            "step": 3,
+            "chord_mm": 99.71209,
+            "lower_bound_mm": 136.26691,
+            "projection": [
+              0.867497651,
+              -0.396140546,
+              0.300866237
+            ]
+          },
+          {
+            "step": 5,
+            "chord_mm": 100.65535,
+            "lower_bound_mm": 137.29816,
+            "projection": [
+              0.859368109,
+              -0.392428212,
+              0.327851417
+            ]
+          },
+          {
+            "step": 12,
+            "chord_mm": 105.20219,
+            "lower_bound_mm": 142.11232,
+            "projection": [
+              0.822226258,
+              -0.375467482,
+              0.427747764
+            ]
+          },
+          {
+            "step": 22,
+            "chord_mm": 97.9362,
+            "lower_bound_mm": 134.32519,
+            "projection": [
+              0.791331469,
+              -0.403323781,
+              0.459482789
+            ]
+          },
+          {
+            "step": 23,
+            "chord_mm": 92.01359,
+            "lower_bound_mm": 127.97841,
+            "projection": [
+              0.816496581,
+              -0.40824829,
+              0.40824829
+            ]
+          }
+        ]
+      },
+      "HubLink": {
+        "centreline_mm": 50.4115,
+        "radius_mm": 9,
+        "max_chord_mm": 34.65545,
+        "worst_step": 32,
+        "lower_bound_mm": 62.16899,
+        "minimum_shortfall_mm": 11.75749,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 31.62278,
+            "lower_bound_mm": 43.51345,
+            "projection": [
+              0.707106781,
+              0.707106781,
+              0.0
+            ]
+          },
+          {
+            "step": 13,
+            "chord_mm": 18.86796,
+            "lower_bound_mm": 32.40731,
+            "projection": [
+              0.447213595,
+              0.894427191,
+              0.0
+            ]
+          },
+          {
+            "step": 18,
+            "chord_mm": 28.84441,
+            "lower_bound_mm": 52.55486,
+            "projection": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          {
+            "step": 31,
+            "chord_mm": 31.241,
+            "lower_bound_mm": 60.23054,
+            "projection": [
+              -0.6401844,
+              0.76822128,
+              0.0
+            ]
+          },
+          {
+            "step": 32,
+            "chord_mm": 34.65545,
+            "lower_bound_mm": 62.16899,
+            "projection": [
+              -0.666666667,
+              0.666666667,
+              -0.333333333
+            ]
+          },
+          {
+            "step": 33,
+            "chord_mm": 31.241,
+            "lower_bound_mm": 60.23054,
+            "projection": [
+              -0.6401844,
+              0.76822128,
+              0.0
+            ]
+          },
+          {
+            "step": 34,
+            "chord_mm": 25.0,
+            "lower_bound_mm": 51.83477,
+            "projection": [
+              -0.28,
+              0.96,
+              0.0
+            ]
+          }
+        ]
+      },
+      "DriveLink": {
+        "centreline_mm": 71.9115,
+        "radius_mm": 9,
+        "max_chord_mm": 51.06124,
+        "worst_step": 0,
+        "lower_bound_mm": 55.11436,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 51.06124,
+            "lower_bound_mm": 55.11436,
+            "projection": [
+              0.293764912,
+              -0.587529824,
+              0.753996607
+            ]
+          }
+        ]
+      },
+      "StorageLink": {
+        "centreline_mm": 37.20796,
+        "radius_mm": 10,
+        "max_chord_mm": 33.70831,
+        "worst_step": 9,
+        "lower_bound_mm": 42.19022,
+        "minimum_shortfall_mm": 4.98226,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 32.12865,
+            "lower_bound_mm": 35.70796,
+            "projection": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "step": 7,
+            "chord_mm": 30.00417,
+            "lower_bound_mm": 38.37041,
+            "projection": [
+              -0.447213595,
+              0.0,
+              0.894427191
+            ]
+          },
+          {
+            "step": 9,
+            "chord_mm": 30.69609,
+            "lower_bound_mm": 42.19022,
+            "projection": [
+              -0.707106781,
+              0.0,
+              0.707106781
+            ]
+          },
+          {
+            "step": 20,
+            "chord_mm": 19.13766,
+            "lower_bound_mm": 30.9692,
+            "projection": [
+              -0.894427191,
+              0.0,
+              0.447213595
+            ]
+          },
+          {
+            "step": 26,
+            "chord_mm": 33.70831,
+            "lower_bound_mm": 35.83258,
+            "projection": [
+              0.894427191,
+              0.0,
+              0.447213595
+            ]
+          },
+          {
+            "step": 27,
+            "chord_mm": 19.5,
+            "lower_bound_mm": 32.0721,
+            "projection": [
+              -0.894427191,
+              0.0,
+              0.447213595
+            ]
+          }
+        ]
+      },
+      "DriverPower": {
+        "centreline_mm": 151.4115,
+        "radius_mm": 9,
+        "max_chord_mm": 109.17188,
+        "worst_step": 25,
+        "lower_bound_mm": 112.39129,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 103.54468,
+            "lower_bound_mm": 106.35536,
+            "projection": [
+              0.33318951,
+              0.864361193,
+              0.376649012
+            ]
+          },
+          {
+            "step": 4,
+            "chord_mm": 100.18732,
+            "lower_bound_mm": 103.66604,
+            "projection": [
+              0.224579308,
+              0.89332658,
+              0.3892708
+            ]
+          },
+          {
+            "step": 24,
+            "chord_mm": 102.58411,
+            "lower_bound_mm": 105.5442,
+            "projection": [
+              0.307065095,
+              0.872454792,
+              0.380175831
+            ]
+          },
+          {
+            "step": 25,
+            "chord_mm": 109.17188,
+            "lower_bound_mm": 112.39129,
+            "projection": [
+              0.288535832,
+              0.819808156,
+              0.494632854
+            ]
+          }
+        ]
+      },
+      "PiPower": {
+        "centreline_mm": 271.34867,
+        "radius_mm": 12,
+        "max_chord_mm": 121.74334,
+        "worst_step": 10,
+        "lower_bound_mm": 142.56131,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 114.00632,
+            "lower_bound_mm": 132.76335,
+            "projection": [
+              0.40824829,
+              0.40824829,
+              0.816496581
+            ]
+          },
+          {
+            "step": 10,
+            "chord_mm": 121.74334,
+            "lower_bound_mm": 142.56131,
+            "projection": [
+              0.40824829,
+              0.40824829,
+              0.816496581
+            ]
+          }
+        ]
+      },
+      "DigitalAudio": {
+        "centreline_mm": 323.39822,
+        "radius_mm": 8,
+        "max_chord_mm": 184.23083,
+        "worst_step": 28,
+        "lower_bound_mm": 198.19375,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 169.97059,
+            "lower_bound_mm": 183.30097,
+            "projection": [
+              -0.676587655,
+              0.682471026,
+              0.276518433
+            ]
+          },
+          {
+            "step": 14,
+            "chord_mm": 179.7387,
+            "lower_bound_mm": 193.98168,
+            "projection": [
+              -0.717708543,
+              0.645381326,
+              0.26149071
+            ]
+          },
+          {
+            "step": 28,
+            "chord_mm": 184.23083,
+            "lower_bound_mm": 198.19375,
+            "projection": [
+              -0.700208524,
+              0.629644874,
+              0.336534329
+            ]
+          },
+          {
+            "step": 29,
+            "chord_mm": 175.37389,
+            "lower_bound_mm": 188.54038,
+            "projection": [
+              -0.666666667,
+              0.666666667,
+              0.333333333
+            ]
+          },
+          {
+            "step": 37,
+            "chord_mm": 167.67826,
+            "lower_bound_mm": 181.51847,
+            "projection": [
+              -0.691801058,
+              0.620235431,
+              0.369755738
+            ]
+          },
+          {
+            "step": 38,
+            "chord_mm": 159.04716,
+            "lower_bound_mm": 173.49117,
+            "projection": [
+              -0.72934341,
+              0.653894091,
+              0.201198182
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "together": {
+    "steps": [
+      {
+        "index": 1,
+        "action": "RemoveWindow",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "BezelLip",
+          "gap_mm": 0.5
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 96.0
+      },
+      {
+        "index": 2,
+        "action": "AdvanceScreen",
+        "members": [
+          "BackFlex",
+          "DisplayPowerPlug",
+          "DriverPcb",
+          "DriverTop",
+          "FlexLink",
+          "MiniHdmiPlug",
+          "ScreenPanel210x160x2"
+        ],
+        "delta_xyz": [
+          0,
+          -30,
+          0
+        ],
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "fixed": {
+          "moving": "BackFlex",
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "RoofSideClosure_1",
+          "gap_mm": 0.6
+        },
+        "spare_gap_mm": 79.96462,
+        "part_checks": {
+          "BackFlex": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "RoofSideClosure_1",
+              "gap_mm": 0.6
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": []
+            },
+            "spare_gap_mm": 101.16007
+          },
+          "DisplayPowerPlug": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "Ssk",
+              "gap_mm": 18.12015
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": []
+            },
+            "spare_gap_mm": 80.3638
+          },
+          "DriverPcb": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 2.94
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": []
+            },
+            "spare_gap_mm": 81.0
+          },
+          "DriverTop": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 2.94
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": []
+            },
+            "spare_gap_mm": 82.6
+          },
+          "FlexLink": {
+            "single_box": {
+              "intersections_mm3": {
+                "MainEnclosureShell": 93.2979
+              },
+              "touching": []
+            },
+            "segmented": {
+              "full_volume_mm3": 318.07985,
+              "slice_volume_mm3": 318.07985,
+              "slice_boxes": [
+                [
+                  -95.0,
+                  1.9,
+                  182.0,
+                  -92.0,
+                  2.5,
+                  200.0
+                ],
+                [
+                  -92.0,
+                  1.9,
+                  182.0,
+                  -89.0,
+                  2.5,
+                  200.0
+                ],
+                [
+                  -89.0,
+                  1.9,
+                  182.0,
+                  -86.0,
+                  2.89698,
+                  200.0
+                ],
+                [
+                  -86.0,
+                  2.27671,
+                  182.0,
+                  -83.0,
+                  4.18345,
+                  200.0
+                ],
+                [
+                  -83.0,
+                  3.48724,
+                  182.0,
+                  -80.0,
+                  6.80444,
+                  200.0
+                ],
+                [
+                  -80.0,
+                  5.89556,
+                  182.0,
+                  -77.0,
+                  9.21276,
+                  200.0
+                ],
+                [
+                  -77.0,
+                  8.51655,
+                  182.0,
+                  -74.0,
+                  10.42329,
+                  200.0
+                ],
+                [
+                  -74.0,
+                  9.80302,
+                  182.0,
+                  -71.0,
+                  10.8,
+                  200.0
+                ],
+                [
+                  -71.0,
+                  10.2,
+                  182.0,
+                  -68.0,
+                  10.8,
+                  200.0
+                ]
+              ]
+            },
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 1.5
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": []
+            },
+            "spare_gap_mm": 85.49994
+          },
+          "MiniHdmiPlug": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "Ssk",
+              "gap_mm": 4.7
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": []
+            },
+            "spare_gap_mm": 79.96462
+          },
+          "ScreenPanel210x160x2": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 0.6
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": []
+            },
+            "spare_gap_mm": 93.0
+          }
+        },
+        "removed_before": [
+          "ActiveArea200x150",
+          "DriverPower",
+          "FrontInsert",
+          "PixelEye27",
+          "PixelEyeTop27",
+          "PixelEyeTop_39",
+          "PixelEye_39",
+          "PixelMouth",
+          "PixelSmileHighlight",
+          "ScreenCurvedCover",
+          "VideoLink"
+        ],
+        "parked_boxes": {}
+      },
+      {
+        "index": 3,
+        "action": "PullMiniHdmiPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "DriverPcb",
+            "DriverTop"
+          ],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 5.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": []
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 109.8924,
+        "delta_xyz": [
+          12,
+          0,
+          0
+        ],
+        "end_box": [
+          38.5,
+          -23.3,
+          163.0,
+          57.5,
+          -15.7,
+          177.0
+        ]
+      },
+      {
+        "index": 4,
+        "action": "PullDisplayPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "DriverPcb",
+            "DriverTop"
+          ],
+          "nearest": "ScreenPanel210x160x2",
+          "gap_mm": 5.7
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 5.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 110.18321,
+        "delta_xyz": [
+          12,
+          0,
+          0
+        ],
+        "end_box": [
+          38.5,
+          -23.3,
+          182.0,
+          57.5,
+          -15.7,
+          192.0
+        ]
+      },
+      {
+        "index": 5,
+        "action": "RemoveScreen",
+        "members": [
+          "BackFlex",
+          "DriverPcb",
+          "DriverTop",
+          "FlexLink",
+          "ScreenPanel210x160x2"
+        ],
+        "delta_xyz": [
+          0,
+          -85,
+          0
+        ],
+        "other_plugs": {
+          "moving": "ScreenPanel210x160x2",
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 5.7
+        },
+        "fixed": {
+          "moving": "ScreenPanel210x160x2",
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "BrowUnderside",
+          "gap_mm": 2.1493
+        },
+        "spare_gap_mm": 111.0,
+        "part_checks": {
+          "BackFlex": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "BrowUnderside",
+              "gap_mm": 3.39925
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "DisplayPowerPlug",
+              "gap_mm": 133.54078
+            },
+            "spare_gap_mm": 128.72203
+          },
+          "DriverPcb": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "ScreenBezel",
+              "gap_mm": 8.5
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "DisplayPowerPlug",
+              "gap_mm": 12.0
+            },
+            "spare_gap_mm": 111.0
+          },
+          "DriverTop": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "ScreenBezel",
+              "gap_mm": 9.36002
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "DisplayPowerPlug",
+              "gap_mm": 12.0
+            },
+            "spare_gap_mm": 112.6
+          },
+          "FlexLink": {
+            "single_box": {
+              "intersections_mm3": {},
+              "touching": []
+            },
+            "segmented": {
+              "full_volume_mm3": 318.07985,
+              "slice_volume_mm3": 318.07985,
+              "slice_boxes": [
+                [
+                  -95.0,
+                  -28.1,
+                  182.0,
+                  -92.0,
+                  -27.5,
+                  200.0
+                ],
+                [
+                  -92.0,
+                  -28.1,
+                  182.0,
+                  -89.0,
+                  -27.5,
+                  200.0
+                ],
+                [
+                  -89.0,
+                  -28.1,
+                  182.0,
+                  -86.0,
+                  -27.10302,
+                  200.0
+                ],
+                [
+                  -86.0,
+                  -27.72329,
+                  182.0,
+                  -83.0,
+                  -25.81655,
+                  200.0
+                ],
+                [
+                  -83.0,
+                  -26.51276,
+                  182.0,
+                  -80.0,
+                  -23.19556,
+                  200.0
+                ],
+                [
+                  -80.0,
+                  -24.10444,
+                  182.0,
+                  -77.0,
+                  -20.78724,
+                  200.0
+                ],
+                [
+                  -77.0,
+                  -21.48345,
+                  182.0,
+                  -74.0,
+                  -19.57671,
+                  200.0
+                ],
+                [
+                  -74.0,
+                  -20.19698,
+                  182.0,
+                  -71.0,
+                  -19.2,
+                  200.0
+                ],
+                [
+                  -71.0,
+                  -19.8,
+                  182.0,
+                  -68.0,
+                  -19.2,
+                  200.0
+                ]
+              ]
+            },
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "BrowUnderside",
+              "gap_mm": 13.39925
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "DisplayPowerPlug",
+              "gap_mm": 106.5
+            },
+            "spare_gap_mm": 114.901
+          },
+          "ScreenPanel210x160x2": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "BrowUnderside",
+              "gap_mm": 2.1493
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "DisplayPowerPlug",
+              "gap_mm": 5.7
+            },
+            "spare_gap_mm": 123.0
+          }
+        },
+        "removed_before": [
+          "ActiveArea200x150",
+          "DriverPower",
+          "FrontInsert",
+          "PixelEye27",
+          "PixelEyeTop27",
+          "PixelEyeTop_39",
+          "PixelEye_39",
+          "PixelMouth",
+          "PixelSmileHighlight",
+          "ScreenCurvedCover",
+          "VideoLink"
+        ],
+        "parked_boxes": {
+          "MiniHdmiPlug": [
+            38.5,
+            -23.3,
+            163.0,
+            57.5,
+            -15.7,
+            177.0
+          ],
+          "DisplayPowerPlug": [
+            38.5,
+            -23.3,
+            182.0,
+            57.5,
+            -15.7,
+            192.0
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "action": "ShiftMiniHdmiPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "Ssk",
+          "gap_mm": 4.7
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 5.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 81.81895,
+        "delta_xyz": [
+          0,
+          30,
+          0
+        ],
+        "end_box": [
+          38.5,
+          6.7,
+          163.0,
+          57.5,
+          14.3,
+          177.0
+        ]
+      },
+      {
+        "index": 7,
+        "action": "ShiftDisplayPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "UsbHub",
+          "gap_mm": 11.13283
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 5.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 82.20912,
+        "delta_xyz": [
+          0,
+          30,
+          0
+        ],
+        "end_box": [
+          38.5,
+          6.7,
+          182.0,
+          57.5,
+          14.3,
+          192.0
+        ]
+      },
+      {
+        "index": 8,
+        "action": "ShiftDisplayPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 2.22791
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 5.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 82.20912,
+        "delta_xyz": [
+          0,
+          0,
+          33
+        ],
+        "end_box": [
+          38.5,
+          6.7,
+          215.0,
+          57.5,
+          14.3,
+          225.0
+        ]
+      },
+      {
+        "index": 9,
+        "action": "ShiftMiniHdmiPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "Ssk",
+          "gap_mm": 4.7
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 3.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 81.81895,
+        "delta_xyz": [
+          0,
+          0,
+          35
+        ],
+        "end_box": [
+          38.5,
+          6.7,
+          198.0,
+          57.5,
+          14.3,
+          212.0
+        ]
+      },
+      {
+        "index": 10,
+        "action": "RemoveHatch",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "SlopedUpperArmour",
+          "gap_mm": 0.5
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 66.27434
+        },
+        "nearest_spare": "UpperSpace",
+        "spare_gap_mm": 7.46959
+      },
+      {
+        "index": 11,
+        "action": "RemoveOptical",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "LeftSpace",
+          "gap_mm": 3.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 57.07136
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 7.0
+      },
+      {
+        "index": 12,
+        "action": "PullPiPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "PiC"
+          ],
+          "nearest": "PiBack",
+          "gap_mm": 1.5
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 91.57172
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 40.0,
+        "delta_xyz": [
+          0,
+          0,
+          -12
+        ],
+        "end_box": [
+          -49.3,
+          46.0,
+          132.0,
+          -38.3,
+          54.0,
+          147.5
+        ]
+      },
+      {
+        "index": 13,
+        "action": "PullPiVideoPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "PiHdmiA"
+          ],
+          "nearest": "PiBack",
+          "gap_mm": 1.5
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 3.8
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 40.0,
+        "delta_xyz": [
+          0,
+          0,
+          -12
+        ],
+        "end_box": [
+          -34.5,
+          46.0,
+          128.0,
+          -23.5,
+          54.0,
+          147.5
+        ]
+      },
+      {
+        "index": 14,
+        "action": "PullPiAudioPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "PiUsb2"
+          ],
+          "nearest": "PiTop",
+          "gap_mm": 3.61421
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 30.19752
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 51.66237,
+        "delta_xyz": [
+          14,
+          0,
+          0
+        ],
+        "end_box": [
+          47.0,
+          36.0,
+          163.0,
+          63.0,
+          44.0,
+          177.0
+        ]
+      },
+      {
+        "index": 15,
+        "action": "PullHubDrivePlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "UsbHub"
+          ],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 10.94
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiAudioPlug",
+          "gap_mm": 9.01388
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 59.60076,
+        "delta_xyz": [
+          0,
+          14,
+          0
+        ],
+        "end_box": [
+          71.5,
+          52.0,
+          152.0,
+          86.5,
+          64.0,
+          160.0
+        ]
+      },
+      {
+        "index": 16,
+        "action": "RemoveCore",
+        "members": [
+          "HubLink",
+          "HubStoragePlug",
+          "HubUpPlug",
+          "PiBack",
+          "PiBoard",
+          "PiC",
+          "PiCooler",
+          "PiGpio",
+          "PiHdmiA",
+          "PiHdmiB",
+          "PiJack",
+          "PiNetwork",
+          "PiTop",
+          "PiUsb2",
+          "PiUsb3",
+          "PiUsbPlug",
+          "Ssk",
+          "StorageLink",
+          "StoragePlug",
+          "UsbHub"
+        ],
+        "delta_xyz": [
+          0,
+          -150,
+          0
+        ],
+        "other_plugs": {
+          "moving": "PiUsbPlug",
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 3.0
+        },
+        "fixed": {
+          "moving": "UsbHub",
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 0.72
+        },
+        "spare_gap_mm": 37.4,
+        "part_checks": {
+          "HubLink": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 9.47
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MiniHdmiPlug",
+              "gap_mm": 7.75
+            },
+            "spare_gap_mm": 43.87055
+          },
+          "HubStoragePlug": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 4.22
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "HubDrivePlug",
+              "gap_mm": 28.20018
+            },
+            "spare_gap_mm": 82.68918
+          },
+          "HubUpPlug": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 4.22
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "PiAudioPlug",
+              "gap_mm": 11.01136
+            },
+            "spare_gap_mm": 68.4708
+          },
+          "PiBack": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 9.44
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "DisplayPowerPlug",
+              "gap_mm": 8.5
+            },
+            "spare_gap_mm": 37.4
+          },
+          "PiBoard": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 9.44
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "DisplayPowerPlug",
+              "gap_mm": 8.5
+            },
+            "spare_gap_mm": 40.4
+          },
+          "PiC": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "LeftSpace",
+              "gap_mm": 40.40408
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "PiPowerPlug",
+              "gap_mm": 12.0
+            },
+            "spare_gap_mm": 42.0
+          },
+          "PiCooler": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 19.44
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "PiVideoPlug",
+              "gap_mm": 28.5
+            },
+            "spare_gap_mm": 42.04759
+          },
+          "PiGpio": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 10.44
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "DisplayPowerPlug",
+              "gap_mm": 35.5
+            },
+            "spare_gap_mm": 51.31277
+          },
+          "PiHdmiA": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "LeftSpace",
+              "gap_mm": 45.412
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "PiVideoPlug",
+              "gap_mm": 12.0
+            },
+            "spare_gap_mm": 42.0
+          },
+          "PiHdmiB": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "LeftSpace",
+              "gap_mm": 53.15073
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "PiVideoPlug",
+              "gap_mm": 12.81601
+            },
+            "spare_gap_mm": 42.0
+          },
+          "PiJack": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 53.44
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "PiVideoPlug",
+              "gap_mm": 21.78302
+            },
+            "spare_gap_mm": 42.0
+          },
+          "PiNetwork": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 11.69
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MiniHdmiPlug",
+              "gap_mm": 5.5
+            },
+            "spare_gap_mm": 48.75
+          },
+          "PiTop": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 9.44
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "DisplayPowerPlug",
+              "gap_mm": 8.5
+            },
+            "spare_gap_mm": 42.0
+          },
+          "PiUsb2": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "RightSpace",
+              "gap_mm": 45.17743
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "PiAudioPlug",
+              "gap_mm": 14.0
+            },
+            "spare_gap_mm": 42.0
+          },
+          "PiUsb3": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 31.19
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MiniHdmiPlug",
+              "gap_mm": 6.14919
+            },
+            "spare_gap_mm": 42.53895
+          },
+          "PiUsbPlug": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 31.44
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MiniHdmiPlug",
+              "gap_mm": 3.0
+            },
+            "spare_gap_mm": 52.13444
+          },
+          "Ssk": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 5.4
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "PiAudioPlug",
+              "gap_mm": 4.0
+            },
+            "spare_gap_mm": 62.0
+          },
+          "StorageLink": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 9.22
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "HubDrivePlug",
+              "gap_mm": 36.87818
+            },
+            "spare_gap_mm": 82.87491
+          },
+          "StoragePlug": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 8.4
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "HubDrivePlug",
+              "gap_mm": 55.88604
+            },
+            "spare_gap_mm": 80.94134
+          },
+          "UsbHub": {
+            "fixed": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "MainEnclosureShell",
+              "gap_mm": 0.72
+            },
+            "other_plugs": {
+              "intersections_mm3": {},
+              "touching": [],
+              "nearest": "PiAudioPlug",
+              "gap_mm": 5.0
+            },
+            "spare_gap_mm": 73.75636
+          }
+        },
+        "removed_before": [
+          "ActiveArea200x150",
+          "AdapterEnd",
+          "AdapterMargin",
+          "BackFlex",
+          "DigitalAudio",
+          "Drive",
+          "DriveLink",
+          "DriveLugs",
+          "DriverPcb",
+          "DriverPower",
+          "DriverTop",
+          "FlexLink",
+          "FrontInsert",
+          "HubPower",
+          "PiPower",
+          "PixelEye27",
+          "PixelEyeTop27",
+          "PixelEyeTop_39",
+          "PixelEye_39",
+          "PixelMouth",
+          "PixelSmileHighlight",
+          "ScreenCurvedCover",
+          "ScreenPanel210x160x2",
+          "SlotHatch",
+          "TopSlotTrim",
+          "VideoLink"
+        ],
+        "parked_boxes": {
+          "MiniHdmiPlug": [
+            38.5,
+            6.7,
+            198.0,
+            57.5,
+            14.3,
+            212.0
+          ],
+          "DisplayPowerPlug": [
+            38.5,
+            6.7,
+            215.0,
+            57.5,
+            14.3,
+            225.0
+          ],
+          "PiPowerPlug": [
+            -49.3,
+            46.0,
+            132.0,
+            -38.3,
+            54.0,
+            147.5
+          ],
+          "PiVideoPlug": [
+            -34.5,
+            46.0,
+            128.0,
+            -23.5,
+            54.0,
+            147.5
+          ],
+          "PiAudioPlug": [
+            47.0,
+            36.0,
+            163.0,
+            63.0,
+            44.0,
+            177.0
+          ],
+          "HubDrivePlug": [
+            71.5,
+            52.0,
+            152.0,
+            86.5,
+            64.0,
+            160.0
+          ]
+        }
+      },
+      {
+        "index": 17,
+        "action": "RemoveBatteryLift",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 2.90858
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiVideoPlug",
+          "gap_mm": 26.0
+        },
+        "nearest_spare": "LowerSpace",
+        "spare_gap_mm": 3.0
+      },
+      {
+        "index": 18,
+        "action": "ShiftMiniHdmiPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 14.53972
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 3.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 83.77553,
+        "delta_xyz": [
+          -9,
+          0,
+          0
+        ],
+        "end_box": [
+          29.5,
+          6.7,
+          198.0,
+          48.5,
+          14.3,
+          212.0
+        ]
+      },
+      {
+        "index": 19,
+        "action": "ShiftMiniHdmiPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 14.53972
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 3.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 80.26419,
+        "delta_xyz": [
+          0,
+          0,
+          -53
+        ],
+        "end_box": [
+          29.5,
+          6.7,
+          145.0,
+          48.5,
+          14.3,
+          159.0
+        ]
+      },
+      {
+        "index": 20,
+        "action": "ShiftDisplayPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 2.22791
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiAudioPlug",
+          "gap_mm": 43.75946
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 90.12957,
+        "delta_xyz": [
+          -9,
+          0,
+          0
+        ],
+        "end_box": [
+          29.5,
+          6.7,
+          215.0,
+          48.5,
+          14.3,
+          225.0
+        ]
+      },
+      {
+        "index": 21,
+        "action": "ShiftDisplayPowerPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 2.22791
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MiniHdmiPlug",
+          "gap_mm": 8.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 80.26419,
+        "delta_xyz": [
+          0,
+          0,
+          -48
+        ],
+        "end_box": [
+          29.5,
+          6.7,
+          167.0,
+          48.5,
+          14.3,
+          177.0
+        ]
+      },
+      {
+        "index": 22,
+        "action": "ShiftPiAudioPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 34.44
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "HubDrivePlug",
+          "gap_mm": 11.67262
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 56.82429,
+        "delta_xyz": [
+          0,
+          0,
+          -15
+        ],
+        "end_box": [
+          47.0,
+          36.0,
+          148.0,
+          63.0,
+          44.0,
+          162.0
+        ]
+      },
+      {
+        "index": 23,
+        "action": "ShiftPiAudioPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 34.44
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "HubDrivePlug",
+          "gap_mm": 11.67262
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 51.92302,
+        "delta_xyz": [
+          -13,
+          0,
+          0
+        ],
+        "end_box": [
+          34.0,
+          36.0,
+          148.0,
+          50.0,
+          44.0,
+          162.0
+        ]
+      },
+      {
+        "index": 24,
+        "action": "ShiftHubDrivePlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 10.94
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiAudioPlug",
+          "gap_mm": 8.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 33.76759,
+        "delta_xyz": [
+          -36,
+          0,
+          0
+        ],
+        "end_box": [
+          35.5,
+          52.0,
+          152.0,
+          50.5,
+          64.0,
+          160.0
+        ]
+      },
+      {
+        "index": 25,
+        "action": "RemoveLeftForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 0.72
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 4.7
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 4.0
+      },
+      {
+        "index": 26,
+        "action": "RemoveStereoForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 6.72
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 38.5
+        },
+        "nearest_spare": "UpperSpace",
+        "spare_gap_mm": 4.0
+      },
+      {
+        "index": 27,
+        "action": "PullDacPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "Dac"
+          ],
+          "nearest": "DacSupply",
+          "gap_mm": 11.48203
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 111.82459
+        },
+        "nearest_spare": "UpperSpace",
+        "spare_gap_mm": 29.27456,
+        "delta_xyz": [
+          0,
+          -12,
+          0
+        ],
+        "end_box": [
+          -72.0,
+          144.0,
+          213.0,
+          -60.0,
+          154.0,
+          221.0
+        ]
+      },
+      {
+        "index": 28,
+        "action": "ShiftDacPlug",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "Dac",
+          "gap_mm": 12.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "PiPowerPlug",
+          "gap_mm": 97.33828
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 22.47221,
+        "delta_xyz": [
+          0,
+          0,
+          -30
+        ],
+        "end_box": [
+          -72.0,
+          144.0,
+          183.0,
+          -60.0,
+          154.0,
+          191.0
+        ]
+      },
+      {
+        "index": 29,
+        "action": "RemoveDacForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 4.44
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DacPlug",
+          "gap_mm": 8.0
+        },
+        "nearest_spare": "UpperSpace",
+        "spare_gap_mm": 22.0
+      },
+      {
+        "index": 30,
+        "action": "RemoveRightForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 0.72
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "HubDrivePlug",
+          "gap_mm": 3.5
+        },
+        "nearest_spare": "LowerSpace",
+        "spare_gap_mm": 8.0
+      },
+      {
+        "index": 31,
+        "action": "RemovePowerForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "BassAmp",
+          "gap_mm": 3.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 7.0
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 10.0
+      },
+      {
+        "index": 32,
+        "action": "RemoveSubForward",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "RearCoolingFin5",
+          "gap_mm": 17.26268
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DisplayPowerPlug",
+          "gap_mm": 3.5
+        },
+        "nearest_spare": "MidSpace",
+        "spare_gap_mm": 2.0
+      },
+      {
+        "index": 33,
+        "action": "RemoveNozzle",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "BassNozzleShell",
+          "gap_mm": 0.7
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DacPlug",
+          "gap_mm": 99.48867
+        },
+        "nearest_spare": "LowerSpace",
+        "spare_gap_mm": 17.24885
+      },
+      {
+        "index": 34,
+        "action": "RemoveWoofer",
+        "fixed": {
+          "intersections_mm3": {},
+          "touching": [
+            "WooferMountSeat"
+          ],
+          "nearest": "MainEnclosureShell",
+          "gap_mm": 1.0
+        },
+        "other_plugs": {
+          "intersections_mm3": {},
+          "touching": [],
+          "nearest": "DacPlug",
+          "gap_mm": 52.79526
+        },
+        "nearest_spare": "LowerSpace",
+        "spare_gap_mm": 29.20099
+      }
+    ],
+    "carried_while_connected": [
+      "HubStoragePlug",
+      "HubUpPlug",
+      "PiUsbPlug",
+      "StoragePlug"
+    ],
+    "minimum_parked_gap_mm": 3.0,
+    "minimum_spare_gap_mm": 2.0,
+    "parked_at_end": [
+      "DacPlug",
+      "DisplayPowerPlug",
+      "HubDrivePlug",
+      "MiniHdmiPlug",
+      "PiAudioPlug",
+      "PiPowerPlug",
+      "PiVideoPlug"
+    ],
+    "length_tests": {
+      "VideoLink": {
+        "centreline_mm": 184.39822,
+        "radius_mm": 12,
+        "max_chord_mm": 122.35808,
+        "worst_step": 13,
+        "lower_bound_mm": 159.83379,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 89.5014,
+            "lower_bound_mm": 125.52892,
+            "projection": [
+              0.816496581,
+              -0.40824829,
+              0.40824829
+            ]
+          },
+          {
+            "step": 2,
+            "chord_mm": 106.2097,
+            "lower_bound_mm": 137.77637,
+            "projection": [
+              0.816496581,
+              -0.40824829,
+              0.40824829
+            ]
+          },
+          {
+            "step": 3,
+            "chord_mm": 114.94564,
+            "lower_bound_mm": 147.57433,
+            "projection": [
+              0.816496581,
+              -0.40824829,
+              0.40824829
+            ]
+          },
+          {
+            "step": 6,
+            "chord_mm": 99.71209,
+            "lower_bound_mm": 136.26691,
+            "projection": [
+              0.867497651,
+              -0.396140546,
+              0.300866237
+            ]
+          },
+          {
+            "step": 9,
+            "chord_mm": 115.18463,
+            "lower_bound_mm": 152.44245,
+            "projection": [
+              0.750968221,
+              -0.342927685,
+              0.56431138
+            ]
+          },
+          {
+            "step": 13,
+            "chord_mm": 122.35808,
+            "lower_bound_mm": 159.83379,
+            "projection": [
+              0.706941456,
+              -0.322822977,
+              0.629300487
+            ]
+          },
+          {
+            "step": 18,
+            "chord_mm": 116.17013,
+            "lower_bound_mm": 153.4907,
+            "projection": [
+              0.666666667,
+              -0.333333333,
+              0.666666667
+            ]
+          },
+          {
+            "step": 19,
+            "chord_mm": 90.2358,
+            "lower_bound_mm": 125.84765,
+            "projection": [
+              0.858860875,
+              -0.437741994,
+              0.265969819
+            ]
+          }
+        ]
+      },
+      "HubLink": {
+        "centreline_mm": 50.4115,
+        "radius_mm": 9,
+        "max_chord_mm": 31.62278,
+        "worst_step": 0,
+        "lower_bound_mm": 43.51345,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 31.62278,
+            "lower_bound_mm": 43.51345,
+            "projection": [
+              0.707106781,
+              0.707106781,
+              0.0
+            ]
+          }
+        ]
+      },
+      "DriveLink": {
+        "centreline_mm": 71.9115,
+        "radius_mm": 9,
+        "max_chord_mm": 51.06124,
+        "worst_step": 0,
+        "lower_bound_mm": 55.11436,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 51.06124,
+            "lower_bound_mm": 55.11436,
+            "projection": [
+              0.293764912,
+              -0.587529824,
+              0.753996607
+            ]
+          }
+        ]
+      },
+      "StorageLink": {
+        "centreline_mm": 37.20796,
+        "radius_mm": 10,
+        "max_chord_mm": 32.12865,
+        "worst_step": 0,
+        "lower_bound_mm": 35.70796,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 32.12865,
+            "lower_bound_mm": 35.70796,
+            "projection": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "DriverPower": {
+        "centreline_mm": 151.4115,
+        "radius_mm": 9,
+        "max_chord_mm": 130.35145,
+        "worst_step": 2,
+        "lower_bound_mm": 133.50202,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 103.54468,
+            "lower_bound_mm": 106.35536,
+            "projection": [
+              0.33318951,
+              0.864361193,
+              0.376649012
+            ]
+          },
+          {
+            "step": 2,
+            "chord_mm": 130.35145,
+            "lower_bound_mm": 133.50202,
+            "projection": [
+              0.264669097,
+              0.916752378,
+              0.299191153
+            ]
+          },
+          {
+            "step": 4,
+            "chord_mm": 127.70082,
+            "lower_bound_mm": 131.45445,
+            "projection": [
+              0.176193071,
+              0.935780975,
+              0.305401323
+            ]
+          },
+          {
+            "step": 7,
+            "chord_mm": 100.18732,
+            "lower_bound_mm": 103.66604,
+            "projection": [
+              0.224579308,
+              0.89332658,
+              0.3892708
+            ]
+          },
+          {
+            "step": 8,
+            "chord_mm": 92.47973,
+            "lower_bound_mm": 95.70012,
+            "projection": [
+              0.243296565,
+              0.967779668,
+              0.064879084
+            ]
+          },
+          {
+            "step": 20,
+            "chord_mm": 95.07103,
+            "lower_bound_mm": 97.73785,
+            "projection": [
+              0.33133123,
+              0.941401431,
+              0.06311071
+            ]
+          },
+          {
+            "step": 21,
+            "chord_mm": 109.17188,
+            "lower_bound_mm": 112.39129,
+            "projection": [
+              0.288535832,
+              0.819808156,
+              0.494632854
+            ]
+          }
+        ]
+      },
+      "PiPower": {
+        "centreline_mm": 271.34867,
+        "radius_mm": 12,
+        "max_chord_mm": 121.74334,
+        "worst_step": 12,
+        "lower_bound_mm": 142.56131,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 114.00632,
+            "lower_bound_mm": 132.76335,
+            "projection": [
+              0.40824829,
+              0.40824829,
+              0.816496581
+            ]
+          },
+          {
+            "step": 12,
+            "chord_mm": 121.74334,
+            "lower_bound_mm": 142.56131,
+            "projection": [
+              0.40824829,
+              0.40824829,
+              0.816496581
+            ]
+          }
+        ]
+      },
+      "DigitalAudio": {
+        "centreline_mm": 323.39822,
+        "radius_mm": 8,
+        "max_chord_mm": 184.23083,
+        "worst_step": 22,
+        "lower_bound_mm": 198.19375,
+        "minimum_shortfall_mm": 0,
+        "evaluated_stops": [
+          {
+            "step": 0,
+            "chord_mm": 169.97059,
+            "lower_bound_mm": 183.30097,
+            "projection": [
+              -0.676587655,
+              0.682471026,
+              0.276518433
+            ]
+          },
+          {
+            "step": 14,
+            "chord_mm": 179.7387,
+            "lower_bound_mm": 193.98168,
+            "projection": [
+              -0.717708543,
+              0.645381326,
+              0.26149071
+            ]
+          },
+          {
+            "step": 22,
+            "chord_mm": 184.23083,
+            "lower_bound_mm": 198.19375,
+            "projection": [
+              -0.700208524,
+              0.629644874,
+              0.336534329
+            ]
+          },
+          {
+            "step": 23,
+            "chord_mm": 175.37389,
+            "lower_bound_mm": 188.54038,
+            "projection": [
+              -0.666666667,
+              0.666666667,
+              0.333333333
+            ]
+          },
+          {
+            "step": 27,
+            "chord_mm": 167.67826,
+            "lower_bound_mm": 181.51847,
+            "projection": [
+              -0.691801058,
+              0.620235431,
+              0.369755738
+            ]
+          },
+          {
+            "step": 28,
+            "chord_mm": 159.04716,
+            "lower_bound_mm": 173.49117,
+            "projection": [
+              -0.72934341,
+              0.653894091,
+              0.201198182
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
