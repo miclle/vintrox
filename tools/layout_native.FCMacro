@@ -17,6 +17,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from layout_catalog import (BASIS, GROUPS, HIDDEN, MODEL, STEP, candidate, exchange, group_id,
                             group_label, membership, transparency)
+from layout_covers import INSERTS
 from layout_geometry import (INPUT, PANEL, SOURCE, WOOFER, bounds, digest, read, save,
                              source_model, valid)
 from study_layout import FILES, design, load_inputs
@@ -82,9 +83,12 @@ def build():
     doc.ConceptStatus.ParameterWorkflow = "屏幕沿用原参数表。其余用 cad/layout 四份参数和 tools/build_layout.sh 重建。"
     doc.Parameters.Label = "外观基线参数与依据"
     for key, shape in layout.changes.items():
-        original = doc.getObject(key)
-        added(doc, candidate(key), "候选 · "+original.Label, shape, original.ViewObject.ShapeColor[:3],
-              "局部让位试验，对照件 "+key+" 保持原几何")
+        parent, label = INSERTS.get(key, (key, None))
+        original = doc.getObject(parent)
+        trial = added(doc, candidate(key), "候选 · "+(label or original.Label),
+                      shape, original.ViewObject.ShapeColor[:3], "检修与让位试验，原件 "+parent+" 保持原几何")
+        trial.addProperty("App::PropertyString", "RenderMaterial", "Layout")
+        trial.RenderMaterial = getattr(original, "RenderMaterial", "paint")
     for key, item in layout.items.items():
         if key == PANEL:
             continue
@@ -123,7 +127,7 @@ def build():
     save(work/"build.json", {"fcstd_sha256": digest(model), "source_sha256": digest(SOURCE),
                              "input_sha256": {k: digest(inputs/(k+".json")) for k in FILES},
                              "groups": groups, "exchange": exchange(layout),
-                             "replacement": {k: candidate(k) for k in layout.changes}})
+                             "parent": {candidate(k): INSERTS.get(k, (k,))[0] for k in layout.changes}})
 
 
 def collect(doc):
@@ -176,8 +180,9 @@ def check_native(doc, info):
                               "label": obj.Label, "group": key, "visible": bool(v.Visibility)}
     if len({m["label"] for m in material.values()}) != len(parts):
         raise ValueError("Duplicate part label")
-    for old, new in info["replacement"].items():
-        if material[old]["rgb"] != material[new]["rgb"]:
+    for new, old in info["parent"].items():
+        if (material[old]["rgb"] != material[new]["rgb"]
+                or parts[new].RenderMaterial != getattr(parts[old], "RenderMaterial", "paint")):
             raise ValueError(f"Trial colour mismatch {new}")
     return material, len(source_rgb)
 

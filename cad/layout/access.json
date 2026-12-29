@@ -1,5 +1,21 @@
 {
   "units": "mm",
+  "covers": {
+    "front_lip_beyond_panel": 0.5,
+    "slot_centre_y": 80,
+    "slot_cover_width_depth": [144, 24],
+    "part_gap": 0.5,
+    "front_travel": 115,
+    "slot_travel": 155,
+    "nozzle_gap": 0.7,
+    "nozzle_travel": 105,
+    "nozzle_local_boxes": [
+      [-70, -61, 52.7, 70, 68.5, 108],
+      [-27, -66, 40, 27, -47, 61],
+      [-69.5, 26, 49.5, -38.5, 54, 61],
+      [38.5, 26, 49.5, 69.5, 54, 61]
+    ]
+  },
   "audio_relief": {
     "woofer_pilot_diameter": 6,
     "woofer_outward_travel": 165,
@@ -31,6 +47,12 @@
     "Power": ["供电模块前移绕开提手", ["Power"], [[0,0,34],[0,-8,0],[0,0,150]]],
     "Left": ["左声道试块前移上提", ["LeftSpace"], [[0,-25,0],[0,0,300]]],
     "Right": ["右声道试块前移上提", ["RightSpace"], [[0,-25,0],[0,0,300]]],
+    "LeftForward": ["左声道试块前抽", ["LeftSpace"], [[0,-255,0]]],
+    "RightForward": ["右声道试块前抽", ["RightSpace"], [[0,-255,0]]],
+    "StereoForward": ["左右功放下移前抽", ["StereoAmp"], [[0,0,-30],[0,-255,0]]],
+    "PowerForward": ["供电模块下移前抽", ["Power"], [[0,0,-30],[0,-255,0]]],
+    "DacForward": ["独立 DAC 前抽", ["Dac"], [[0,-300,0]]],
+    "SubForward": ["低音功放前移下沉再前抽", ["BassAmp"], [[0,-70,0],[0,0,-35],[0,-200,0]]],
     "Stereo": ["左右功放向上", ["StereoAmp"], [[0,0,155]]],
     "Sub": ["低音功放向上", ["BassAmp"], [[0,0,165]]],
     "SubBypass": ["低音功放抬起后绕开提手", ["BassAmp"], [[0,0,34],[0,-50,0],[0,0,135]]],

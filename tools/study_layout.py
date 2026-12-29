@@ -9,6 +9,7 @@ from itertools import combinations
 from pathlib import Path
 
 from layout_access import access_trials, acoustic_trials
+from layout_covers import INSERTS, release_sets, skin_witnesses, split_covers
 from layout_geometry import (
     EPS_LENGTH, EPS_VOLUME, INPUT, PANEL, SOURCE, WOOFER, Obstacles, block, bounds,
     box_gap, common_volume, digest, dimensions, mm, read, save, source_model, valid,
@@ -49,6 +50,7 @@ def design(source, p):
     items.update(wires)
     changes, ports, passages = acoustic_trials(source, changes, items, access["audio_relief"])
     probes, moving = access_trials(items, access)
+    split_covers(source, changes, probes, moving, access["covers"])
     items.update(ports)
     items.update(probes)
     if set(items).intersection(source) != {PANEL, WOOFER}:
@@ -81,62 +83,31 @@ def peer_checks(interior):
             "positive_gaps_to_3mm": sorted(close, key=lambda r: r[2])}
 
 
-def release_sets(layout, shell):
-    # Explicit disassembly scenarios. Always report the closed state first.
-    front_face = {"BezelLip", "ScreenBezel", "ScreenCurvedCover", "ActiveArea200x150"}
-    front_face.update(k for k in shell if k.startswith("Pixel"))
-    front_face.add("FlexLink")
-    after_panel = front_face | {PANEL, "BackFlex", "MiniHdmiPlug", "DisplayPowerPlug",
-                                "VideoLink", "DriverPower"}
-    after_driver = after_panel | {"DriverPcb", "DriverTop", "StoragePlug", "StorageLink"}
-    after_drive = after_driver | {"Ssk", "PiPower"}
-    roof = {"SlopedUpperArmour", "TopSlotTrim"}
-    roof.update(k for k in shell if k.startswith(("RoofAccess", "RoofRaisedRib")))
-    sub = roof | {"BassFeed", "WooferPair", "BassSupply", "DacSupply"}
-    optical = roof | {"DriveLink"}
-    stereo = roof | {"AmpFeed", "AmpSupply", "LeftPair", "RightPair"}
-    power = roof | {"PiPower", "BatteryPath", "DriverPower", "HubPower", "DacSupply",
-                    "AmpSupply", "BassSupply", "InletPath"}
-    after_optical = optical | set(layout.moving["RemoveOptical"])
-    nozzle = {k for k in shell if k.startswith("NozzlePetal")}
-    nozzle.update({"BassDustCap", "BassVisualCone", "BassInnerThroat", "BassNozzleRolledLip",
-                   "BassSpeakerGasket", "WooferPair"})
-    result = {
-        "RemoveFront": front_face, "RemoveDisplayDriver": after_panel, "RemoveStorage": after_driver,
-        "RemoveComputer": after_drive | {"PiPowerPlug", "PiUsbPlug", "PiAudioPlug", "PiVideoPlug",
-                                        "HubLink", "DigitalAudio"},
-        "RemoveBatteryLift": after_drive | {"BatteryPath"},
-        "RemoveBatteryDirect": after_drive | {"BatteryPath"},
-        "RemoveOptical": optical, "RemoveStereo": stereo, "RemovePower": power,
-        "RemoveHub": front_face | {PANEL, "BackFlex", "HubPower", "HubUpPlug", "HubDrivePlug",
-                                    "HubStoragePlug", "StorageLink", "DriveLink", "HubLink"},
-        "RemoveDac": roof | {"DacPlug", "DigitalAudio", "DacSupply", "LineLeft", "LineRight",
-                             "AmpFeed", "BassFeed"},
-        "RemoveLeft": after_optical | stereo | {"StereoAmp", "DigitalAudio", "DacPlug"},
-        "RemoveRight": after_optical | power | {"Power", "RightPair"},
-        "RemoveWoofer": nozzle,
-        "RemoveSub": sub, "RemoveSubBypass": sub,
-    }
-    for key, members in layout.moving.items():
-        if layout.items[key].group == "pull":
-            result[key] = {name for name, r in layout.wire_data.items() if members[0] in r["between"]}
-    return result
-
-
 def access_checks(layout, shell, scene):
     prepared = release_sets(layout, shell)
+    floor = min(bounds(s)[2] for k, s in shell.items() if k.startswith("SupportFoot"))
     report = {}
     for key, members in layout.moving.items():
-        before = scene.measure(layout.items[key].shape, omit=members, nearest=False)
-        remove = prepared[key]
+        sweep = layout.items[key].shape
+        before = scene.measure(sweep, omit=members, nearest=False)
+        remove = set(prepared[key]["release"])
         if not remove <= set(scene.shapes) or remove.intersection(members):
             raise ValueError(f"Inconsistent release set for {key}")
-        after = scene.measure(layout.items[key].shape, omit=remove.union(members))
+        after = scene.measure(sweep, omit=remove.union(members))
         if after["touching"]:
             after["beyond_contacts"] = scene.measure(layout.items[key].shape,
                                                       omit=remove.union(members, after["touching"]))
-        report[key] = {"moving": members, "installed": before, "release": sorted(remove),
-                       "after_release": after}
+        report[key] = {"moving": members, "installed": before, **prepared[key], "after_release": after,
+                       "above_foot_plane_mm": mm(bounds(sweep)[2]-floor)}
+
+    def clear_path(name):
+        row = report[name]
+        return (row["above_foot_plane_mm"] > 0 and not row["assumed_skin_removal"]
+                and not row["after_release"]["intersections_mm3"]
+                and all(clear_path(parent) for parent in row["requires"]))
+
+    for key, row in report.items():
+        row["path_without_assumed_skin_removal"] = clear_path(key)
     return report
 
 
@@ -191,8 +162,10 @@ def measure(source, layout):
                 other[name].update(size=dimensions(item.shape), volume_mm3=mm(item.shape.Volume))
     return {
         "source_sha256": digest(SOURCE), "freecad": App.Version()[:3], "occ": Part.OCC_VERSION,
-        "changed_shell_parts": sorted(layout.changes), "outer_shapes": len(shell.shapes),
-        "static_subjects": len(installed), "shell_pairs_per_state": len(rows)*len(shell.shapes),
+        "changed_shell_parts": sorted(set(layout.changes)-INSERTS.keys()),
+        "inserts": {k: v[0] for k, v in INSERTS.items()}, "skin_witnesses": skin_witnesses(source),
+        "outer_shapes": {"original": len(original), "trial": len(trial)}, "static_subjects": len(installed),
+        "shell_pairs": {"original": len(rows)*len(original), "trial": len(rows)*len(trial)},
         "installed_clear_of_positive_overlap": clear,
         "shell_checks": rows, "peer_checks": peers, "routes": layout.wire_data,
         "audio": layout.passages, "probe_checks": other,

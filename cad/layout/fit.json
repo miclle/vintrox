@@ -8,12 +8,17 @@
   "occ": "8.0.2",
   "changed_shell_parts": [
     "BassChamberBackplate",
+    "BassNozzleShell",
+    "BezelLip",
     "MainEnclosureShell",
     "RearLowerSlope",
     "RearRailCarrier",
+    "RearRecessLiner",
     "RearServicePanel",
+    "RearStructuralFrame",
     "RoofSideClosure_001",
     "RoofSideClosure_1",
+    "ScreenBezel",
     "SlopedUpperArmour",
     "SpeakerRearSealLeft",
     "SpeakerRearSealRight",
@@ -21,9 +26,65 @@
     "SpeakerVisualConeRight",
     "TopSlotTrim"
   ],
-  "outer_shapes": 670,
+  "inserts": {
+    "FrontInsert": "ScreenBezel",
+    "SlotHatch": "SlopedUpperArmour",
+    "NozzleCover": "BassNozzleShell",
+    "NozzleFrame": "RearStructuralFrame",
+    "NozzleLiner": "RearRecessLiner",
+    "NozzlePanel": "RearServicePanel"
+  },
+  "skin_witnesses": {
+    "ScreenBezel": {
+      "obstacle": "BrowUnderside",
+      "movement_xyz": [
+        0.0,
+        -15.0,
+        0.0
+      ],
+      "installed_mm3": 1427.66807,
+      "moved_mm3": 1426.16147
+    },
+    "BezelLip": {
+      "obstacle": "ProjectingBrow",
+      "movement_xyz": [
+        0.0,
+        -15.0,
+        0.0
+      ],
+      "installed_mm3": 347.31014,
+      "moved_mm3": 347.23892
+    },
+    "RoofRaisedRib1": {
+      "obstacle": "HandleGrip",
+      "movement_xyz": [
+        0.0,
+        0.0,
+        35.0
+      ],
+      "installed_mm3": 0.0,
+      "moved_mm3": 13219.6266
+    },
+    "BassInnerThroat": {
+      "obstacle": "BassNozzleShell",
+      "movement_xyz": [
+        0.0,
+        2.83382,
+        -4.1194
+      ],
+      "installed_mm3": 959.46502,
+      "moved_mm3": 6.98951
+    }
+  },
+  "outer_shapes": {
+    "original": 670,
+    "trial": 676
+  },
   "static_subjects": 65,
-  "shell_pairs_per_state": 43550,
+  "shell_pairs": {
+    "original": 43550,
+    "trial": 43940
+  },
   "installed_clear_of_positive_overlap": true,
   "shell_checks": {
     "ScreenPanel210x160x2": {
@@ -67,7 +128,7 @@
       "trial": {
         "intersections_mm3": {},
         "touching": [],
-        "nearest": "SlopedUpperArmour",
+        "nearest": "SlotHatch",
         "gap_mm": 5.22193
       }
     },
@@ -577,7 +638,7 @@
       "trial": {
         "intersections_mm3": {},
         "touching": [],
-        "nearest": "SlopedUpperArmour",
+        "nearest": "SlotHatch",
         "gap_mm": 7.43253
       }
     },
@@ -1919,7 +1980,7 @@
       "beyond_contacts": {
         "intersections_mm3": {},
         "touching": [],
-        "nearest": "SlopedUpperArmour",
+        "nearest": "SlotHatch",
         "gap_mm": 1.9
       }
     },
@@ -1952,7 +2013,7 @@
         "BassNeckFastener2": 33.23805,
         "BassNeckFastener3": 33.23805,
         "BassNozzleRearCollar": 7803.40784,
-        "BassNozzleShell": 14828.61796,
+        "BassNozzleShell": 14828.61752,
         "BatteryPath": 2258.01972,
         "LeftPair": 286.24635,
         "LeftSpace": 267930.0,
@@ -2396,12 +2457,30 @@
           "WooferPair"
         ]
       },
+      "requires": [
+        "RemoveNozzle"
+      ],
+      "disconnect": [
+        "WooferPair"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "BassDustCap",
         "BassInnerThroat",
+        "BassNozzleMouthRing",
         "BassNozzleRolledLip",
+        "BassSideStripe0_2",
+        "BassSideStripe1_2",
         "BassSpeakerGasket",
         "BassVisualCone",
+        "BassWarningCaption",
+        "BassWarningHeading",
+        "BassWarningPlaque",
+        "BassWarningRedBand",
+        "NozzleCover",
+        "NozzleFrame",
+        "NozzleLiner",
+        "NozzlePanel",
         "NozzlePetal0",
         "NozzlePetal1",
         "NozzlePetal10",
@@ -2510,6 +2589,8 @@
         "NozzlePetalRidge7",
         "NozzlePetalRidge8",
         "NozzlePetalRidge9",
+        "RearCyanLowerLeft",
+        "RearCyanLowerRight",
         "WooferPair"
       ],
       "after_release": {
@@ -2525,7 +2606,9 @@
           "nearest": "MainEnclosureShell",
           "gap_mm": 1.0
         }
-      }
+      },
+      "above_foot_plane_mm": 57.74605,
+      "path_without_assumed_skin_removal": true
     },
     "RemoveFront": {
       "moving": [
@@ -2535,30 +2618,36 @@
       "installed": {
         "intersections_mm3": {
           "ActiveArea200x150": 24000.0,
+          "FrontInsert": 31565.61134,
           "PixelEye27": 144.1,
           "PixelEyeTop27": 11.925,
           "PixelEyeTop_39": 11.925,
           "PixelEye_39": 144.1,
           "PixelMouth": 2960.60497,
           "PixelSmileHighlight": 588.00444,
-          "ScreenBezel": 31565.61134,
           "ScreenCurvedCover": 35944.95455
         },
         "touching": [
           "FlexLink"
         ]
       },
+      "requires": [
+        "RemoveWindow"
+      ],
+      "disconnect": [
+        "FlexLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "ActiveArea200x150",
-        "BezelLip",
         "FlexLink",
+        "FrontInsert",
         "PixelEye27",
         "PixelEyeTop27",
         "PixelEyeTop_39",
         "PixelEye_39",
         "PixelMouth",
         "PixelSmileHighlight",
-        "ScreenBezel",
         "ScreenCurvedCover"
       ],
       "after_release": {
@@ -2566,7 +2655,9 @@
         "touching": [],
         "nearest": "MainEnclosureShell",
         "gap_mm": 0.6
-      }
+      },
+      "above_foot_plane_mm": 170.0,
+      "path_without_assumed_skin_removal": true
     },
     "RemoveDisplayDriver": {
       "moving": [
@@ -2588,13 +2679,23 @@
           "MiniHdmiPlug"
         ]
       },
+      "requires": [
+        "RemoveFront"
+      ],
+      "disconnect": [
+        "DisplayPowerPlug",
+        "DriverPower",
+        "MiniHdmiPlug",
+        "VideoLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "ActiveArea200x150",
         "BackFlex",
-        "BezelLip",
         "DisplayPowerPlug",
         "DriverPower",
         "FlexLink",
+        "FrontInsert",
         "MiniHdmiPlug",
         "PixelEye27",
         "PixelEyeTop27",
@@ -2602,7 +2703,6 @@
         "PixelEye_39",
         "PixelMouth",
         "PixelSmileHighlight",
-        "ScreenBezel",
         "ScreenCurvedCover",
         "ScreenPanel210x160x2",
         "VideoLink"
@@ -2612,7 +2712,9 @@
         "touching": [],
         "nearest": "MainEnclosureShell",
         "gap_mm": 2.94
-      }
+      },
+      "above_foot_plane_mm": 260.0,
+      "path_without_assumed_skin_removal": true
     },
     "RemoveStorage": {
       "moving": [
@@ -2633,15 +2735,23 @@
           "StoragePlug"
         ]
       },
+      "requires": [
+        "RemoveDisplayDriver"
+      ],
+      "disconnect": [
+        "StorageLink",
+        "StoragePlug"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "ActiveArea200x150",
         "BackFlex",
-        "BezelLip",
         "DisplayPowerPlug",
         "DriverPcb",
         "DriverPower",
         "DriverTop",
         "FlexLink",
+        "FrontInsert",
         "MiniHdmiPlug",
         "PixelEye27",
         "PixelEyeTop27",
@@ -2649,7 +2759,6 @@
         "PixelEye_39",
         "PixelMouth",
         "PixelSmileHighlight",
-        "ScreenBezel",
         "ScreenCurvedCover",
         "ScreenPanel210x160x2",
         "StorageLink",
@@ -2661,7 +2770,9 @@
         "touching": [],
         "nearest": "PiAudioPlug",
         "gap_mm": 4.0
-      }
+      },
+      "above_foot_plane_mm": 184.0,
+      "path_without_assumed_skin_removal": true
     },
     "RemoveComputer": {
       "moving": [
@@ -2700,16 +2811,29 @@
           "PiUsbPlug"
         ]
       },
+      "requires": [
+        "RemoveStorage"
+      ],
+      "disconnect": [
+        "DigitalAudio",
+        "HubLink",
+        "PiAudioPlug",
+        "PiPower",
+        "PiPowerPlug",
+        "PiUsbPlug",
+        "PiVideoPlug"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "ActiveArea200x150",
         "BackFlex",
-        "BezelLip",
         "DigitalAudio",
         "DisplayPowerPlug",
         "DriverPcb",
         "DriverPower",
         "DriverTop",
         "FlexLink",
+        "FrontInsert",
         "HubLink",
         "MiniHdmiPlug",
         "PiAudioPlug",
@@ -2723,7 +2847,6 @@
         "PixelEye_39",
         "PixelMouth",
         "PixelSmileHighlight",
-        "ScreenBezel",
         "ScreenCurvedCover",
         "ScreenPanel210x160x2",
         "Ssk",
@@ -2736,7 +2859,9 @@
         "touching": [],
         "nearest": "MainEnclosureShell",
         "gap_mm": 9.44
-      }
+      },
+      "above_foot_plane_mm": 259.0,
+      "path_without_assumed_skin_removal": true
     },
     "RemoveOptical": {
       "moving": [
@@ -2747,23 +2872,23 @@
       ],
       "installed": {
         "intersections_mm3": {
-          "SlopedUpperArmour": 4461.60054,
+          "SlotHatch": 4461.59983,
           "TopSlotTrim": 1744.57351
         },
         "touching": [
           "DriveLink"
         ]
       },
+      "requires": [
+        "RemoveHatch"
+      ],
+      "disconnect": [
+        "DriveLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "DriveLink",
-        "RoofAccessBolt0",
-        "RoofAccessBolt1",
-        "RoofAccessBolt2",
-        "RoofAccessBolt3",
-        "RoofAccessPanel",
-        "RoofRaisedRib0",
-        "RoofRaisedRib1",
-        "SlopedUpperArmour",
+        "SlotHatch",
         "TopSlotTrim"
       ],
       "after_release": {
@@ -2771,7 +2896,9 @@
         "touching": [],
         "nearest": "LeftSpace",
         "gap_mm": 3.0
-      }
+      },
+      "above_foot_plane_mm": 209.7,
+      "path_without_assumed_skin_removal": true
     },
     "RemoveHub": {
       "moving": [
@@ -2792,12 +2919,25 @@
           "HubUpPlug"
         ]
       },
+      "requires": [
+        "RemoveFront"
+      ],
+      "disconnect": [
+        "DriveLink",
+        "HubDrivePlug",
+        "HubLink",
+        "HubPower",
+        "HubStoragePlug",
+        "HubUpPlug",
+        "StorageLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "ActiveArea200x150",
         "BackFlex",
-        "BezelLip",
         "DriveLink",
         "FlexLink",
+        "FrontInsert",
         "HubDrivePlug",
         "HubLink",
         "HubPower",
@@ -2809,7 +2949,6 @@
         "PixelEye_39",
         "PixelMouth",
         "PixelSmileHighlight",
-        "ScreenBezel",
         "ScreenCurvedCover",
         "ScreenPanel210x160x2",
         "StorageLink"
@@ -2819,7 +2958,9 @@
         "touching": [],
         "nearest": "MainEnclosureShell",
         "gap_mm": 0.72
-      }
+      },
+      "above_foot_plane_mm": 235.0,
+      "path_without_assumed_skin_removal": true
     },
     "RemoveDac": {
       "moving": [
@@ -2843,6 +2984,28 @@
           "LineRight"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "AmpFeed",
+        "BassFeed",
+        "DacPlug",
+        "DacSupply",
+        "DigitalAudio",
+        "LineLeft",
+        "LineRight"
+      ],
+      "assumed_skin_removal": [
+        "RoofAccessBolt0",
+        "RoofAccessBolt1",
+        "RoofAccessBolt2",
+        "RoofAccessBolt3",
+        "RoofAccessPanel",
+        "RoofRaisedRib0",
+        "RoofRaisedRib1",
+        "SlopedUpperArmour",
+        "SlotHatch",
+        "TopSlotTrim"
+      ],
       "release": [
         "AmpFeed",
         "BassFeed",
@@ -2859,6 +3022,7 @@
         "RoofRaisedRib0",
         "RoofRaisedRib1",
         "SlopedUpperArmour",
+        "SlotHatch",
         "TopSlotTrim"
       ],
       "after_release": {
@@ -2866,7 +3030,9 @@
         "touching": [],
         "nearest": "LeftSpace",
         "gap_mm": 3.0
-      }
+      },
+      "above_foot_plane_mm": 299.0,
+      "path_without_assumed_skin_removal": false
     },
     "RemovePower": {
       "moving": [
@@ -2878,7 +3044,7 @@
           "RoofAccessBolt1": 32.30702,
           "RoofAccessPanel": 5661.15779,
           "RoofRaisedRib0": 4324.5242,
-          "SlopedUpperArmour": 6469.16667
+          "SlopedUpperArmour": 6379.24163
         },
         "touching": [
           "AmpSupply",
@@ -2887,9 +3053,33 @@
           "DriverPower",
           "HubPower",
           "InletPath",
-          "PiPower"
+          "PiPower",
+          "SlotHatch"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "AmpSupply",
+        "BassSupply",
+        "BatteryPath",
+        "DacSupply",
+        "DriverPower",
+        "HubPower",
+        "InletPath",
+        "PiPower"
+      ],
+      "assumed_skin_removal": [
+        "RoofAccessBolt0",
+        "RoofAccessBolt1",
+        "RoofAccessBolt2",
+        "RoofAccessBolt3",
+        "RoofAccessPanel",
+        "RoofRaisedRib0",
+        "RoofRaisedRib1",
+        "SlopedUpperArmour",
+        "SlotHatch",
+        "TopSlotTrim"
+      ],
       "release": [
         "AmpSupply",
         "BassSupply",
@@ -2907,6 +3097,7 @@
         "RoofRaisedRib0",
         "RoofRaisedRib1",
         "SlopedUpperArmour",
+        "SlotHatch",
         "TopSlotTrim"
       ],
       "after_release": {
@@ -2914,7 +3105,9 @@
         "touching": [],
         "nearest": "BassAmp",
         "gap_mm": 3.0
-      }
+      },
+      "above_foot_plane_mm": 314.0,
+      "path_without_assumed_skin_removal": false
     },
     "RemoveLeft": {
       "moving": [
@@ -2928,7 +3121,8 @@
           "DriveLugs": 12150.0,
           "RoofAccessBolt0": 32.30702,
           "RoofAccessPanel": 1551.57571,
-          "SlopedUpperArmour": 7518.1118,
+          "SlopedUpperArmour": 6123.86213,
+          "SlotHatch": 1293.59997,
           "StereoAmp": 30960.0,
           "TopSlotTrim": 201.3819
         },
@@ -2936,6 +3130,15 @@
           "LeftPair"
         ]
       },
+      "requires": [
+        "RemoveOptical",
+        "RemoveStereo"
+      ],
+      "disconnect": [
+        "DacPlug",
+        "DigitalAudio"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "AdapterEnd",
         "AdapterMargin",
@@ -2956,6 +3159,7 @@
         "RoofRaisedRib0",
         "RoofRaisedRib1",
         "SlopedUpperArmour",
+        "SlotHatch",
         "StereoAmp",
         "TopSlotTrim"
       ],
@@ -2964,7 +3168,9 @@
         "touching": [],
         "nearest": "BassNozzleShell",
         "gap_mm": 1.6595
-      }
+      },
+      "above_foot_plane_mm": 194.0,
+      "path_without_assumed_skin_removal": false
     },
     "RemoveRight": {
       "moving": [
@@ -2981,13 +3187,22 @@
           "Power": 28272.0,
           "RoofAccessBolt1": 32.30702,
           "RoofAccessPanel": 1551.57571,
-          "SlopedUpperArmour": 7518.11576,
+          "SlopedUpperArmour": 6123.87269,
+          "SlotHatch": 1293.59998,
           "TopSlotTrim": 201.38191
         },
         "touching": [
           "RightPair"
         ]
       },
+      "requires": [
+        "RemoveOptical",
+        "RemovePower"
+      ],
+      "disconnect": [
+        "RightPair"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "AdapterEnd",
         "AdapterMargin",
@@ -3012,6 +3227,7 @@
         "RoofRaisedRib0",
         "RoofRaisedRib1",
         "SlopedUpperArmour",
+        "SlotHatch",
         "TopSlotTrim"
       ],
       "after_release": {
@@ -3019,7 +3235,661 @@
         "touching": [],
         "nearest": "BassNozzleShell",
         "gap_mm": 1.6595
-      }
+      },
+      "above_foot_plane_mm": 194.0,
+      "path_without_assumed_skin_removal": false
+    },
+    "RemoveLeftForward": {
+      "moving": [
+        "LeftSpace"
+      ],
+      "installed": {
+        "intersections_mm3": {
+          "ActiveArea200x150": 3369.6,
+          "AdapterMargin": 2982.0,
+          "DigitalAudio": 728.68454,
+          "Drive": 8480.0,
+          "DriveLugs": 8010.0,
+          "DriverPcb": 1142.4,
+          "DriverTop": 2427.6,
+          "FlexLink": 264.07985,
+          "PiBack": 150.0,
+          "PiBoard": 77.67799,
+          "PiTop": 300.0,
+          "PixelMouth": 256.03274,
+          "PixelSmileHighlight": 51.39873,
+          "ScreenCurvedCover": 5070.7778,
+          "ScreenPanel210x160x2": 8424.0,
+          "Ssk": 25662.0
+        },
+        "touching": [
+          "LeftPair"
+        ]
+      },
+      "requires": [
+        "RemoveComputer",
+        "RemoveOptical"
+      ],
+      "disconnect": [
+        "LeftPair"
+      ],
+      "assumed_skin_removal": [],
+      "release": [
+        "ActiveArea200x150",
+        "AdapterEnd",
+        "AdapterMargin",
+        "BackFlex",
+        "DigitalAudio",
+        "DisplayPowerPlug",
+        "Drive",
+        "DriveLink",
+        "DriveLugs",
+        "DriverPcb",
+        "DriverPower",
+        "DriverTop",
+        "FlexLink",
+        "FrontInsert",
+        "HubLink",
+        "LeftPair",
+        "MiniHdmiPlug",
+        "PiAudioPlug",
+        "PiBack",
+        "PiBoard",
+        "PiC",
+        "PiCooler",
+        "PiGpio",
+        "PiHdmiA",
+        "PiHdmiB",
+        "PiJack",
+        "PiNetwork",
+        "PiPower",
+        "PiPowerPlug",
+        "PiTop",
+        "PiUsb2",
+        "PiUsb3",
+        "PiUsbPlug",
+        "PiVideoPlug",
+        "PixelEye27",
+        "PixelEyeTop27",
+        "PixelEyeTop_39",
+        "PixelEye_39",
+        "PixelMouth",
+        "PixelSmileHighlight",
+        "ScreenCurvedCover",
+        "ScreenPanel210x160x2",
+        "SlotHatch",
+        "Ssk",
+        "StorageLink",
+        "StoragePlug",
+        "TopSlotTrim",
+        "VideoLink"
+      ],
+      "after_release": {
+        "intersections_mm3": {},
+        "touching": [],
+        "nearest": "MainEnclosureShell",
+        "gap_mm": 0.72
+      },
+      "above_foot_plane_mm": 194.0,
+      "path_without_assumed_skin_removal": true
+    },
+    "RemoveRightForward": {
+      "moving": [
+        "RightSpace"
+      ],
+      "installed": {
+        "intersections_mm3": {
+          "ActiveArea200x150": 3369.6,
+          "AdapterEnd": 2982.0,
+          "DigitalAudio": 285.90106,
+          "Drive": 8480.0,
+          "DriveLink": 1411.97902,
+          "DriveLugs": 8010.0,
+          "DriverPower": 299.3042,
+          "HubDrivePlug": 1440.0,
+          "HubLink": 719.78487,
+          "HubPower": 50.5493,
+          "HubStoragePlug": 1320.0,
+          "HubUpPlug": 1440.0,
+          "PixelMouth": 289.38187,
+          "PixelSmileHighlight": 56.95011,
+          "ScreenCurvedCover": 5070.7778,
+          "ScreenPanel210x160x2": 8424.0,
+          "StorageLink": 670.39143,
+          "StoragePlug": 756.0,
+          "UsbHub": 31680.0,
+          "VideoLink": 1571.75177
+        },
+        "touching": [
+          "RightPair"
+        ]
+      },
+      "requires": [
+        "RemoveComputer",
+        "RemoveOptical",
+        "RemoveHub"
+      ],
+      "disconnect": [
+        "RightPair"
+      ],
+      "assumed_skin_removal": [],
+      "release": [
+        "ActiveArea200x150",
+        "AdapterEnd",
+        "AdapterMargin",
+        "BackFlex",
+        "DigitalAudio",
+        "DisplayPowerPlug",
+        "Drive",
+        "DriveLink",
+        "DriveLugs",
+        "DriverPcb",
+        "DriverPower",
+        "DriverTop",
+        "FlexLink",
+        "FrontInsert",
+        "HubDrivePlug",
+        "HubLink",
+        "HubPower",
+        "HubStoragePlug",
+        "HubUpPlug",
+        "MiniHdmiPlug",
+        "PiAudioPlug",
+        "PiBack",
+        "PiBoard",
+        "PiC",
+        "PiCooler",
+        "PiGpio",
+        "PiHdmiA",
+        "PiHdmiB",
+        "PiJack",
+        "PiNetwork",
+        "PiPower",
+        "PiPowerPlug",
+        "PiTop",
+        "PiUsb2",
+        "PiUsb3",
+        "PiUsbPlug",
+        "PiVideoPlug",
+        "PixelEye27",
+        "PixelEyeTop27",
+        "PixelEyeTop_39",
+        "PixelEye_39",
+        "PixelMouth",
+        "PixelSmileHighlight",
+        "RightPair",
+        "ScreenCurvedCover",
+        "ScreenPanel210x160x2",
+        "SlotHatch",
+        "Ssk",
+        "StorageLink",
+        "StoragePlug",
+        "TopSlotTrim",
+        "UsbHub",
+        "VideoLink"
+      ],
+      "after_release": {
+        "intersections_mm3": {},
+        "touching": [],
+        "nearest": "MainEnclosureShell",
+        "gap_mm": 0.72
+      },
+      "above_foot_plane_mm": 194.0,
+      "path_without_assumed_skin_removal": true
+    },
+    "RemoveStereoForward": {
+      "moving": [
+        "StereoAmp"
+      ],
+      "installed": {
+        "intersections_mm3": {
+          "ActiveArea200x150": 1209.6,
+          "Drive": 10939.2,
+          "DriveLugs": 2160.0,
+          "DriverPcb": 1804.8,
+          "DriverTop": 3835.2,
+          "FlexLink": 153.63221,
+          "LeftPair": 216.43421,
+          "LeftSpace": 35160.0,
+          "PiBack": 2448.0,
+          "PiBoard": 1305.6,
+          "PiCooler": 8211.0,
+          "PiTop": 2754.0,
+          "PixelEyeTop_39": 11.925,
+          "PixelEye_39": 56.25,
+          "RightPair": 180.71802,
+          "ScreenCurvedCover": 1819.36335,
+          "ScreenPanel210x160x2": 3024.0
+        },
+        "touching": [
+          "AmpFeed",
+          "AmpSupply"
+        ]
+      },
+      "requires": [
+        "RemoveLeftForward"
+      ],
+      "disconnect": [
+        "AmpFeed",
+        "AmpSupply",
+        "LeftPair",
+        "RightPair"
+      ],
+      "assumed_skin_removal": [],
+      "release": [
+        "ActiveArea200x150",
+        "AdapterEnd",
+        "AdapterMargin",
+        "AmpFeed",
+        "AmpSupply",
+        "BackFlex",
+        "DigitalAudio",
+        "DisplayPowerPlug",
+        "Drive",
+        "DriveLink",
+        "DriveLugs",
+        "DriverPcb",
+        "DriverPower",
+        "DriverTop",
+        "FlexLink",
+        "FrontInsert",
+        "HubLink",
+        "LeftPair",
+        "LeftSpace",
+        "MiniHdmiPlug",
+        "PiAudioPlug",
+        "PiBack",
+        "PiBoard",
+        "PiC",
+        "PiCooler",
+        "PiGpio",
+        "PiHdmiA",
+        "PiHdmiB",
+        "PiJack",
+        "PiNetwork",
+        "PiPower",
+        "PiPowerPlug",
+        "PiTop",
+        "PiUsb2",
+        "PiUsb3",
+        "PiUsbPlug",
+        "PiVideoPlug",
+        "PixelEye27",
+        "PixelEyeTop27",
+        "PixelEyeTop_39",
+        "PixelEye_39",
+        "PixelMouth",
+        "PixelSmileHighlight",
+        "RightPair",
+        "ScreenCurvedCover",
+        "ScreenPanel210x160x2",
+        "SlotHatch",
+        "Ssk",
+        "StorageLink",
+        "StoragePlug",
+        "TopSlotTrim",
+        "VideoLink"
+      ],
+      "after_release": {
+        "intersections_mm3": {},
+        "touching": [],
+        "nearest": "MainEnclosureShell",
+        "gap_mm": 6.72
+      },
+      "above_foot_plane_mm": 286.0,
+      "path_without_assumed_skin_removal": true
+    },
+    "RemovePowerForward": {
+      "moving": [
+        "Power"
+      ],
+      "installed": {
+        "intersections_mm3": {
+          "ActiveArea200x150": 1286.4,
+          "BatteryPath": 589.04862,
+          "DisplayPowerPlug": 1155.2,
+          "Drive": 11702.4,
+          "DriveLugs": 2160.0,
+          "DriverPcb": 326.4,
+          "DriverPower": 372.43162,
+          "DriverTop": 693.6,
+          "HubLink": 801.76028,
+          "HubPower": 12.56637,
+          "HubUpPlug": 1296.0,
+          "PiBack": 864.0,
+          "PiBoard": 460.8,
+          "PiNetwork": 1873.125,
+          "PiPower": 589.04862,
+          "PiTop": 252.0,
+          "PiUsb3": 2700.0,
+          "PiUsbPlug": 1408.0,
+          "PixelEye27": 71.25,
+          "PixelEyeTop27": 11.925,
+          "RightPair": 254.469,
+          "RightSpace": 45291.0,
+          "ScreenCurvedCover": 1934.63658,
+          "ScreenPanel210x160x2": 3216.0,
+          "UsbHub": 7820.0
+        },
+        "touching": [
+          "AmpSupply",
+          "BassSupply",
+          "DacSupply",
+          "InletPath"
+        ]
+      },
+      "requires": [
+        "RemoveRightForward"
+      ],
+      "disconnect": [
+        "AmpSupply",
+        "BassSupply",
+        "BatteryPath",
+        "DacSupply",
+        "DriverPower",
+        "HubPower",
+        "InletPath",
+        "PiPower"
+      ],
+      "assumed_skin_removal": [],
+      "release": [
+        "ActiveArea200x150",
+        "AdapterEnd",
+        "AdapterMargin",
+        "AmpSupply",
+        "BackFlex",
+        "BassSupply",
+        "BatteryPath",
+        "DacSupply",
+        "DigitalAudio",
+        "DisplayPowerPlug",
+        "Drive",
+        "DriveLink",
+        "DriveLugs",
+        "DriverPcb",
+        "DriverPower",
+        "DriverTop",
+        "FlexLink",
+        "FrontInsert",
+        "HubDrivePlug",
+        "HubLink",
+        "HubPower",
+        "HubStoragePlug",
+        "HubUpPlug",
+        "InletPath",
+        "MiniHdmiPlug",
+        "PiAudioPlug",
+        "PiBack",
+        "PiBoard",
+        "PiC",
+        "PiCooler",
+        "PiGpio",
+        "PiHdmiA",
+        "PiHdmiB",
+        "PiJack",
+        "PiNetwork",
+        "PiPower",
+        "PiPowerPlug",
+        "PiTop",
+        "PiUsb2",
+        "PiUsb3",
+        "PiUsbPlug",
+        "PiVideoPlug",
+        "PixelEye27",
+        "PixelEyeTop27",
+        "PixelEyeTop_39",
+        "PixelEye_39",
+        "PixelMouth",
+        "PixelSmileHighlight",
+        "RightPair",
+        "RightSpace",
+        "ScreenCurvedCover",
+        "ScreenPanel210x160x2",
+        "SlotHatch",
+        "Ssk",
+        "StorageLink",
+        "StoragePlug",
+        "TopSlotTrim",
+        "UsbHub",
+        "VideoLink"
+      ],
+      "after_release": {
+        "intersections_mm3": {},
+        "touching": [],
+        "nearest": "BassAmp",
+        "gap_mm": 3.0
+      },
+      "above_foot_plane_mm": 284.0,
+      "path_without_assumed_skin_removal": true
+    },
+    "RemoveDacForward": {
+      "moving": [
+        "Dac"
+      ],
+      "installed": {
+        "intersections_mm3": {
+          "ActiveArea200x150": 920.0,
+          "AmpFeed": 190.85175,
+          "DacPlug": 960.0,
+          "DigitalAudio": 199.16139,
+          "Drive": 8289.2,
+          "DriveLugs": 2070.0,
+          "DriverPcb": 1398.4,
+          "DriverTop": 2971.6,
+          "FlexLink": 7.93555,
+          "LeftPair": 120.16592,
+          "LeftSpace": 22152.0,
+          "PiBack": 1350.0,
+          "PiBoard": 707.74885,
+          "PiCooler": 1472.0,
+          "PiGpio": 765.0,
+          "PiTop": 1776.0,
+          "RightPair": 11.47033,
+          "ScreenCurvedCover": 1384.81955,
+          "ScreenPanel210x160x2": 2300.0,
+          "StereoAmp": 13200.0
+        },
+        "touching": [
+          "BassFeed",
+          "DacSupply",
+          "LineLeft",
+          "LineRight"
+        ]
+      },
+      "requires": [
+        "RemoveStereoForward"
+      ],
+      "disconnect": [
+        "AmpFeed",
+        "BassFeed",
+        "DacPlug",
+        "DacSupply",
+        "DigitalAudio",
+        "LineLeft",
+        "LineRight"
+      ],
+      "assumed_skin_removal": [],
+      "release": [
+        "ActiveArea200x150",
+        "AdapterEnd",
+        "AdapterMargin",
+        "AmpFeed",
+        "AmpSupply",
+        "BackFlex",
+        "BassFeed",
+        "DacPlug",
+        "DacSupply",
+        "DigitalAudio",
+        "DisplayPowerPlug",
+        "Drive",
+        "DriveLink",
+        "DriveLugs",
+        "DriverPcb",
+        "DriverPower",
+        "DriverTop",
+        "FlexLink",
+        "FrontInsert",
+        "HubLink",
+        "LeftPair",
+        "LeftSpace",
+        "LineLeft",
+        "LineRight",
+        "MiniHdmiPlug",
+        "PiAudioPlug",
+        "PiBack",
+        "PiBoard",
+        "PiC",
+        "PiCooler",
+        "PiGpio",
+        "PiHdmiA",
+        "PiHdmiB",
+        "PiJack",
+        "PiNetwork",
+        "PiPower",
+        "PiPowerPlug",
+        "PiTop",
+        "PiUsb2",
+        "PiUsb3",
+        "PiUsbPlug",
+        "PiVideoPlug",
+        "PixelEye27",
+        "PixelEyeTop27",
+        "PixelEyeTop_39",
+        "PixelEye_39",
+        "PixelMouth",
+        "PixelSmileHighlight",
+        "RightPair",
+        "ScreenCurvedCover",
+        "ScreenPanel210x160x2",
+        "SlotHatch",
+        "Ssk",
+        "StereoAmp",
+        "StorageLink",
+        "StoragePlug",
+        "TopSlotTrim",
+        "VideoLink"
+      ],
+      "after_release": {
+        "intersections_mm3": {},
+        "touching": [],
+        "nearest": "MainEnclosureShell",
+        "gap_mm": 4.44
+      },
+      "above_foot_plane_mm": 299.0,
+      "path_without_assumed_skin_removal": true
+    },
+    "RemoveSubForward": {
+      "moving": [
+        "BassAmp"
+      ],
+      "installed": {
+        "intersections_mm3": {
+          "ActiveArea200x150": 809.6,
+          "AmpSupply": 477.52208,
+          "DacSupply": 222.94461,
+          "Drive": 19260.2,
+          "DriverPcb": 1619.2,
+          "DriverTop": 3440.8,
+          "PiBack": 3036.0,
+          "PiBoard": 1619.2,
+          "PiCooler": 7084.0,
+          "PiPower": 557.86832,
+          "PiTop": 2806.5,
+          "PiUsb2": 300.0,
+          "PiUsb3": 3480.0,
+          "PixelEye27": 4.375,
+          "Power": 7144.0,
+          "ScreenCurvedCover": 1215.37072,
+          "ScreenPanel210x160x2": 2024.0
+        },
+        "touching": [
+          "BassFeed",
+          "BassSupply",
+          "WooferPair"
+        ]
+      },
+      "requires": [
+        "RemovePowerForward"
+      ],
+      "disconnect": [
+        "BassFeed",
+        "BassSupply",
+        "DacSupply",
+        "WooferPair"
+      ],
+      "assumed_skin_removal": [],
+      "release": [
+        "ActiveArea200x150",
+        "AdapterEnd",
+        "AdapterMargin",
+        "AmpSupply",
+        "BackFlex",
+        "BassFeed",
+        "BassSupply",
+        "BatteryPath",
+        "DacSupply",
+        "DigitalAudio",
+        "DisplayPowerPlug",
+        "Drive",
+        "DriveLink",
+        "DriveLugs",
+        "DriverPcb",
+        "DriverPower",
+        "DriverTop",
+        "FlexLink",
+        "FrontInsert",
+        "HubDrivePlug",
+        "HubLink",
+        "HubPower",
+        "HubStoragePlug",
+        "HubUpPlug",
+        "InletPath",
+        "MiniHdmiPlug",
+        "PiAudioPlug",
+        "PiBack",
+        "PiBoard",
+        "PiC",
+        "PiCooler",
+        "PiGpio",
+        "PiHdmiA",
+        "PiHdmiB",
+        "PiJack",
+        "PiNetwork",
+        "PiPower",
+        "PiPowerPlug",
+        "PiTop",
+        "PiUsb2",
+        "PiUsb3",
+        "PiUsbPlug",
+        "PiVideoPlug",
+        "PixelEye27",
+        "PixelEyeTop27",
+        "PixelEyeTop_39",
+        "PixelEye_39",
+        "PixelMouth",
+        "PixelSmileHighlight",
+        "Power",
+        "RightPair",
+        "RightSpace",
+        "ScreenCurvedCover",
+        "ScreenPanel210x160x2",
+        "SlotHatch",
+        "Ssk",
+        "StorageLink",
+        "StoragePlug",
+        "TopSlotTrim",
+        "UsbHub",
+        "VideoLink",
+        "WooferPair"
+      ],
+      "after_release": {
+        "intersections_mm3": {},
+        "touching": [],
+        "nearest": "StereoAmp",
+        "gap_mm": 1.0
+      },
+      "above_foot_plane_mm": 276.0,
+      "path_without_assumed_skin_removal": true
     },
     "RemoveStereo": {
       "moving": [
@@ -3039,6 +3909,25 @@
           "RightPair"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "AmpFeed",
+        "AmpSupply",
+        "LeftPair",
+        "RightPair"
+      ],
+      "assumed_skin_removal": [
+        "RoofAccessBolt0",
+        "RoofAccessBolt1",
+        "RoofAccessBolt2",
+        "RoofAccessBolt3",
+        "RoofAccessPanel",
+        "RoofRaisedRib0",
+        "RoofRaisedRib1",
+        "SlopedUpperArmour",
+        "SlotHatch",
+        "TopSlotTrim"
+      ],
       "release": [
         "AmpFeed",
         "AmpSupply",
@@ -3052,6 +3941,7 @@
         "RoofRaisedRib0",
         "RoofRaisedRib1",
         "SlopedUpperArmour",
+        "SlotHatch",
         "TopSlotTrim"
       ],
       "after_release": {
@@ -3059,7 +3949,9 @@
         "touching": [],
         "nearest": "DigitalAudio",
         "gap_mm": 2.2
-      }
+      },
+      "above_foot_plane_mm": 316.0,
+      "path_without_assumed_skin_removal": false
     },
     "RemoveSub": {
       "moving": [
@@ -3083,6 +3975,25 @@
           "WooferPair"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "BassFeed",
+        "BassSupply",
+        "DacSupply",
+        "WooferPair"
+      ],
+      "assumed_skin_removal": [
+        "RoofAccessBolt0",
+        "RoofAccessBolt1",
+        "RoofAccessBolt2",
+        "RoofAccessBolt3",
+        "RoofAccessPanel",
+        "RoofRaisedRib0",
+        "RoofRaisedRib1",
+        "SlopedUpperArmour",
+        "SlotHatch",
+        "TopSlotTrim"
+      ],
       "release": [
         "BassFeed",
         "BassSupply",
@@ -3095,6 +4006,7 @@
         "RoofRaisedRib0",
         "RoofRaisedRib1",
         "SlopedUpperArmour",
+        "SlotHatch",
         "TopSlotTrim",
         "WooferPair"
       ],
@@ -3107,7 +4019,9 @@
           "HandleGrip": 47533.30664
         },
         "touching": []
-      }
+      },
+      "above_foot_plane_mm": 311.0,
+      "path_without_assumed_skin_removal": false
     },
     "RemoveSubBypass": {
       "moving": [
@@ -3127,6 +4041,25 @@
           "WooferPair"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "BassFeed",
+        "BassSupply",
+        "DacSupply",
+        "WooferPair"
+      ],
+      "assumed_skin_removal": [
+        "RoofAccessBolt0",
+        "RoofAccessBolt1",
+        "RoofAccessBolt2",
+        "RoofAccessBolt3",
+        "RoofAccessPanel",
+        "RoofRaisedRib0",
+        "RoofRaisedRib1",
+        "SlopedUpperArmour",
+        "SlotHatch",
+        "TopSlotTrim"
+      ],
       "release": [
         "BassFeed",
         "BassSupply",
@@ -3139,6 +4072,7 @@
         "RoofRaisedRib0",
         "RoofRaisedRib1",
         "SlopedUpperArmour",
+        "SlotHatch",
         "TopSlotTrim",
         "WooferPair"
       ],
@@ -3147,7 +4081,9 @@
         "touching": [],
         "nearest": "Power",
         "gap_mm": 3.0
-      }
+      },
+      "above_foot_plane_mm": 311.0,
+      "path_without_assumed_skin_removal": false
     },
     "RemoveBatteryDirect": {
       "moving": [
@@ -3157,8 +4093,9 @@
         "intersections_mm3": {
           "ActiveArea200x150": 950.4,
           "BezelLip": 537.94087,
+          "FrontInsert": 6349.80081,
           "MainEnclosureShell": 7693.04604,
-          "ScreenBezel": 14335.80081,
+          "ScreenBezel": 7260.0,
           "ScreenCurvedCover": 1430.21136,
           "ScreenPanel210x160x2": 3696.0
         },
@@ -3167,16 +4104,24 @@
           "Ssk"
         ]
       },
+      "requires": [
+        "RemoveStorage"
+      ],
+      "disconnect": [
+        "BatteryPath",
+        "PiPower"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "ActiveArea200x150",
         "BackFlex",
         "BatteryPath",
-        "BezelLip",
         "DisplayPowerPlug",
         "DriverPcb",
         "DriverPower",
         "DriverTop",
         "FlexLink",
+        "FrontInsert",
         "MiniHdmiPlug",
         "PiPower",
         "PixelEye27",
@@ -3185,7 +4130,6 @@
         "PixelEye_39",
         "PixelMouth",
         "PixelSmileHighlight",
-        "ScreenBezel",
         "ScreenCurvedCover",
         "ScreenPanel210x160x2",
         "Ssk",
@@ -3195,10 +4139,14 @@
       ],
       "after_release": {
         "intersections_mm3": {
-          "MainEnclosureShell": 7693.04604
+          "BezelLip": 537.94087,
+          "MainEnclosureShell": 7693.04604,
+          "ScreenBezel": 7260.0
         },
         "touching": []
-      }
+      },
+      "above_foot_plane_mm": 164.0,
+      "path_without_assumed_skin_removal": false
     },
     "RemoveBatteryLift": {
       "moving": [
@@ -3218,16 +4166,24 @@
           "BatteryPath"
         ]
       },
+      "requires": [
+        "RemoveStorage"
+      ],
+      "disconnect": [
+        "BatteryPath",
+        "PiPower"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "ActiveArea200x150",
         "BackFlex",
         "BatteryPath",
-        "BezelLip",
         "DisplayPowerPlug",
         "DriverPcb",
         "DriverPower",
         "DriverTop",
         "FlexLink",
+        "FrontInsert",
         "MiniHdmiPlug",
         "PiPower",
         "PixelEye27",
@@ -3236,7 +4192,6 @@
         "PixelEye_39",
         "PixelMouth",
         "PixelSmileHighlight",
-        "ScreenBezel",
         "ScreenCurvedCover",
         "ScreenPanel210x160x2",
         "Ssk",
@@ -3249,7 +4204,9 @@
         "touching": [],
         "nearest": "MainEnclosureShell",
         "gap_mm": 2.90858
-      }
+      },
+      "above_foot_plane_mm": 164.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullPiPowerPlug": {
       "moving": [
@@ -3263,6 +4220,11 @@
           "PiC"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "PiPower"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "PiPower"
       ],
@@ -3279,7 +4241,9 @@
           "nearest": "PiBack",
           "gap_mm": 1.5
         }
-      }
+      },
+      "above_foot_plane_mm": 232.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullPiVideoPlug": {
       "moving": [
@@ -3293,6 +4257,11 @@
           "PiHdmiA"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "VideoLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "VideoLink"
       ],
@@ -3309,7 +4278,9 @@
           "nearest": "PiBack",
           "gap_mm": 1.5
         }
-      }
+      },
+      "above_foot_plane_mm": 228.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullPiUsbPlug": {
       "moving": [
@@ -3323,6 +4294,11 @@
           "PiUsb3"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "HubLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "HubLink"
       ],
@@ -3339,7 +4315,9 @@
           "nearest": "PiTop",
           "gap_mm": 3.61421
         }
-      }
+      },
+      "above_foot_plane_mm": 281.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullPiAudioPlug": {
       "moving": [
@@ -3353,6 +4331,11 @@
           "PiUsb2"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "DigitalAudio"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "DigitalAudio"
       ],
@@ -3369,7 +4352,9 @@
           "nearest": "PiTop",
           "gap_mm": 3.61421
         }
-      }
+      },
+      "above_foot_plane_mm": 263.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullDacPlug": {
       "moving": [
@@ -3383,6 +4368,11 @@
           "Dac"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "DigitalAudio"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "DigitalAudio"
       ],
@@ -3399,7 +4389,9 @@
           "nearest": "LeftSpace",
           "gap_mm": 2.0
         }
-      }
+      },
+      "above_foot_plane_mm": 313.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullStoragePlug": {
       "moving": [
@@ -3413,6 +4405,11 @@
           "Ssk"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "StorageLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "StorageLink"
       ],
@@ -3429,7 +4426,9 @@
           "nearest": "Battery",
           "gap_mm": 12.85496
         }
-      }
+      },
+      "above_foot_plane_mm": 187.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullMiniHdmiPlug": {
       "moving": [
@@ -3444,6 +4443,11 @@
           "DriverTop"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "VideoLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "VideoLink"
       ],
@@ -3461,7 +4465,9 @@
           "nearest": "Ssk",
           "gap_mm": 4.7
         }
-      }
+      },
+      "above_foot_plane_mm": 263.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullDisplayPowerPlug": {
       "moving": [
@@ -3476,6 +4482,11 @@
           "DriverTop"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "DriverPower"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "DriverPower"
       ],
@@ -3493,7 +4504,9 @@
           "nearest": "MiniHdmiPlug",
           "gap_mm": 5.0
         }
-      }
+      },
+      "above_foot_plane_mm": 282.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullHubStoragePlug": {
       "moving": [
@@ -3507,6 +4520,11 @@
           "UsbHub"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "StorageLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "StorageLink"
       ],
@@ -3523,7 +4541,9 @@
           "nearest": "VideoLink",
           "gap_mm": 10.0
         }
-      }
+      },
+      "above_foot_plane_mm": 212.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullHubUpPlug": {
       "moving": [
@@ -3537,6 +4557,11 @@
           "UsbHub"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "HubLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "HubLink"
       ],
@@ -3553,7 +4578,9 @@
           "nearest": "SideClosureRight",
           "gap_mm": 6.27334
         }
-      }
+      },
+      "above_foot_plane_mm": 284.0,
+      "path_without_assumed_skin_removal": true
     },
     "PullHubDrivePlug": {
       "moving": [
@@ -3567,6 +4594,11 @@
           "UsbHub"
         ]
       },
+      "requires": [],
+      "disconnect": [
+        "DriveLink"
+      ],
+      "assumed_skin_removal": [],
       "release": [
         "DriveLink"
       ],
@@ -3583,7 +4615,206 @@
           "nearest": "DriveLugs",
           "gap_mm": 7.43303
         }
-      }
+      },
+      "above_foot_plane_mm": 252.0,
+      "path_without_assumed_skin_removal": true
+    },
+    "RemoveNozzle": {
+      "moving": [
+        "BassDustCap",
+        "BassInnerThroat",
+        "BassNozzleMouthRing",
+        "BassNozzleRolledLip",
+        "BassSideStripe0_2",
+        "BassSideStripe1_2",
+        "BassSpeakerGasket",
+        "BassVisualCone",
+        "BassWarningCaption",
+        "BassWarningHeading",
+        "BassWarningPlaque",
+        "BassWarningRedBand",
+        "NozzleCover",
+        "NozzleFrame",
+        "NozzleLiner",
+        "NozzlePanel",
+        "NozzlePetal0",
+        "NozzlePetal1",
+        "NozzlePetal10",
+        "NozzlePetal11",
+        "NozzlePetal2",
+        "NozzlePetal3",
+        "NozzlePetal4",
+        "NozzlePetal5",
+        "NozzlePetal6",
+        "NozzlePetal7",
+        "NozzlePetal8",
+        "NozzlePetal9",
+        "NozzlePetalEdgeRail0_1",
+        "NozzlePetalEdgeRail0_20",
+        "NozzlePetalEdgeRail10_226",
+        "NozzlePetalEdgeRail10_245",
+        "NozzlePetalEdgeRail11_249",
+        "NozzlePetalEdgeRail11_268",
+        "NozzlePetalEdgeRail1_24",
+        "NozzlePetalEdgeRail1_43",
+        "NozzlePetalEdgeRail2_46",
+        "NozzlePetalEdgeRail2_65",
+        "NozzlePetalEdgeRail3_69",
+        "NozzlePetalEdgeRail3_88",
+        "NozzlePetalEdgeRail4_110",
+        "NozzlePetalEdgeRail4_91",
+        "NozzlePetalEdgeRail5_114",
+        "NozzlePetalEdgeRail5_133",
+        "NozzlePetalEdgeRail6_136",
+        "NozzlePetalEdgeRail6_155",
+        "NozzlePetalEdgeRail7_159",
+        "NozzlePetalEdgeRail7_178",
+        "NozzlePetalEdgeRail8_181",
+        "NozzlePetalEdgeRail8_200",
+        "NozzlePetalEdgeRail9_204",
+        "NozzlePetalEdgeRail9_223",
+        "NozzlePetalEndHem0",
+        "NozzlePetalEndHem1",
+        "NozzlePetalEndHem10",
+        "NozzlePetalEndHem11",
+        "NozzlePetalEndHem2",
+        "NozzlePetalEndHem3",
+        "NozzlePetalEndHem4",
+        "NozzlePetalEndHem5",
+        "NozzlePetalEndHem6",
+        "NozzlePetalEndHem7",
+        "NozzlePetalEndHem8",
+        "NozzlePetalEndHem9",
+        "NozzlePetalGuide0_0",
+        "NozzlePetalGuide0_1",
+        "NozzlePetalGuide10_0",
+        "NozzlePetalGuide10_1",
+        "NozzlePetalGuide11_0",
+        "NozzlePetalGuide11_1",
+        "NozzlePetalGuide1_0",
+        "NozzlePetalGuide1_1",
+        "NozzlePetalGuide2_0",
+        "NozzlePetalGuide2_1",
+        "NozzlePetalGuide3_0",
+        "NozzlePetalGuide3_1",
+        "NozzlePetalGuide4_0",
+        "NozzlePetalGuide4_1",
+        "NozzlePetalGuide5_0",
+        "NozzlePetalGuide5_1",
+        "NozzlePetalGuide6_0",
+        "NozzlePetalGuide6_1",
+        "NozzlePetalGuide7_0",
+        "NozzlePetalGuide7_1",
+        "NozzlePetalGuide8_0",
+        "NozzlePetalGuide8_1",
+        "NozzlePetalGuide9_0",
+        "NozzlePetalGuide9_1",
+        "NozzlePetalHinge0",
+        "NozzlePetalHinge1",
+        "NozzlePetalHinge10",
+        "NozzlePetalHinge11",
+        "NozzlePetalHinge2",
+        "NozzlePetalHinge3",
+        "NozzlePetalHinge4",
+        "NozzlePetalHinge5",
+        "NozzlePetalHinge6",
+        "NozzlePetalHinge7",
+        "NozzlePetalHinge8",
+        "NozzlePetalHinge9",
+        "NozzlePetalInset0",
+        "NozzlePetalInset1",
+        "NozzlePetalInset10",
+        "NozzlePetalInset11",
+        "NozzlePetalInset2",
+        "NozzlePetalInset3",
+        "NozzlePetalInset4",
+        "NozzlePetalInset5",
+        "NozzlePetalInset6",
+        "NozzlePetalInset7",
+        "NozzlePetalInset8",
+        "NozzlePetalInset9",
+        "NozzlePetalRidge0",
+        "NozzlePetalRidge1",
+        "NozzlePetalRidge10",
+        "NozzlePetalRidge11",
+        "NozzlePetalRidge2",
+        "NozzlePetalRidge3",
+        "NozzlePetalRidge4",
+        "NozzlePetalRidge5",
+        "NozzlePetalRidge6",
+        "NozzlePetalRidge7",
+        "NozzlePetalRidge8",
+        "NozzlePetalRidge9",
+        "RearCyanLowerLeft",
+        "RearCyanLowerRight"
+      ],
+      "installed": {
+        "intersections_mm3": {},
+        "touching": []
+      },
+      "requires": [],
+      "disconnect": [],
+      "assumed_skin_removal": [],
+      "release": [],
+      "after_release": {
+        "intersections_mm3": {},
+        "touching": [],
+        "nearest": "BassNozzleShell",
+        "gap_mm": 0.7
+      },
+      "above_foot_plane_mm": 37.2693,
+      "path_without_assumed_skin_removal": true
+    },
+    "RemoveWindow": {
+      "moving": [
+        "FrontInsert",
+        "ScreenCurvedCover",
+        "ActiveArea200x150",
+        "PixelEye_39",
+        "PixelEyeTop_39",
+        "PixelEye27",
+        "PixelEyeTop27",
+        "PixelMouth",
+        "PixelSmileHighlight"
+      ],
+      "installed": {
+        "intersections_mm3": {},
+        "touching": []
+      },
+      "requires": [],
+      "disconnect": [],
+      "assumed_skin_removal": [],
+      "release": [],
+      "after_release": {
+        "intersections_mm3": {},
+        "touching": [],
+        "nearest": "BezelLip",
+        "gap_mm": 0.5
+      },
+      "above_foot_plane_mm": 169.5,
+      "path_without_assumed_skin_removal": true
+    },
+    "RemoveHatch": {
+      "moving": [
+        "SlotHatch",
+        "TopSlotTrim"
+      ],
+      "installed": {
+        "intersections_mm3": {},
+        "touching": []
+      },
+      "requires": [],
+      "disconnect": [],
+      "assumed_skin_removal": [],
+      "release": [],
+      "after_release": {
+        "intersections_mm3": {},
+        "touching": [],
+        "nearest": "SlopedUpperArmour",
+        "gap_mm": 0.5
+      },
+      "above_foot_plane_mm": 363.84068,
+      "path_without_assumed_skin_removal": true
     }
   },
   "reference_volume": {
@@ -3727,10 +4958,10 @@
         ],
         "intersections_mm3": {},
         "touching": [
-          "SlopedUpperArmour",
+          "SlotHatch",
           "TopSlotTrim"
         ],
-        "nearest": "SlopedUpperArmour",
+        "nearest": "SlotHatch",
         "gap_mm": 0.0
       },
       {
@@ -3739,7 +4970,7 @@
           0
         ],
         "intersections_mm3": {
-          "SlopedUpperArmour": 1.98,
+          "SlotHatch": 1.98,
           "TopSlotTrim": 0.7564
         },
         "touching": []
@@ -3750,7 +4981,7 @@
           0
         ],
         "intersections_mm3": {
-          "SlopedUpperArmour": 1.98,
+          "SlotHatch": 1.98,
           "TopSlotTrim": 0.7564
         },
         "touching": []
@@ -3762,7 +4993,7 @@
         ],
         "intersections_mm3": {},
         "touching": [],
-        "nearest": "SlopedUpperArmour",
+        "nearest": "SlotHatch",
         "gap_mm": 0.9
       },
       {
@@ -3772,10 +5003,10 @@
         ],
         "intersections_mm3": {},
         "touching": [
-          "SlopedUpperArmour",
+          "SlotHatch",
           "TopSlotTrim"
         ],
-        "nearest": "SlopedUpperArmour",
+        "nearest": "SlotHatch",
         "gap_mm": 0.0
       },
       {
@@ -3784,7 +5015,7 @@
           2
         ],
         "intersections_mm3": {
-          "SlopedUpperArmour": 39.6,
+          "SlotHatch": 39.6,
           "TopSlotTrim": 15.84738
         },
         "touching": []
@@ -3795,7 +5026,7 @@
           -2
         ],
         "intersections_mm3": {
-          "SlopedUpperArmour": 39.6,
+          "SlotHatch": 39.6,
           "TopSlotTrim": 15.37252
         },
         "touching": []
@@ -4076,6 +5307,6 @@
     "interfaces": "cce0f9939fa1a697f2038a870baa17d98861cc33853b20902e70b28057e81cd2",
     "hardware": "27d7bc57b5f91be5661fb5db6b45a7856d1e731005af1d51028b8c55368ad564",
     "routes": "69636c7c43f7a68d36ca56392e9fd827ff6eca543f5d52bd3d0d2e6ca68ca152",
-    "access": "3f78294ab43fb14cb4560fcf7b03ca23d19dca535b956a254bbce7b05a3fb7a4"
+    "access": "a605496a9a283df8bfab21ab92a6e33200342eca539e7fd83eacaa73bf7c47b5"
   }
 }

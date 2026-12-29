@@ -60,7 +60,7 @@ def verify_geometry(original, layout, saved, work):
         compare(name, obj, saved[name], stats)
         if name in original:
             continue
-        old = advanced(original[swaps[name]]) if name in swaps else Counter()
+        old = advanced(original[swaps[name]]) if swaps.get(name) in original else Counter()
         new = advanced(saved[name])
         if old or new:
             stats["bop_diagnostics"][name] = {"source": old, "saved": new}

@@ -28,9 +28,11 @@ class Fit(unittest.TestCase):
                          {key: digest(DIR/(key+".json")) for key in ("interfaces", "hardware", "routes", "access")})
 
     def test_static(self):
-        self.assertEqual(len(self.data["changed_shell_parts"]), 13)
+        self.assertEqual(len(self.data["changed_shell_parts"]), 18)
+        self.assertEqual(len(self.data["inserts"]), 6)
         self.assertEqual(len(self.checks), 65)
-        self.assertEqual(self.data["shell_pairs_per_state"], len(self.checks)*670)
+        self.assertEqual(self.data["outer_shapes"], {"original": 670, "trial": 676})
+        self.assertEqual(self.data["shell_pairs"], {"original": len(self.checks)*670, "trial": len(self.checks)*676})
         self.assertEqual(self.data["peer_checks"]["tested_pairs"], math.comb(len(self.checks), 2))
         self.assertTrue(self.data["installed_clear_of_positive_overlap"])
         self.assertFalse(self.data["peer_checks"]["overlap_mm3"])
@@ -81,9 +83,10 @@ class Fit(unittest.TestCase):
                 self.assertGreater(r["beyond_contacts"]["gap_mm"], .48)
 
     def test_access(self):
-        self.assertEqual(len(self.service), 27)
+        self.assertEqual(len(self.service), 36)
         for key, result in self.service.items():
-            self.assertTrue(result["installed"]["intersections_mm3"], key)
+            self.assertEqual(bool(result["installed"]["intersections_mm3"]),
+                             key not in ("RemoveWindow", "RemoveHatch", "RemoveNozzle"), key)
             self.assertFalse(set(result["moving"]) & set(result["release"]))
             blocked = result["after_release"]["intersections_mm3"]
             if key == "RemoveBatteryDirect":
@@ -95,12 +98,46 @@ class Fit(unittest.TestCase):
         self.assertGreater(self.service["RemoveBatteryLift"]["after_release"]["gap_mm"], 2.8)
         self.assertEqual(self.data["plug_pair_gap_mm"], 2.4)
 
+    def test_release_dependencies(self):
+        for key, row in self.service.items():
+            released = set(row["disconnect"]) | set(row["assumed_skin_removal"])
+            for prior in row["requires"]:
+                released.update(self.service[prior]["moving"], self.service[prior]["release"])
+            self.assertEqual(released, set(row["release"]), key)
+            self.assertGreater(row["above_foot_plane_mm"], 0)
+        self.assertEqual(self.service["RemoveOptical"]["release"], ["DriveLink", "SlotHatch", "TopSlotTrim"])
+        self.assertEqual(self.service["RemoveFront"]["requires"], ["RemoveWindow"])
+        for name in ("Dac", "Stereo", "Power", "Left", "Right", "Sub"):
+            row = self.service["Remove"+name+"Forward"]
+            self.assertTrue(row["path_without_assumed_skin_removal"])
+            self.assertNotIn("SlopedUpperArmour", row["release"])
+            self.assertFalse(self.service["Remove"+name]["path_without_assumed_skin_removal"])
+        self.assertFalse(self.service["RemoveSubBypass"]["path_without_assumed_skin_removal"])
+        self.assertTrue(self.service["RemoveBatteryLift"]["path_without_assumed_skin_removal"])
+        self.assertFalse(self.service["RemoveBatteryDirect"]["path_without_assumed_skin_removal"])
+
+    def test_covers(self):
+        for hit in self.data["skin_witnesses"].values():
+            self.assertGreater(hit["moved_mm3"], 0)
+        kept = set()
+        for name, count, gap in (("Window", 9, .5), ("Hatch", 2, .5), ("Nozzle", 126, .7)):
+            row = self.service["Remove"+name]
+            self.assertEqual(len(row["moving"]), count)
+            self.assertFalse(row["release"])
+            self.assertAlmostEqual(row["after_release"]["gap_mm"], gap)
+            self.assertTrue(row["path_without_assumed_skin_removal"])
+            kept.update(row["moving"])
+        self.assertTrue(set(self.data["inserts"]) <= kept)
+        self.assertTrue({"RearCyanLowerLeft", "RearCyanLowerRight", "BassWarningCaption"} <= kept)
+
     def test_woofer_service(self):
         row = self.service["RemoveWoofer"]
         self.assertIn("BassNozzleRolledLip", row["installed"]["intersections_mm3"])
         self.assertEqual(row["after_release"]["touching"], ["WooferMountSeat"])
         self.assertAlmostEqual(row["after_release"]["beyond_contacts"]["gap_mm"], 1)
-        self.assertEqual(len(row["release"]), 114)
+        self.assertEqual(row["requires"], ["RemoveNozzle"])
+        self.assertTrue(row["path_without_assumed_skin_removal"])
+        self.assertEqual(len(row["release"]), 127)
         for part in ("MainEnclosureShell", "RearLowerSlope"):
             cut = self.data["audio"]["woofer_motion"][part]
             self.assertGreater(cut["before_mm3"], 5)
