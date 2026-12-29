@@ -18,11 +18,13 @@ D-029 / D-030 确定以屏幕尺寸调整 Drone 造型比例，侧向 L/R 保留
 
 ## 当前证据
 
-采用[扬声器连接筒切凹座后的试作](../cad/comparison/iterations/hubs/audit.json)。固定相机和原分割规则下，整圈平均从 91.24054% 升至 91.53863%，七张静图平均从 87.45314% 降至 87.40200%。[回环](../cad/comparison/visible-loop-edges.json)六组最大偏差从 7.94% 降至 4.63%，[补充轨迹](../cad/comparison/visible-details.json)从 26/42 提升到 40/42。两处背壳和整圈目标仍未通过。
+采用[侧板连续收圆的试作](../cad/comparison/iterations/flush/audit.json)。固定相机和原分割规则下，整圈平均从 91.24054% 升至 91.53612%，七张静图平均从 87.45314% 降至 87.38921%。[回环](../cad/comparison/visible-loop-edges.json)六组最大偏差从 7.94% 降至 4.63%，[补充轨迹](../cad/comparison/visible-details.json)从 26/42 提升到 40/42。两处背壳和整圈目标仍未通过。
 
-[天线与回环试作](../cad/comparison/iterations/loops/audit.json)曾达到 91.54258%，但后续的背壳调整让两条超差轨迹回到限内。再切出扬声器连接筒的凹座，消除了两侧中心件和锥面的重叠，保留 403 处涉及修改件的原接触。综合取舍见[试作记录](../cad/comparison/iterations/README.md)。原有 667 件颜色保持，新增铭牌和标字沿用现有配色。[保留证据](../cad/comparison/README.md)
+[天线与回环试作](../cad/comparison/iterations/loops/audit.json)曾达到 91.54258%，但后续的背壳调整让两条超差轨迹回到限内。再切出扬声器连接筒的凹座，消除了两侧中心件和锥面的重叠，当时复核了 403 对原有接触。后续根据近景补齐第四颗灯、开关红标和侧梁折边，重做格栅与方向键的安装面。[格栅安装面调整后](../cad/comparison/iterations/keys/audit.json)整圈平均为 91.54290%，近景可见格栅下端有缺口。采用完整收圆的下缘后，整圈平均比这次试作低 0.00678 个百分点，局部通过数不变。选定模型保留了 434 对原有接触。综合取舍见[试作记录](../cad/comparison/iterations/README.md)。原有 667 件颜色保持，新增铭牌、标字、灯和红标沿用已有配色。[保留证据](../cad/comparison/README.md)
 
 [后护板局部对照](../cad/comparison/shell-boundaries.png)显示第 60、180 帧的标注处在零件投影内部。不能单凭一道亮边决定在连续壳体上开孔。固定原标注和原始误差，等待能区分表面、开口和遮挡的证据。实测平面屏及当前外罩不因效果图的曲面观感而变形。
+
+[静图近景](../cad/comparison/studio-comparison/fittings.png)能区分开关遮挡、灯的数量和格栅下缘的台阶。这些差异在整圈轮廓分数里占比很小。保留独立的近景、原生显示及局部接合检查，原有侧板和前罩等处的内部交叠留待制造分件处理。
 
 ## 历史取舍
 

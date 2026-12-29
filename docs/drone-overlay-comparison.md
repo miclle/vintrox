@@ -139,12 +139,13 @@ tools/check_drone_display.sh "$t/vintrox.FCStd" "$t/review/meshes.json" "$t/capt
 tools/render_drone_previews.sh "$t/vintrox.FCStd" "$t/review" "$t/finished"
 "$py" tools/explain_drone_differences.py "$t/vintrox.FCStd" "$t/review" "$t/finished"
 mkdir "$work/flush"
-cp "$recipe" "$work/hubs/parameters.json"
+cp "$recipe" "$work/flush/parameters.json"
 "$py" tools/archive_drone_iteration.py "$t" "$work/flush"
-PYTHONPATH="$fc/lib" "$py" tools/collect_drone_delivery.py "$t" "$work/flush" "$work/out"
-"$py" tools/verify_drone_replay.py "$work"
+PYTHONPATH="$fc/lib" "$py" tools/collect_drone_delivery.py "$t" "$work/flush" "$work/out" > "$work/summary.json"
+"$py" tools/verify_drone_replay.py "$work" > "$work/replay.json"
+cat "$work/replay.json"
 ```
 
-`$work/out` 包含本轮 FCStd、彩色 STEP 与 38 份检查、图像和渲染文件，供独立复核。固定相机、历史标注、基线和试作归档另存于 `cad/comparison/`。收集脚本不覆盖仓库。FCStd 和 STEP 含保存元数据，哈希用于约束同一次生成的文件。跨次重建需对比可见对象、几何、颜色、接合、逐帧读数和局部测量，不能以哈希变化推断外形变化。
+`$work/out` 包含本轮 FCStd、彩色 STEP 与 38 份检查、图像和渲染文件，供独立复核。另将评分摘要和同机重建对比分别写入 `$work/summary.json` 和 `$work/replay.json`。固定相机、历史标注、基线和试作归档另存于 `cad/comparison/`。收集脚本不覆盖仓库。FCStd 和 STEP 含保存元数据，哈希用于约束同一次生成的文件。跨次重建需对比可见对象、几何、颜色、接合、逐帧读数和局部测量，不能以哈希变化推断外形变化。
 
 [同机重建记录](../cad/comparison/replay.json)来自独立保存和导出。验证器先分别检查两套文件的哈希关联，再对照全部三角网格、零件顺序、材质、RGB 和 14 份报告的非哈希字段。网格只归一化文件首部的源模型哈希。原生截图、STEP 重导入截图和 Metal 预览按实际 RGB 统计差异。相同环境下这次测得的差异见[验证记录](validation.md#cad-验证工具与回归)，跨平台图像仍可能不同。

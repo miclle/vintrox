@@ -6,8 +6,8 @@ VINTROX One 是一台正在设计的一体式媒体电脑。计划用 Raspberry 
 
 ## 项目进展
 
-- **当前外观**按实测平面屏建立比例。保留四支柱、红翼侧外挂筒、屏幕两侧控件和格栅，重做喷口、回环、边框及背壳等细节。模型用于造型与布局评审，尚未完成打印分件。[FreeCAD 模型](cad/vintrox.FCStd) · [彩色 STEP](cad/vintrox.step) · [八方位总览](cad/renders/orbit-board.png)
-- **参考对照**覆盖 Alexander Shevchuk 的 Drone [全部图片与转台视频](references/alexander-shevchuk-drone/README.md)。整圈 60 方位平均 IoU 为 91.53863%，尚未达到 95%。原有 292 个测点各组都在 5% 屏宽内，补充轨迹 40/42 通过，两处后护板亮边仍超差。[叠加与差异](cad/comparison/README.md) · [模型与验证边界](docs/drone-concept.md)
+- **当前外观**按实测平面屏建立比例。保留四支柱、红翼侧外挂筒、屏幕两侧控件和格栅，重做喷口、回环、边框及背壳等细节。[近景对照](cad/comparison/studio-comparison/fittings.png)可查看拨钮红标、四颗灯和嵌入格栅。模型用于造型与布局评审，尚未完成打印分件。[FreeCAD 模型](cad/vintrox.FCStd) · [彩色 STEP](cad/vintrox.step) · [八方位总览](cad/renders/orbit-board.png)
+- **参考对照**覆盖 Alexander Shevchuk 的 Drone [全部图片与转台视频](references/alexander-shevchuk-drone/README.md)。整圈 60 方位平均 IoU 从 91.24054% 升至 91.53612%，尚未达到 95%。原有 292 个测点各组都在 5% 屏宽内，补充轨迹 40/42 通过，两处后护板亮边仍超差。[叠加与差异](cad/comparison/README.md) · [模型与验证边界](docs/drone-concept.md)
 - **硬件**已记录屏幕本体、SSK 外接存储和光驱的部分尺寸。用户在 Pi 4B 上为 USB 光驱补充辅助供电后恢复读盘。该次记录缺少光驱与桥接器型号，UJ-898 顶部竖直进退盘、CD-DA 播放和硬盘并发访问仍待台架验证。[测绘记录](docs/validation.md) · [光驱现场记录](docs/usb-optical-drive.md)
 - **软件与整机**已有 Debian 光驱命令行工具。整机媒体界面仍在规划，内部布局、打印分件和整机联调尚未完成。[光驱工具用法](docs/usb-optical-drive.md) · [实施路线图](docs/roadmap.md)
 
