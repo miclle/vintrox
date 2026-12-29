@@ -63,6 +63,78 @@ def archive_parts(path):
         return parts, groups
 
 
+def installed_names(parts):
+    """Assembly in use, including the hidden panel and the whole shell."""
+    studies = {"original", "service", "motion", "pull", "space", "access", "diagnosis", "passage"}
+    return {k for k, obj in parts.items() if obj["group"] not in studies}
+
+
+def verify_joints(report, geometry, fit, spare):
+    require(report["model"] == geometry["fcstd_sha256"] and report["fit"] == geometry["fit_sha256"],
+            "Stale joint study")
+    require(report["length_threshold_mm"] == report["volume_threshold_mm3"] == 1e-5
+            and report["clip_pad_mm"] == .35 and report["installed_recheck"] == {
+                "tested": 84, "positive_box_spans": 20, "local_overlap_mm3": []}, "Unverified contacts")
+    joints = report["joints"]
+    parents = {"Trial_"+k: k for k in fit["changed_shell_parts"]}
+    parents.update({"Trial_"+k: v for k, v in fit["inserts"].items()})
+    before, after = {}, {}
+    for a, b, old, new, children in joints["rows"]:
+        key = (a, b)
+        require(a < b and key not in before and old is not None and children
+                and round(sum(v for _, _, v in children), 5) == new, f"Invalid joint {key}")
+        before[key] = old
+        for x, y, v in children:
+            require(x < y and (x, y) not in after and v >= 0
+                    and sorted([parents.get(x, x), parents.get(y, y)]) == [a, b], "Incorrect split")
+            after[x, y] = v
+    for name, rows, pairs, count, corrections in (("source", before, 11889, 274, 2),
+                                                   ("trial", after, 15924, 278, 1)):
+        stage = joints[name]
+        retry = stage["recheck"]
+        contacts = {k for k, v in rows.items() if v == 0}
+        restored = {(a, b) for a, b, x, y in retry["local_overlap_mm3"]
+                    if x == y == rows.get((a, b)) == 35.75859}
+        require(stage["pairs"] == pairs and len(rows)-len(contacts) == stage["overlaps"] == count
+                and stage["raw_overlaps"] == count-corrections
+                and retry["tested"] == len(stage["raw_contacts"]) == 22 and retry["positive_box_spans"] == 18
+                and len(restored) == len(retry["local_overlap_mm3"]) == corrections
+                and contacts == set(map(tuple, stage["contacts"]))
+                and contacts | restored == set(map(tuple, stage["raw_contacts"])), "Missing joint correction")
+    for side, panel in (("Left", "RoofSideClosure_1"), ("Right", "RoofSideClosure_001")):
+        base = "SideSocketBase"+side
+        checks = report["sockets"][side]["checked"]
+        require(before[panel, base] == after[base, "Trial_"+panel] == 35.75859
+                and checks.keys() == {base, panel, "Trial_"+panel}
+                and all(r["contained_mm3"] == .72 for r in checks.values()), "Missing socket witness")
+    higher = [[a, b] for a, b, x, y, _ in joints["rows"] if y > x+1e-5]
+    changed = [(a, b, x, y) for a, b, x, y, _ in joints["rows"] if (x == 0) != (y == 0)]
+    require(higher == joints["higher_common_readings"] and not joints["lost_touching"]
+            and not joints["new_pairs"] and not joints["separated_mm"]
+            and changed == [("SlopedUpperArmour", "TopSlotTrim", 1837.98469, 0)], "Changed joint states")
+    outside = joints["outside_parent_mm3"]
+    gaps = joints["sibling_gap_mm"]
+    require(outside.keys() == parents.keys() and {k: v for k, v in outside.items() if v}
+            == {"Trial_TopSlotTrim": 337.48533} and gaps.keys() == set(fit["inserts"].values())
+            and min(gaps.values()) >= .5, "Unexpected added material or lost gap")
+    space = report["spare_access"]
+    require((space["tested_per_box"], space["active_per_box"], space["installed"]) == (52, 44, 741)
+            and space["boxes"].keys() == spare.keys(), "Missing access tests")
+    for name, blocked, gap in (("LowerSpace", {"RemoveBatteryLift": 53460}, 3),
+                               ("MidSpace", {"RemoveSubForward": 2280}, 2), ("UpperSpace", {}, 4)):
+        row = space["boxes"][name]
+        alt = row["alternative"]
+        require(row["paths_without_assumed_skin_removal"]["intersections_mm3"] == blocked
+                and blocked.items() <= row["all_probes"]["intersections_mm3"].items()
+                and alt["bounds"] == [v + alt["offset"][i % 3] for i, v in enumerate(spare[name][1])]
+                and alt["gap_mm"] == gap and not alt["intersections_mm3"] and not alt["touching"],
+                f"Invalid spare space {name}")
+    return {"original_pairs_checked": joints["source"]["pairs"], "trial_pairs_checked": joints["trial"]["pairs"],
+            "existing_overlaps_by_source": joints["source"]["overlaps"],
+            "trial_overlaps_by_source": sum(r[3] > 0 for r in joints["rows"]),
+            "active_probes_per_spare_box": space["active_per_box"]}
+
+
 def verify_boards(directory, parts, geometry, fit):
     record = read(directory/"previews.json")
     require(record["model"] == geometry["fcstd_sha256"] and record["fit_sha256"] == geometry["fit_sha256"],
@@ -89,8 +161,7 @@ def verify_boards(directory, parts, geometry, fit):
             "Missing Cycles view")
     for first, second in (("opened", "closed"), ("looms", "core")):
         require(renders[first]["view"] == renders[second]["view"], f"Camera mismatch in {first}")
-    full = {k for k, p in parts.items() if p["group"] not in {
-        "original", "service", "motion", "pull", "space", "access", "diagnosis", "passage"}}
+    full = installed_names(parts)
     core = {k for k in full if parts[k]["group"] not in {"trial", "shell", "base", "panel"}}
     require(len(full) == 741 and len(core) == 64, "Wrong assembly composition")
     for name, row in renders.items():
@@ -186,6 +257,8 @@ def verify(cad=CAD, *, geometry_only=False, previews=None):
         require(not checks[name]["release"] and checks[name]["path_without_assumed_skin_removal"]
                 and checks[name]["after_release"]["gap_mm"] >= .5, f"Obstructed cover {name}")
     return {"readback_consistent": True, "parts": len(parts), "groups": len(groups),
+            "joint_study": None if geometry_only else verify_joints(
+                read(data/"joints.json"), geometry, fit, read(data/"access.json")["spare_trials"]),
             "review_boards_checked": 0 if geometry_only else verify_boards(previews or data, parts, geometry, fit),
             "step_solids": step["solids"], "native_solids": geometry["checked_solids"],
             "static_no_positive_overlap": fit["installed_clear_of_positive_overlap"],

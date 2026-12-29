@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"tools"))
-from verify_layout import verify
+from verify_layout import read, verify, verify_joints
 
 
 class Saved(unittest.TestCase):
@@ -17,8 +17,30 @@ class Saved(unittest.TestCase):
         self.assertTrue(result["readback_consistent"])
         self.assertTrue(result["static_no_positive_overlap"])
         self.assertEqual(result["review_boards_checked"], 6)
+        self.assertEqual(result["joint_study"]["trial_overlaps_by_source"], 273)
         self.assertEqual(result["blocked_after_release"], ["RemoveSub", "RemoveBatteryDirect"])
         self.assertFalse(result["physical_acceptance"])
+
+    def test_joints_and_service_space(self):
+        data = ROOT/"cad/layout"
+        inputs = read(data/"readback.json"), read(data/"fit.json"), read(data/"access.json")["spare_trials"]
+        for error, keys, value in (
+                ("Stale joint", ["model"], "0"*64),
+                ("Unverified contacts", ["installed_recheck", "positive_box_spans"], 19),
+                ("Missing joint correction", ["joints", "source", "recheck", "local_overlap_mm3"], []),
+                ("Missing socket witness", ["sockets", "Left", "checked", "SideSocketBaseLeft", "contained_mm3"], 0),
+                ("Unexpected added", ["joints", "outside_parent_mm3", "Trial_MainEnclosureShell"], .1),
+                ("Invalid spare", ["spare_access", "boxes", "MidSpace", "alternative", "offset"], [0, 0, 0]),
+                ("Invalid spare", ["spare_access", "boxes", "LowerSpace", "paths_without_assumed_skin_removal",
+                                   "intersections_mm3"], {})):
+            with self.subTest(keys=keys):
+                report = read(data/"joints.json")
+                row = report
+                for key in keys[:-1]:
+                    row = row[key]
+                row[keys[-1]] = value
+                with self.assertRaisesRegex(ValueError, error):
+                    verify_joints(report, *inputs)
 
     def test_mismatched_boards(self):
         saved = ROOT/"cad/layout"
