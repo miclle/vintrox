@@ -1,0 +1,38 @@
+{
+  "units": "mm",
+  "audio_relief": {
+    "woofer_pilot_diameter": 6,
+    "port_start_abs_x": 90,
+    "port_length": 86,
+    "straight_pitch_radius": 36.9,
+    "straight_angles_deg": [129, 140, 151],
+    "straight_diameter": 5.5,
+    "oblique_entry_yz": [[146, 134], [154, 137]],
+    "oblique_dz_per_mm": -0.4,
+    "oblique_diameter": 6,
+    "probe_radial_margin": 0.5
+  },
+  "core_xyzxyz": [-90, 7, 64, 90, 130, 225],
+  "spare_trials": {
+    "MidSpace": ["机芯后侧", [-50, 94, 145, 20, 126, 179]],
+    "LowerSpace": ["底部前侧", [-80, 9, 65, 80, 36, 80]],
+    "UpperSpace": ["机芯后上方", [-58, 95, 244, -18, 126, 257]]
+  },
+  "service": {
+    "Front": ["屏幕与左板向前", ["ScreenPanel210x160x2","BackFlex"], [[0,-115,0]]],
+    "DisplayDriver": ["驱动板向前", ["DriverTop","DriverPcb"], [[0,-110,0]]],
+    "Storage": ["存储向前", ["Ssk"], [[0,-130,0]]],
+    "Computer": ["主板向前", ["@pi"], [[0,-150,0]]],
+    "Optical": ["光驱连转接器向上", ["@optical"], [[0,0,300]]],
+    "Stereo": ["左右功放向上", ["StereoAmp"], [[0,0,155]]],
+    "Sub": ["低音功放向上", ["BassAmp"], [[0,0,165]]],
+    "SubBypass": ["低音功放抬起后绕开提手", ["BassAmp"], [[0,0,34],[0,-50,0],[0,0,135]]],
+    "BatteryDirect": ["电池直接向前", ["Battery"], [[0,-220,0]]],
+    "BatteryLift": ["电池前移抬高再抽出", ["Battery"], [[0,-34,0],[0,0,18],[0,-184,0]]]
+  },
+  "plug_stroke": {
+    "PiPowerPlug": [0,0,-12], "PiVideoPlug": [0,0,-12], "PiUsbPlug": [14,0,0],
+    "StoragePlug": [12,0,0], "MiniHdmiPlug": [12,0,0], "DisplayPowerPlug": [12,0,0],
+    "HubStoragePlug": [0,0,-12], "HubUpPlug": [0,14,0], "HubDrivePlug": [0,14,0]
+  }
+}

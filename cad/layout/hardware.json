@@ -1,0 +1,60 @@
+{
+  "units": "mm",
+  "driver": {
+    "origin": [-68, 8, 160],
+    "user_xz": [94.5, 63.5],
+    "estimated_y": 5,
+    "trial_substrate": 1.6,
+    "trial_port_z_from_bottom": [10, 27],
+    "trial_ribbon_z": 191,
+    "trial_ribbon_width_thickness": [18, 0.6],
+    "trial_ribbon_straight_ends": [6, 3]
+  },
+  "pi": {
+    "component_plane_origin": [-55, 52, 161],
+    "official_board_uv": [85, 56],
+    "corner_radius": 3,
+    "first_hole_uv": [3.5, 3.5],
+    "hole_pitch_uv": [58, 49],
+    "hole_diameter": 2.7,
+    "usb_and_ethernet_v": [9, 27, 45.75],
+    "usb_c_and_hdmi_u": [11.2, 26, 39.5],
+    "trial_board_thickness": 1.6,
+    "trial_reverse_depth": 3,
+    "trial_cooler_uv_width_height_depth": [17, 15, 32, 31, 23]
+  },
+  "storage": {
+    "origin": [-82, 19, 84],
+    "user_xyz": [131.5, 13, 80.5],
+    "trial_port_z": 94
+  },
+  "optical_trial": {
+    "adapter_extra_y": 3.4,
+    "adapter_edge_x": 21,
+    "lug_width_depth": [5, 18],
+    "lug_z": [122, 257]
+  },
+  "speaker_windows_trial": {
+    "abs_x_span": [54, 90],
+    "y_span": [92, 163],
+    "z_span": [94, 211]
+  },
+  "reserves": {
+    "UsbHub": ["有源 USB 集线器", "usb", "178d96", [68, 18, 135], [22, 20, 72]],
+    "Battery": ["低位电池包", "power", "3865a4", [-66, 42, 64], [132, 80, 20]],
+    "Power": ["供电、充电与路径管理", "power", "d57636", [18, 100, 214], [67, 47, 24]],
+    "Dac": ["独立 DAC 与线路分配", "sound", "7655ae", [-80, 166, 199], [50, 24, 23]],
+    "StereoAmp": ["左右声道功放", "sound", "9958b3", [-84, 95, 216], [63, 44, 24]],
+    "BassAmp": ["低音低通与独立功放", "sound", "814887", [-20, 150, 211], [46, 33, 22]]
+  },
+  "trial_plugs": {
+    "hub_usb_upper_lower_z": [188, 156],
+    "hub_rear_length": 12,
+    "pi_usb_length": 16,
+    "pi_power_length": 15.5,
+    "pi_video_length": 19.5,
+    "driver_both_length": 19,
+    "storage_length": 18,
+    "hub_bottom_length": 11
+  }
+}
