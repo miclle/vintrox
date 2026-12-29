@@ -129,3 +129,29 @@ python3 -B tools/verify_layout.py --previews "$run/review/sheets"
 ```
 
 脚本先执行 `--geometry-only`，再切面、导出三角网格、渲染和绘图，末尾核对新图。`sheets/` 中的六张 PNG 和一份 JSON 为评审交付。若模型、路径或实测量变化，要先核对标注、引线、视角和移动组，再更新绘图脚本的输入校验值。中间三角网格、剖面和未标注底图不纳入仓库。
+
+## 用正式相机复核合壳候选
+
+[结果与限制](../../docs/internal-layout.md#合壳后与参考的差异) · [逐帧记录](review/audit.json) · [无损掩膜](review/masks.zip) · [十方位叠加](review/comparison-board.png) · [超差位置](review/shell-boundaries.png)
+
+沿用[正式相机和分割规则](../../docs/drone-overlay-comparison.md)。先按原来的 671 个可见对象顺序把 18 个母件换成对应的改件，另 6 个分件以母件名称为前缀单独加入，仍归入原来的局部观测组。再加入 64 个常驻占位，实测平面屏已在原序列中。按原规则只排除四根轴、四个套座、四个脚垫与中央座。三角化线性偏差 0.12 mm，CPU 16 采样。完整原生模型和合壳总览仍保留四根支柱。
+
+只核对仓库结果可用 Python 3.11 以上标准库。以下第一条只复核合壳对照，第二条包含原生和交换件、接合及内部评审图。
+
+```sh
+python3 -B tools/verify_layout_review.py
+python3 -B tools/verify_layout.py
+```
+
+从布局模型重新渲染需要 FreeCAD 26.3 自带 Python、NumPy、Pillow、SciPy、Blender 5.1.1 和 PATH 中的 ffmpeg。程序路径沿用上文。脚本创建新目录，保留所有原图、渲染、差异、50% 叠加、物件 ID 和局部读数。最终精简归档输出在 `comparison/review/`。
+
+```sh
+run=$(mktemp -d)
+tools/review_layout.sh "$run/comparison"
+diff -rq cad/layout/review "$run/comparison/review"
+```
+
+- 从 60 张原尺寸 CAD 图的 alpha 通道生成二值图。与[原归档](../comparison/orbit-masks.zip)中相同帧的参考和正式 CAD 逐像素比较。另存七张静图及接触表十格的参考与 CAD 掩膜，共 94 张 P4。十个重复视频视角的独立渲染另查一遍分数和面积，不重复存图。
+- 每帧相对参考分别算 IoU。两套 CAD 的前景异或给出变化像素数，按是否与参考一致分成修正和新增偏差，不把两套 CAD 之间的相似度当还原率。局部 ID 图以不透明表面判断遮挡，单独核对，不参与整机掩膜计算。
+- 归档器核对实际装配、相机、网格、渲染清单、原始标注和投影屏宽。292 个点的记录剔除文件摘要后逐项与正式外观比较，保留一致结果的校验值。42 条补充轨迹保留全部读数及两处超差的最近边界。11 条闭合轨迹也从 CAD 边界反向测量。
+- 同一组渲染两次归档的四个文件完全相同。另从 FCStd 独立导出网格，741 个对象、顺序和三角数据一致。不同软件和平台的元数据、抗锯齿及字体可能变化。若标注点读数或超差位置改变，归档器会要求复核，保留工作目录内的实际读数，不用旧分数代替。

@@ -9,7 +9,8 @@
 - [x] 固定参考相机、支柱排除范围、评分与局部标注，保留[改模前基线](../cad/comparison/baseline/README.md)及[早期候选筛选](../cad/comparison/candidate-screening-2026-12-28/README.md)。
 - [x] 按多视角差异完成[十三轮参数化试作](../cad/comparison/iterations/README.md)，同步 [FCStd、彩色 STEP 与展示图](drone-concept.md)。核对保存读回、中文名、原生颜色、实体和局部接合。
 - [x] 从保存的外观原件建立[独立内部布局](internal-layout.md)，核对常驻占位、线束、进退盘、局部检修路径及两种格式的读回。保留原壳相交和检修受阻记录。
-- [ ] 进行制造分件前，处理[侧板与边框、前罩的已有交叠](enclosure.md#当前外观与参考差异)，再用实测硬件复核装配和检修空间。
+- [x] 复核[检修时占用的空间](internal-layout.md#哪些空位会挡住检修)、改件与外壳的接合以及[合壳后的固定相机差异](internal-layout.md#合壳后与参考的差异)。保留正式外观和候选各自的读数。
+- [ ] 进行制造分件前，处理[侧板、前罩、两侧底座等处的已有交叠](enclosure.md#当前外观与参考差异)，再用实测硬件复核装配和检修空间。
 - [ ] [整圈 60 方位](../cad/comparison/README.md)平均 91.53612%，低于 95%。补充轨迹仍有[两处背壳亮边](../cad/comparison/shell-boundaries.png)超差。保留当前读数，有新视角或明确分件证据时复核。
 - [ ] 在已有面板、光驱和 SSK 外壳测绘基础上，先测屏背间隙、驱动板总厚和排线出口，复核光驱进碟边、固定耳与插线后包络，核对左右音箱可拆性、单箱尺寸和存储插头净空。[测绘表](validation.md#1-测绘表)
 

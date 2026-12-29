@@ -256,7 +256,12 @@ def verify(cad=CAD, *, geometry_only=False, previews=None):
     for name in ("RemoveWindow", "RemoveHatch", "RemoveNozzle"):
         require(not checks[name]["release"] and checks[name]["path_without_assumed_skin_removal"]
                 and checks[name]["after_release"]["gap_mm"] >= .5, f"Obstructed cover {name}")
+    review = None
+    if not geometry_only:
+        from verify_layout_review import verify_review
+        review = verify_review(cad, parts=parts, fit=fit)
     return {"readback_consistent": True, "parts": len(parts), "groups": len(groups),
+            "assembled_exterior": review,
             "joint_study": None if geometry_only else verify_joints(
                 read(data/"joints.json"), geometry, fit, read(data/"access.json")["spare_trials"]),
             "review_boards_checked": 0 if geometry_only else verify_boards(previews or data, parts, geometry, fit),
@@ -271,6 +276,6 @@ def verify(cad=CAD, *, geometry_only=False, previews=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     choice = parser.add_mutually_exclusive_group()
-    choice.add_argument("--geometry-only", action="store_true", help="Allow regenerating missing or stale boards")
+    choice.add_argument("--geometry-only", action="store_true", help="Skip derived joint and image audits")
     choice.add_argument("--previews", type=Path, help="Check new boards before replacing the delivered images")
     print(json.dumps(verify(**vars(parser.parse_args())), indent=2))
