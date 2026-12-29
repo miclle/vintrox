@@ -104,6 +104,6 @@ def verify_replay(work):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('work', type=Path, help='Root of a new rebuild, containing trial, hubs and out')
+    parser.add_argument('work', type=Path, help='Rebuild root with trial, out and the selected recipe folder')
     args = parser.parse_args()
     print(json.dumps(verify_replay(args.work.resolve()), indent=2))

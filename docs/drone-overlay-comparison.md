@@ -18,11 +18,11 @@
 ## 几何与计分
 
 1. 从保存的 FCStd 读回可见零件和原生颜色，以 0.12 mm 线性偏差三角化。Blender 从相机的视点、目标、焦距、传感器宽度、滚转角及画幅投影。禁止拉伸、非刚性变形和逐件图像对齐。
-2. 原评分用 Cycles CPU 16 采样，CAD 前景取 `alpha > 127`。只移除支柱轴、套座、脚垫各四个与中央座一个，共 13 个对象。剩下的 656 件一起渲染，遮挡由三维几何产生。未遮掉支柱周围的画面。带四支柱的展示图和原生检查包含全部 669 件。
+2. 原评分用 Cycles CPU 16 采样，CAD 前景取 `alpha > 127`。只移除支柱轴、套座、脚垫各四个与中央座一个，共 13 个对象。剩下的 658 件一起渲染，遮挡由三维几何产生。未遮掉支柱周围的画面。带四支柱的展示图和原生检查包含全部 671 件。
 3. 参考前景取 `max(RGB)>10`，作一像素闭运算并填充小于 100 像素的孔。该规则在起点已经生效。更早的[阈值 18 记录](../cad/comparison/conservative-th18-2026-12-28/README.md)针对改模前几何，当时发现干净黑背景角落的最高通道值为 4，阈值 18 会漏掉深色零件。阈值差异不计入本次几何收益。
 4. 输出原参考、CAD、各占 50% 的叠加、边缘与轮廓差异。差异图中，灰色代表重合，青色仅在参考中出现，红色仅在 CAD 中出现。[独立统计](../cad/comparison/orbit-diagnostics.json)复算每帧前景、并集和独有像素。落在被前景包围的暗区的 CAD 像素可能对应阴影、黑色材料或真开口，全部参与原评分。
 
-单独的[材质对照](../cad/comparison/studio-comparison/comparison-board.png)与视频十方位共用相机和网格。它使用 Metal 40 采样，改变表面着色与照明。抗锯齿等差异使二值掩膜每帧有 69 至 121 个像素变化，[逐帧记录](../cad/comparison/shell-boundaries.json)与正式成绩分开。带支柱的主图为 2048 × 2048 px、96 采样，八方位总览为 2400 × 1200 px，每 45° 一张，共用正交比例。
+单独的[材质对照](../cad/comparison/studio-comparison/comparison-board.png)与视频十方位共用相机和网格。它使用 Metal 40 采样，改变表面着色与照明。抗锯齿等差异使二值掩膜每帧有 68 至 122 个像素变化，[逐帧记录](../cad/comparison/shell-boundaries.json)与正式成绩分开。带支柱的主图为 2048 × 2048 px、96 采样，八方位总览为 2400 × 1200 px，每 45° 一张，共用正交比例。
 
 ## 局部 5% 如何判断
 
@@ -35,7 +35,7 @@
 
 ### 两处背壳的实体复核
 
-从两处最大误差像素的中心向 656 个可见非支撑零件的精确实体发射视线，沿水平方向逐像素检查到 5% 容差向上取整的位置。每处检查 19 条视线。第 60 帧的 19 条视线均先碰到左后护板同一曲面。第 180 帧，水平偏移 −9 至 +5 px 的 15 条视线先碰到右后护板同一曲面，+6 至 +8 px 先碰到后框，+9 px 先碰到接口承接面。[逐条交点与法向](../cad/comparison/shell-rays.json)只说明此 CAD 的可见表面。对参考实物是否有缝、反射来自何种材料，不作推断。
+从两处最大误差像素的中心向 658 个可见非支撑零件的精确实体发射视线，沿水平方向逐像素检查到 5% 容差向上取整的位置。每处检查 19 条视线。第 60 帧的 19 条视线均先碰到左后护板同一曲面。第 180 帧，水平偏移 −9 至 +5 px 的 15 条视线先碰到右后护板同一曲面，+6 至 +8 px 先碰到后框，+9 px 先碰到接口承接面。[逐条交点与法向](../cad/comparison/shell-rays.json)只说明此 CAD 的可见表面。对参考实物是否有缝、反射来自何种材料，不作推断。
 
 ```sh
 fc=/Applications/FreeCAD.app/Contents/Resources
@@ -85,6 +85,37 @@ cp tools/render_drone_concept.py "$work/previous/"
   "$work/previous/renders" "$work/finished/studio-renders" "$work/colour-study"
 ```
 
+## 近景
+
+[近景图](../cad/comparison/studio-comparison/fittings.png)按列显示原参考与四轮 CAD。每轮先用同样的材质和固定相机渲染七张静图，再按[配置中的八个矩形](../cad/comparison/studio-comparison/fittings.json)截取 248 × 161 px 的局部。参考只按标定画幅等比缩放，保持与渲染一致的取景。各列未单独移动、缩放、调亮或锐化。
+
+开关铭牌的遮挡用完整画幅的零件 ID 图复核。只对 alpha 大于 127、距最近 ID 色的 RGB8 欧氏距离小于 6 的像素计数。抗锯齿像素的归属可能受零件排列影响。早期试作用各自的原始顺序，重建后的计数可能略有变化。这些像素数不参与轮廓评分。
+
+在仓库根目录运行下列命令。使用空目录保留四份独立结果。选定模型的 ID 排列与正式交付一致。
+
+```sh
+set -eu
+work=$(mktemp -d)
+py=/Applications/FreeCAD.app/Contents/Resources/bin/python
+bl=/Applications/Blender.app/Contents/MacOS/Blender
+git show 4e9bba4:cad/vintrox.FCStd > "$work/base.FCStd"
+for name in hubs tactile keys flush; do
+  t="$work/$name"
+  tools/build_drone_candidate.sh "$work/base.FCStd" "cad/comparison/iterations/$name/parameters.json" "$t"
+  cp "$t/model/candidate.FCStd" "$t/vintrox.FCStd"
+  if [ "$name" = flush ]; then
+    tools/review_drone_model.sh "$t/vintrox.FCStd" "$t/review" cad/vintrox.FCStd
+  else
+    tools/review_drone_model.sh "$t/vintrox.FCStd" "$t/review"
+  fi
+  "$bl" --background --factory-startup --python-exit-code 1 \
+    --python tools/render_drone_concept.py -- --studio --model "$t/vintrox.FCStd" \
+    --meshes "$t/review/meshes.json" --comparison cad/comparison/stills-comparison/cameras.json \
+    --output "$t/detail-studio" --device METAL
+done
+"$py" tools/compare_drone_fittings.py "$work/hubs" "$work/tactile" "$work/keys" "$work/flush" "$work/fittings"
+```
+
 ## 从基线重建整套交付
 
 须能读取提交 `4e9bba4`。精确复现已交付模型时，给 `review_drone_model.sh` 提供第三个参数 `cad/vintrox.FCStd`。它只提供可见名称的排列，要求集合与数量完全一致。三角面、顶点、材质和颜色来自重新生成的模型。比较不同零件集合的候选时省略第三个参数，按各自保存顺序渲染。
@@ -99,7 +130,7 @@ work=$(mktemp -d)
 fc=/Applications/FreeCAD.app/Contents/Resources
 py="$fc/bin/python"
 git show 4e9bba4:cad/vintrox.FCStd > "$work/base.FCStd"
-recipe=cad/comparison/iterations/hubs/parameters.json
+recipe=cad/comparison/iterations/flush/parameters.json
 t="$work/trial"
 tools/build_drone_candidate.sh "$work/base.FCStd" "$recipe" "$t"
 cp "$t/model/candidate.FCStd" "$t/vintrox.FCStd"
@@ -107,13 +138,13 @@ tools/review_drone_model.sh "$t/vintrox.FCStd" "$t/review" cad/vintrox.FCStd
 tools/check_drone_display.sh "$t/vintrox.FCStd" "$t/review/meshes.json" "$t/capture"
 tools/render_drone_previews.sh "$t/vintrox.FCStd" "$t/review" "$t/finished"
 "$py" tools/explain_drone_differences.py "$t/vintrox.FCStd" "$t/review" "$t/finished"
-mkdir "$work/hubs"
+mkdir "$work/flush"
 cp "$recipe" "$work/hubs/parameters.json"
-"$py" tools/archive_drone_iteration.py "$t" "$work/hubs"
-PYTHONPATH="$fc/lib" "$py" tools/collect_drone_delivery.py "$t" "$work/hubs" "$work/out"
+"$py" tools/archive_drone_iteration.py "$t" "$work/flush"
+PYTHONPATH="$fc/lib" "$py" tools/collect_drone_delivery.py "$t" "$work/flush" "$work/out"
 "$py" tools/verify_drone_replay.py "$work"
 ```
 
-`$work/out` 包含本轮模型与 37 份检查、图像和渲染文件，供独立复核。固定相机、历史标注、基线和试作归档另存于 `cad/comparison/`。收集脚本不覆盖仓库。FCStd 和 STEP 含保存元数据，哈希用于约束同一次生成的文件。跨次重建需对比可见对象、几何、颜色、接合、逐帧读数和局部测量，不能以哈希变化推断外形变化。
+`$work/out` 包含本轮 FCStd、彩色 STEP 与 38 份检查、图像和渲染文件，供独立复核。固定相机、历史标注、基线和试作归档另存于 `cad/comparison/`。收集脚本不覆盖仓库。FCStd 和 STEP 含保存元数据，哈希用于约束同一次生成的文件。跨次重建需对比可见对象、几何、颜色、接合、逐帧读数和局部测量，不能以哈希变化推断外形变化。
 
 [同机重建记录](../cad/comparison/replay.json)来自独立保存和导出。验证器先分别检查两套文件的哈希关联，再对照全部三角网格、零件顺序、材质、RGB 和 14 份报告的非哈希字段。网格只归一化文件首部的源模型哈希。原生截图、STEP 重导入截图和 Metal 预览按实际 RGB 统计差异。相同环境下这次测得的差异见[验证记录](validation.md#cad-验证工具与回归)，跨平台图像仍可能不同。

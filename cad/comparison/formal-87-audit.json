@@ -1,23 +1,23 @@
 {
-  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
-  "step_sha256": "114c5ec58b4ef3b21f4cb56b68c76f4f8e423fa614b8ac71493f874ec7068869",
+  "fcstd_sha256": "e6d3dfe3f9dae51cd4c816c5b74ade95f976e3ab227d1b9df6b417f863d9bb6d",
+  "step_sha256": "f2ba6eca5d3d4419ae58571751d8ae0fffa60355dbbae258c904f2c51d52e31a",
   "reference_mask_threshold_rgb": 10,
   "views": {
     "video": {
       "count": 10,
-      "mean_iou": 0.9161494458680617
+      "mean_iou": 0.9160855025292356
     },
     "stills": {
       "count": 7,
-      "mean_iou": 0.8740199517527152
+      "mean_iou": 0.8738920613074199
     },
     "sheet": {
       "count": 10,
-      "mean_iou": 0.9342607762815923
+      "mean_iou": 0.9343792251292833
     },
     "dense_video": {
       "count": 60,
-      "mean_iou": 0.9153863188599001
+      "mean_iou": 0.9153612024539092
     }
   },
   "registration": "Fixed cameras with no image warp, per-part registration or silhouette retouch",
@@ -27,16 +27,72 @@
     "SupportSocket",
     "CentralSupportSeat"
   ],
-  "formal_87_weighted_mean_iou": 0.9143151840845926,
-  "video_orbit_mean_iou": 0.9153863188599001,
+  "formal_87_weighted_mean_iou": 0.9142938373904791,
+  "video_orbit_mean_iou": 0.9153612024539092,
+  "progress": {
+    "baseline_mean": 0.9124053710033854,
+    "mean_delta": 0.00295583145052379,
+    "improved": 54,
+    "unchanged": 0,
+    "regressions": [
+      {
+        "frame": 230,
+        "delta": -5.998392021711041e-05
+      },
+      {
+        "frame": 235,
+        "delta": -0.0003626563153863449
+      },
+      {
+        "frame": 240,
+        "delta": -0.0006157535906978762
+      },
+      {
+        "frame": 245,
+        "delta": -0.00043839414519875053
+      },
+      {
+        "frame": 250,
+        "delta": -0.001246232500628941
+      },
+      {
+        "frame": 255,
+        "delta": -0.0017758370324233441
+      }
+    ],
+    "milestones": [
+      {
+        "threshold": 0.92,
+        "frames": 27,
+        "mean_reached": false
+      },
+      {
+        "threshold": 0.93,
+        "frames": 18,
+        "mean_reached": false
+      },
+      {
+        "threshold": 0.94,
+        "frames": 6,
+        "mean_reached": false
+      },
+      {
+        "threshold": 0.95,
+        "frames": 0,
+        "mean_reached": false
+      }
+    ],
+    "mean_other_cad_only": 0.025830451483800684,
+    "mean_reference_only": 0.016880593725947683
+  },
   "orbit_goal": 0.95,
   "orbit_goal_met": false,
   "views_at_95_percent": 0,
   "worst_frame": 160,
-  "cad_only_px": 1439092,
-  "reference_only_px": 359932,
+  "cad_only_px": 1442364,
+  "reference_only_px": 357451,
   "inside_dark_regions_px": 893945,
-  "mean_dark_fraction_of_union": 0.04193478962547907,
+  "mean_dark_fraction_of_union": 0.04192775233634247,
   "component_contours": {
     "observations": 17,
     "reference_points": 140,

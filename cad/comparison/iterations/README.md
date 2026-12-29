@@ -12,11 +12,12 @@
 | [边框、螺钉、筒盖和标字](trim/comparison.png) | 91.36046% | 38/42 | [保留改动](trim/audit.json)，349 对原接触、铭牌及六个字符贴合，余下 4 条超差均在机壳 |
 | [天线和底部回环](loops/comparison.png) | 91.54258% | 38/42 | [保留改动](loops/audit.json)，358 对原接触保持，7 张静帧平均比上一轮低 0.099 个百分点 |
 | [背壳、侧控和格栅](panel/comparison.png) | 91.53863% | 40/42 | [未直接采用](panel/audit.json)，两处接触检查报错，实为中心件完全埋入连接筒 |
-| [扬声器连接筒凹座](hubs/comparison.png) | 91.53863% | 40/42 | [选定](hubs/audit.json)，403 对原接触均保持，四处复核无重叠 |
+| [扬声器连接筒凹座](hubs/comparison.png) | 91.53863% | 40/42 | [保留改动](hubs/audit.json)，403 对原接触均保持，四处复核无重叠 |
 | [筒头、铭牌与侧梁](tactile/comparison.png) | 91.53757% | 40/42 | [试作复核](tactile/audit.json)，第四颗灯与中央透镜均接到端盖，开关铭牌遮挡减少。每侧有三条顶部槽 |
 | [拨钮、红标与折边](switch/comparison.png) | 91.53754% | 40/42 | [未采用](switch/audit.json)，两侧梁底端与小喷口夹箍各分离 0.20003 mm |
 | [两侧夹箍贴合](saddles/comparison.png) | 91.53754% | 40/42 | [接合复核](saddles/audit.json)，原有 425 对接触保持。另验 38 对局部接合，间隙在限内、相交体积为零 |
 | [方向键与嵌入格栅](keys/comparison.png) | 91.54290% | 40/42 | [接合复核](keys/audit.json)，两侧格栅背板与侧板不再相交。近景仍能看到下端台阶 |
+| [完整侧板下缘](flush/comparison.png) | 91.53612% | 40/42 | [选定](flush/audit.json)，两侧下缘与原侧板连续，434 对原接触保持，107 对局部接合没有体积重叠 |
 
 第一轮将外挂筒等比加大 10%，左侧按键盘半径从 16 增至 18.8 mm，右侧旋钮底座半径从 18 增至 19.5 mm，减小突出量。两侧翼板各自绕安装座转动，翼板附属件随动。第 210 帧黄翼取点 (715,155) 达到 5.024%。筒内衬和线缆护套分离 0.597 mm，左翼骨架和音箱颈部分离 1.118 mm。两处中文名保存时正确，FreeCAD 26.3.0 重新打开后出现问号。后续保存把 XML 非 ASCII 字符写作等价字符引用，核对解析结果，逐件比对重开后的名称。首轮原始失败记录仍保留。
 
@@ -40,14 +41,16 @@
 
 参照静图 05 和近景，方向键的中心红键凸出量从 2.35 mm 减至 0.3875 mm，四个箭头等比缩小到 69.2%。左右侧控和格栅共十条补充轨迹均在投影屏宽的 5% 内。格栅最大偏差从 3.77% 降到 3.21%。原来两块格栅的背板各压入侧板约 1,990 mm³。加外缘和开座后，保留十道独立槽片，凸出改为 0.12 mm。右侧斜面试作时合并曲面边界会触发高级布尔错误，保留原边界后通过。
 
+格栅下端在近景中留有一处明显的暗缺口。将两侧支承边分别延伸至原侧板底端，以 8.5 mm 半径收圆。对照[近景最后一行](../studio-comparison/fittings.png)，可以看到暗缺口消失。相对上轮，整圈平均减少 0.00678 个百分点，补充轨迹通过数保持不变。为消除近景缺口，采用连续的下缘。实测屏、可视区、四支柱与原有可见零件均保留。
+
 ## 重建与复测
 
-在仓库根目录运行。工具依赖见[复现说明](../../../docs/drone-overlay-comparison.md)。第三个参数沿用交付件可见名称的顺序。若试作的零件集合不同，省略该参数。使用本机独立 FreeCAD GUI 进程和空目录，不操作当前打开的设计。选定参数为 `hubs`。重放 `fittings`、`rim`、`panel` 和 `switch` 时原接触检查预期返回非零，保留读回报告，不能作为合格交付。重放时中文名已受保护。原始归档不会被覆盖。
+在仓库根目录运行。工具依赖见[复现说明](../../../docs/drone-overlay-comparison.md)。第三个参数沿用交付件可见名称的顺序。若试作的零件集合不同，省略该参数。使用本机独立 FreeCAD GUI 进程和空目录，不操作当前打开的设计。选定参数为 `flush`。重放 `fittings`、`rim`、`panel` 和 `switch` 时原接触检查预期返回非零，保留读回报告，不能作为合格交付。重放时中文名已受保护。原始归档不会被覆盖。
 
 ```sh
 work=$(mktemp -d)
 git show 4e9bba4:cad/vintrox.FCStd > "$work/base.FCStd"
-recipe=cad/comparison/iterations/hubs/parameters.json
+recipe=cad/comparison/iterations/flush/parameters.json
 tools/build_drone_candidate.sh "$work/base.FCStd" "$recipe" "$work/trial"
 cp "$work/trial/model/candidate.FCStd" "$work/trial/vintrox.FCStd"
 tools/review_drone_model.sh "$work/trial/vintrox.FCStd" "$work/trial/review" cad/vintrox.FCStd

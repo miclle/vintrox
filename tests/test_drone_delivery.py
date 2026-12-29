@@ -60,6 +60,39 @@ class DeliveryTest(unittest.TestCase):
                   lambda d: next(r for r in d['features'] if r['visible']).update(rgb8=[0, 1, 2]))
         self.rejected('Native RGB')
 
+    def test_detached_clamp(self):
+        self.edit('readback-verification.json',
+                  lambda d: next(r for r in d['interfaces']['details']
+                                 if 'LowerPodClamp_1' in r['pair']).update(gap_mm=.2000292))
+        self.rejected('Gap or overlap')
+
+    def test_embedded_indicator(self):
+        self.edit('readback-verification.json',
+                  lambda d: next(r for r in d['interfaces']['details']
+                                 if 'UtilitySwitchIndexLeft' in r['pair']).update(common_mm3=.01))
+        self.rejected('Gap or overlap')
+
+    def test_missing_detail_contact(self):
+        self.edit('readback-verification.json', lambda d: d['interfaces']['details'].pop())
+        self.rejected('Missing or duplicate detail contact')
+
+    def test_overlapping_grille(self):
+        self.edit('readback-verification.json',
+                  lambda d: next(r for r in d['interfaces']['details']
+                                 if r['pair'] == ['FrontCheekRight', 'VentBackingRight']).update(common_mm3=1989.9))
+        self.rejected('Gap or overlap')
+
+    def test_increased_brow_overlap(self):
+        self.edit('readback-verification.json',
+                  lambda d: next(r for r in d['interfaces']['grille_clearance']
+                                 if 'BrowUnderside' in r['pair']).update(common_mm3=600))
+        self.rejected('Increased side panel overlap')
+
+    def test_missing_lens(self):
+        self.edit('comparison/studio-comparison/fittings.json',
+                  lambda d: d['trials'][-1]['visible_pixels']['still-01'].pop('UtilityLEDLeft3'))
+        self.rejected('Invalid fitting visibility')
+
     def test_camera(self):
         self.edit('comparison/dense-video-audit/cameras.json', lambda d: d['views'][0].update(lens_mm=50))
         self.rejected('Camera, source')
@@ -74,6 +107,15 @@ class DeliveryTest(unittest.TestCase):
     def test_optimistic_score(self):
         self.edit('comparison/formal-87-audit.json', lambda d: d.update(orbit_goal_met=True))
         self.rejected('goal differs')
+
+    def test_milestone_uses_the_mean(self):
+        self.edit('comparison/formal-87-audit.json',
+                  lambda d: d['progress']['milestones'][0].update(mean_reached=True))
+        self.rejected('Orbit milestone differs')
+
+    def test_removed_regression(self):
+        self.edit('comparison/formal-87-audit.json', lambda d: d['progress']['regressions'].pop())
+        self.rejected('loss accounting differs')
 
     def test_moved_annotation(self):
         self.edit('comparison/landmarks/details.json', lambda d: d['views'][0]['xy'].pop())

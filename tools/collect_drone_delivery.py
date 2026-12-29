@@ -61,6 +61,24 @@ def feature_table(model, readback):
     return features
 
 
+def orbit_progress(rows):
+    """Keep per-frame improvements, setbacks and all three sources of lost IoU."""
+    base = read(ROOT/'cad/comparison/baseline/orbit-diagnostics.json')['orbit']
+    if [r['frame'] for r in rows] != [r['frame'] for r in base]:
+        raise ValueError('Orbit frames differ from the original')
+    deltas = {r['frame']: r['iou']-b['iou'] for r, b in zip(rows, base, strict=True)}
+    levels = [dict(threshold=level, frames=sum(r['iou'] >= level for r in rows),
+                   mean_reached=mean(r['iou'] for r in rows) >= level)
+              for level in (.92, .93, .94, .95)]
+    return dict(baseline_mean=mean(b['iou'] for b in base), mean_delta=mean(deltas.values()),
+                improved=sum(d > 0 for d in deltas.values()), unchanged=sum(d == 0 for d in deltas.values()),
+                regressions=[dict(frame=k, delta=v) for k, v in deltas.items() if v < 0],
+                milestones=levels,
+                mean_other_cad_only=mean((r['cad_only_px']-r['cad_only_in_enclosed_dark_regions_px'])
+                                         /r['union_px'] for r in rows),
+                mean_reference_only=mean(r['reference_only_px']/r['union_px'] for r in rows))
+
+
 def audit_summary(orbit, details, main, loops, lip, rb):
     """Keep the 60-frame mean separate from the overlapping set of 87 views."""
     rows = orbit['orbit']
@@ -75,6 +93,7 @@ def audit_summary(orbit, details, main, loops, lip, rb):
         excluded_prefixes=orbit['excluded_supports'],
         formal_87_weighted_mean_iou=orbit['weighted_87_mean_iou'],
         video_orbit_mean_iou=groups['dense']['mean_iou'],
+        progress=orbit_progress(rows),
         orbit_goal=.95, orbit_goal_met=groups['dense']['mean_iou'] >= .95,
         views_at_95_percent=sum(row['iou'] >= .95 for row in rows),
         worst_frame=min(rows, key=lambda row: row['iou'])['frame'],

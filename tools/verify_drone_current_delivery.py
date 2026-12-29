@@ -24,7 +24,7 @@ PINS = {
 }
 SUPPORTS = ["SupportShaft", "SupportFoot", "SupportSocket", "CentralSupportSeat"]
 TRIALS = ("fittings", "seat", "pods", "rim", "trim", "loops", "panel", "hubs", "tactile",
-          "switch", "saddles", "keys")
+          "switch", "saddles", "keys", "flush")
 REPLAY_REPORTS = [
     'concept-manifest.json', 'readback-verification.json', 'comparison/step-colors.json',
     'comparison/formal-87-audit.json', 'comparison/orbit-diagnostics.json',
@@ -75,6 +75,57 @@ def native_colors(path):
     return result, labels
 
 
+def check_detail_seats(contacts, visible):
+    """Verify the reports cover both clamp seats and every new control and shoulder joint."""
+    pairs = {
+        ('UtilityCapLeft', 'UtilityFrontLensLeft'), ('UtilityCapLeft', 'UtilityIndicatorLeft'),
+        ('UtilityControlInsetLeft', 'UtilityBarrelLeft'), ('UtilityControlInsetLeft', 'UtilitySwitchLeft'),
+        ('UtilityControlLeft', 'UtilityBarrelLeft'), ('UtilityControlLeft', 'UtilityCollarLeft1'),
+        ('UtilityControlLeft', 'UtilityControlInsetLeft'), ('UtilitySwitchLeft', 'UtilitySwitchIndexLeft'),
+        ('UtilitySwitchPlateLeft', 'UtilityBarrelLeft'), ('UtilitySwitchRedLeft', 'UtilityBarrelLeft'),
+        ('CheekDialLeft', 'CheekButtonLeft'), ('CheekDialRight', 'CheekKnobRight'),
+        ('CheekKnobRight', 'CheekKnobIndicatorRight'),
+    }
+    for i in range(4):
+        pairs.add(('CheekDialLeft', 'CheekArrowLeft'+str(i)))
+        for stem in ('UtilityCapRibLeft', 'UtilityLEDLeft'):
+            pairs.add(('UtilityCapLeft', stem+str(i)))
+    for side, clamp in [('Left', 'LowerPodClamp_1'), ('Right', 'LowerPodClamp_001')]:
+        body, backing = 'FrontCheek'+side, 'VentBacking'+side
+        pairs.update([(body, backing), (body, 'CheekDial'+side)])
+        for i in range(10):
+            rib = 'CheekVentRib'+side+str(i)
+            pairs.update([(body, rib), (backing, rib)])
+            if i:
+                pairs.add(('CheekVentRib'+side+str(i-1), rib))
+        for seat in ('SideFrontSpineLiner'+side, clamp):
+            pairs.add(('SideFrontSpine'+side, seat))
+        for i in range(4):
+            stripe = 'HoodMark_1_'+(str(i) if side == 'Left' else f'{i+1:03d}')
+            pairs.update([(stripe, 'HoodShoulderCrown'+side), (stripe, 'ProjectingBrow')])
+    rows = contacts['details']
+    require(len(rows) == len(pairs) and {tuple(row['pair']) for row in rows} == pairs
+            and all(a in visible and b in visible for a, b in pairs), 'Missing or duplicate detail contact')
+    require(all(0 <= r['gap_mm'] <= 1e-5 and abs(r['common_mm3']) <= 1e-5 for r in rows),
+            'Gap or overlap at detail contact')
+    clearance = contacts['grille_clearance']
+    checks = {tuple(r['pair']): r for r in clearance}
+    require(len(clearance) == len(checks) == 12, 'Incomplete side panel check')
+    for side in ('Left', 'Right'):
+        body = 'FrontCheek'+side
+        for name in ('VentBacking'+side, 'CheekDial'+side, 'BezelLip',
+                     'ScreenBezel', 'BrowUnderside', 'ProjectingBrow'):
+            row = checks[body, name]
+            require(0 <= row['common_mm3'] <= row['before_common_mm3']+.001,
+                    'Increased side panel overlap')
+            if name == 'BezelLip':
+                require(row['gap_mm'] > 1e-5 and row['common_mm3'] == 0, 'Bezel lip contact')
+            if (body, name) in pairs:
+                sample, = [r for r in rows if tuple(r['pair']) == (body, name)]
+                require(all(same(sample[k], row[k]) for k in ('common_mm3', 'gap_mm')),
+                        'Side panel and contact checks disagree')
+
+
 def check_solids(cad, info, mesh, rb, colors, archive):
     model, step = cad/'vintrox.FCStd', cad/'vintrox.step'
     mh, sh = digest(model), digest(step)
@@ -99,7 +150,7 @@ def check_solids(cad, info, mesh, rb, colors, archive):
             and info['bbox_mm'] == [round(b-a, 8) for a, b in zip(rb['bbox_min_mm'], rb['bbox_max_mm'])],
             'Stale model bounds')
     contacts = rb['interfaces']
-    require(not contacts['opened'] and contacts['original_contacts'] >= 403
+    require(not contacts['opened'] and contacts['original_contacts'] >= 434
             and contacts['max_gap_mm'] <= 1e-5 and len(contacts['added_contact_gaps_mm']) == 7
             and max(contacts['added_contact_gaps_mm']) <= 1e-5, 'Contacts opened')
     hub_pairs = {('SpeakerHubNeck'+side, 'Speaker'+part+side)
@@ -109,6 +160,7 @@ def check_solids(cad, info, mesh, rb, colors, archive):
             and all(r['gap_mm'] <= 1e-5 and abs(r['common_mm3']) <= 1e-5
                     and r['before_common_mm3'] > 0 for r in seats), 'Speaker seat discrepancy')
     saved, labels = native_colors(model)
+    check_detail_seats(contacts, saved)
     table = info['features']
     visible = [r for r in table if r['visible']]
     require(len(labels) == rb['saved_objects'] and len(table) == info['color_resources']
@@ -141,7 +193,8 @@ def check_solids(cad, info, mesh, rb, colors, archive):
     count = sum(r['solids'] for r in visible)
     require(count == info['step_solids'] == rb['visible_solids'] == rb['step_solids']
             == colors['checked_solids'] == colors['expected_solids']
-            and count >= 895 and colors['checked_faces'] >= count and not colors['unmatched_solids'] and colors['max_center_delta_mm'] <= .02,
+            and count >= 897 and colors['checked_faces'] >= count
+            and not colors['unmatched_solids'] and colors['max_center_delta_mm'] <= .02,
             'STEP solid count, colours or centroid verification differs')
     step_bytes = step.read_bytes()
     for key in (b'STYLED_ITEM', b'MANIFOLD_SOLID_BREP'):
@@ -155,6 +208,8 @@ def check_solids(cad, info, mesh, rb, colors, archive):
             and rb['palette'] == dict(baseline_matched=667, current_features=len(saved),
                                       distinct_rgb=palette, changed_native_rgb=[]), 'Palette changed')
     require(archive['saved_readback'] == rb and archive['step_colors'] == colors
+            and archive['build']['fitted_clamps'] and archive['build']['fitted_controls']
+            and archive['build']['full_side_rims']
             and archive['build']['fcstd_sha256'] == mh and archive['build']['recessed_hubs']
             and archive['build']['changed'] == info['change']['objects']
             and len(set(info['change']['objects'])) == rb['changed_objects']
@@ -325,6 +380,20 @@ def check_comparisons(root, info, mesh, original, supports, chosen, summary):
             and same(summary['mean_dark_fraction_of_union'],
                      mean(f['cad_only_in_enclosed_dark_regions_px']/f['union_px'] for f in frames)),
             'Orbit diagnostics or goal differs')
+    delta = [(r['frame'], r['iou']-b['iou']) for r, b in zip(frames, original['orbit'], strict=True)]
+    progress = summary['progress']
+    require(same(progress['baseline_mean'], original['groups']['dense']['mean_iou'])
+            and same(progress['mean_delta'], dense['mean_iou']-progress['baseline_mean'])
+            and progress['improved'] == sum(d > 0 for _, d in delta)
+            and progress['unchanged'] == sum(d == 0 for _, d in delta)
+            and progress['regressions'] == [dict(frame=f, delta=d) for f, d in delta if d < 0]
+            and same(progress['mean_reference_only'], mean(r['reference_only_px']/r['union_px'] for r in frames))
+            and same(dense['mean_iou']+summary['mean_dark_fraction_of_union']
+                     +progress['mean_other_cad_only']+progress['mean_reference_only'], 1.0),
+            'Orbit improvement or loss accounting differs')
+    for item, level in zip(progress['milestones'], (.92, .93, .94, .95), strict=True):
+        require(item['threshold'] == level and item['mean_reached'] is (dense['mean_iou'] >= level)
+                and item['frames'] == sum(r['iou'] >= level for r in frames), 'Orbit milestone differs')
     expected = {('dense_video' if k == 'dense' else k): dict(count=g['views'], mean_iou=g['mean_iou'])
                 for k, g in groups.items()}
     require(summary['views'] == expected, 'Inconsistent score summaries')
@@ -585,6 +654,36 @@ def check_finishes(root, result):
                          run['six_common_views_mean']) for run in runs), 'Lighting trials differ')
 
 
+def check_fittings(root, result):
+    pkg = root/'cad/comparison'
+    folder = pkg/'studio-comparison'
+    data = read(folder/'fittings.json')
+    camera = pkg/'stills-comparison/cameras.json'
+    poses = {p['name']: p['resolution'] for p in read(camera)['views']}
+    require(data['board_sha256'] == digest(folder/'fittings.png')
+            and data['camera_sha256'] == digest(camera)
+            and data['script_sha256'] == digest(root/'tools/compare_drone_fittings.py')
+            and data['material_sha256'] == digest(root/'tools/drone_materials.py'),
+            'Fitting study inputs changed')
+    require(len(data['crops']) == 8 and all(0 <= x < x2 <= poses[c['view']][0]
+            and 0 <= y < y2 <= poses[c['view']][1] and (x2-x, y2-y) == (248, 161)
+            for c in data['crops'] for x, y, x2, y2 in [c['xyxy']]), 'Invalid still crops')
+    for row, name in zip(data['trials'], ('hubs', 'tactile', 'keys', 'flush'), strict=True):
+        trial = read(pkg/'iterations'/name/'audit.json')['build']
+        require(row['trial'] == name and row['fcstd_sha256'] == trial['fcstd_sha256']
+                and row['recipe_sha256'] == trial['recipe_sha256']
+                and row['visible_pixels'].keys() == poses.keys(), 'Stale fitting study')
+        expected = {'UtilityLEDLeft0', 'UtilityLEDLeft1', 'UtilityLEDLeft2', 'CheekButtonLeft'}
+        expected.update(n for n in trial['added'] if n != 'UtilitySwitchPlateLeft')
+        for view, pixels in row['visible_pixels'].items():
+            require(pixels.keys() == expected and all(type(n) is int and n >= 0 for n in pixels.values())
+                    and sum(pixels.values()) <= math.prod(poses[view]), 'Invalid fitting visibility')
+    final = data['trials'][-1]
+    require(final['fcstd_sha256'] == result['fcstd_sha256']
+            and final['id_manifest_sha256'] == read(pkg/'mesh-archive.json')['id_manifests']['stills'],
+            'Fittings use different CAD or ID images')
+
+
 def verify(root):
     """Always return machine-readable diagnostics for missing or inconsistent files."""
     try:
@@ -593,6 +692,7 @@ def verify(root):
         check_replay(root, result)
         check_shell_rays(root, result)
         check_finishes(root, result)
+        check_fittings(root, result)
         return result
     except (OSError, KeyError, ValueError, TypeError, AttributeError, IndexError, ArithmeticError,
             BadZipFile, ElementTree.ParseError, struct.error) as exc:

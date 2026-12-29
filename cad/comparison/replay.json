@@ -1,13 +1,13 @@
 {
   "passed": true,
   "scope": "Same saved inputs, recipe, software and machine. No physical acceptance.",
-  "script_sha256": "01556bf032da449c9e6cec28f458a958b2481fe200ec5ee493a68c17e7bd6520",
-  "fcstd_sha256": "60af540a1f0cfbb77c6a0cfc46d3c9bf2537b8f6c2b6cad65090dab6d64f2484",
-  "step_sha256": "114c5ec58b4ef3b21f4cb56b68c76f4f8e423fa614b8ac71493f874ec7068869",
-  "replay_fcstd_sha256": "d36a85231b1712dc331719e0a25ede8a7d60df3909fa8fbb4ca5fe671fe0b384",
-  "replay_step_sha256": "f8c80ca1bab5505f5d9814503e6d15504071c7b62d0582706f55508cef7566fa",
-  "presentation_sha256": "8f742160596cdebe38f6887367e84a706beb6afb763bf70dd6f35cb06dd1293a",
-  "identical_mesh_except_source_hash": "377ad9218a2b3892068b05c277a1ee3318468eac889860ca702fd6ee7390c184",
+  "script_sha256": "e1742f9031f92da5b55e1c1a4305b2a813f307cc83c0ed91e069657351b9c161",
+  "fcstd_sha256": "e6d3dfe3f9dae51cd4c816c5b74ade95f976e3ab227d1b9df6b417f863d9bb6d",
+  "step_sha256": "f2ba6eca5d3d4419ae58571751d8ae0fffa60355dbbae258c904f2c51d52e31a",
+  "replay_fcstd_sha256": "935ecfc2fb2373708877858ee1a7415a0890fc65a6250b87a57856a15f748ea7",
+  "replay_step_sha256": "7ae600de6192882d46e465c329aced78e33c64fbecaf3276771577e1f5384e73",
+  "presentation_sha256": "c58548f5f2e399a9159faa985780bf9a1079a424718a631ebe3be9bb08a403c5",
+  "identical_mesh_except_source_hash": "de37bd6897e7bcbe70112b4bd71a7f1f27f886c707a208720243a81a64a6871e",
   "compared_reports_excluding_hash_fields": [
     "concept-manifest.json",
     "readback-verification.json",
@@ -59,19 +59,19 @@
       "max_channel_error": 0
     },
     "step-isometric.png": {
-      "changed_pixels": 1,
+      "changed_pixels": 3,
       "pixels": 800000,
-      "mean_abs_channel_error": 7.083333333333334e-06,
-      "max_channel_error": 7
+      "mean_abs_channel_error": 7.958333333333333e-05,
+      "max_channel_error": 25
     },
     "hero.png": {
-      "changed_pixels": 389,
+      "changed_pixels": 376,
       "pixels": 4194304,
-      "mean_abs_channel_error": 3.09149424235026e-05,
+      "mean_abs_channel_error": 2.9881795247395832e-05,
       "max_channel_error": 1
     },
     "orbit-board.png": {
-      "changed_pixels": 513,
+      "changed_pixels": 512,
       "pixels": 2880000,
       "mean_abs_channel_error": 5.949074074074074e-05,
       "max_channel_error": 1
