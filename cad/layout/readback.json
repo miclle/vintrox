@@ -1,0 +1,64 @@
+{
+  "source_sha256": "e6d3dfe3f9dae51cd4c816c5b74ade95f976e3ab227d1b9df6b417f863d9bb6d",
+  "fcstd_sha256": "9d9c6bf9d5b0de43b9d32cc20d363daf9fffa8b311c0dc568a6cfaacad3f1121",
+  "original_parts": 673,
+  "new_parts": 104,
+  "local_candidates": 12,
+  "checked_solids": 1016,
+  "max_relative_volume_delta": 1.664638561009426e-14,
+  "max_bounds_delta_mm": 3.410605131648481e-13,
+  "max_center_delta_mm": 1.449228509952941e-13,
+  "bop_diagnostics": {
+    "Trial_MainEnclosureShell": {
+      "source": {
+        "Error in Edge: BOPAlgo_InvalidCurveOnSurface": 22,
+        "Error in Face: BOPAlgo_InvalidCurveOnSurface": 22
+      },
+      "saved": {
+        "Error in Edge: BOPAlgo_InvalidCurveOnSurface": 16,
+        "Error in Face: BOPAlgo_InvalidCurveOnSurface": 16
+      }
+    },
+    "Trial_SlopedUpperArmour": {
+      "source": {
+        "Error in Edge: BOPAlgo GeomAbs_C0": 2,
+        "Error in Face: BOPAlgo GeomAbs_C0": 4,
+        "Error in Edge: BOPAlgo_InvalidCurveOnSurface": 90,
+        "Error in Face: BOPAlgo_InvalidCurveOnSurface": 90
+      },
+      "saved": {
+        "Error in Edge: BOPAlgo GeomAbs_C0": 2,
+        "Error in Face: BOPAlgo GeomAbs_C0": 4,
+        "Error in Edge: BOPAlgo_InvalidCurveOnSurface": 90,
+        "Error in Face: BOPAlgo_InvalidCurveOnSurface": 90
+      }
+    },
+    "Trial_RoofSideClosure_1": {
+      "source": {
+        "Error in Edge: BOPAlgo_InvalidCurveOnSurface": 2,
+        "Error in Face: BOPAlgo_InvalidCurveOnSurface": 2
+      },
+      "saved": {}
+    },
+    "Trial_RoofSideClosure_001": {
+      "source": {
+        "Error in Edge: BOPAlgo_InvalidCurveOnSurface": 2,
+        "Error in Face: BOPAlgo_InvalidCurveOnSurface": 2
+      },
+      "saved": {
+        "Error in Edge: BOPAlgo_InvalidCurveOnSurface": 1,
+        "Error in Face: BOPAlgo_InvalidCurveOnSurface": 1
+      }
+    }
+  },
+  "new_bop_failures": [],
+  "support_shafts": [
+    "SupportShaftFrontLeft",
+    "SupportShaftFrontRight",
+    "SupportShaftRearLeft",
+    "SupportShaftRearRight"
+  ],
+  "installed_solids": 64,
+  "exchange_solids": 76,
+  "fit_sha256": "a1c19948bb6f6ade1ea5152508e84526d2d302d2651501f8d747d1739c6c2faf"
+}

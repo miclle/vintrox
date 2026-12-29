@@ -1,0 +1,328 @@
+"""Isolated native GUI build and independent saved-view/STEP readback. See build_layout.sh."""
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import ImportGui
+from PySide import QtCore
+
+from collections import Counter
+import math
+import os
+from pathlib import Path
+import sys
+import traceback
+from xml.etree import ElementTree
+from zipfile import ZipFile, ZIP_DEFLATED
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from layout_catalog import (BASIS, GROUPS, HIDDEN, MODEL, STEP, candidate, exchange, group_id,
+                            group_label, membership, transparency)
+from layout_geometry import (INPUT, PANEL, SOURCE, WOOFER, bounds, digest, read, save,
+                             source_model, valid)
+from study_layout import FILES, design, load_inputs
+
+work = Path(os.environ["VINTROX_LAYOUT_WORK"]).resolve()
+inputs = Path(os.environ.get("VINTROX_LAYOUT_INPUTS", INPUT)).resolve()
+action = os.environ["VINTROX_LAYOUT_ACTION"]
+model = work / MODEL
+step = work / STEP
+
+
+def rgb(color):
+    return tuple(round(255*x) for x in color[:3])
+
+
+def protect_strings(path):
+    # FreeCAD 26.3 can split UTF-8 labels at the XML parser buffer boundary.
+    tmp = path.with_suffix(".partial")
+    with ZipFile(path) as source, ZipFile(tmp, "w", compression=ZIP_DEFLATED) as target:
+        for key in source.namelist():
+            value = source.read(key)
+            if key == "Document.xml":
+                escaped = value.decode().encode("ascii", "xmlcharrefreplace")
+                if (ElementTree.tostring(ElementTree.fromstring(value))
+                        != ElementTree.tostring(ElementTree.fromstring(escaped))):
+                    raise ValueError("Encoding changed document content")
+                value = escaped
+            target.writestr(key, value)
+    tmp.replace(path)
+
+
+def added(doc, name, label, shape, color, basis):
+    obj = doc.addObject("Part::Feature", name)
+    if obj.Name != name:
+        raise ValueError(f"Duplicate object {name}")
+    obj.Label, obj.Shape = label, shape
+    obj.addProperty("App::PropertyString", "EvidenceStatus", "Layout")
+    obj.EvidenceStatus = basis
+    obj.ViewObject.ShapeColor = tuple(float(x) for x in color)
+    obj.ViewObject.DisplayMode = "Shaded"
+    obj.ViewObject.Deviation = .15
+    obj.ViewObject.AngularDeflection = 10
+    return obj
+
+
+def oblique(view):
+    # A non-diagonal camera separates all four support shafts in projection.
+    view.setCameraOrientation(App.Rotation(App.Vector(1, 0, 0), App.Vector(0, 0, 1),
+                                           App.Vector(.58, -1, .45), "ZYX"))
+    view.fitAll()
+    view.zoomIn()
+
+
+def build():
+    if model.exists():
+        raise FileExistsError(model)
+    p = load_inputs(inputs)
+    doc, source = source_model(p["interfaces"])
+    layout = design(source, p)
+    groups = membership(source, layout)
+    doc.Label = "VINTROX One 内部占位评审"
+    doc.ConceptStatus.Scope = "独立布局候选。外观件保留，开口、插头、线束及待选模块须测绘。未试装。"
+    doc.ConceptStatus.ParameterWorkflow = "屏幕沿用原参数表。其余用 cad/layout 四份参数和 tools/build_layout.sh 重建。"
+    doc.Parameters.Label = "外观基线参数与依据"
+    for key, shape in layout.changes.items():
+        original = doc.getObject(key)
+        added(doc, candidate(key), "候选 · "+original.Label, shape, original.ViewObject.ShapeColor[:3],
+              "局部让位试验，对照件 "+key+" 保持原几何")
+    for key, item in layout.items.items():
+        if key == PANEL:
+            continue
+        if key == WOOFER:
+            obj = doc.getObject(key)
+            obj.Label = item.label
+            obj.EvidenceStatus = BASIS[item.basis]
+        else:
+            color = tuple(v/255 for v in bytes.fromhex(item.color))
+            obj = added(doc, key, item.label, item.shape, color, BASIS[item.basis])
+        if key in layout.wire_data:
+            row = layout.wire_data[key]
+            obj.addProperty("App::PropertyString", "RouteEnds", "Layout")
+            obj.RouteEnds = " → ".join(row["between"])
+            obj.addProperty("App::PropertyLength", "TrialPathLength", "Layout")
+            obj.TrialPathLength = row["centreline_mm"]
+    for group, names in groups.items():
+        folder = doc.addObject("App::DocumentObjectGroup", group_id(group))
+        folder.Label = group_label(group)
+        folder.Group = [doc.getObject(n) for n in names]
+        folder.Visibility = group not in HIDDEN
+        for obj in folder.Group:
+            view = obj.ViewObject
+            if obj.Name not in source or obj.Name == WOOFER:
+                view.Transparency = transparency(group, obj.Name)
+            view.Visibility = group not in HIDDEN
+    doc.recompute()
+    view = Gui.activeDocument().activeView()
+    oblique(view)
+    Gui.updateGui()
+    doc.saveAs(str(model))
+    App.closeDocument(doc.Name)
+    protect_strings(model)
+    if digest(SOURCE) != p["interfaces"]["source_fcstd_sha256"]:
+        raise ValueError("Original model changed")
+    save(work/"build.json", {"fcstd_sha256": digest(model), "source_sha256": digest(SOURCE),
+                             "input_sha256": {k: digest(inputs/(k+".json")) for k in FILES},
+                             "groups": groups, "exchange": exchange(layout),
+                             "replacement": {k: candidate(k) for k in layout.changes}})
+
+
+def collect(doc):
+    return {o.Name: o for o in doc.Objects if o.isDerivedFrom("Part::Feature") and not o.Shape.isNull()}
+
+
+def check_native(doc, info):
+    baseline = App.openDocument(str(SOURCE))
+    originals = collect(baseline)
+    parts = collect(doc)
+    names = [n for names in info["groups"].values() for n in names]
+    if Counter(names) != Counter(parts.keys()):
+        raise ValueError("Incomplete or duplicate group assignment")
+    source_rgb = {k: rgb(o.ViewObject.ShapeColor) for k, o in originals.items()}
+    for name, obj in originals.items():
+        if name != WOOFER and parts[name].Label != obj.Label:
+            raise ValueError(f"Changed source label {name}")
+    App.closeDocument(baseline.Name)
+    App.setActiveDocument(doc.Name)
+    with ZipFile(model) as archive:
+        xml = ElementTree.fromstring(archive.read("Document.xml"))
+    labels = {o.get("name"): o.find('./Properties/Property[@name="Label"]/String').get("value")
+              for o in xml.findall("./ObjectData/Object")}
+    intended = design({name: parts[name].Shape for name in source_rgb}, load_inputs(inputs))
+    material = {}
+    for key, names in info["groups"].items():
+        folder = doc.getObject(group_id(key))
+        if (folder.Label != group_label(key) or folder.Visibility != (key not in HIDDEN)
+                or {v.Name for v in folder.Group} != set(names)):
+            raise ValueError(f"Folder mismatch {key}")
+        for name in names:
+            obj = parts[name]
+            v = obj.ViewObject
+            if (v.Visibility != (key not in HIDDEN) or obj.Label != labels[name]
+                    or not any("一" <= ch <= "鿿" for ch in obj.Label)
+                    or "?" in obj.Label or "\ufffd" in obj.Label):
+                raise ValueError(f"Invalid visibility or label for {name}, {obj.Label}")
+            color = rgb(v.ShapeColor)
+            if name in intended.items and name not in source_rgb:
+                item = intended.items[name]
+                if (obj.Label != item.label or color != tuple(bytes.fromhex(item.color))
+                        or obj.EvidenceStatus != BASIS[item.basis]):
+                    raise ValueError(f"Trial metadata differs from design for {name}")
+            if name in source_rgb and color != source_rgb[name]:
+                raise ValueError(f"Source colour changed {name}")
+            if name not in source_rgb or name == WOOFER:
+                if v.Transparency != transparency(key, name):
+                    raise ValueError(f"Unexpected transparency in {name}")
+            material[name] = {"rgb": color, "transparency": int(v.Transparency),
+                              "label": obj.Label, "group": key, "visible": bool(v.Visibility)}
+    if len({m["label"] for m in material.values()}) != len(parts):
+        raise ValueError("Duplicate part label")
+    for old, new in info["replacement"].items():
+        if material[old]["rgb"] != material[new]["rgb"]:
+            raise ValueError(f"Trial colour mismatch {new}")
+    return material, len(source_rgb)
+
+
+def step_roundtrip(doc, names):
+    selected = [doc.getObject(k) for k in names]
+    expected = []
+    for obj in selected:
+        for s in obj.Shape.Solids:
+            expected.append((obj.Name, tuple(s.CenterOfMass), s.Volume, rgb(obj.ViewObject.ShapeColor),
+                             bounds(s)))
+    count = len(expected)
+    colors = len({row[3] for row in expected})
+    if step.exists():
+        raise FileExistsError(step)
+    # One opaque coloured leaf per solid. Do not export alternative or motion groups.
+    flat = App.newDocument("LayoutParts")
+    leaves = []
+    for obj in selected:
+        for index, solid in enumerate(obj.Shape.Solids):
+            leaf = flat.addObject("Part::Feature", obj.Name+"Part")
+            leaf.Label = obj.Label + (f" · {index+1}" if len(obj.Shape.Solids) > 1 else "")
+            leaf.Shape = solid.copy()
+            leaf.ViewObject.ShapeColor = obj.ViewObject.ShapeColor[:3]
+            leaves.append(leaf)
+    flat.recompute()
+    ImportGui.export(leaves, str(step))
+    App.closeDocument(flat.Name)
+    App.closeDocument(doc.Name)
+    imported = App.newDocument("LayoutExchange")
+    ImportGui.insert(str(step), imported.Name)
+    centres, deltas, sizes = [], [], []
+    faces = 0
+    for obj in collect(imported).values():
+        if not obj.isDerivedFrom("Part::Feature"):
+            continue
+        palette = {rgb(m.DiffuseColor) for m in obj.ViewObject.ShapeAppearance}
+        for solid in obj.Shape.Solids:
+            valid(obj.Label, solid)
+            choices = [(math.dist(solid.CenterOfMass, c), i)
+                       for i, (_, c, v, color, _) in enumerate(expected)
+                       if {color} == palette and math.isclose(v, solid.Volume, rel_tol=.001, abs_tol=.001)]
+            if not choices:
+                raise ValueError(f"STEP volume/colour mismatch {obj.Label} {palette} {solid.Volume}")
+            error, i = min(choices)
+            name, _, vol, _, box = expected.pop(i)
+            faces += len(solid.Faces)
+            centres.append(error)
+            sizes.append(max(abs(a-b) for a, b in zip(box, bounds(solid), strict=True)))
+            deltas.append(abs(vol-solid.Volume)/vol)
+            if error > .02 or sizes[-1] > .02:
+                raise ValueError(f"STEP geometry mismatch {name} {error} {sizes[-1]}")
+    if expected:
+        raise ValueError(f"Missing STEP solids {[row[0] for row in expected]}")
+    view = Gui.activeDocument().activeView()
+    oblique(view)
+    Gui.updateGui()
+    view.saveImage(str(work/"native-step.png"), 1600, 1350, "Current")
+    App.closeDocument(imported.Name)
+    return {"step_sha256": digest(step), "objects": len(names), "solids": count, "rgb_count": colors,
+            "faces": faces, "max_center_delta_mm": max(centres), "max_bbox_delta_mm": max(sizes),
+            "max_relative_volume_delta": max(deltas), "unmatched": 0}
+
+
+def audit():
+    info = read(work/"build.json")
+    if info["fcstd_sha256"] != digest(model) or info["source_sha256"] != digest(SOURCE):
+        raise ValueError("Saved source mismatch")
+    doc = App.openDocument(str(model))
+    parts, source_checked = check_native(doc, info)
+    view = Gui.activeDocument().activeView()
+    shots = {}
+    poses = iter(["default", "wiring", "rear", "whole"])
+
+    def next_view():
+        try:
+            mode = next(poses, None)
+            if mode is None:
+                result = step_roundtrip(doc, info["exchange"])
+                if info["fcstd_sha256"] != digest(model) or info["source_sha256"] != digest(SOURCE):
+                    raise ValueError("Readback changed native files")
+                shots["native-step.png"] = digest(work/"native-step.png")
+                save(work/"native.json", {"freecad": App.Version()[:3], "fcstd_sha256": digest(model),
+                     "parts": len(parts), "unique_chinese_labels": len(parts), "original_rgb_checked": source_checked,
+                     "visible_parts": sum(row["visible"] for row in parts.values()),
+                     "rgb_count": len({tuple(row["rgb"]) for row in parts.values()}),
+                     "saved_groups": len(GROUPS), "captures": shots, "step": result})
+                save(work/"palette.json", parts)
+                Gui.getMainWindow().close()
+                return
+            if mode != "default":
+                for key in GROUPS:
+                    if mode == "whole":
+                        show = key not in HIDDEN or key in ("panel", "shell")
+                    else:
+                        show = key not in HIDDEN | {"trial", "base"}
+                    doc.getObject(group_id(key)).Visibility = show
+                for name, row in parts.items():
+                    doc.getObject(name).ViewObject.Transparency = row["transparency"]
+                if mode == "wiring":
+                    for key in ("Ssk", "DriverTop", "DriverPcb", "Drive", "LeftSpace", "RightSpace"):
+                        doc.getObject(key).ViewObject.Transparency = 78
+                if mode == "whole":
+                    for name in info["groups"]["trial"]:
+                        doc.getObject(name).ViewObject.Transparency = 0
+            if mode == "rear":
+                view.viewRear()
+                view.fitAll()
+            elif mode == "whole":
+                view.viewAxonometric()
+                view.fitAll()
+            elif mode != "default":
+                oblique(view)
+            Gui.updateGui()
+
+            def capture():
+                try:
+                    path = work/f"native-{mode}.png"
+                    view.saveImage(str(path), 1600, 1350, "Current")
+                    shots[path.name] = digest(path)
+                    next_view()
+                except Exception:
+                    fail()
+            QtCore.QTimer.singleShot(500, capture)
+        except Exception:
+            fail()
+    next_view()
+
+
+def fail():
+    (work/(action+"-failure.log")).write_text(traceback.format_exc())
+    os._exit(1)
+
+
+def run():
+    try:
+        if action == "build":
+            build()
+            Gui.getMainWindow().close()
+        elif action == "audit":
+            audit()
+        else:
+            raise ValueError("Unknown native action")
+    except Exception:
+        fail()
+
+
+QtCore.QTimer.singleShot(300, run)
