@@ -71,7 +71,8 @@ def source_model(params):
     shapes = {o.Name: o.Shape for o in doc.Objects if hasattr(o, "Shape") and not o.Shape.isNull()}
     # Only the two explicitly identified construction objects are outside the exterior.
     # Test the real panel as a subject, not against itself.
-    if len(shapes) != 673 or len([n for n in shapes if n.startswith("SupportShaft")]) != 4:
+    if (len(shapes) != 675 or not {"LowerPodCheek_1", "LowerPodCheek_001"} <= shapes.keys()
+            or len([n for n in shapes if n.startswith("SupportShaft")]) != 4):
         raise ValueError("Incomplete source assembly")
     return doc, shapes
 

@@ -20,7 +20,7 @@ def prepare(source, folder, catalog, step, isolated, camera):
     assembly = {k.removeprefix("Trial_"): k for k in installed_names(originals)}
     members = set(step["members"])
     active = members if isolated else assembly.keys()-set(step["removed_before"])
-    require(len(assembly) == 741 and members <= active, "Incomplete service image")
+    require(len(assembly) == 743 and members <= active, "Incomplete service image")
     parts = {assembly[k]: originals[assembly[k]] for k in sorted(active)}
     motion = {"action": step["action"], "moving": sorted(assembly[k] for k in members),
               "delta_mm": step["delta_xyz"]}

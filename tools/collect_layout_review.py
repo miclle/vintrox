@@ -63,7 +63,7 @@ def check_run(work, meta, scores, mapping):
                 and render["fcstd_sha256"] == report["fcstd_sha256"] == meta["fcstd_sha256"]
                 and report["reference_video_sha256"] == scores["video_sha256"]
                 and report["excluded_from_cad"] == render["excluded_added_support_prefixes"] == SUPPORTS
-                and render["excluded_cad_objects"] == meta["excluded"] and render["rendered_cad_objects"] == 728
+                and render["excluded_cad_objects"] == meta["excluded"] and render["rendered_cad_objects"] == 730
                 and render["surface_pass"] == "original" and render["compute_device"] == "CPU"
                 and not render["mesh_validation_repairs"] and not render["added_artwork"]
                 and report["reference_mask_threshold_rgb"] == 10 and report["mask_method"] == old["mask_method"]

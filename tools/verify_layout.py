@@ -90,8 +90,8 @@ def verify_joints(report, geometry, fit, spare):
             require(x < y and (x, y) not in after and v >= 0
                     and sorted([parents.get(x, x), parents.get(y, y)]) == [a, b], "Incorrect split")
             after[x, y] = v
-    for name, rows, pairs, narrow, count, corrections in (("source", before, 11889, 900, 200, 2),
-                                                           ("trial", after, 15924, 1137, 204, 1)):
+    for name, rows, pairs, narrow, count, corrections in (("source", before, 11925, 902, 200, 2),
+                                                           ("trial", after, 15972, 1139, 204, 1)):
         stage = joints[name]
         retry = stage["recheck"]
         contacts = {k for k, v in rows.items() if v == 0}
@@ -100,10 +100,13 @@ def verify_joints(report, geometry, fit, spare):
         require(stage["pairs"] == pairs and stage["narrow_phase_pairs"] == narrow
                 and len(rows)-len(contacts) == stage["overlaps"] == count
                 and stage["raw_overlaps"] == count-corrections
-                and retry["tested"] == len(stage["raw_contacts"]) == 27 and retry["positive_box_spans"] == 23
+                and retry["tested"] == len(stage["raw_contacts"]) == 29 and retry["positive_box_spans"] == 25
                 and len(restored) == len(retry["local_overlap_mm3"]) == corrections
                 and contacts == set(map(tuple, stage["contacts"]))
                 and contacts | restored == set(map(tuple, stage["raw_contacts"])), "Missing joint correction")
+        for side in ("1", "001"):
+            shell = "MainEnclosureShell" if name == "source" else "Trial_MainEnclosureShell"
+            require(("LowerPodCheek_"+side, shell) in contacts, "Missing side plate contact")
     for side, panel in (("Left", "RoofSideClosure_1"), ("Right", "RoofSideClosure_001")):
         base = "SideSocketBase"+side
         checks = report["sockets"][side]["checked"]
@@ -121,7 +124,7 @@ def verify_joints(report, geometry, fit, spare):
             == {"Trial_TopSlotTrim": 337.48533} and gaps.keys() == set(fit["inserts"].values())
             and min(gaps.values()) >= .5, "Unexpected added material or lost gap")
     space = report["spare_access"]
-    require((space["tested_per_box"], space["active_per_box"], space["installed"]) == (52, 44, 741)
+    require((space["tested_per_box"], space["active_per_box"], space["installed"]) == (52, 44, 743)
             and space["boxes"].keys() == spare.keys(), "Missing access tests")
     for name, blocked, gap in (("LowerSpace", {"RemoveBatteryLift": 53460}, 3),
                                ("MidSpace", {"RemoveSubForward": 2280}, 2), ("UpperSpace", {}, 4)):
@@ -169,7 +172,7 @@ def verify_boards(directory, parts, geometry, fit):
         require(renders[first]["view"] == renders[second]["view"], f"Camera mismatch in {first}")
     full = installed_names(parts)
     core = {k for k in full if parts[k]["group"] not in {"trial", "shell", "base", "panel"}}
-    require(len(full) == 741 and len(core) == 64, "Wrong assembly composition")
+    require(len(full) == 743 and len(core) == 64, "Wrong assembly composition")
     for name, row in renders.items():
         if name not in movements:
             require(row["motion"] is None, f"Unrequested motion in {name}")
@@ -189,7 +192,7 @@ def verify_boards(directory, parts, geometry, fit):
                     f"Incomplete assembly in {name}")
     # Cutaways intentionally hide obstructing parts. Lock both lists after visual inspection.
     for name, count, identity in (
-            ("opened", 578, "de4f5c9f625c7d0f165070f7856e331186ae7508ccafb85a84de19c8b391b29f"),
+            ("opened", 580, "7e24c654d578e0aa6cd58b1c3ddd42fd9da401da43228559faeb5dff6f211bbb"),
             ("looms", 53, "3c28ae47a3019a441bf21b59a6d9146e6cfd06bbd89db2ecac00dce41c52d4fe")):
         require(renders[name]["objects_sha256"] == identity and renders[name]["count"] == count,
                 f"Incomplete cutaway in {name}")
@@ -211,7 +214,7 @@ def verify_connected(directory, data, parts, geometry):
             "Changed service drawing script")
     check_sheet(directory/"connected.png", record["sheet_sha256"], 2130)
     cameras = read(data/"previews.json")["renders"]
-    views = {"screen": ("closed", 2, 730), "ribbon": ("nozzle", 2, 7), "withdraw": ("window", 16, 715),
+    views = {"screen": ("closed", 2, 732), "ribbon": ("nozzle", 2, 7), "withdraw": ("window", 16, 717),
              "module": ("core", 16, 20), "reverse": ("back", 16, 20)}
     require(record["size"] == 2200 and record["samples"] == 64 and views.keys() == record["renders"].keys(),
             "Incomplete connected service views")
@@ -259,7 +262,7 @@ def verify(cad=CAD, *, geometry_only=False, previews=None, service=None):
         require(digest(data/name) == expected, f"Changed capture {name}")
     old, _ = archive_parts(source)
     parts, groups = archive_parts(model)
-    require(len(parts) == native["unique_chinese_labels"] == native["parts"] == 820, "Part count changed")
+    require(len(parts) == native["unique_chinese_labels"] == native["parts"] == 822, "Part count changed")
     require(len(groups) == native["saved_groups"] == 23, "Incomplete groups")
     require(sum(p["visible"] for p in parts.values()) == native["visible_parts"] == 103, "Wrong opening view")
     require(len({tuple(p["rgb"]) for p in parts.values()}) == native["rgb_count"] == 119, "Palette changed")
@@ -277,7 +280,7 @@ def verify(cad=CAD, *, geometry_only=False, previews=None, service=None):
     require(set(groups["trial"]["members"]) == {"Trial_"+k for k in parents}, "Wrong trial group")
     for key, parent in parents.items():
         require(parts["Trial_"+key]["rgb"] == old[parent]["rgb"], f"Trial colour mismatch {key}")
-    require(not geometry["new_bop_failures"] and geometry["checked_solids"] == 1026, "Native check failed")
+    require(not geometry["new_bop_failures"] and geometry["checked_solids"] == 1028, "Native check failed")
     require(geometry["max_relative_volume_delta"] <= 1e-6 and geometry["max_bounds_delta_mm"] <= 1e-5
             and geometry["max_center_delta_mm"] <= 1e-5, "Geometry changed")
     require(not step["unmatched"] and geometry["exchange_solids"] == step["solids"] == 90

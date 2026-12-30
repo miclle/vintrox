@@ -167,7 +167,7 @@ def access_space(shapes, groups, fit, fixed):
         all_paths = movement.measure(shapes[name], nearest=False)
         usable = movement.measure(shapes[name], omit=moves-active)
         results[name] = {"all_probes": all_paths, "paths_without_assumed_skin_removal": usable}
-    require(len(fixed) == 741 and set(results) == RELOCATION.keys(), "Missing fixed body or spare box")
+    require(len(fixed) == 743 and set(results) == RELOCATION.keys(), "Missing fixed body or spare box")
     shifted = {k: shapes[k].copy() for k in RELOCATION}
     for name, obj in shifted.items():
         obj.translate(V(*RELOCATION[name]))

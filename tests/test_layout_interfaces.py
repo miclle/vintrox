@@ -23,7 +23,7 @@ class Interfaces(unittest.TestCase):
     def test_sources(self):
         self.assertEqual(self.data["source_sha256"], digest(CAD / "vintrox.FCStd"))
         self.assertEqual(self.data["inputs_sha256"], digest(DIR / "interfaces.json"))
-        self.assertEqual(self.data["exterior_against_each_subject"], 670)
+        self.assertEqual(self.data["exterior_against_each_subject"], 672)
         self.assertEqual(len(self.data["reliefs"]), 7)
         self.assertFalse(any(k.startswith("Support") for k in self.data["reliefs"]))
 

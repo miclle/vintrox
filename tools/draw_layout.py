@@ -428,7 +428,7 @@ def make_sheets():
     if not (render["model"] == slices["source"] == catalog["model"] == digest(ROOT/"cad/vintrox-layout.FCStd")
             == read(ROOT/"cad/layout/readback.json")["fcstd_sha256"]):
         raise ValueError("Use sections and triangles from the delivered layout")
-    if digest(ROOT/"cad/layout/fit.json") != "d8038e7fa098dc0d355205d4a6959b521045d4ce572de7a75b520b8c8f96ed41":
+    if digest(ROOT/"cad/layout/fit.json") != "9c0ee9b484cb2e4e043b06764cd3f2ecac3382cda2d8d770a9b5c26291530b56":
         raise ValueError("Recheck drawing dimensions and leaders against the new fit report")
     for key, info in render["renders"].items():
         if info["png_sha256"] != digest(work/(key+".png")):

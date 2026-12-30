@@ -265,7 +265,7 @@ def run(output):
     try:
         shapes = {k: doc.getObject(k).Shape for k in parts}
         installed = {k.removeprefix("Trial_"): shapes[k] for k in installed_names(parts)}
-        require(len(installed) == 741, "Missing installed part")
+        require(len(installed) == 743, "Missing installed part")
         spares = Obstacles({k: block(*v["alternative"]["bounds"]) for k, v in audit["spare_access"]["boxes"].items()})
         args = shapes, fit["service_checks"], Obstacles(installed), fit["routes"], access["plug_stroke"]
         data = {"fcstd_sha256": digest(model), "fit_sha256": audit["fit"], "joints_sha256": digest(INPUT/"joints.json"),

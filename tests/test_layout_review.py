@@ -43,9 +43,9 @@ class Review(unittest.TestCase):
         self.assertEqual(outcome["traces_within_5_percent"], 40)
         self.assertEqual([r["frame"] for r in self.data["corners"]], [60, 180])
         orbit = self.data["silhouette"]["orbit"]
-        self.assertEqual((orbit["improved"], orbit["equal"], orbit["worse"]), (6, 24, 30))
+        self.assertEqual((orbit["improved"], orbit["equal"], orbit["worse"]), (6, 25, 29))
         self.assertEqual(orbit["corrected_px"]+orbit["new_error_px"], orbit["changed_px"])
-        self.assertEqual(orbit["changed_px"], 1877)
+        self.assertEqual(orbit["changed_px"], 1875)
 
     def test_reject_unapproved_omission(self):
         self.data["assembly"]["excluded"][-1] = "UtilityBarrelLeft"

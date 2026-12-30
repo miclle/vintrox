@@ -1,6 +1,6 @@
 {
-  "model": "9485ac81be388b176b9f15ad34fc99d3427650efb6c4c7da217caf2ae13228ce",
-  "fit": "d8038e7fa098dc0d355205d4a6959b521045d4ce572de7a75b520b8c8f96ed41",
+  "model": "d74d93eb4850c6eaf3ae4e0dcb0130aec3c53c82b622b47d12f3f8dfc72148db",
+  "fit": "9c0ee9b484cb2e4e043b06764cd3f2ecac3382cda2d8d770a9b5c26291530b56",
   "occ": "8.0.2",
   "freecad": [
     "26",
@@ -104,7 +104,7 @@
   "spare_access": {
     "tested_per_box": 52,
     "active_per_box": 44,
-    "installed": 741,
+    "installed": 743,
     "boxes": {
       "MidSpace": {
         "all_probes": {
@@ -213,9 +213,9 @@
   },
   "joints": {
     "source": {
-      "parts": 670,
-      "pairs": 11889,
-      "narrow_phase_pairs": 900,
+      "parts": 672,
+      "pairs": 11925,
+      "narrow_phase_pairs": 902,
       "raw_overlaps": 198,
       "raw_contacts": [
         [
@@ -257,6 +257,14 @@
         [
           "BassNozzleShell",
           "BassSideStripe1_2"
+        ],
+        [
+          "LowerPodCheek_001",
+          "MainEnclosureShell"
+        ],
+        [
+          "LowerPodCheek_1",
+          "MainEnclosureShell"
         ],
         [
           "LowerPod_001",
@@ -328,8 +336,8 @@
         ]
       ],
       "recheck": {
-        "tested": 27,
-        "positive_box_spans": 23,
+        "tested": 29,
+        "positive_box_spans": 25,
         "local_overlap_mm3": [
           [
             "RoofSideClosure_001",
@@ -386,6 +394,14 @@
         [
           "BassNozzleShell",
           "BassSideStripe1_2"
+        ],
+        [
+          "LowerPodCheek_001",
+          "MainEnclosureShell"
+        ],
+        [
+          "LowerPodCheek_1",
+          "MainEnclosureShell"
         ],
         [
           "LowerPod_001",
@@ -450,9 +466,9 @@
       ]
     },
     "trial": {
-      "parts": 676,
-      "pairs": 15924,
-      "narrow_phase_pairs": 1137,
+      "parts": 678,
+      "pairs": 15972,
+      "narrow_phase_pairs": 1139,
       "raw_overlaps": 203,
       "raw_contacts": [
         [
@@ -494,6 +510,14 @@
         [
           "BassSideStripe1_2",
           "Trial_NozzleCover"
+        ],
+        [
+          "LowerPodCheek_001",
+          "Trial_MainEnclosureShell"
+        ],
+        [
+          "LowerPodCheek_1",
+          "Trial_MainEnclosureShell"
         ],
         [
           "LowerPod_001",
@@ -565,8 +589,8 @@
         ]
       ],
       "recheck": {
-        "tested": 27,
-        "positive_box_spans": 23,
+        "tested": 29,
+        "positive_box_spans": 25,
         "local_overlap_mm3": [
           [
             "SideSocketBaseRight",
@@ -617,6 +641,14 @@
         [
           "BassSideStripe1_2",
           "Trial_NozzleCover"
+        ],
+        [
+          "LowerPodCheek_001",
+          "Trial_MainEnclosureShell"
+        ],
+        [
+          "LowerPodCheek_1",
+          "Trial_MainEnclosureShell"
         ],
         [
           "LowerPod_001",
@@ -1614,6 +1646,32 @@
             "InstrumentMount",
             "Trial_SlopedUpperArmour",
             901.80281
+          ]
+        ]
+      ],
+      [
+        "LowerPodCheek_001",
+        "MainEnclosureShell",
+        0.0,
+        0.0,
+        [
+          [
+            "LowerPodCheek_001",
+            "Trial_MainEnclosureShell",
+            0.0
+          ]
+        ]
+      ],
+      [
+        "LowerPodCheek_1",
+        "MainEnclosureShell",
+        0.0,
+        0.0,
+        [
+          [
+            "LowerPodCheek_1",
+            "Trial_MainEnclosureShell",
+            0.0
           ]
         ]
       ],

@@ -34,7 +34,7 @@ def map_parts(cad, parts, fit):
     for child, parent in fit["inserts"].items():
         names[parent+"__"+child] = "Trial_"+child
     names.update({n: n for n in sorted(population-set(names.values()))})
-    require(len(original) == 671 and len(population) == len(names) == 741
+    require(len(original) == 673 and len(population) == len(names) == 743
             and set(names.values()) == population, "Incomplete installed geometry")
     return names
 
