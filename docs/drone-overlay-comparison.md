@@ -18,11 +18,11 @@
 ## 几何与计分
 
 1. 从保存的 FCStd 读回可见零件和原生颜色，以 0.12 mm 线性偏差三角化。Blender 从相机的视点、目标、焦距、传感器宽度、滚转角及画幅投影。禁止拉伸、非刚性变形和逐件图像对齐。
-2. 原评分用 Cycles CPU 16 采样，CAD 前景取 `alpha > 127`。只移除支柱轴、套座、脚垫各四个与中央座一个，共 13 个对象。剩下的 658 件一起渲染，遮挡由三维几何产生。未遮掉支柱周围的画面。带四支柱的展示图和原生检查包含全部 671 件。
+2. 原评分用 Cycles CPU 16 采样，CAD 前景取 `alpha > 127`。只移除支柱轴、套座、脚垫各四个与中央座一个，共 13 个对象。剩下的 660 件一起渲染，遮挡由三维几何产生。未遮掉支柱周围的画面。带四支柱的展示图和原生检查包含全部 673 件。
 3. 参考前景取 `max(RGB)>10`，作一像素闭运算并填充小于 100 像素的孔。该规则在起点已经生效。更早的[阈值 18 记录](../cad/comparison/conservative-th18-2026-12-28/README.md)针对改模前几何，当时发现干净黑背景角落的最高通道值为 4，阈值 18 会漏掉深色零件。阈值差异不计入本次几何收益。
 4. 输出原参考、CAD、各占 50% 的叠加、边缘与轮廓差异。差异图中，灰色代表重合，青色仅在参考中出现，红色仅在 CAD 中出现。[独立统计](../cad/comparison/orbit-diagnostics.json)复算每帧前景、并集和独有像素。落在被前景包围的暗区的 CAD 像素可能对应阴影、黑色材料或真开口，全部参与原评分。
 
-单独的[材质对照](../cad/comparison/studio-comparison/comparison-board.png)与视频十方位共用相机和网格。它使用 Metal 40 采样，改变表面着色与照明。抗锯齿等差异使二值掩膜每帧有 68 至 122 个像素变化，[逐帧记录](../cad/comparison/shell-boundaries.json)与正式成绩分开。带支柱的主图为 2048 × 2048 px、96 采样，八方位总览为 2400 × 1200 px，每 45° 一张，共用正交比例。
+单独的[材质对照](../cad/comparison/studio-comparison/comparison-board.png)与视频十方位共用相机和网格。它使用 Metal 40 采样，改变表面着色与照明。抗锯齿等差异使二值掩膜每帧有 67 至 126 个像素变化，[逐帧记录](../cad/comparison/shell-boundaries.json)与正式成绩分开。带支柱的主图为 2048 × 2048 px、96 采样，八方位总览为 2400 × 1200 px，每 45° 一张，共用正交比例。
 
 ## 局部 5% 如何判断
 
@@ -30,13 +30,14 @@
 
 - [前罩、翼板和大喷口](../cad/comparison/landmarks/components.json)沿用 140 个原图点和零件名。[回环](../cad/comparison/landmarks/loops.json)保留 96 点，[侧圆环](../cad/comparison/side-ring-fit.json)保留 56 点。对每个原点计算最近可见边缘的欧氏距离。该组最大距离除以投影屏宽不超过 0.05 才算通过。
 - [喷管局部](../cad/comparison/nozzles/README.md)使用改模前固定的 158 个原图标记。04、05、06 沿用各自的静图相机，将分辨率还原到 1920 × 1646。每张图分别检查大喷管和近侧小喷管的罩口、瓣端，共 12 组。整幅渲染后按零件 ID 分组提取边缘，再在固定窗口量到可见边缘的最近距离。这些测点参与过造型调整，不能作为盲测，也不加入整圈评分。
+- [管身测量](../cad/comparison/nozzles/housing.json)另取 04、05 两处 420 px 近景和十帧 210 px 视频窗口，量到喷管外罩自身可见边界的最近距离，包含侧夹板形成的遮挡边。保留 44 个静图点与 100 个视频点的原始坐标。两种分辨率分开统计，均不加入原有 5% 判据。
 - [新增轨迹](../cad/comparison/landmarks/details.json)来自八个视频方位的 436 个手工标记，覆盖外挂筒、两侧按键与格栅、提手、线缆、机壳、灯和喷口等。逐段按不超过 1 px 的间距插值。42 条轨迹均从参考量到 CAD，11 条闭合轨迹还从 CAD 外缘逐像素量回参考，取双向较大值。仅在这些局部外缘提取时填充组内孔洞。开放轨迹只覆盖可见段。
 - 第 90、240 帧的九条新增轨迹单列用于交叉检查，均在 5% 内。这两个方位在原评分中存在。不能据此声称做了独立盲测或全表面都合格。
 - 第 60、180 帧的[亮边诊断](../cad/comparison/shell-boundaries.png)标出参考线、CAD 可见边界和最大偏差连线。参考线落在两侧后护板投影内部。光照、材质和分件边界的贡献尚无法唯一确定。保留原误差，不以移动标注、忽略遮挡或挖空实体降低读数。
 
 ### 两处背壳的实体复核
 
-从两处最大误差像素的中心向 658 个可见非支撑零件的精确实体发射视线，沿水平方向逐像素检查到 5% 容差向上取整的位置。每处检查 19 条视线。第 60 帧的 19 条视线均先碰到左后护板同一曲面。第 180 帧，水平偏移 −9 至 +5 px 的 15 条视线先碰到右后护板同一曲面，+6 至 +8 px 先碰到后框，+9 px 先碰到接口承接面。[逐条交点与法向](../cad/comparison/shell-rays.json)只说明此 CAD 的可见表面。对参考实物是否有缝、反射来自何种材料，不作推断。
+从两处最大误差像素的中心向 660 个可见非支撑零件的精确实体发射视线，沿水平方向逐像素检查到 5% 容差向上取整的位置。每处检查 19 条视线。第 60 帧的 19 条视线均先碰到左后护板同一曲面。第 180 帧，水平偏移 −9 至 +5 px 的 15 条视线先碰到右后护板同一曲面，+6 至 +8 px 先碰到后框，+9 px 先碰到接口承接面。[逐条交点与法向](../cad/comparison/shell-rays.json)只说明此 CAD 的可见表面。对参考实物是否有缝、反射来自何种材料，不作推断。
 
 ```sh
 fc=/Applications/FreeCAD.app/Contents/Resources
@@ -45,15 +46,15 @@ PYTHONPATH="$fc/lib" "$fc/bin/python" tools/probe_drone_shell.py
 
 ## 逐像素复算与两轮对照
 
-[无损二值图](../cad/comparison/orbit-masks.zip)保存一份视频参考和 16 组真实 CAD 的 60 个方位。每幅图为 940 × 800 px 的 PBM P4，黑色位为前景。路径为 `reference/160.pbm`、`baseline/160.pbm`、`flush/160.pbm`、`nozzles/160.pbm`、`cowls/160.pbm` 等，文件名按视频帧号补足三位。`sources.json` 记录原视频、相机、各次 FCStd、网格及渲染清单的哈希。二值图只保留原分辨率的前景信息，彩色画面和标注另见[各轮对照](../cad/comparison/iterations/README.md)。
+[无损二值图](../cad/comparison/orbit-masks.zip)保存一份视频参考和 17 组真实 CAD 的 60 个方位。每幅图为 940 × 800 px 的 PBM P4，黑色位为前景。路径为 `reference/160.pbm`、`baseline/160.pbm`、`flush/160.pbm`、`nozzles/160.pbm`、`cowls/160.pbm`、`sleeves/160.pbm` 等，文件名按视频帧号补足三位。`sources.json` 记录原视频、相机、各次 FCStd、网格及渲染清单的哈希。二值图只保留原分辨率的前景信息，彩色画面和标注另见[各轮对照](../cad/comparison/iterations/README.md)。
 
-`python3 -B tools/verify_drone_current_delivery.py` 使用标准库逐图核对归档、输入和每行末尾的填充位，按位取交集、并集，重算 16 × 60 个 IoU。要查看某帧，在仓库根目录运行以下命令。将 `baseline`、`cowls` 换成任意两轮的目录名，将帧号改为 0 至 295 内的 5 的倍数即可。
+`python3 -B tools/verify_drone_current_delivery.py` 使用标准库逐图核对归档、输入和每行末尾的填充位，按位取交集、并集，重算 17 × 60 个 IoU。要查看某帧，在仓库根目录运行以下命令。将 `baseline`、`sleeves` 换成任意两轮的目录名，将帧号改为 0 至 295 内的 5 的倍数即可。
 
 ```sh
 dest=$(mktemp -d)
 py=/Applications/FreeCAD.app/Contents/Resources/bin/python
-"$py" -B tools/archive_drone_masks.py draw baseline cowls 160 "$dest/lowest.png"
-"$py" -B tools/archive_drone_masks.py draw baseline cowls 255 "$dest/regression.png"
+"$py" -B tools/archive_drone_masks.py draw baseline sleeves 150 "$dest/lowest.png"
+"$py" -B tools/archive_drone_masks.py draw baseline sleeves 255 "$dest/regression.png"
 ```
 
 前两列与原评分的差异配色一致。第三列绿色表示从失配变为匹配，粉色表示从匹配变为失配，暗灰标出参考前景。两种变化都以整幅二值图为准。改变的像素数和 IoU 的变化不能直接换算，因为逐帧并集面积也会变化。
@@ -61,7 +62,7 @@ py=/Applications/FreeCAD.app/Contents/Resources/bin/python
 要对照一次新的渲染，先按下节生成 `$work/review`，再执行以下命令。工具重新解码视频、运行原来的分割函数，并从 60 张 CAD 原图的 alpha 通道提取二值图，与归档逐像素比对。重放其他试作时选择匹配的目录名。不同软件版本的抗锯齿可能造成像素差异。
 
 ```sh
-/Applications/FreeCAD.app/Contents/Resources/bin/python -B tools/archive_drone_masks.py check cowls "$work/review"
+/Applications/FreeCAD.app/Contents/Resources/bin/python -B tools/archive_drone_masks.py check sleeves "$work/review"
 ```
 
 `pack` 用于原始渲染刚完成、所有试作的生成目录仍在时。它要求输入目录下的 `baseline/` 和各试作名目录直接包含对应的 `meshes.json`、`dense-renders/` 及 `dense-comparison/`，并核对原始 FCStd 和网格哈希。命令为 `"$py" -B tools/archive_drone_masks.py pack "$reviews" "$dest/orbit-masks.zip"`。追加试作时可加 `--previous 旧归档.zip`。工具重新解码参考，复核旧归档各模型的来源、网格和全部 IoU，只需提供新增轮次的原始渲染目录。独立重建会产生新的文件哈希，应使用 `check` 复核像素，保留原始归档。
@@ -93,7 +94,7 @@ tools/render_drone_previews.sh cad/vintrox.FCStd "$work/review" "$work/finished"
 
 [原尺寸局部对照](../cad/comparison/studio-comparison/finishes.png)依次显示视频、调整前和选定的表面效果。[十方位数据](../cad/comparison/studio-comparison/finishes.json)按每个完整的 940 × 800 画幅计算。将 CAD 的透明背景按原始 alpha 合成到黑底，与视频 RGB8 每通道作绝对差，再对所有通道、像素和十帧等权平均。黑色背景、暗部、轮廓错位和视频压缩都影响这个值。没有调节相机、修改原图或按视角单独设灯。在相同参考上选材和报告读数，不能用来证明实物色准、几何精度或未知材质。
 
-[布光试验](../cad/comparison/studio-comparison/light-studies.png)保留 `hubs` 试作上的原展示设置和九次试调。[数据](../cad/comparison/studio-comparison/light-studies.json)只在共同的第 0、60、90、120、150、180 帧上横向比较全部试调。低位补光会让喷口过亮，过强的侧灯使黄翼发白。当时选定的共享灯光用于 `flush`。本次细分卷边、金属片和拉杆的材质，并增加喷口下方及两侧的条形补光。[喷管改前与改后](../cad/comparison/nozzles/comparison.png)均用这套展示设置重新渲染，方便单看几何与遮挡的变化。屏幕斜纹、涂层、织带和金属反射仅在展示渲染中出现。之后的正式重渲与试调可能有量化差异。
+[布光试验](../cad/comparison/studio-comparison/light-studies.png)保留 `hubs` 试作上的原展示设置和九次试调。[数据](../cad/comparison/studio-comparison/light-studies.json)只在共同的第 0、60、90、120、150、180 帧上横向比较全部试调。低位补光会让喷口过亮，过强的侧灯使黄翼发白。当时选定的共享灯光用于 `flush`。喷嘴改版时细分卷边、金属片和拉杆的材质，并增加喷口下方及两侧的条形补光。[喷管改前与改后](../cad/comparison/nozzles/comparison.png)均用这套展示设置重新渲染，方便单看几何与遮挡的变化。屏幕斜纹、涂层、织带和金属反射仅在展示渲染中出现。之后的正式重渲与试调可能有量化差异。
 
 使用前述“从保存模型重建与复测”产生的 `$work/review` 与 `$work/finished`，在同一网格上重放调整前的材质。旧着色脚本仅从 Git 临时提取，不替换工作区文件。
 
@@ -162,7 +163,7 @@ fc=/Applications/FreeCAD.app/Contents/Resources
 py="$fc/bin/python"
 git show 4e9bba4:cad/vintrox.FCStd > "$work/base.FCStd"
 git show 7d08cdd:cad/vintrox.FCStd > "$work/old.FCStd"
-recipe=cad/comparison/iterations/cowls/parameters.json
+recipe=cad/comparison/iterations/sleeves/parameters.json
 t="$work/trial"
 tools/build_drone_candidate.sh "$work/base.FCStd" "$recipe" "$t"
 cp "$t/model/candidate.FCStd" "$t/vintrox.FCStd"
@@ -177,11 +178,11 @@ PYTHONPATH="$fc/lib" "$py" tools/export_candidate_drone_meshes.py \
   --python-exit-code 1 --python tools/render_drone_concept.py -- \
   --studio --model "$work/old.FCStd" --meshes "$work/old-mesh.json" \
   --comparison "$t/closeup/cameras.json" --device METAL --output "$t/previous-nozzles"
-mkdir "$work/cowls"
-cp "$recipe" "$work/cowls/parameters.json"
-"$py" tools/archive_drone_iteration.py "$t" "$work/cowls"
-PYTHONPATH="$fc/lib" "$py" tools/collect_drone_delivery.py "$t" "$work/cowls" "$work/out" > "$work/summary.json"
-"$py" tools/archive_drone_masks.py check cowls "$t/review"
+mkdir "$work/sleeves"
+cp "$recipe" "$work/sleeves/parameters.json"
+"$py" tools/archive_drone_iteration.py "$t" "$work/sleeves"
+PYTHONPATH="$fc/lib" "$py" tools/collect_drone_delivery.py "$t" "$work/sleeves" "$work/out" > "$work/summary.json"
+"$py" tools/archive_drone_masks.py check sleeves "$t/review"
 "$py" tools/verify_drone_replay.py "$work" > "$work/replay.json"
 cat "$work/replay.json"
 ```
