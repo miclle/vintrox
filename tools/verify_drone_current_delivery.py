@@ -14,17 +14,19 @@ from xml.etree import ElementTree
 from zipfile import BadZipFile, ZipFile
 
 if __package__:
-    from .drone_nozzle_checks import LIMIT, PRESERVED_MESH, nozzle_counts, refitted, seats
+    from .drone_nozzle_checks import COWLS_UNCHANGED, LIMIT, PRESERVED_MESH, nozzle_counts, refitted, seats
 else:
-    from drone_nozzle_checks import LIMIT, PRESERVED_MESH, nozzle_counts, refitted, seats
+    from drone_nozzle_checks import COWLS_UNCHANGED, LIMIT, PRESERVED_MESH, nozzle_counts, refitted, seats
 
 
 BASE = "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde"
 FLUSH_FINISH = "32a46fce292b0d19ae75b736c24e1d923fa073f0c24612b14637a997cf1ab2c4"
 FLUSH_IDS = "e927e6bf36c2375f6e816c738a811c97e2963c6cc578fcc36d71397062a8310c"
-# The flush feature table with only the 233 redesigned solid counts substituted.
-FEATURES = "035f89870c0606f48c28ed60880435e2288a0e61804f43c17deb3e20288b0e78"
-MASKS = "83107118abe12952ff767a397d3a071c0c94974f44e2b4665219761a98d12e27"
+# The previous feature table plus two one-solid plates in the original clamp colour.
+ARCHIVED_NOZZLE_SCRIPT = "479adde79f3a2b2c8d00c9b8c51959b366026e50da009fd45df02028156d7214"
+FEATURES = "6702d46e4769519ca0e773303760a68c966b9a856c8c5e267ef21685abb0dbee"
+HOUSING_MARKS = "df208591b5d55fd4cf16d775c32739ff0f201a3988b47ad01d78c098c8dd0f7f"
+MASKS = "02749724c1d6ad745e1b8b14bc4ed01b7e502160296409e2b7921e4c220ddb43"
 PINS = {
     "baseline/orbit-diagnostics.json": "dc8e813be9741ed393d11abba9c5b0a4695abcefedc115cffcf9df32355e4754",
     "landmarks/loops.json": "6e94954f6eadd60276b2ddce38b03ef15bc86fa8b37d19a448cfac0666d3e981",
@@ -37,7 +39,7 @@ PINS = {
 }
 SUPPORTS = ["SupportShaft", "SupportFoot", "SupportSocket", "CentralSupportSeat"]
 TRIALS = ("fittings", "seat", "pods", "rim", "trim", "loops", "panel", "hubs", "tactile",
-          "switch", "saddles", "keys", "flush", "nozzles", "cowls")
+          "switch", "saddles", "keys", "flush", "nozzles", "cowls", "sleeves")
 REPLAY_REPORTS = [
     'concept-manifest.json', 'readback-verification.json', 'comparison/step-colors.json',
     'comparison/formal-87-audit.json', 'comparison/orbit-diagnostics.json',
@@ -147,9 +149,9 @@ def check_nozzle_seats(contacts, visible, changed):
             for r in visible if r['name'] in expected), 'Wrong nozzle topology')
     report = contacts['nozzles']
     faces = report['seats_child_index_parent_gap_mm_area_mm2']
-    require(report['objects'] == len(expected) == 233 and report['solids'] == sum(expected.values()) == 273
-            and report['dual_leaf_pairs'] == 40 and report['seated_solids'] == 272
-            and report['checked_joints'] == len(faces) == 284 and report['exact_intersections'] == 2706
+    require(report['objects'] == len(expected) == 235 and report['solids'] == sum(expected.values()) == 275
+            and report['dual_leaf_pairs'] == 40 and report['seated_solids'] == 274
+            and report['checked_joints'] == len(faces) == 286 and report['exact_intersections'] == 2722
             and [tuple(r[:3]) for r in faces] == list(seats(expected))
             and all(0 <= gap <= LIMIT and area > LIMIT for _, _, _, gap, area in faces)
             and max(r[3] for r in faces) == report['max_gap_mm']
@@ -176,7 +178,7 @@ def check_pod_mirror(report, visible):
     pairs = report['pairs']
     bodies = {tuple(row[side]) for row in pairs for side in ('left', 'right')}
     require(report['plane'] == 'X=0' and bodies == expected
-            and report['directed_cuts_without_solids'] == 2*len(pairs) == len(bodies) == 146,
+            and report['directed_cuts_without_solids'] == 2*len(pairs) == len(bodies) == 148,
             'Incomplete pod mirror comparison')
     for row in pairs:
         family = row['left'][0].split('_')[0]
@@ -257,11 +259,12 @@ def check_solids(cad, info, mesh, rb, colors, archive):
     check_nozzle_seats(contacts, visible, info['change']['objects'])
     check_pod_mirror(info['lower_pod_mirror'], visible)
     features = json.dumps(sorted(table, key=lambda r: r['name']), sort_keys=True)
-    require(archive['build']['nested_nozzles'] and len(visible) == 671 and mesh['non_nozzle_mesh_sha256'] == PRESERVED_MESH
+    require(archive['build']['nested_nozzles'] and len(visible) == 673 and mesh['non_nozzle_mesh_sha256'] == PRESERVED_MESH
+            and mesh['preserved_cowls_mesh_sha256'] == COWLS_UNCHANGED
             and hashlib.sha256(features.encode()).hexdigest() == FEATURES, 'Unexpected feature table')
     require(count == info['step_solids'] == rb['visible_solids'] == rb['step_solids']
             == colors['checked_solids'] == colors['expected_solids']
-            and count == 876 and colors['checked_faces'] == 12826
+            and count == 878 and colors['checked_faces'] == 12915
             and not colors['unmatched_solids'] and colors['max_center_delta_mm'] <= .02,
             'STEP solid count, colours or centroid verification differs')
     step_bytes = step.read_bytes()
@@ -541,7 +544,7 @@ def check_nozzle_profiles(pkg, mesh, supports):
     screening = read(pkg/'nozzles/screening.json')
     trials = screening['trials']
     prior = read(pkg/'iterations/nozzles/audit.json')
-    require(screening['script_sha256'] == mesh['tool_sha256']['compare_drone_nozzles.py']
+    require(screening['script_sha256'] == ARCHIVED_NOZZLE_SCRIPT
             and screening['landmarks_sha256'] == PINS['landmarks/nozzles.json']
             and screening['original_camera_sha256'] == digest(camera)
             and screening['native_camera_sha256'] == enlarged
@@ -559,17 +562,18 @@ def check_nozzle_profiles(pkg, mesh, supports):
             ('before', previous['build']['fcstd_sha256'], previous['mesh_sha256'], FLUSH_FINISH),
             ('after', mesh['fcstd_sha256'], mesh['mesh_sha256'], mesh['tool_sha256']['drone_materials.py'])):
         folder = pkg/'nozzles'/stage
+        script = ARCHIVED_NOZZLE_SCRIPT if stage == 'before' else mesh['tool_sha256']['compare_drone_nozzles.py']
         report = reports[stage]
         render = report['render']
         require(report['fcstd_sha256'] == render['fcstd_sha256'] == model
                 and report['mesh_sha256'] == triangles and report['landmarks_sha256'] == PINS['landmarks/nozzles.json']
-                and report['script_sha256'] == mesh['tool_sha256']['compare_drone_nozzles.py']
+                and report['script_sha256'] == script
                 and render['renderer_script_sha256'] == mesh['tool_sha256']['render_drone_concept.py']
                 and render['surface_pass'] == 'studio' and render['material_script_sha256'] == finish
                 and report['original_camera_sha256'] == digest(camera)
                 and report['native_camera_sha256'] == render['camera_config_sha256'] == enlarged
                 and not render['added_artwork'] and not render['mesh_validation_repairs']
-                and sorted(render['excluded_cad_objects']) == supports and render['rendered_cad_objects'] == 658
+                and sorted(render['excluded_cad_objects']) == supports and render['rendered_cad_objects'] == (658 if stage == 'before' else 660)
                 and render['excluded_added_support_prefixes'] == SUPPORTS
                 and [r['view'] for r in render['images']] == list(marks) == list(report['views'])
                 and re.fullmatch('[0-9a-f]{64}', report['ids_sha256']), 'Stale nozzle views: '+stage)
@@ -579,11 +583,11 @@ def check_nozzle_profiles(pkg, mesh, supports):
     matched = read(pkg/'nozzles/previous-render-manifest.json')
     current = reports['after']['render']
     require(matched['fcstd_sha256'] == previous['build']['fcstd_sha256']
-            and sorted(matched['excluded_cad_objects']) == supports
+            and matched['rendered_cad_objects'] == 658 and sorted(matched['excluded_cad_objects']) == supports
             and [r['view'] for r in matched['images']] == list(marks)
             and all(matched[k] == current[k] for k in ('camera_config_sha256', 'surface_pass', 'compute_device',
                                                        'renderer_script_sha256', 'material_script_sha256',
-                                                       'rendered_cad_objects', 'added_artwork',
+                                                       'added_artwork',
                                                        'mesh_validation_repairs', 'excluded_added_support_prefixes')),
             'Nozzle comparison lighting or geometry mismatch')
     return results
@@ -735,6 +739,73 @@ def check_delivery(root):
                 step_diffuse_colors=mesh['color_triples'], comparisons=groups,
                 orbit_goal_met=summary['orbit_goal_met'], nozzle_profiles=profiles, **details,
                 physical_validation=False, limitations=info['limitations'])
+
+
+def check_pod_sections(cad, report):
+    info = read(cad/'concept-manifest.json')
+    sections = report['sections']
+    require(all(report[key] == info[key] for key in ('fcstd_sha256', 'step_sha256', 'recipe_sha256'))
+            and report['script_sha256'] == digest(cad.parent/'tools/probe_lower_pods.py')
+            and report['samples_per_arc'] == 361 and set(sections) == {'LowerPod_001', 'LowerPod_1'},
+            'Unbound housing sections')
+    stations = read(cad/info['recipe'])['nozzles']['lower']['tube_sections_xyz_radius_root_weight']
+    peak = 0
+    for rows in sections.values():
+        require(len(rows) == len(stations) == 7, 'Missing housing station')
+        for row, (_, _, z, radius, _) in zip(rows, stations):
+            require(row['local_z_mm'] == z and row['radius_mm'] == radius, 'Wrong housing station')
+            a, b = row['fcstd'], row['step']
+            require(a['arcs'] == b['arcs'] > 0 and abs(a['length_mm']-b['length_mm']) < 1e-5,
+                    'Changed housing arc')
+            for cut in (a, b):
+                lo, hi = cut['min_radius_mm'], cut['max_radius_mm']
+                fraction = cut['length_mm']/(2*math.pi*radius)
+                require((.65 if z < -9 else .999) <= fraction <= 1.001
+                        and radius-.001 <= lo <= hi <= radius+.001, 'Distorted housing section')
+                peak = max(peak, abs(lo-radius), abs(hi-radius))
+    return peak
+
+
+def check_lower_housings(root):
+    """Keep the new body traces independent of the existing mouth measurements."""
+    pkg = root/'cad/comparison'
+    folder = pkg/'nozzles'
+    evidence = read(folder/'housing.json')
+    closeup = read(folder/'after/measurements.json')
+    current = evidence['models']['sleeves']
+    annotations = json.dumps([evidence['windows_xy'], evidence['arcs']], sort_keys=True)
+    require(hashlib.sha256(annotations.encode()).hexdigest() == HOUSING_MARKS, 'Changed lower housing marks')
+    require(evidence['script_sha256'] == digest(root/'tools/compare_lower_pods.py')
+            and evidence['video_sha256'] == read(pkg/'video-comparison/cameras.json')['reference_video_sha256']
+            and evidence['camera_sha256'] == digest(pkg/'video-comparison/cameras.json')
+            and evidence['still_camera_sha256'] == closeup['native_camera_sha256']
+            and current['id_sha256'] == closeup['ids_sha256']
+            and current['video_id_sha256'] == read(pkg/'mesh-archive.json')['id_manifests']['video']
+            and current['studio_sha256'] == digest(pkg/'studio-comparison/render-manifest.json')
+            and len(evidence['windows_xy']) == 10
+            and all(0 <= x <= 730 and 0 <= y <= 590 for x, y in evidence['windows_xy'])
+            and all(digest(folder/(k+'.png')) == evidence[k+'_sha256'] for k in ('body', 'turntable', 'traces')),
+            'Stale lower housing comparison')
+    results = {}
+    for name in ('cowls', 'sleeves'):
+        record = evidence['models'][name]
+        require(record['fcstd_sha256'] == read(pkg/'iterations'/name/'audit.json')['build']['fcstd_sha256'],
+                'Wrong lower housing model')
+        results[name] = {}
+        counts = {'still-04': 23, 'still-05': 21, **{f'video-{i:02d}': 10 for i in range(10)}}
+        require(counts.keys() == evidence['arcs'].keys() == record['body'].keys(), 'Missing body views')
+        for view, count in counts.items():
+            width = 210 if view.startswith('video') else 420
+            row = record['body'][view]
+            points = evidence['arcs'][view]
+            nearest = row['nearest_xy']
+            require(len(nearest) == len(points) == count
+                    and all(0 <= v < width for point in points+nearest for v in point), 'Missing body points')
+            distances = [math.dist(a, b) for a, b in zip(points, nearest)]
+            require(same(row['rms_px'], math.sqrt(mean(d*d for d in distances)))
+                    and same(row['max_px'], max(distances)), 'Incorrect body distances')
+            results[name][view] = row['rms_px']
+    return results
 
 
 def check_replay(root, result):
@@ -911,6 +982,9 @@ def verify(root):
     try:
         root = Path(root)
         result = check_delivery(root)
+        result["lower_housing_rms_px"] = check_lower_housings(root)
+        result['max_sampled_radius_error_mm'] = check_pod_sections(
+            root/'cad', read(root/'cad/comparison/nozzles/sections.json'))
         check_replay(root, result)
         check_shell_rays(root, result)
         check_finishes(root, result)

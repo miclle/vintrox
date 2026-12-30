@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from PIL import Image, ImageDraw
 
-from drone_nozzle_checks import compare_pods, preserved_mesh_digest
+from drone_nozzle_checks import compare_pods, preserved_mesh_digests
 from export_candidate_drone_meshes import saved_colors
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,10 +53,11 @@ def nozzle_board(work, output):
     new = read(source/'measurements.json')['render']
     before = read(ROOT/'cad/comparison/nozzles/before/measurements.json')
     if (old['fcstd_sha256'] != before['fcstd_sha256']
+            or old['rendered_cad_objects'] != 658 or new['rendered_cad_objects'] != 660
             or sorted(old['excluded_cad_objects']) != sorted(new['excluded_cad_objects'])
             or any(old[k] != new[k] for k in ('camera_config_sha256', 'surface_pass', 'compute_device',
                                                'renderer_script_sha256', 'material_script_sha256',
-                                               'rendered_cad_objects', 'added_artwork', 'mesh_validation_repairs'))):
+                                               'added_artwork', 'mesh_validation_repairs'))):
         raise ValueError('The nozzle comparison requires identical lighting, camera and object coverage')
     board = Image.new('RGB', (2304, 1970), '#10161b')
     pen = ImageDraw.Draw(board)
@@ -209,7 +210,7 @@ def collect(work, iteration, output):
         copy(finished/file, pkg/file)
     stable = {}
     if build.get('nested_nozzles'):
-        stable['non_nozzle_mesh_sha256'] = preserved_mesh_digest(review/'meshes.json')
+        stable.update(preserved_mesh_digests(review/'meshes.json'))
         nozzle_board(work, pkg/'nozzles')
     copy(review/'visible-lip.json', pkg/'side-lip/visible-lip.json')
     orbit = read(pkg/'orbit-diagnostics.json')

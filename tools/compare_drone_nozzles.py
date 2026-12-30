@@ -48,12 +48,14 @@ def frames(work, model, meshes):
     screen = np.asarray(next(o['vertices'] for o in mesh['objects'] if o['name'] == 'ScreenPanel210x160x2'))
     excluded = [n for n in names if n.startswith(tuple(SUPPORTS))]
     visible = [n for n in names if n not in excluded]
-    require(render['fcstd_sha256'] == ids['fcstd_sha256'] == mesh['fcstd_sha256'] == digest(model)
+    plates = {'LowerPodCheek_1', 'LowerPodCheek_001'} & set(names)
+    require(len(plates) in (0, 2) and render['fcstd_sha256'] == ids['fcstd_sha256'] == mesh['fcstd_sha256'] == digest(model)
             and render['camera_config_sha256'] == ids['camera_config_sha256'] == hashlib.sha256(cfg).hexdigest()
             and render['surface_pass'] == 'studio' and render['rendered_cad_objects'] == len(visible)
             and not render['added_artwork'] and not render['mesh_validation_repairs']
             and render['excluded_cad_objects'] == excluded and len(excluded) == 13
-            and len(set(names)) == len(names) == 671 and visible == [o['name'] for o in ids['objects']],
+            and len(set(names)) == len(names) == 671+len(plates)
+            and visible == [o['name'] for o in ids['objects']],
             'Inconsistent CAD, object IDs or cameras')
     palette = cKDTree([o['rgb'] for o in ids['objects']])
     for pose, color, layer in zip(json.loads(cfg)['views'], render['images'], ids['images'], strict=True):

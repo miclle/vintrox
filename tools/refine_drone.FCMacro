@@ -173,10 +173,11 @@ def build():
     if "nozzles" in params:
         if "lower_pods" in params or "rear_nozzle" in params:
             raise ValueError("Select only one nozzle construction")
-        nozzle_solids = nozzle_counts(original)
         cut_warning_mark(doc, changed)
         rear(doc, params["nozzles"]["rear"], changed)
-        lower(doc, params["nozzles"]["lower"], changed)
+        lower(doc, params["nozzles"]["lower"], changed, additions)
+        original.update(additions)
+        nozzle_solids = nozzle_counts(original)
         if not nozzle_solids.keys() <= changed:
             raise ValueError("Incomplete three-nozzle build")
     elif "lower_pods" in params:

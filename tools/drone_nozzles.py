@@ -249,7 +249,65 @@ def pod_shell(root, params):
     return outer.cut(bore.fuse(aperture))
 
 
-def lower(doc, params, changed):
+def tube_shell(root, sections):
+    """Loft through the inclined clamp into the plane of the existing metalwork."""
+    direction = root.Rotation.multVec(Z)
+
+    def skin(radius, rows):
+        profiles = [circle(root.Base, radius, direction)]
+        for x, y, z, r, weight in rows:
+            normal = (direction*weight + Z*(1-weight)).normalize()
+            profiles.append(circle(V(x, y, z), r, normal))
+        return loft(profiles)
+
+    outer = skin(19.4, sections)
+    bore = skin(15, [(4, 1, -26, 17, .62), (1.5, 0, -16, 18.3, .3),
+                     (0, 0, -10, 18.5, 0), (0, 0, -8, 18, 0)])
+    return outer.cut(bore.fuse(Part.makeCylinder(19.3, 8, V(0, 0, -8))))
+
+
+def pod_cheek(params):
+    """Rounded side plate with a slotted relief boss, not a working pivot."""
+    x, y, z = params["boss_xyz_mm"]
+    plate = Part.makeBox(24, -19.7-y, 22, V(x-12, y, -32))
+    plate = plate.makeFillet(5, [e for e in plate.Edges if e.BoundBox.YLength > 1])
+    plate = plate.makeFillet(1.2, [e for e in plate.Edges if e.BoundBox.YMax < y+.01])
+    head = Part.makeCylinder(6.25, 2.8, V(x, y, z), V(0, -1, 0))
+    head = head.makeFillet(.8, [e for e in head.Edges if e.BoundBox.YMax < y-2.7])
+    slot = Part.makeBox(1.35, 2, 14, V(-.675, -1, -7))
+    slot.rotate(V(), V(0, 1, 0), params["slot_deg"])
+    slot.translate(V(x, y-2.8, z))
+    plate = plate.fuse(head.cut(slot))
+    plate.rotate(V(x, y, z), Z, params["angle_deg"])
+    return plate
+
+
+def lower_housings(doc, params, seat, changed, additions):
+    """Fit the right housing once, then reflect the actual trimmed solids."""
+    from drone_front import add_feature
+
+    root = seat.inverse().multiply(doc.LowerPod_001.Placement)
+    body = placed(tube_shell(root, params["tube_sections_xyz_radius_root_weight"]), seat)
+    cheek = placed(pod_cheek(params["cheek"]), seat)
+    for obstacle in (doc.MainEnclosureShell, doc.BottomChassis, doc.ClosedBellyPan,
+                     doc.SideFrontSpineRight, doc.LowerPodClamp_001):
+        body = body.cut(obstacle.Shape)
+        cheek = cheek.cut(obstacle.Shape)
+    # Remove only enclosed cutoffs at the root. The cheek seats in its own pocket.
+    cheek = max(cheek.Solids, key=lambda solid: solid.Volume)
+    body = max(body.cut(cheek).Solids, key=lambda solid: solid.Volume)
+    for code, side in (("001", "右"), ("1", "左")):
+        if code == "1":
+            body = body.mirror(V(), V(1, 0, 0))
+            cheek = cheek.mirror(V(), V(1, 0, 0))
+        set_part(doc, "LowerPod_"+code, body, changed)
+        key = "LowerPodCheek_"+code
+        add_feature(doc, key, "底部小喷管侧夹板 — "+side+"侧", cheek,
+                    doc.getObject("LowerPodClamp_"+code), additions)
+        changed.add(key)
+
+
+def lower(doc, params, changed, additions):
     """Mirror about the machine centre, retaining the original two clamp planes."""
     leaves = metalwork(params, 14, .46)
     ring = annulus([(23, 0), (25.15, 0), (25.15, 1.55), (23, 1.55)])
@@ -259,17 +317,21 @@ def lower(doc, params, changed):
     x, y, z = params["rim_xyz_mm"]
     tilt, rake = params["tilt_rake_deg"]
     for side, code in ((-1, "1"), (1, "001")):
-        start = doc.getObject("LowerPod_"+code).Placement
         rotation = App.Rotation(V(1, 0, 0), 180-rake).multiply(App.Rotation(V(0, 1, 0), side*tilt))
         seat = App.Placement(V(side*x, y, z), rotation)
-        shell = pod_shell(seat.inverse().multiply(start), params)
-        shell = placed(shell, seat)
-        for obstacle in ("MainEnclosureShell", "BottomChassis", "ClosedBellyPan",
-                         "SideFrontSpine" + ("Left" if side < 0 else "Right"), "LowerPodClamp_"+code):
-            shell = shell.cut(doc.getObject(obstacle).Shape)
-        # The enclosed, disconnected root offcuts are not part of the cowl.
-        shell = max(shell.Solids, key=lambda solid: solid.Volume)
-        set_part(doc, "LowerPod_"+code, shell, changed)
+        if "cheek" in params:
+            if side > 0:
+                lower_housings(doc, params, seat, changed, additions)
+        else:
+            start = doc.getObject("LowerPod_"+code).Placement
+            shell = pod_shell(seat.inverse().multiply(start), params)
+            shell = placed(shell, seat)
+            for obstacle in ("MainEnclosureShell", "BottomChassis", "ClosedBellyPan",
+                             "SideFrontSpine" + ("Left" if side < 0 else "Right"), "LowerPodClamp_"+code):
+                shell = shell.cut(doc.getObject(obstacle).Shape)
+            # The enclosed, disconnected root offcuts are not part of the cowl.
+            shell = max(shell.Solids, key=lambda solid: solid.Volume)
+            set_part(doc, "LowerPod_"+code, shell, changed)
         for stem, part in (("LowerPodRim", ring), ("LowerPodDiaphragm", disc)):
             set_part(doc, stem+"_"+code, placed(part, seat), changed)
         for i in range(14):

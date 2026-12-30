@@ -1,21 +1,21 @@
 {
-  "revision": "cowls",
+  "revision": "sleeves",
   "status": "candidate promoted after fixed-camera screening",
   "baseline_revision": "4e9bba4b4a963f8a145e8e6688d718e727a4292c",
   "baseline_fcstd_sha256": "fea5d5f4fbd977d995bacf46c6e6f8ee66e2e5de90e90c49db32586b0c430dde",
-  "recipe": "comparison/iterations/cowls/parameters.json",
-  "recipe_sha256": "70fecfc2e4c328d21e00839e32957902093cc970720f7b8e43bff4f9f3ebc7e1",
-  "audit_sha256": "879525c650d83d13619314842f1c1c0e6ca3db8dd9186e1e8f52781fb770b048",
+  "recipe": "comparison/iterations/sleeves/parameters.json",
+  "recipe_sha256": "271399e9a8d0a0c418e468b26a61a1c1e171665f901ee396bb4edd15d4562d15",
+  "audit_sha256": "ee31ff8f660da369567226f3197dadf804d6afbc36a2c207cbd4d2153b37f2e5",
   "freecad_version": [
     "26",
     "3",
     "0"
   ],
-  "fcstd_sha256": "78b8b02425c8bd40928946296b763f2687e58e8311656538c9d07d812582bca4",
-  "step_sha256": "05241375e348e88969709a34a55d98beffdefbc31a72fcec1219a0073173e300",
-  "visible_features": 671,
-  "step_solids": 876,
-  "color_resources": 673,
+  "fcstd_sha256": "c3d01e7ad324c29ceec6f91953cd7b267c89f76a5cdc9e5aba2202213c356015",
+  "step_sha256": "6fd5dd6a394908fd5c1c6dfe2c4cd1137c3aac27a3b7a40ada85234323ee4b58",
+  "visible_features": 673,
+  "step_solids": 878,
+  "color_resources": 675,
   "screen_panel_mm": [
     210,
     160,
@@ -107,6 +107,8 @@
       "HoodMark_1_3",
       "HoodShoulderBoltLeft",
       "HoodShoulderBoltRight",
+      "LowerPodCheek_001",
+      "LowerPodCheek_1",
       "LowerPodDiaphragm_001",
       "LowerPodDiaphragm_1",
       "LowerPodEdgeRail_1_0_001",
@@ -391,6 +393,8 @@
       "WingStripeLeft1"
     ],
     "added": [
+      "LowerPodCheek_001",
+      "LowerPodCheek_1",
       "UtilityLEDLeft3",
       "UtilitySwitchIndexLeft",
       "UtilitySwitchPlateLeft",
@@ -8472,12 +8476,49 @@
         230,
         240
       ]
+    },
+    {
+      "name": "LowerPodCheek_001",
+      "label": "底部小喷管侧夹板 — 右侧",
+      "solids": 1,
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
+    },
+    {
+      "name": "LowerPodCheek_1",
+      "label": "底部小喷管侧夹板 — 左侧",
+      "solids": 1,
+      "valid": true,
+      "visible": true,
+      "rgb8": [
+        61,
+        74,
+        77
+      ]
     }
   ],
   "lower_pod_mirror": {
     "plane": "X=0",
-    "directed_cuts_without_solids": 146,
+    "directed_cuts_without_solids": 148,
     "pairs": [
+      {
+        "left": [
+          "LowerPodCheek_1",
+          0
+        ],
+        "right": [
+          "LowerPodCheek_001",
+          0
+        ],
+        "centre_delta_mm": 6.23498720201505e-14,
+        "relative_volume_delta": 1.2745011617628766e-16,
+        "relative_area_delta": 3.5899129167699814e-16
+      },
       {
         "left": [
           "LowerPodDiaphragm_1",
@@ -9423,9 +9464,9 @@
           "LowerPod_001",
           0
         ],
-        "centre_delta_mm": 0.0002947596834212014,
-        "relative_volume_delta": 0.0001477044529168814,
-        "relative_area_delta": 2.4520039485432284e-06
+        "centre_delta_mm": 1.537138960314901e-13,
+        "relative_volume_delta": 2.7432820924199897e-15,
+        "relative_area_delta": 3.153635475172137e-16
       }
     ]
   },
@@ -9452,52 +9493,52 @@
   "dense_video_views": 60,
   "side_lip_contour_report": "side-lip/visible-lip.json",
   "reference_mask_threshold_rgb": 10,
-  "formal_87_weighted_iou": 0.9141787472786881,
-  "dense_video_mean_iou": 0.9152746866190646,
+  "formal_87_weighted_iou": 0.914057683419377,
+  "dense_video_mean_iou": 0.9151589299075349,
   "evidence_sha256": {
-    "comparison/current-component-contours.json": "54802d7f55cb5716fc9af701d6a5002634ad73dd90dfe5a120f931b4e5992b0e",
-    "comparison/dense-video-audit/comparison-report.json": "f1a19a662389c2fbe24d74b6195f2fc3ebdc34724ca30a6f76497a61679c25f2",
-    "comparison/dense-video-audit/orbit-160-comparison.png": "fe5f559772392fe9d1486e3212d2bc630a62c237258dd9365509725df2b917a9",
-    "comparison/dense-video-audit/render-manifest.json": "fa9b300c84718b4bd1950ddf6d30673ffeab70383efdcc0e9b5f807d907576ec",
-    "comparison/detail-board.png": "845ce072d974db9e432e427e4d7bb7d2017cb8b16e26541f615481999065f941",
-    "comparison/formal-87-audit.json": "84c57209bd7e8e1f51ae21e1daf2f9eff9cdb1a2978192442195012081a1deac",
-    "comparison/mesh-archive.json": "8621b61c9dbb089293f4e25a8cfa35007c38c17274d14c58bbd0d9b067d1f065",
-    "comparison/native-display/native-display-verification.json": "de94d2381847a7a65446658893f5b865b3a05730eaa5109ab32fa8d49e72ae74",
-    "comparison/native-display/vintrox-front.png": "655e7f84615dc8e480f29058f10acfdcbd5cdb722a95b477599e51039f33c8a1",
-    "comparison/native-display/vintrox-isometric.png": "7beb0eef9a42bffc350f70850d676ddb35d38ab4e3c825d0217bcfe486c1cedc",
-    "comparison/native-display/vintrox-left.png": "e31aa1ac2e17e233d7af5f9f3dc72fcc086ef8f60287936c02905576218b102a",
-    "comparison/native-display/vintrox-rear-left.png": "0047eeb0cefe5c14096bf57e16e2b7fbff7cb3bf61e9e220cf1f7f1877ccb0d2",
-    "comparison/native-display/vintrox-rear-right.png": "2d8fa1d4c82f05a788dc0dbfd17df00cf7c3fe53cfb764b1f56e13984a31e4ab",
-    "comparison/native-display/vintrox-rear.png": "c70697c5cd191c414103a1dc0649c7759f12f4fa4f54f5b6ce44cfbd30e89aa0",
-    "comparison/native-display/vintrox-right.png": "0a428dae20c2c6e80e04150eb7abf061b958574e9f1b66de3241d7091d98104c",
-    "comparison/nozzles/after/lower.png": "569d0649ccba3e518441a13d512ce68e907fef1646d44c4764233502a20e49c2",
-    "comparison/nozzles/after/measurements.json": "69eea7abdff3631310b586f42f67d59973906ac585decd02899bcb70b6227eed",
-    "comparison/nozzles/after/rear.png": "45c58e2a58211949b22ee5bb252205a79b3f78d32e7593361db26c9b7a7fa3cc",
-    "comparison/nozzles/comparison.png": "ef2f1695ea8f8e0853a82c3ec07242c3e9825398f01cb4f62f4e3a63dd3e355c",
+    "comparison/current-component-contours.json": "650b27bd09a870f94d7223ae39629887c5f1b0da8c6da5108d1e02bdafbb07b1",
+    "comparison/dense-video-audit/comparison-report.json": "2c06a2f29d5da84284d4b007c85f398449853f0ecb1db34bf3a3982f4034d564",
+    "comparison/dense-video-audit/render-manifest.json": "11bdaf3864cb7e6b0378c733f3b29a3d0207257ebad377d4b3bda38811700353",
+    "comparison/dense-video-audit/video-05-comparison.png": "0a9fe3c33ec53a6a90d2a96ca96627f7cb6f3abbca6490c2dea954305a6a7800",
+    "comparison/detail-board.png": "ee704401e0cf72900069dd38f13111ff9b0fa03cf9deb34c6471e8c1ceefed65",
+    "comparison/formal-87-audit.json": "50dba92398a0a2320a09b8bf2585cb6cc8704600d5cdc5d831f678e51bb399c9",
+    "comparison/mesh-archive.json": "772a5521e02622ff3e5b09362b52883aafc9eb4c464ee68ef391e66e64e2f779",
+    "comparison/native-display/native-display-verification.json": "d32898616ea881747e11936a1b8cf438a5a6a7461ba0bba25499ee9fb72c519e",
+    "comparison/native-display/vintrox-front.png": "0d3e7efaca1122f4b6668c3f060242e5b45688dc0245e783da62a2a4279e3540",
+    "comparison/native-display/vintrox-isometric.png": "2c8f13b5b54fe1ebbd806b9f05ad9f471f64b5d463aebae809831be3e4dbc715",
+    "comparison/native-display/vintrox-left.png": "4d7cf2ff7ae9203a3e4c49ea0988a7e8553a21df6831fab84843e0a728180a75",
+    "comparison/native-display/vintrox-rear-left.png": "df4d53e12a74a688106589df3e6c4b9f9c7cd1a19c82729eb4162dabc43bd201",
+    "comparison/native-display/vintrox-rear-right.png": "dd5a0362381d9f0da26591721710ce5a19fb994a69270c96d3e4075cbb32eb68",
+    "comparison/native-display/vintrox-rear.png": "ab62a795b566931498976bfc2ea478edb11b5b0d33cb7af2fc1e7a52dbfc014c",
+    "comparison/native-display/vintrox-right.png": "65ab778f69ab7905ab50b6cc903301293f4e4890aaffc87d22840f61779dc993",
+    "comparison/nozzles/after/lower.png": "8deb0881895b8262f67494f9777fd805590300f332905a36919cf091e8a552e6",
+    "comparison/nozzles/after/measurements.json": "4cc7f81c3c21818c1cbfb00e41df6c048e2ae63f148f08fc06032f5c79e168f0",
+    "comparison/nozzles/after/rear.png": "47e62cd6f4dc68637e0c005c9b1bc20968cbab34b685f2d2584fb764eb739982",
+    "comparison/nozzles/comparison.png": "cc0e5d5816b6fb1262d95e6426f6762fd4b4b149db6918919acd6edfb7b4a07c",
     "comparison/nozzles/previous-render-manifest.json": "386b25f3f00fbdb781231d9a70833ffdf6702626e6d3c3a91ba58b75bc61cfaa",
-    "comparison/orbit-diagnostics.json": "8617bb48e75bdf0ef7ce4b17c9aabc6b0fe63989d6b615d2cdbfa60bd076f05f",
-    "comparison/sheet-comparison/comparison-board.png": "5a14bec8a49472b15155c01786bbbc6d77e003ffd925595bc0ee6b63d281034f",
-    "comparison/sheet-comparison/comparison-report.json": "648ef867ff25eddc26790ab0231b0a93bdb4d0455def12d0c220f7ac3a66386c",
-    "comparison/sheet-comparison/render-manifest.json": "0e771e7e17e21c0993017c31ac4343494330a0ef9cb8fc985f0cad993f736f3e",
-    "comparison/shell-boundaries.json": "42c6d9c8c5cac677c8f694217717b1196c9fcc831ba2edba3f281cc06ecf57cc",
-    "comparison/shell-boundaries.png": "3380759e21cdc88d1b2390a7108ef7b0be4363e228396add76bc9929d2a31a3c",
-    "comparison/side-lip/visible-lip.json": "9ef28a038b3af85dedb2ded4af128bc13132a394ac918c88d0e7459eec57b90e",
-    "comparison/step-colors.json": "53da4a77c875cf2a17ac5d396b6311e202907aed380ab7b34d52c14f804df126",
-    "comparison/step-isometric.png": "681b853774846c5dbbf0ecf007113d14bfc376a7639d117e08663e3408d243d0",
-    "comparison/stills-comparison/comparison-board.png": "46924fbcbcc19b3a744b0aa1252cbf1238080cfa542675ec2d4f2829a44f8003",
-    "comparison/stills-comparison/comparison-report.json": "bd09032b53b216a7ebec0afb1a4f4e3453b26817b1adf600c831f89cfc47c150",
-    "comparison/stills-comparison/render-manifest.json": "c453f14189d7451edb3a515e50463a9b505b511679b5d85c4bf2bfaad74286d6",
-    "comparison/studio-comparison/comparison-board.png": "5496903ef55e64379090b7bd824716cfd98b4f7aa0fea653daf91975ad560d90",
-    "comparison/studio-comparison/comparison-report.json": "2198d106b6f99466a7ff89a47494777471337415537b35d1cd2d3f94e3406b7f",
-    "comparison/studio-comparison/render-manifest.json": "8afc70608f5b5c7a03f731463342a23b6d2bb59abb22bc1c92e75caa0cc35c9b",
-    "comparison/video-comparison/comparison-board.png": "4213a3a9a75df0923071b46a321530719d858e7a1e81b29848781e735359cbf9",
-    "comparison/video-comparison/comparison-report.json": "31f8e61e93e6058c71ee131c9f6a33d01c98f01a3b21a0cfa1a4782c37a8e440",
-    "comparison/video-comparison/render-manifest.json": "4f6cd1987a14bfecffb1328d795c2beefbcc99c9c5df5875053c02e55043d6b3",
-    "comparison/visible-details.json": "31f906a63879adb5946706e6320077e0c3ad829005660f800cf63a5f604c313b",
-    "comparison/visible-loop-edges.json": "f866d83e77919331887a002a78dc65f46cd5bcd86c5125e5ee27da12f1781df5",
-    "readback-verification.json": "e18048fd87afb56ebc957b3179a96dec51fd506c9be08d302a2b91d5a2a91308",
-    "renders/hero.png": "a00d935266ce542dabce847c8de362a973e9403a9c530f825c0c79d983aea713",
-    "renders/orbit-board.png": "d484eefa742a8500a97950bb41b240c4167d4e30f122f346e464042d0afd6f8c",
-    "renders/render-manifest.json": "eb34292701695bef7fbc4a186c9b8d2608f88bf1989d3abd0f04afca810b44d2"
+    "comparison/orbit-diagnostics.json": "9ec1e12b3651cb0abee7ab32e8393dd8e3796a17208ad868e95bee29db8df4b8",
+    "comparison/sheet-comparison/comparison-board.png": "d678340bdc5c844a692c9d9599d605a3a48e6a37b91a1429f33298976a27b7e3",
+    "comparison/sheet-comparison/comparison-report.json": "05a7a2dafdb69fc1b6218ac45cb7dd9d22f7483efea686f9398fd9f9dae963a8",
+    "comparison/sheet-comparison/render-manifest.json": "ef0402f621ef6abad9e33f5413c6381d8f7df30e09cfe803be9a5f356df62c37",
+    "comparison/shell-boundaries.json": "e532aa0e2ee0c76883c1afde5a899b07f5528b14f999ce74529264d1d68b2293",
+    "comparison/shell-boundaries.png": "4362ab3ab1af9342d142fe6079826e470207fdacbd923b3da253f1663dc5afe4",
+    "comparison/side-lip/visible-lip.json": "e5fc7c98a892473130a8f2225e2c15c1f40bc9e57bf07dbdc05cedadd5311121",
+    "comparison/step-colors.json": "544e17c65493236f319ac45e98ef3acb0eb59b739d31b848cebe53655ead4033",
+    "comparison/step-isometric.png": "09384816e5e06aa5667e261a4aade55d7b4f7b1973eac187e4106c0a174a0e8d",
+    "comparison/stills-comparison/comparison-board.png": "8f2446ed6aa1b0429b9ac2ee9492af51d5cce3d17cbd8c508dd6ac8f34a2d91a",
+    "comparison/stills-comparison/comparison-report.json": "cc449ed6d2dc3f0b5d8d4809468f67be0b207480ae33ec3a41512aebee440ade",
+    "comparison/stills-comparison/render-manifest.json": "3eca1becd88bb93571339389f86b1e5eccb5021ffd97041c4203aabf69714744",
+    "comparison/studio-comparison/comparison-board.png": "a630a788713fae04646daeeaa06b33e24683c5958aaddd01b9b166e41672fdac",
+    "comparison/studio-comparison/comparison-report.json": "bffc15eb7143ae85d38a29bfac86c098c3e892df99cedd9cd80222b60a33eeb5",
+    "comparison/studio-comparison/render-manifest.json": "ed6db39b1d03e1448c59d07b131f1d6f68f490b471aba9839314fb700ca4a0bf",
+    "comparison/video-comparison/comparison-board.png": "b2fcfb7c049b33ca45527c1291571b9e42b2bd04facfdf743434554b12035ffb",
+    "comparison/video-comparison/comparison-report.json": "ca16c04c7a94f38caef25635a3cc9fa528a278207b23c7cdf9c3d0ad0c913838",
+    "comparison/video-comparison/render-manifest.json": "189b5cf176d9cac1f499a168afa451edd85fb793caf51baa5f8d801297bac008",
+    "comparison/visible-details.json": "4e284b68746979546002cfd7d5adcb6ec7b133f974007da7e1f76f552783b7ec",
+    "comparison/visible-loop-edges.json": "0e128c1a28e285940241f3dff47923fe00969c14abfcb216e0da3649984c81ef",
+    "readback-verification.json": "878f6b5ef11ddf2c8d6bca2aa4f378cbd8ae07b46fc38325b4daa002edaa49bf",
+    "renders/hero.png": "3972cfd637b6ac0a598030be1d248590a296f0c43e2cfece97e0816aba7a24ac",
+    "renders/orbit-board.png": "637ba8679652242b513480bf2ac5d86e722395a033f62de23e5dfe3a7daa6c45",
+    "renders/render-manifest.json": "b9930d50b96afadcce1b23b9a942436241295932bec9d23866b6c14a3083427d"
   }
 }

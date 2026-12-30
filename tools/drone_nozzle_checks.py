@@ -8,10 +8,16 @@ CORE = {
     "BassNozzleShell", "BassNozzleMouthRing", "BassNozzleRolledLip",
     "BassInnerThroat", "BassSpeakerGasket", "BassVisualCone", "BassDustCap",
 }
+CHEEKS = {"LowerPodCheek_001": ("底部小喷管侧夹板 — 右侧", 1),
+          "LowerPodCheek_1": ("底部小喷管侧夹板 — 左侧", 1)}
 FRAME = {"RearServicePanel", "RearStructuralFrame", "RearRecessLiner"}
 LIMIT = 1e-5
 # From the unchanged objects of the saved flush mesh, independent of display order.
 PRESERVED_MESH = "a2e30e65c807876760fde8687a940c5c5e882bcb4e3a36a8e8139f479c28b2ed"
+
+
+# All 669 preserved cowls objects, including every mouth part and both root clamps.
+COWLS_UNCHANGED = "c9a7039b3b9319e616a36da82b484e0d0bbec349b14de54ca289017df88d49bd"
 
 
 def nozzle_counts(names):
@@ -22,24 +28,33 @@ def nozzle_counts(names):
         if name in CORE or name.startswith("NozzlePetal") or pod:
             dual = re.fullmatch(r"NozzlePetal\d+|LowerPodRib_1_\d+", name)
             result[name] = 2 if dual else 1
-    if len(result) != 233 or sum(result.values()) != 273:
+    plates = CHEEKS.keys() & result.keys()
+    if plates and plates != CHEEKS.keys():
+        raise ValueError("Both side plates are required")
+    if len(result) != 233+len(plates) or sum(result.values()) != 273+len(plates):
         raise ValueError("Missing or unexpected nozzle parts")
     return result
 
 
-def preserved_mesh_digest(path):
+def preserved_mesh_digests(path):
     """Check all non-nozzle vertices, faces and native colours against the previous delivery."""
     items = json.loads(path.read_bytes())["objects"]
     changed = nozzle_counts(item["name"] for item in items)
-    rows = {}
-    for item in items:
-        if item["name"] not in changed:
-            payload = json.dumps(item, separators=(",", ":")).encode()
-            rows[item["name"]] = hashlib.sha256(payload).hexdigest()
-    digest = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
-    if len(items) != 671 or len(rows) != 438 or digest != PRESERVED_MESH:
-        raise ValueError("Visible geometry or finish changed outside the three nozzles")
-    return digest
+    rows = {obj["name"]: hashlib.sha256(json.dumps(obj, separators=(",", ":")).encode()).hexdigest()
+            for obj in items}
+
+    def check(excluded, count, expected):
+        subset = {k: v for k, v in rows.items() if k not in excluded}
+        digest = hashlib.sha256(json.dumps(subset, sort_keys=True).encode()).hexdigest()
+        if len(rows) != len(items) or len(subset) != count or digest != expected:
+            raise ValueError(f"Unexpected change to the {count} preserved objects")
+        return digest
+
+    result = {"non_nozzle_mesh_sha256": check(changed, 438, PRESERVED_MESH)}
+    if CHEEKS.keys() <= rows.keys():
+        edits = CHEEKS.keys() | {"LowerPod_1", "LowerPod_001"}
+        result["preserved_cowls_mesh_sha256"] = check(edits, 669, COWLS_UNCHANGED)
+    return result
 
 
 def compare_pods(doc, names):
@@ -53,8 +68,9 @@ def compare_pods(doc, names):
         for index, solid in enumerate(doc.getObject(name).Shape.Solids):
             side = left if solid.CenterOfMass.x < 0 else right
             side[name, index] = solid
-    if len(left) != 73 or len(right) != 73:
-        raise ValueError("Expected 73 solids per small nozzle")
+    count = 74 if "LowerPodCheek_1" in names else 73
+    if len(left) != count or len(right) != count:
+        raise ValueError(f"Expected {count} solids per small nozzle")
     pairs = []
     for (name, index), a in left.items():
         c = a.CenterOfMass
@@ -105,6 +121,8 @@ def seats(names):
     for code, left in (("1", True), ("001", False)):
         shell = "LowerPod_"+code
         yield shell, 0, "LowerPodClamp_"+code
+        if "LowerPodCheek_"+code in names:
+            yield "LowerPodCheek_"+code, 0, shell
         yield "LowerPodRim_"+code, 0, shell
         yield "LowerPodDiaphragm_"+code, 0, shell
         for i in range(14):

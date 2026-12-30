@@ -55,12 +55,12 @@ class DeliveryTest(unittest.TestCase):
         self.assertFalse(result['local_goal_met'])
         self.assertEqual([row[0] for row in result['missed_traces']], [60, 180])
         self.assertEqual(result['underbody_loop_contours']['within_5_percent'], 6)
-        self.assertEqual(result['orbit_masks_compared'], 960)
+        self.assertEqual(result['orbit_masks_compared'], 1020)
         self.assertEqual(result['nozzle_profiles']['before']['within_5_percent'], 5)
         self.assertEqual(result['nozzle_profiles']['after']['within_5_percent'], 12)
         self.assertEqual(result['nozzle_profiles']['after']['marks'], 158)
-        self.assertEqual(result['orbit_corrected_px'], 204788)
-        self.assertEqual(result['orbit_new_errors_px'], 143259)
+        self.assertEqual(result['orbit_corrected_px'], 204838)
+        self.assertEqual(result['orbit_new_errors_px'], 145218)
 
     def test_swapped_trial_scores_preserving_mean(self):
         def swap_scores(audit):
@@ -85,6 +85,29 @@ class DeliveryTest(unittest.TestCase):
         self.edit('concept-manifest.json',
                   lambda d: next(r for r in d['features'] if r['name'] == 'LowerPodRib_1_0').update(solids=1))
         self.rejected('Wrong nozzle topology')
+
+    def test_missing_plate(self):
+        self.edit('concept-manifest.json',
+                  lambda d: next(r for r in d['features'] if r['name'] == 'LowerPodCheek_1').update(solids=2))
+        self.rejected('Wrong nozzle topology')
+
+    def test_other_nozzle_parts_unchanged(self):
+        self.edit('comparison/mesh-archive.json', lambda d: d.update(preserved_cowls_mesh_sha256=''))
+        self.rejected('Unexpected feature table')
+
+    def test_flattened_exported_housing(self):
+        self.edit('comparison/nozzles/sections.json',
+                  lambda d: d['sections']['LowerPod_001'][3]['step'].update(min_radius_mm=24.9))
+        self.rejected('Distorted housing section')
+
+    def test_moved_video_body_marks(self):
+        self.edit('comparison/nozzles/housing.json', lambda d: d['arcs']['video-06'].reverse())
+        self.rejected('Changed lower housing marks')
+
+    def test_incorrect_body_distances(self):
+        self.edit('comparison/nozzles/housing.json',
+                  lambda d: d['models']['sleeves']['body']['still-05'].update(rms_px=0))
+        self.rejected('Incorrect body distances')
 
     def test_missing_mirror_pair(self):
         self.edit('concept-manifest.json', lambda d: d['lower_pod_mirror']['pairs'].pop())

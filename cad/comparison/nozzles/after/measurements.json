@@ -1,14 +1,14 @@
 {
-  "fcstd_sha256": "78b8b02425c8bd40928946296b763f2687e58e8311656538c9d07d812582bca4",
-  "mesh_sha256": "da3862d687797d76753e61401da365cde114aae0d8c2e951bc3198231ce50b48",
-  "script_sha256": "479adde79f3a2b2c8d00c9b8c51959b366026e50da009fd45df02028156d7214",
+  "fcstd_sha256": "c3d01e7ad324c29ceec6f91953cd7b267c89f76a5cdc9e5aba2202213c356015",
+  "mesh_sha256": "9660436c0403cdc4b0144bd3c29b5cb9e4c992c1c9270b00c777b48c6c74a039",
+  "script_sha256": "f1994e2d8a28d72a70c171bdd028c85dfeccd10e23e635e0da93975c56eec27e",
   "landmarks_sha256": "9c0530339af827c52cbfca04f37d29f229f160fce2c994984c39c8e1ae774be6",
   "original_camera_sha256": "552326891c55a9b563b59f15069e2ff397ee64b8868b7353b469d21f403abdcb",
   "native_camera_sha256": "f89b6b2c27609d660ef4115208f03dac486fec5b91c9cbdb04c86932e61f2eb1",
   "render": {
     "surface_pass": "studio",
     "material_script_sha256": "05626d6b370b58ed9c868953e23bdfa5abacdcc02b72cc6b134d4307a5a08024",
-    "rendered_cad_objects": 658,
+    "rendered_cad_objects": 660,
     "excluded_cad_objects": [
       "CentralSupportSeat",
       "SupportShaftFrontLeft",
@@ -25,7 +25,7 @@
       "SupportFootRearRight"
     ],
     "added_artwork": [],
-    "fcstd_sha256": "78b8b02425c8bd40928946296b763f2687e58e8311656538c9d07d812582bca4",
+    "fcstd_sha256": "c3d01e7ad324c29ceec6f91953cd7b267c89f76a5cdc9e5aba2202213c356015",
     "camera_config_sha256": "f89b6b2c27609d660ef4115208f03dac486fec5b91c9cbdb04c86932e61f2eb1",
     "renderer_script_sha256": "6c22f2383985521570d10e3f215fff16371e424c51033ec539f94974ace2432a",
     "compute_device": "METAL",
@@ -40,22 +40,22 @@
       {
         "view": "still-04",
         "path": "still-04.png",
-        "sha256": "c798017fb5469d2e72793172b0678b484bee3046d213a97daf0a81db11a2ebbc"
+        "sha256": "28111f3876bc189238c12547a505f59ce7520352342a9ce8858b2ed58f6fbdce"
       },
       {
         "view": "still-05",
         "path": "still-05.png",
-        "sha256": "69cd81dd81223f1310f8fc1373112c9a770d984818f812506fd5bdbeee90202c"
+        "sha256": "0dbb7a5b3b9036e97c89bf96dff0d83ac8887fbfdf10d6f41ea1d6aacd2b7591"
       },
       {
         "view": "still-06",
         "path": "still-06.png",
-        "sha256": "9b843cf3f4a6d2327f528e20f96ce62c664d9559431a9b1ec531c821c7fd6fb9"
+        "sha256": "fce6ce63718cd5c965b48852586267c2af860d6090992a15aa26a6a3e72d0ad2"
       }
     ],
     "method": "unaltered CAD tessellation; calibrated camera; transparent background"
   },
-  "ids_sha256": "9d209c86aef4308248be7afeb06478db67d4f9f14e1fd3c5da78b8a0647fa2cf",
+  "ids_sha256": "184810a2d6462b40fbe6527e867b8c839956ccdde13447b06862e005f95c4839",
   "method": "Visible family ID edges at source resolution. One way, manual landmarks. No image warp.",
   "limitations": "Open arcs include occlusions. 06 is a wireframe. Not an independent test or a whole silhouette score.",
   "views": {
@@ -187,16 +187,16 @@
         "mouth": {
           "nearest_xy": [
             [
-              124,
-              207
+              128,
+              209
             ],
             [
-              131,
-              194
+              134,
+              199
             ],
             [
               150,
-              179
+              183
             ],
             [
               182,
@@ -223,8 +223,8 @@
               356
             ],
             [
-              278,
-              374
+              287,
+              357
             ],
             [
               235,
@@ -232,7 +232,7 @@
             ]
           ],
           "count": 11,
-          "rms_px": 11.289576850110258,
+          "rms_px": 11.52073229995701,
           "max_px": 25.238858928247925,
           "max_screen_fraction": 0.037690819266299386
         },
@@ -717,20 +717,20 @@
               186
             ],
             [
-              287,
-              186
+              285,
+              188
             ],
             [
-              297,
-              191
+              296,
+              196
             ],
             [
-              312,
-              207
+              308,
+              210
             ],
             [
-              317,
-              231
+              316,
+              229
             ],
             [
               219,
@@ -746,7 +746,7 @@
             ]
           ],
           "count": 15,
-          "rms_px": 9.899494936611665,
+          "rms_px": 10.006664445924693,
           "max_px": 20.09975124224178,
           "max_screen_fraction": 0.030308529780036383
         },
@@ -810,7 +810,7 @@
     }
   },
   "boards": {
-    "rear.png": "45c58e2a58211949b22ee5bb252205a79b3f78d32e7593361db26c9b7a7fa3cc",
-    "lower.png": "569d0649ccba3e518441a13d512ce68e907fef1646d44c4764233502a20e49c2"
+    "rear.png": "47e62cd6f4dc68637e0c005c9b1bc20968cbab34b685f2d2584fb764eb739982",
+    "lower.png": "8deb0881895b8262f67494f9777fd805590300f332905a36919cf091e8a552e6"
   }
 }

@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from export_candidate_drone_meshes import saved_colors
-from drone_nozzle_checks import inspect_nozzles, nozzle_counts, refitted
+from drone_nozzle_checks import CHEEKS, inspect_nozzles, nozzle_counts, refitted
 
 LEGEND = {'UtilitySwitchPlateLeft': ('左侧外挂筒开关铭牌', 1),
           'UtilitySwitchTextLeft': ('左侧外挂筒开关标字', 6)}
@@ -62,7 +62,9 @@ def check_palette(base: Path, model: Path) -> dict:
     for name, source in [('UtilitySwitchPlateLeft', 'CheekUtilityLabelRight'),
                          ('UtilitySwitchTextLeft', 'UtilityLegendRight'),
                          ('UtilityLEDLeft3', 'UtilityLEDLeft0'),
-                         ('UtilitySwitchIndexLeft', 'UtilitySwitchRedLeft')]:
+                         ('UtilitySwitchIndexLeft', 'UtilitySwitchRedLeft'),
+                         ('LowerPodCheek_1', 'LowerPodClamp_1'),
+                         ('LowerPodCheek_001', 'LowerPodClamp_001')]:
         if name in new and new[name] != old[source]:
             changed.append(name)
     if changed:
@@ -187,7 +189,8 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
     names = visible(model)
     added = set(recipe.get("added", []))
     original = visible(base)
-    allowed = (set(), set(LEGEND), set(LEGEND | LAMP), set(LEGEND | LAMP | INDEX))
+    allowed = (set(), set(LEGEND), set(LEGEND | LAMP), set(LEGEND | LAMP | INDEX),
+               set(LEGEND | LAMP | INDEX | CHEEKS))
     if added not in allowed or added & original or original | added != names:
         raise ValueError("Visible object set differs")
     changed = set(recipe["changed"])
@@ -212,7 +215,7 @@ def verify(base: Path, model: Path, step: Path, build: Path) -> dict:
         unchanged, regressions, labels = [], [], []
         for name, shape in new.items():
             if name in added:
-                label, count = (LEGEND | LAMP | INDEX)[name]
+                label, count = (LEGEND | LAMP | INDEX | CHEEKS)[name]
                 if doc.getObject(name).Label != label:
                     labels.append(name)
                 if len(shape.Solids) != count or advanced(shape):
