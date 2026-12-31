@@ -59,8 +59,8 @@ class DeliveryTest(unittest.TestCase):
         self.assertEqual(result['nozzle_profiles']['before']['within_5_percent'], 5)
         self.assertEqual(result['nozzle_profiles']['after']['within_5_percent'], 12)
         self.assertEqual(result['nozzle_profiles']['after']['marks'], 158)
-        self.assertEqual(result['orbit_corrected_px'], 204838)
-        self.assertEqual(result['orbit_new_errors_px'], 145218)
+        self.assertEqual(result['orbit_corrected_px'], 205229)
+        self.assertEqual(result['orbit_new_errors_px'], 141575)
 
     def test_swapped_trial_scores_preserving_mean(self):
         def swap_scores(audit):

@@ -598,57 +598,6 @@
       "length_mm": 16.25,
       "clock_deg": -10.65,
       "inner_setback_mm": 6.1,
-      "tube_sections_xyz_radius_root_weight": [
-        [
-          5.8,
-          1.7,
-          -32,
-          20.95,
-          0.84
-        ],
-        [
-          4.1,
-          2.3,
-          -26,
-          22,
-          0.65
-        ],
-        [
-          1.1,
-          3.25,
-          -16,
-          23.4,
-          0.3
-        ],
-        [
-          -0.2,
-          1.7,
-          -9,
-          25.35,
-          0.07
-        ],
-        [
-          0,
-          0.19,
-          -3,
-          26.18,
-          0
-        ],
-        [
-          0,
-          0,
-          -1.2,
-          26.03,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          25.32,
-          0
-        ]
-      ],
       "cheek": {
         "boss_xyz_mm": [
           1.5,
@@ -657,7 +606,22 @@
         ],
         "angle_deg": -16,
         "slot_deg": -38
-      }
+      },
+      "oval_sections": true,
+      "oval_offset_reduction_mm": [
+        3.25,
+        0.6
+      ],
+      "shoulder_radii_mm": [
+        24.35,
+        25.55
+      ],
+      "shoulder_offsets_mm": [
+        1.85,
+        3.85
+      ],
+      "rim_taper_mm": 2.0,
+      "cuff_radius_mm": 27.45
     }
   }
 }

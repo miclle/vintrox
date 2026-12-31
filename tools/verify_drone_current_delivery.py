@@ -26,7 +26,7 @@ FLUSH_IDS = "e927e6bf36c2375f6e816c738a811c97e2963c6cc578fcc36d71397062a8310c"
 ARCHIVED_NOZZLE_SCRIPT = "479adde79f3a2b2c8d00c9b8c51959b366026e50da009fd45df02028156d7214"
 FEATURES = "6702d46e4769519ca0e773303760a68c966b9a856c8c5e267ef21685abb0dbee"
 HOUSING_MARKS = "df208591b5d55fd4cf16d775c32739ff0f201a3988b47ad01d78c098c8dd0f7f"
-MASKS = "02749724c1d6ad745e1b8b14bc4ed01b7e502160296409e2b7921e4c220ddb43"
+MASKS = "ab5a80b0ade2c088c2135d97baf375f3f4b44e8bce3938f61a455ca97aa401db"
 PINS = {
     "baseline/orbit-diagnostics.json": "dc8e813be9741ed393d11abba9c5b0a4695abcefedc115cffcf9df32355e4754",
     "landmarks/loops.json": "6e94954f6eadd60276b2ddce38b03ef15bc86fa8b37d19a448cfac0666d3e981",
@@ -151,7 +151,7 @@ def check_nozzle_seats(contacts, visible, changed):
     faces = report['seats_child_index_parent_gap_mm_area_mm2']
     require(report['objects'] == len(expected) == 235 and report['solids'] == sum(expected.values()) == 275
             and report['dual_leaf_pairs'] == 40 and report['seated_solids'] == 274
-            and report['checked_joints'] == len(faces) == 286 and report['exact_intersections'] == 2722
+            and report['checked_joints'] == len(faces) == 286 and report['exact_intersections'] == 2726
             and [tuple(r[:3]) for r in faces] == list(seats(expected))
             and all(0 <= gap <= LIMIT and area > LIMIT for _, _, _, gap, area in faces)
             and max(r[3] for r in faces) == report['max_gap_mm']
@@ -264,7 +264,7 @@ def check_solids(cad, info, mesh, rb, colors, archive):
             and hashlib.sha256(features.encode()).hexdigest() == FEATURES, 'Unexpected feature table')
     require(count == info['step_solids'] == rb['visible_solids'] == rb['step_solids']
             == colors['checked_solids'] == colors['expected_solids']
-            and count == 878 and colors['checked_faces'] == 12915
+            and count == 878 and colors['checked_faces'] == 12917
             and not colors['unmatched_solids'] and colors['max_center_delta_mm'] <= .02,
             'STEP solid count, colours or centroid verification differs')
     step_bytes = step.read_bytes()
@@ -748,7 +748,32 @@ def check_pod_sections(cad, report):
             and report['script_sha256'] == digest(cad.parent/'tools/probe_lower_pods.py')
             and report['samples_per_arc'] == 361 and set(sections) == {'LowerPod_001', 'LowerPod_1'},
             'Unbound housing sections')
-    stations = read(cad/info['recipe'])['nozzles']['lower']['tube_sections_xyz_radius_root_weight']
+    params = read(cad/info['recipe'])['nozzles']['lower']
+    if params.get('oval_sections'):
+        first, second = sections['LowerPod_001'], sections['LowerPod_1']
+        require(len(first) == len(second) == 5
+                and [r['label'] for r in first] == [r['label'] for r in second]
+                and [r['kind'] for r in first] == ['circle', 'circle', 'circle', 'circle', 'circle']
+                and [r['kind'] for r in second] == [r['kind'] for r in first],
+                'Missing oval housing stations')
+        peak = 0
+        for left, right in zip(first, second, strict=True):
+            require(left['target_radius_mm'] == right['target_radius_mm'], 'Mismatched oval target')
+            for key in ('fcstd', 'step'):
+                a, b = left[key], right[key]
+                require(a['arcs'] == b['arcs'] > 0 and abs(a['length_mm']-b['length_mm']) < 1e-5,
+                        'Mirrored oval section differs')
+                require(a['min_radius_mm'] <= a['max_radius_mm']
+                        and b['min_radius_mm'] <= b['max_radius_mm'], 'Invalid oval section')
+                if left['kind'] == 'circle':
+                    target = left['target_radius_mm']
+                    for cut in (a, b):
+                        require(target-.001 <= cut['min_radius_mm'] <= cut['max_radius_mm'] <= target+.001,
+                                'Distorted housing section (circular section)')
+                        peak = max(peak, abs(cut['min_radius_mm']-target),
+                                   abs(cut['max_radius_mm']-target))
+        return peak
+    stations = params['tube_sections_xyz_radius_root_weight']
     peak = 0
     for rows in sections.values():
         require(len(rows) == len(stations) == 7, 'Missing housing station')

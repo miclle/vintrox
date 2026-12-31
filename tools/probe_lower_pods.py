@@ -30,7 +30,8 @@ def probe(cad):
     seat = App.Placement(V(*params['rim_xyz_mm']), rotation)
     doc = App.openDocument(str(model.resolve()))
     try:
-        root = doc.LowerPodClamp_001.Placement.Rotation.multVec(V(0, 0, 1))
+        root_frame = seat.inverse().multiply(doc.LowerPod_001.Placement)
+        root = root_frame.Rotation.multVec(V(0, 0, 1))
         end = rotation.multVec(V(0, 0, 1))
         solids = Part.read(str(step.resolve())).Solids
         sections = {}
@@ -42,13 +43,30 @@ def probe(cad):
             walls = {key: max(obj.Faces, key=lambda f: f.Area)
                      for key, obj in [('fcstd', body), ('step', imported)]}
             rows = []
-            for x, y, z, radius, weight in params['tube_sections_xyz_radius_root_weight']:
-                normal = (root*weight+end*(1-weight)).normalize()
-                center = seat.multVec(V(x, y, z))
-                normal.x *= side
-                center.x *= side
-                rows.append(dict(local_z_mm=z, radius_mm=radius,
-                                 **{key: station(face, center, normal) for key, face in walls.items()}))
+            if params.get('oval_sections'):
+                taper = params.get('rim_taper_mm', 1.78)
+                local = (
+                    ('rim-start', 'circle', V(0, 0, -7.3), None, params['cuff_radius_mm']-taper),
+                    ('rim-seat', 'circle', V(0, 0, -2.3), None, params['cuff_radius_mm']),
+                    ('rim-roll-a', 'circle', V(0, 0, -.87), None, params['cuff_radius_mm']-.39),
+                    ('rim-roll-b', 'circle', V(0, 0, -.24), None, params['cuff_radius_mm']-1.04),
+                    ('rim-face', 'circle', V(0, 0, 0), None, params['cuff_radius_mm']-1.98),
+                )
+                for label, kind, local_center, local_normal, target in local:
+                    center = seat.multVec(local_center)
+                    normal = seat.Rotation.multVec(local_normal or V(0, 0, 1))
+                    center.x *= side
+                    normal.x *= side
+                    rows.append(dict(label=label, kind=kind, target_radius_mm=target,
+                                     **{key: station(face, center, normal) for key, face in walls.items()}))
+            else:
+                for x, y, z, radius, weight in params['tube_sections_xyz_radius_root_weight']:
+                    normal = (root*weight+end*(1-weight)).normalize()
+                    center = seat.multVec(V(x, y, z))
+                    normal.x *= side
+                    center.x *= side
+                    rows.append(dict(local_z_mm=z, radius_mm=radius,
+                                     **{key: station(face, center, normal) for key, face in walls.items()}))
             sections[name] = rows
     finally:
         App.closeDocument(doc.Name)

@@ -1,7 +1,7 @@
 {
-  "fcstd_sha256": "c3d01e7ad324c29ceec6f91953cd7b267c89f76a5cdc9e5aba2202213c356015",
+  "fcstd_sha256": "289fc873f0b954ff134a27d7460b35595c6d39b7d0f019ec645e1b3e574ad450",
   "reference_video_sha256": "192a434a5c8f74193addf3a501493365e566b34a0a5928ad046dda2286a21813",
-  "render_manifest_sha256": "11bdaf3864cb7e6b0378c733f3b29a3d0207257ebad377d4b3bda38811700353",
+  "render_manifest_sha256": "6936f1cd8532870c3d59e52f69e76a58ad9021d3ecb2d00f1e1c64e53e728b45",
   "comparison_script_sha256": "cc340bf921f3232b90e6c62189437b30aaf663d9734154a2eee264c75c177e34",
   "camera_config_sha256": "5b37f17186e9cda51d794350938acf5e5befb84fe6f6c357b0307a7e57d77020",
   "camera_status": "60 fixed orbit views every 5 frames; archived poses reused at 30- and 15-frame intervals",
@@ -19,7 +19,7 @@
     "camera fit uncertainty",
     "visible surfaces only"
   ],
-  "mean_silhouette_iou": 0.915158929907535,
+  "mean_silhouette_iou": 0.915373815164203,
   "views": [
     {
       "view": "video-00",
@@ -27,11 +27,11 @@
       "time_seconds": 0,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9283687397436439,
-      "symmetric_edge_mean_px": 23.68055378532958,
-      "symmetric_edge_p95_px": 119.00294112454854,
+      "silhouette_iou": 0.9282944678062367,
+      "symmetric_edge_mean_px": 23.679451608511364,
+      "symmetric_edge_p95_px": 119.00231088357386,
       "reference_foreground_px": 379316,
-      "cad_foreground_px": 397429
+      "cad_foreground_px": 397482
     },
     {
       "view": "orbit-005",
@@ -39,11 +39,11 @@
       "time_seconds": 0.16666666666666666,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9318173333698355,
-      "symmetric_edge_mean_px": 24.01217264770046,
-      "symmetric_edge_p95_px": 128.50875337244452,
+      "silhouette_iou": 0.9317236196410619,
+      "symmetric_edge_mean_px": 24.12815599209435,
+      "symmetric_edge_p95_px": 128.56358559838108,
       "reference_foreground_px": 379609,
-      "cad_foreground_px": 396601
+      "cad_foreground_px": 396658
     },
     {
       "view": "orbit-010",
@@ -51,11 +51,11 @@
       "time_seconds": 0.3333333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.930647215468334,
-      "symmetric_edge_mean_px": 25.779592984890986,
-      "symmetric_edge_p95_px": 142.0610779632699,
+      "silhouette_iou": 0.9304624846186559,
+      "symmetric_edge_mean_px": 25.94902366212781,
+      "symmetric_edge_p95_px": 142.08800090085018,
       "reference_foreground_px": 375398,
-      "cad_foreground_px": 391652
+      "cad_foreground_px": 391762
     },
     {
       "view": "between-015",
@@ -63,11 +63,11 @@
       "time_seconds": 0.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9285074607716093,
-      "symmetric_edge_mean_px": 28.075812531536407,
-      "symmetric_edge_p95_px": 161.57783580041047,
+      "silhouette_iou": 0.928235224710599,
+      "symmetric_edge_mean_px": 28.722161177102553,
+      "symmetric_edge_p95_px": 162.2538130694968,
       "reference_foreground_px": 367410,
-      "cad_foreground_px": 384139
+      "cad_foreground_px": 384326
     },
     {
       "view": "orbit-020",
@@ -75,11 +75,11 @@
       "time_seconds": 0.6666666666666666,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9265476694553076,
-      "symmetric_edge_mean_px": 31.833094646337727,
+      "silhouette_iou": 0.9261572431196278,
+      "symmetric_edge_mean_px": 32.986320861044604,
       "symmetric_edge_p95_px": 188.0,
       "reference_foreground_px": 357538,
-      "cad_foreground_px": 374999
+      "cad_foreground_px": 375230
     },
     {
       "view": "orbit-025",
@@ -87,11 +87,11 @@
       "time_seconds": 0.8333333333333334,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9258296421194164,
-      "symmetric_edge_mean_px": 31.387816316571218,
-      "symmetric_edge_p95_px": 169.98528775146298,
+      "silhouette_iou": 0.9255885141541379,
+      "symmetric_edge_mean_px": 31.643441267563887,
+      "symmetric_edge_p95_px": 170.46916282323426,
       "reference_foreground_px": 346479,
-      "cad_foreground_px": 363948
+      "cad_foreground_px": 364352
     },
     {
       "view": "video-01",
@@ -99,11 +99,11 @@
       "time_seconds": 1,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.921499103723277,
-      "symmetric_edge_mean_px": 28.76670934563426,
-      "symmetric_edge_p95_px": 144.920313547139,
+      "silhouette_iou": 0.9215086932925406,
+      "symmetric_edge_mean_px": 29.034443665534663,
+      "symmetric_edge_p95_px": 145.01172358035564,
       "reference_foreground_px": 332606,
-      "cad_foreground_px": 350216
+      "cad_foreground_px": 350719
     },
     {
       "view": "orbit-035",
@@ -111,11 +111,11 @@
       "time_seconds": 1.1666666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9204804004895132,
-      "symmetric_edge_mean_px": 28.186598719028634,
-      "symmetric_edge_p95_px": 134.5362404707371,
+      "silhouette_iou": 0.9209320247777071,
+      "symmetric_edge_mean_px": 28.35338730255275,
+      "symmetric_edge_p95_px": 134.73951249291477,
       "reference_foreground_px": 319892,
-      "cad_foreground_px": 337644
+      "cad_foreground_px": 338154
     },
     {
       "view": "orbit-040",
@@ -123,11 +123,11 @@
       "time_seconds": 1.3333333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9146219138065546,
-      "symmetric_edge_mean_px": 29.87464029022872,
-      "symmetric_edge_p95_px": 140.22481894245647,
+      "silhouette_iou": 0.9159468915982086,
+      "symmetric_edge_mean_px": 29.9561456927292,
+      "symmetric_edge_p95_px": 140.24050723603173,
       "reference_foreground_px": 317391,
-      "cad_foreground_px": 335407
+      "cad_foreground_px": 335876
     },
     {
       "view": "between-045",
@@ -135,11 +135,11 @@
       "time_seconds": 1.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9002859514804907,
-      "symmetric_edge_mean_px": 33.77592912404454,
-      "symmetric_edge_p95_px": 142.2274583222914,
+      "silhouette_iou": 0.9014761761651556,
+      "symmetric_edge_mean_px": 33.87434721621717,
+      "symmetric_edge_p95_px": 142.25715996573317,
       "reference_foreground_px": 308115,
-      "cad_foreground_px": 330516
+      "cad_foreground_px": 330916
     },
     {
       "view": "orbit-050",
@@ -147,11 +147,11 @@
       "time_seconds": 1.6666666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9044102181261239,
-      "symmetric_edge_mean_px": 33.58873046472832,
-      "symmetric_edge_p95_px": 144.99034161087994,
+      "silhouette_iou": 0.9050678848313025,
+      "symmetric_edge_mean_px": 33.81559526957233,
+      "symmetric_edge_p95_px": 145.0,
       "reference_foreground_px": 310696,
-      "cad_foreground_px": 332151
+      "cad_foreground_px": 332373
     },
     {
       "view": "orbit-055",
@@ -159,11 +159,11 @@
       "time_seconds": 1.8333333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9080413581619101,
-      "symmetric_edge_mean_px": 40.958640985138025,
-      "symmetric_edge_p95_px": 167.04250945349193,
+      "silhouette_iou": 0.9082209036553183,
+      "symmetric_edge_mean_px": 40.98852688448992,
+      "symmetric_edge_p95_px": 167.04610136642637,
       "reference_foreground_px": 323717,
-      "cad_foreground_px": 345788
+      "cad_foreground_px": 345851
     },
     {
       "view": "video-02",
@@ -171,11 +171,11 @@
       "time_seconds": 2,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9121414682589356,
-      "symmetric_edge_mean_px": 41.64445109303001,
-      "symmetric_edge_p95_px": 179.08768250376136,
+      "silhouette_iou": 0.9124198860601744,
+      "symmetric_edge_mean_px": 41.6914301305861,
+      "symmetric_edge_p95_px": 179.1323522451393,
       "reference_foreground_px": 333686,
-      "cad_foreground_px": 353704
+      "cad_foreground_px": 353806
     },
     {
       "view": "orbit-065",
@@ -183,11 +183,11 @@
       "time_seconds": 2.1666666666666665,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9132488275373861,
-      "symmetric_edge_mean_px": 39.03774263725192,
-      "symmetric_edge_p95_px": 188.04946042364256,
+      "silhouette_iou": 0.9135532432051279,
+      "symmetric_edge_mean_px": 39.038729875292375,
+      "symmetric_edge_p95_px": 188.05158757172705,
       "reference_foreground_px": 335877,
-      "cad_foreground_px": 356015
+      "cad_foreground_px": 356127
     },
     {
       "view": "orbit-070",
@@ -195,11 +195,11 @@
       "time_seconds": 2.3333333333333335,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9197421672626904,
-      "symmetric_edge_mean_px": 36.71426186323032,
+      "silhouette_iou": 0.9200132530846281,
+      "symmetric_edge_mean_px": 36.701850747122506,
       "symmetric_edge_p95_px": 200.92286846237758,
       "reference_foreground_px": 342311,
-      "cad_foreground_px": 358775
+      "cad_foreground_px": 358874
     },
     {
       "view": "between-075",
@@ -207,11 +207,11 @@
       "time_seconds": 2.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9110202155705707,
-      "symmetric_edge_mean_px": 39.02142046960279,
+      "silhouette_iou": 0.9113110081449354,
+      "symmetric_edge_mean_px": 39.00978902159173,
       "symmetric_edge_p95_px": 196.91152477752382,
       "reference_foreground_px": 338593,
-      "cad_foreground_px": 358014
+      "cad_foreground_px": 358120
     },
     {
       "view": "orbit-080",
@@ -219,11 +219,11 @@
       "time_seconds": 2.6666666666666665,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9120175826606215,
-      "symmetric_edge_mean_px": 35.96196208723313,
-      "symmetric_edge_p95_px": 189.95736044679165,
+      "silhouette_iou": 0.9123742120977552,
+      "symmetric_edge_mean_px": 35.95518133263921,
+      "symmetric_edge_p95_px": 190.0,
       "reference_foreground_px": 336947,
-      "cad_foreground_px": 354668
+      "cad_foreground_px": 354797
     },
     {
       "view": "orbit-085",
@@ -231,11 +231,11 @@
       "time_seconds": 2.8333333333333335,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9102994985389287,
-      "symmetric_edge_mean_px": 33.79423238945995,
-      "symmetric_edge_p95_px": 186.17048627142034,
+      "silhouette_iou": 0.9105282696244966,
+      "symmetric_edge_mean_px": 33.82170628506684,
+      "symmetric_edge_p95_px": 186.1788111850725,
       "reference_foreground_px": 330880,
-      "cad_foreground_px": 348348
+      "cad_foreground_px": 348458
     },
     {
       "view": "video-03",
@@ -243,11 +243,11 @@
       "time_seconds": 3,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9069666474985624,
-      "symmetric_edge_mean_px": 33.37312847069988,
-      "symmetric_edge_p95_px": 177.07216030246127,
+      "silhouette_iou": 0.9071752643715174,
+      "symmetric_edge_mean_px": 33.369369519415926,
+      "symmetric_edge_p95_px": 177.07526613564906,
       "reference_foreground_px": 323293,
-      "cad_foreground_px": 339950
+      "cad_foreground_px": 340034
     },
     {
       "view": "orbit-095",
@@ -255,11 +255,11 @@
       "time_seconds": 3.1666666666666665,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9072021013523907,
-      "symmetric_edge_mean_px": 29.272959750177765,
+      "silhouette_iou": 0.9076752900674631,
+      "symmetric_edge_mean_px": 29.247852095400244,
       "symmetric_edge_p95_px": 159.0,
       "reference_foreground_px": 314604,
-      "cad_foreground_px": 330160
+      "cad_foreground_px": 330402
     },
     {
       "view": "orbit-100",
@@ -267,11 +267,11 @@
       "time_seconds": 3.3333333333333335,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.907565407441954,
-      "symmetric_edge_mean_px": 21.817744030645862,
-      "symmetric_edge_p95_px": 119.3774860145136,
+      "silhouette_iou": 0.9077648750849374,
+      "symmetric_edge_mean_px": 21.834760983198557,
+      "symmetric_edge_p95_px": 119.43261286197573,
       "reference_foreground_px": 305623,
-      "cad_foreground_px": 320171
+      "cad_foreground_px": 320473
     },
     {
       "view": "between-105",
@@ -279,11 +279,11 @@
       "time_seconds": 3.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9069742833222848,
-      "symmetric_edge_mean_px": 18.764243859153307,
-      "symmetric_edge_p95_px": 95.0,
+      "silhouette_iou": 0.9071014790340545,
+      "symmetric_edge_mean_px": 18.850226465506196,
+      "symmetric_edge_p95_px": 95.02762010721308,
       "reference_foreground_px": 299683,
-      "cad_foreground_px": 313045
+      "cad_foreground_px": 313309
     },
     {
       "view": "orbit-110",
@@ -291,11 +291,11 @@
       "time_seconds": 3.6666666666666665,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9013429098909992,
-      "symmetric_edge_mean_px": 18.702057881626843,
-      "symmetric_edge_p95_px": 92.90424892301417,
+      "silhouette_iou": 0.9019176488809237,
+      "symmetric_edge_mean_px": 18.757788275069412,
+      "symmetric_edge_p95_px": 92.91070875730664,
       "reference_foreground_px": 293360,
-      "cad_foreground_px": 308088
+      "cad_foreground_px": 308363
     },
     {
       "view": "orbit-115",
@@ -303,11 +303,11 @@
       "time_seconds": 3.8333333333333335,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9010476394099011,
-      "symmetric_edge_mean_px": 11.832781145806907,
-      "symmetric_edge_p95_px": 71.47027354082255,
+      "silhouette_iou": 0.9013507650665993,
+      "symmetric_edge_mean_px": 11.880467235887563,
+      "symmetric_edge_p95_px": 71.47237169953762,
       "reference_foreground_px": 287349,
-      "cad_foreground_px": 299493
+      "cad_foreground_px": 299906
     },
     {
       "view": "video-04",
@@ -315,11 +315,11 @@
       "time_seconds": 4,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9011450854575451,
-      "symmetric_edge_mean_px": 11.792924997633772,
-      "symmetric_edge_p95_px": 76.01184005574675,
+      "silhouette_iou": 0.9014119387519022,
+      "symmetric_edge_mean_px": 11.793555625016271,
+      "symmetric_edge_p95_px": 76.02236454974388,
       "reference_foreground_px": 285758,
-      "cad_foreground_px": 297327
+      "cad_foreground_px": 297753
     },
     {
       "view": "orbit-125",
@@ -327,11 +327,11 @@
       "time_seconds": 4.166666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8971394746104374,
-      "symmetric_edge_mean_px": 11.267485551695291,
-      "symmetric_edge_p95_px": 66.42288080170442,
+      "silhouette_iou": 0.8976195121327163,
+      "symmetric_edge_mean_px": 11.375049909920785,
+      "symmetric_edge_p95_px": 67.47406901694501,
       "reference_foreground_px": 289557,
-      "cad_foreground_px": 303356
+      "cad_foreground_px": 303766
     },
     {
       "view": "orbit-130",
@@ -339,11 +339,11 @@
       "time_seconds": 4.333333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8969161529015298,
-      "symmetric_edge_mean_px": 15.858736252733463,
-      "symmetric_edge_p95_px": 87.04021035365967,
+      "silhouette_iou": 0.8975374315429835,
+      "symmetric_edge_mean_px": 15.836107553877085,
+      "symmetric_edge_p95_px": 87.02728657227163,
       "reference_foreground_px": 293294,
-      "cad_foreground_px": 310686
+      "cad_foreground_px": 310973
     },
     {
       "view": "between-135",
@@ -351,11 +351,11 @@
       "time_seconds": 4.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8982093176962449,
-      "symmetric_edge_mean_px": 16.682273674054446,
-      "symmetric_edge_p95_px": 94.56743256073584,
+      "silhouette_iou": 0.8989189205804693,
+      "symmetric_edge_mean_px": 16.676893523006314,
+      "symmetric_edge_p95_px": 94.57007617697059,
       "reference_foreground_px": 300103,
-      "cad_foreground_px": 317375
+      "cad_foreground_px": 317659
     },
     {
       "view": "orbit-140",
@@ -363,11 +363,11 @@
       "time_seconds": 4.666666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.895917512196582,
-      "symmetric_edge_mean_px": 20.038509511045337,
+      "silhouette_iou": 0.8966215872464843,
+      "symmetric_edge_mean_px": 20.08153282726875,
       "symmetric_edge_p95_px": 121.0,
       "reference_foreground_px": 306669,
-      "cad_foreground_px": 326776
+      "cad_foreground_px": 327089
     },
     {
       "view": "orbit-145",
@@ -375,11 +375,11 @@
       "time_seconds": 4.833333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8867855147073727,
-      "symmetric_edge_mean_px": 27.633018727423497,
-      "symmetric_edge_p95_px": 153.01633885730385,
+      "silhouette_iou": 0.8875685848715165,
+      "symmetric_edge_mean_px": 27.64720799801295,
+      "symmetric_edge_p95_px": 153.01797261742615,
       "reference_foreground_px": 314374,
-      "cad_foreground_px": 337267
+      "cad_foreground_px": 337545
     },
     {
       "view": "video-05",
@@ -387,11 +387,11 @@
       "time_seconds": 5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8794155159200364,
-      "symmetric_edge_mean_px": 32.91653248751365,
+      "silhouette_iou": 0.8801072349667436,
+      "symmetric_edge_mean_px": 32.928758696577674,
       "symmetric_edge_p95_px": 174.0,
       "reference_foreground_px": 318636,
-      "cad_foreground_px": 345946
+      "cad_foreground_px": 346200
     },
     {
       "view": "orbit-155",
@@ -399,11 +399,11 @@
       "time_seconds": 5.166666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8813808809642837,
-      "symmetric_edge_mean_px": 35.60867231216973,
-      "symmetric_edge_p95_px": 184.67375916408002,
+      "silhouette_iou": 0.882081091814998,
+      "symmetric_edge_mean_px": 35.611799481435526,
+      "symmetric_edge_p95_px": 184.6684792815525,
       "reference_foreground_px": 325311,
-      "cad_foreground_px": 352099
+      "cad_foreground_px": 352353
     },
     {
       "view": "orbit-160",
@@ -411,11 +411,11 @@
       "time_seconds": 5.333333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8794246204322503,
-      "symmetric_edge_mean_px": 39.51720778564583,
-      "symmetric_edge_p95_px": 189.77404911854956,
+      "silhouette_iou": 0.8799066359490131,
+      "symmetric_edge_mean_px": 39.512307406386896,
+      "symmetric_edge_p95_px": 189.75192269577283,
       "reference_foreground_px": 326069,
-      "cad_foreground_px": 356741
+      "cad_foreground_px": 356918
     },
     {
       "view": "between-165",
@@ -423,11 +423,11 @@
       "time_seconds": 5.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8880906168413134,
-      "symmetric_edge_mean_px": 39.53426717479647,
-      "symmetric_edge_p95_px": 190.8758757755213,
+      "silhouette_iou": 0.8884365245608208,
+      "symmetric_edge_mean_px": 39.51411614296227,
+      "symmetric_edge_p95_px": 190.8706361501532,
       "reference_foreground_px": 329419,
-      "cad_foreground_px": 358335
+      "cad_foreground_px": 358461
     },
     {
       "view": "orbit-170",
@@ -435,11 +435,11 @@
       "time_seconds": 5.666666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8835667054547861,
-      "symmetric_edge_mean_px": 40.29066194335734,
-      "symmetric_edge_p95_px": 183.29893067017926,
+      "silhouette_iou": 0.8838396929304516,
+      "symmetric_edge_mean_px": 40.28033451921321,
+      "symmetric_edge_p95_px": 183.2885636228526,
       "reference_foreground_px": 325780,
-      "cad_foreground_px": 357303
+      "cad_foreground_px": 357402
     },
     {
       "view": "orbit-175",
@@ -447,11 +447,11 @@
       "time_seconds": 5.833333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8905780744212715,
-      "symmetric_edge_mean_px": 35.33887079337537,
-      "symmetric_edge_p95_px": 173.55315424849596,
+      "silhouette_iou": 0.8908842431647828,
+      "symmetric_edge_mean_px": 35.34726849809274,
+      "symmetric_edge_p95_px": 173.5643885449259,
       "reference_foreground_px": 325841,
-      "cad_foreground_px": 353404
+      "cad_foreground_px": 353514
     },
     {
       "view": "video-06",
@@ -459,11 +459,11 @@
       "time_seconds": 6,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8913577474278175,
-      "symmetric_edge_mean_px": 35.68899664076425,
+      "silhouette_iou": 0.8917507684965541,
+      "symmetric_edge_mean_px": 35.67271488288281,
       "symmetric_edge_p95_px": 165.5294535724685,
       "reference_foreground_px": 323095,
-      "cad_foreground_px": 350635
+      "cad_foreground_px": 350775
     },
     {
       "view": "orbit-185",
@@ -471,11 +471,11 @@
       "time_seconds": 6.166666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8924403753402278,
-      "symmetric_edge_mean_px": 33.92966961877316,
+      "silhouette_iou": 0.8928848723802817,
+      "symmetric_edge_mean_px": 33.94738930141008,
       "symmetric_edge_p95_px": 144.0,
       "reference_foreground_px": 314967,
-      "cad_foreground_px": 340686
+      "cad_foreground_px": 340840
     },
     {
       "view": "orbit-190",
@@ -483,11 +483,11 @@
       "time_seconds": 6.333333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8943162674210142,
-      "symmetric_edge_mean_px": 31.94412920014959,
-      "symmetric_edge_p95_px": 138.47165621366997,
+      "silhouette_iou": 0.8948473047509525,
+      "symmetric_edge_mean_px": 32.17695892342601,
+      "symmetric_edge_p95_px": 138.56117635023267,
       "reference_foreground_px": 303812,
-      "cad_foreground_px": 327001
+      "cad_foreground_px": 327265
     },
     {
       "view": "between-195",
@@ -495,11 +495,11 @@
       "time_seconds": 6.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.8977307921381775,
-      "symmetric_edge_mean_px": 36.15089752063897,
-      "symmetric_edge_p95_px": 150.33296378372907,
+      "silhouette_iou": 0.898011668055721,
+      "symmetric_edge_mean_px": 36.26424306213895,
+      "symmetric_edge_p95_px": 150.35490704986069,
       "reference_foreground_px": 307110,
-      "cad_foreground_px": 330148
+      "cad_foreground_px": 330546
     },
     {
       "view": "orbit-200",
@@ -507,11 +507,11 @@
       "time_seconds": 6.666666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9136221991393382,
-      "symmetric_edge_mean_px": 30.591589374071347,
-      "symmetric_edge_p95_px": 142.0378441170956,
+      "silhouette_iou": 0.9133883719137176,
+      "symmetric_edge_mean_px": 30.741075959148088,
+      "symmetric_edge_p95_px": 142.0908155000969,
       "reference_foreground_px": 312808,
-      "cad_foreground_px": 331987
+      "cad_foreground_px": 332421
     },
     {
       "view": "orbit-205",
@@ -519,11 +519,11 @@
       "time_seconds": 6.833333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9297450508569657,
-      "symmetric_edge_mean_px": 26.475227475880278,
-      "symmetric_edge_p95_px": 152.76435776674097,
+      "silhouette_iou": 0.9290456345870827,
+      "symmetric_edge_mean_px": 26.643301205057046,
+      "symmetric_edge_p95_px": 152.95584349581344,
       "reference_foreground_px": 320521,
-      "cad_foreground_px": 333074
+      "cad_foreground_px": 333547
     },
     {
       "view": "video-07",
@@ -531,11 +531,11 @@
       "time_seconds": 7,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9346453144076402,
-      "symmetric_edge_mean_px": 26.681988582022353,
-      "symmetric_edge_p95_px": 167.85882971701977,
+      "silhouette_iou": 0.9340609860359077,
+      "symmetric_edge_mean_px": 26.777005650180772,
+      "symmetric_edge_p95_px": 168.0951707034018,
       "reference_foreground_px": 333263,
-      "cad_foreground_px": 344954
+      "cad_foreground_px": 345399
     },
     {
       "view": "orbit-215",
@@ -543,11 +543,11 @@
       "time_seconds": 7.166666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9371440099711753,
-      "symmetric_edge_mean_px": 32.56481264826386,
-      "symmetric_edge_p95_px": 181.38424297878646,
+      "silhouette_iou": 0.9368354755571024,
+      "symmetric_edge_mean_px": 32.79599298562908,
+      "symmetric_edge_p95_px": 181.76893929261465,
       "reference_foreground_px": 344091,
-      "cad_foreground_px": 356851
+      "cad_foreground_px": 357057
     },
     {
       "view": "orbit-220",
@@ -555,11 +555,11 @@
       "time_seconds": 7.333333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9411009728423823,
-      "symmetric_edge_mean_px": 32.521790352176986,
-      "symmetric_edge_p95_px": 187.72320048411703,
+      "silhouette_iou": 0.9409644821925783,
+      "symmetric_edge_mean_px": 34.00791631928623,
+      "symmetric_edge_p95_px": 189.66944919139314,
       "reference_foreground_px": 353872,
-      "cad_foreground_px": 366028
+      "cad_foreground_px": 366220
     },
     {
       "view": "between-225",
@@ -567,11 +567,11 @@
       "time_seconds": 7.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9419942321709643,
-      "symmetric_edge_mean_px": 34.52418742901016,
-      "symmetric_edge_p95_px": 183.64176988681206,
+      "silhouette_iou": 0.9419224188915174,
+      "symmetric_edge_mean_px": 35.550350481549195,
+      "symmetric_edge_p95_px": 190.06577808748213,
       "reference_foreground_px": 361480,
-      "cad_foreground_px": 373860
+      "cad_foreground_px": 374027
     },
     {
       "view": "orbit-230",
@@ -579,11 +579,11 @@
       "time_seconds": 7.666666666666667,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9431901760769281,
-      "symmetric_edge_mean_px": 30.56808527959586,
-      "symmetric_edge_p95_px": 163.5588527008684,
+      "silhouette_iou": 0.9432307488416692,
+      "symmetric_edge_mean_px": 30.630504041484315,
+      "symmetric_edge_p95_px": 163.56297965571582,
       "reference_foreground_px": 367545,
-      "cad_foreground_px": 380146
+      "cad_foreground_px": 380251
     },
     {
       "view": "orbit-235",
@@ -591,11 +591,11 @@
       "time_seconds": 7.833333333333333,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.944702050694507,
-      "symmetric_edge_mean_px": 26.752223092184188,
-      "symmetric_edge_p95_px": 137.29166015072641,
+      "silhouette_iou": 0.9448529411764706,
+      "symmetric_edge_mean_px": 26.88182728497914,
+      "symmetric_edge_p95_px": 137.29439167077643,
       "reference_foreground_px": 371645,
-      "cad_foreground_px": 383687
+      "cad_foreground_px": 383767
     },
     {
       "view": "video-08",
@@ -603,11 +603,11 @@
       "time_seconds": 8,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9436889006687956,
-      "symmetric_edge_mean_px": 22.31883985181845,
-      "symmetric_edge_p95_px": 118.6667601081075,
+      "silhouette_iou": 0.9438638837494757,
+      "symmetric_edge_mean_px": 22.287855601153147,
+      "symmetric_edge_p95_px": 118.60646035458649,
       "reference_foreground_px": 371675,
-      "cad_foreground_px": 383660
+      "cad_foreground_px": 383728
     },
     {
       "view": "orbit-245",
@@ -615,11 +615,11 @@
       "time_seconds": 8.166666666666666,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.939623373599938,
-      "symmetric_edge_mean_px": 19.607887471554832,
-      "symmetric_edge_p95_px": 101.06432395802145,
+      "silhouette_iou": 0.9397493436113662,
+      "symmetric_edge_mean_px": 19.535927392155855,
+      "symmetric_edge_p95_px": 101.00791768588586,
       "reference_foreground_px": 368150,
-      "cad_foreground_px": 381689
+      "cad_foreground_px": 381728
     },
     {
       "view": "orbit-250",
@@ -627,11 +627,11 @@
       "time_seconds": 8.333333333333334,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9373482004857584,
-      "symmetric_edge_mean_px": 17.529334464481504,
-      "symmetric_edge_p95_px": 94.07762634385243,
+      "silhouette_iou": 0.9374812711931235,
+      "symmetric_edge_mean_px": 17.471872703194386,
+      "symmetric_edge_p95_px": 94.05344131655696,
       "reference_foreground_px": 361670,
-      "cad_foreground_px": 375367
+      "cad_foreground_px": 375406
     },
     {
       "view": "between-255",
@@ -639,11 +639,11 @@
       "time_seconds": 8.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.933989711700916,
-      "symmetric_edge_mean_px": 15.507068553798222,
+      "silhouette_iou": 0.9340733783513891,
+      "symmetric_edge_mean_px": 15.496266870487274,
       "symmetric_edge_p95_px": 98.18350166906862,
       "reference_foreground_px": 351786,
-      "cad_foreground_px": 364792
+      "cad_foreground_px": 364823
     },
     {
       "view": "orbit-260",
@@ -651,11 +651,11 @@
       "time_seconds": 8.666666666666666,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.939231817915699,
-      "symmetric_edge_mean_px": 14.664260187153765,
+      "silhouette_iou": 0.9393405465986043,
+      "symmetric_edge_mean_px": 14.651911323477531,
       "symmetric_edge_p95_px": 94.0,
       "reference_foreground_px": 341999,
-      "cad_foreground_px": 353586
+      "cad_foreground_px": 353625
     },
     {
       "view": "orbit-265",
@@ -663,11 +663,11 @@
       "time_seconds": 8.833333333333334,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9367547395808321,
-      "symmetric_edge_mean_px": 15.700167029436134,
-      "symmetric_edge_p95_px": 98.78815658970527,
+      "silhouette_iou": 0.9368536132682839,
+      "symmetric_edge_mean_px": 15.688004171083378,
+      "symmetric_edge_p95_px": 98.7805637695011,
       "reference_foreground_px": 337447,
-      "cad_foreground_px": 348139
+      "cad_foreground_px": 348174
     },
     {
       "view": "video-09",
@@ -675,11 +675,11 @@
       "time_seconds": 9,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9405658892062707,
-      "symmetric_edge_mean_px": 15.358567752165815,
-      "symmetric_edge_p95_px": 86.02905542733933,
+      "silhouette_iou": 0.9406709379243262,
+      "symmetric_edge_mean_px": 15.38885263382814,
+      "symmetric_edge_p95_px": 86.06043658448846,
       "reference_foreground_px": 341027,
-      "cad_foreground_px": 349209
+      "cad_foreground_px": 349291
     },
     {
       "view": "orbit-275",
@@ -687,11 +687,11 @@
       "time_seconds": 9.166666666666666,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9303793269310511,
-      "symmetric_edge_mean_px": 14.428540137411188,
-      "symmetric_edge_p95_px": 82.40910818413015,
+      "silhouette_iou": 0.9303294321869454,
+      "symmetric_edge_mean_px": 14.402299828812788,
+      "symmetric_edge_p95_px": 82.53820664536343,
       "reference_foreground_px": 342120,
-      "cad_foreground_px": 356187
+      "cad_foreground_px": 356223
     },
     {
       "view": "orbit-280",
@@ -699,11 +699,11 @@
       "time_seconds": 9.333333333333334,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9296636249728341,
-      "symmetric_edge_mean_px": 15.137081271635417,
-      "symmetric_edge_p95_px": 90.12512644246571,
+      "silhouette_iou": 0.9296108300111069,
+      "symmetric_edge_mean_px": 15.155378820422428,
+      "symmetric_edge_p95_px": 90.24411338142782,
       "reference_foreground_px": 352665,
-      "cad_foreground_px": 366538
+      "cad_foreground_px": 366582
     },
     {
       "view": "between-285",
@@ -711,11 +711,11 @@
       "time_seconds": 9.5,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.92633884648446,
-      "symmetric_edge_mean_px": 15.840324994138877,
-      "symmetric_edge_p95_px": 93.05912099305473,
+      "silhouette_iou": 0.9263897555128069,
+      "symmetric_edge_mean_px": 15.819260065526278,
+      "symmetric_edge_p95_px": 93.05186187712448,
       "reference_foreground_px": 365054,
-      "cad_foreground_px": 378952
+      "cad_foreground_px": 378989
     },
     {
       "view": "orbit-290",
@@ -723,11 +723,11 @@
       "time_seconds": 9.666666666666666,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9275621141546514,
-      "symmetric_edge_mean_px": 18.370727106646466,
-      "symmetric_edge_p95_px": 96.11607326351974,
+      "silhouette_iou": 0.9274673038356427,
+      "symmetric_edge_mean_px": 18.327729027780734,
+      "symmetric_edge_p95_px": 96.08563834341486,
       "reference_foreground_px": 373647,
-      "cad_foreground_px": 389444
+      "cad_foreground_px": 389472
     },
     {
       "view": "orbit-295",
@@ -735,11 +735,11 @@
       "time_seconds": 9.833333333333334,
       "source_image": null,
       "score_interpretation": "silhouette diagnostic only",
-      "silhouette_iou": 0.9332048331988565,
-      "symmetric_edge_mean_px": 18.714586545479577,
-      "symmetric_edge_p95_px": 97.67802325400076,
+      "silhouette_iou": 0.933070219123506,
+      "symmetric_edge_mean_px": 18.62399543137081,
+      "symmetric_edge_p95_px": 97.6165969494942,
       "reference_foreground_px": 380683,
-      "cad_foreground_px": 395607
+      "cad_foreground_px": 395638
     }
   ]
 }

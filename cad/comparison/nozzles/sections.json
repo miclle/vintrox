@@ -1,235 +1,181 @@
 {
-  "fcstd_sha256": "c3d01e7ad324c29ceec6f91953cd7b267c89f76a5cdc9e5aba2202213c356015",
-  "step_sha256": "6fd5dd6a394908fd5c1c6dfe2c4cd1137c3aac27a3b7a40ada85234323ee4b58",
-  "recipe_sha256": "271399e9a8d0a0c418e468b26a61a1c1e171665f901ee396bb4edd15d4562d15",
-  "script_sha256": "b8bc5cfd37593c9bc7db08bf848d758fe88362e09ed922767db5cc26c773247c",
+  "fcstd_sha256": "289fc873f0b954ff134a27d7460b35595c6d39b7d0f019ec645e1b3e574ad450",
+  "step_sha256": "2ec87cf9ecc7347eed1c6715f6aad402bfb919ac855ca2e2b689e63ef7e1f76b",
+  "recipe_sha256": "d9d700789e89de6d7d2720037fc95b95f6b058d05d20e5e64027b5612d0da650",
+  "script_sha256": "24b975d9b1eec49c3d152d18ce30053531d5578db1c388bb46818904df490b79",
   "samples_per_arc": 361,
   "sections": {
     "LowerPod_001": [
       {
-        "local_z_mm": -32,
-        "radius_mm": 20.95,
+        "label": "rim-start",
+        "kind": "circle",
+        "target_radius_mm": 25.45,
         "fcstd": {
-          "arcs": 3,
-          "length_mm": 90.557110176171,
-          "min_radius_mm": 20.949896593540167,
-          "max_radius_mm": 20.949999999999964
+          "arcs": 1,
+          "length_mm": 159.9068030342785,
+          "min_radius_mm": 25.44987592230833,
+          "max_radius_mm": 25.450000032802816
         },
         "step": {
-          "arcs": 3,
-          "length_mm": 90.55711017617298,
-          "min_radius_mm": 20.949896593537805,
-          "max_radius_mm": 20.949999999997093
+          "arcs": 1,
+          "length_mm": 159.906803034279,
+          "min_radius_mm": 25.449875922308596,
+          "max_radius_mm": 25.450000032803025
         }
       },
       {
-        "local_z_mm": -26,
-        "radius_mm": 22,
+        "label": "rim-seat",
+        "kind": "circle",
+        "target_radius_mm": 27.45,
         "fcstd": {
-          "arcs": 3,
-          "length_mm": 129.38635381512356,
-          "min_radius_mm": 21.999891409530676,
-          "max_radius_mm": 21.999999999999982
+          "arcs": 1,
+          "length_mm": 172.47315297803394,
+          "min_radius_mm": 27.449866171605688,
+          "max_radius_mm": 27.450000035380697
         },
         "step": {
-          "arcs": 3,
-          "length_mm": 129.38635381511676,
-          "min_radius_mm": 21.999891409527677,
-          "max_radius_mm": 21.999999999996543
+          "arcs": 1,
+          "length_mm": 172.47315297802464,
+          "min_radius_mm": 27.449866171604214,
+          "max_radius_mm": 27.450000035379517
         }
       },
       {
-        "local_z_mm": -16,
-        "radius_mm": 23.4,
+        "label": "rim-roll-a",
+        "kind": "circle",
+        "target_radius_mm": 27.06,
         "fcstd": {
-          "arcs": 2,
-          "length_mm": 133.96228918563114,
-          "min_radius_mm": 23.399884506735255,
-          "max_radius_mm": 23.40000000000001
+          "arcs": 1,
+          "length_mm": 170.0227147390015,
+          "min_radius_mm": 27.059868072992643,
+          "max_radius_mm": 27.06000003487795
         },
         "step": {
-          "arcs": 2,
-          "length_mm": 133.96228918562943,
-          "min_radius_mm": 23.39988450673407,
-          "max_radius_mm": 23.39999999999879
+          "arcs": 1,
+          "length_mm": 170.02271473898736,
+          "min_radius_mm": 27.05986807299056,
+          "max_radius_mm": 27.060000034875543
         }
       },
       {
-        "local_z_mm": -9,
-        "radius_mm": 25.35,
+        "label": "rim-roll-b",
+        "kind": "circle",
+        "target_radius_mm": 26.41,
         "fcstd": {
           "arcs": 1,
-          "length_mm": 159.2784855370915,
-          "min_radius_mm": 25.349876409843468,
-          "max_radius_mm": 25.350000032673968
+          "length_mm": 165.9386510072811,
+          "min_radius_mm": 26.409871241971043,
+          "max_radius_mm": 26.41000003404018
         },
         "step": {
           "arcs": 1,
-          "length_mm": 159.27848553709083,
-          "min_radius_mm": 25.34987640984349,
-          "max_radius_mm": 25.35000003267427
+          "length_mm": 165.93865100725012,
+          "min_radius_mm": 26.409871241966187,
+          "max_radius_mm": 26.41000003403365
         }
       },
       {
-        "local_z_mm": -3,
-        "radius_mm": 26.18,
+        "label": "rim-face",
+        "kind": "circle",
+        "target_radius_mm": 25.47,
         "fcstd": {
           "arcs": 1,
-          "length_mm": 164.49352076374947,
-          "min_radius_mm": 26.179872363301854,
-          "max_radius_mm": 26.180000033743717
+          "length_mm": 160.0327297768763,
+          "min_radius_mm": 25.469999962069345,
+          "max_radius_mm": 25.470000036672886
         },
         "step": {
           "arcs": 1,
-          "length_mm": 164.4935207637485,
-          "min_radius_mm": 26.17987236330159,
-          "max_radius_mm": 26.18000003374353
-        }
-      },
-      {
-        "local_z_mm": -1.2,
-        "radius_mm": 26.03,
-        "fcstd": {
-          "arcs": 1,
-          "length_mm": 163.55104451796782,
-          "min_radius_mm": 26.029873094604554,
-          "max_radius_mm": 26.03000003355043
-        },
-        "step": {
-          "arcs": 1,
-          "length_mm": 163.55104451796268,
-          "min_radius_mm": 26.029873094603737,
-          "max_radius_mm": 26.030000033549012
-        }
-      },
-      {
-        "local_z_mm": 0,
-        "radius_mm": 25.32,
-        "fcstd": {
-          "arcs": 1,
-          "length_mm": 159.09025198078155,
-          "min_radius_mm": 25.31999996229281,
-          "max_radius_mm": 25.320000036456918
-        },
-        "step": {
-          "arcs": 1,
-          "length_mm": 159.09025198078038,
-          "min_radius_mm": 25.319999962292687,
-          "max_radius_mm": 25.320000036456207
+          "length_mm": 160.03272977686737,
+          "min_radius_mm": 25.469999962069448,
+          "max_radius_mm": 25.470000036671294
         }
       }
     ],
     "LowerPod_1": [
       {
-        "local_z_mm": -32,
-        "radius_mm": 20.95,
+        "label": "rim-start",
+        "kind": "circle",
+        "target_radius_mm": 25.45,
         "fcstd": {
-          "arcs": 3,
-          "length_mm": 90.55711017617091,
-          "min_radius_mm": 20.949896593540192,
-          "max_radius_mm": 20.94999999999998
+          "arcs": 1,
+          "length_mm": 159.9068030342783,
+          "min_radius_mm": 25.44987592230825,
+          "max_radius_mm": 25.450000032802706
         },
         "step": {
-          "arcs": 3,
-          "length_mm": 90.55711017622953,
-          "min_radius_mm": 20.949896593506935,
-          "max_radius_mm": 20.94999999998042
+          "arcs": 1,
+          "length_mm": 159.90680303431373,
+          "min_radius_mm": 25.449875922317293,
+          "max_radius_mm": 25.450000032810454
         }
       },
       {
-        "local_z_mm": -26,
-        "radius_mm": 22,
+        "label": "rim-seat",
+        "kind": "circle",
+        "target_radius_mm": 27.45,
         "fcstd": {
-          "arcs": 3,
-          "length_mm": 129.38635381512367,
-          "min_radius_mm": 21.999891409530676,
-          "max_radius_mm": 22.000000000000025
+          "arcs": 1,
+          "length_mm": 172.4731529780339,
+          "min_radius_mm": 27.44986617160567,
+          "max_radius_mm": 27.45000003538065
         },
         "step": {
-          "arcs": 3,
-          "length_mm": 129.38635381508277,
-          "min_radius_mm": 21.99989140949991,
-          "max_radius_mm": 21.999999999984812
+          "arcs": 1,
+          "length_mm": 172.47315297798988,
+          "min_radius_mm": 27.449866171602014,
+          "max_radius_mm": 27.450000035366607
         }
       },
       {
-        "local_z_mm": -16,
-        "radius_mm": 23.4,
+        "label": "rim-roll-a",
+        "kind": "circle",
+        "target_radius_mm": 27.06,
         "fcstd": {
-          "arcs": 2,
-          "length_mm": 133.96228918563105,
-          "min_radius_mm": 23.39988450673524,
-          "max_radius_mm": 23.400000000000002
+          "arcs": 1,
+          "length_mm": 170.02271473900203,
+          "min_radius_mm": 27.059868072992685,
+          "max_radius_mm": 27.060000034877998
         },
         "step": {
-          "arcs": 2,
-          "length_mm": 133.96228918558674,
-          "min_radius_mm": 23.39988450670619,
-          "max_radius_mm": 23.399999999964386
+          "arcs": 1,
+          "length_mm": 170.02271473890258,
+          "min_radius_mm": 27.059868072973728,
+          "max_radius_mm": 27.060000034854237
         }
       },
       {
-        "local_z_mm": -9,
-        "radius_mm": 25.35,
+        "label": "rim-roll-b",
+        "kind": "circle",
+        "target_radius_mm": 26.41,
         "fcstd": {
           "arcs": 1,
-          "length_mm": 159.27848553709126,
-          "min_radius_mm": 25.349876409843436,
-          "max_radius_mm": 25.35000003267391
+          "length_mm": 165.93865100728206,
+          "min_radius_mm": 26.409871241971175,
+          "max_radius_mm": 26.410000034040326
         },
         "step": {
           "arcs": 1,
-          "length_mm": 159.27848553707167,
-          "min_radius_mm": 25.34987640984202,
-          "max_radius_mm": 25.35000003267595
+          "length_mm": 165.9386510069378,
+          "min_radius_mm": 26.409871241908956,
+          "max_radius_mm": 26.410000033966863
         }
       },
       {
-        "local_z_mm": -3,
-        "radius_mm": 26.18,
+        "label": "rim-face",
+        "kind": "circle",
+        "target_radius_mm": 25.47,
         "fcstd": {
           "arcs": 1,
-          "length_mm": 164.4935207637495,
-          "min_radius_mm": 26.179872363301843,
-          "max_radius_mm": 26.180000033743678
+          "length_mm": 160.032729776876,
+          "min_radius_mm": 25.46999996206949,
+          "max_radius_mm": 25.470000036672854
         },
         "step": {
           "arcs": 1,
-          "length_mm": 164.4935207637296,
-          "min_radius_mm": 26.179872363297626,
-          "max_radius_mm": 26.180000033736334
-        }
-      },
-      {
-        "local_z_mm": -1.2,
-        "radius_mm": 26.03,
-        "fcstd": {
-          "arcs": 1,
-          "length_mm": 163.55104451796834,
-          "min_radius_mm": 26.029873094604575,
-          "max_radius_mm": 26.03000003355041
-        },
-        "step": {
-          "arcs": 1,
-          "length_mm": 163.55104451792448,
-          "min_radius_mm": 26.02987309459834,
-          "max_radius_mm": 26.030000033534638
-        }
-      },
-      {
-        "local_z_mm": 0,
-        "radius_mm": 25.32,
-        "fcstd": {
-          "arcs": 1,
-          "length_mm": 159.0902519807814,
-          "min_radius_mm": 25.319999962292872,
-          "max_radius_mm": 25.320000036456875
-        },
-        "step": {
-          "arcs": 1,
-          "length_mm": 159.09025198071646,
-          "min_radius_mm": 25.319999962292435,
-          "max_radius_mm": 25.32000003644154
+          "length_mm": 160.0327297768279,
+          "min_radius_mm": 25.469999962069302,
+          "max_radius_mm": 25.47000003665997
         }
       }
     ]

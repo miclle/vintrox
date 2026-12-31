@@ -287,7 +287,10 @@ def lower_housings(doc, params, seat, changed, additions):
     from drone_front import add_feature
 
     root = seat.inverse().multiply(doc.LowerPod_001.Placement)
-    body = placed(tube_shell(root, params["tube_sections_xyz_radius_root_weight"]), seat)
+    if "oval_sections" in params:
+        body = placed(pod_shell(root, params), seat)
+    else:
+        body = placed(tube_shell(root, params["tube_sections_xyz_radius_root_weight"]), seat)
     cheek = placed(pod_cheek(params["cheek"]), seat)
     for obstacle in (doc.MainEnclosureShell, doc.BottomChassis, doc.ClosedBellyPan,
                      doc.SideFrontSpineRight, doc.LowerPodClamp_001):
